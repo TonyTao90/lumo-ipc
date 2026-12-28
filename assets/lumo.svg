@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1="1" x2=".64" y2="0">
+      <stop stop-color="#00896f"/>
+      <stop offset="1" stop-color="#19df9d"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2=".9" y2=".2">
+      <stop stop-color="#00665f"/>
+      <stop offset="1" stop-color="#0cbaa4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ribbon)" d="M3 27V10a7 7 0 1 1 14 0v11L8 35Q3 33 3 27Z"/>
+  <path fill="url(#fold)" d="M3 27q0 5 6 3l17-9a7.5 7.5 0 0 1 7 13.3Q28 37 19 37h-6Q3 37 3 27Z"/>
+  <circle cx="30" cy="10" r="6" fill="#14d8ac"/>
+</svg>

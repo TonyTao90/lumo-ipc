@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumo</title>
+<script>
+  // Resolve both a project page (/lumo-ipc/...) and a site at the origin root.
+  const match=location.pathname.match(/^(.*\/)(home|voice|compare)(?:\/([\w-]+))?\/?$/);
+  const base=match?.[1]||(location.pathname.startsWith("/lumo-ipc/")?"/lumo-ipc/":"/");
+  const path=match?.[2]||"home";
+  const id=path==="compare"&&match[3]?"/"+match[3]:"";
+  const query=new URLSearchParams(location.search);
+  const target=new URL(location.origin+base);
+  if(query.has("lang")){
+    target.searchParams.set("lang",query.get("lang"));
+    query.delete("lang");
+  }
+  target.hash=path+id+(query.size?"?"+query:"");
+  location.replace(target.href);
+</script>
+<a href="./">Lumo</a>
+</html>
