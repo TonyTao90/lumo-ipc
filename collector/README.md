@@ -1,0 +1,40 @@
+# Lumo 数据采集器
+
+只抓公开来源，不绕登录、验证码或付费墙；短摘录 + 原文链接，图片只存 URL 并标注来源。
+
+## 本地运行（仓库根目录）
+
+```bash
+python3 collector/pipeline.py
+```
+
+流水线顺序：`collector.py`（全量采集）→ `themes_collector.py`（六专题定向采集）→
+`round3_merge.py`（专题合并 + 中文概念标签 + 品牌归一）→ `enrich_images.py`（配图与兜底标注）
+→ 校验 → 写入 `data/official.json`、`data/voice.json`、`data/themes.json`、`data/manifest.json`。
+
+校验不过（条数塌陷、重复、缺原文链接或图片）时流水线以非零状态退出，**不写 `data/`**，
+避免坏数据被提交。中间文件在 `collector/.work/`，不入库。
+
+## 配置
+
+- `sources.json`：数据源（帮助中心、社区、论坛、sitemap、App Store 等）与每源上限。
+- `themes_seeds.json`：人工核验的专题种子条目。
+- `synonyms.json` / `brands.json`：中文同义词与统一品牌字典，流水线会同步到 `data/`。
+
+无第三方依赖，Python 3.10+ 标准库即可。每日自动运行见 `.github/workflows/daily-data.yml`。
+
+流水线后段新增：`classify.py`（11 类分类 + P0-P3 优先级 + 中文设计标签/摘要）
+→ 生成 `data/daily-digest.json`、`docs/daily-digest.md`、`data/events.json`
+（展会日历，源 `collector/events.json`，只收已核验日期）。
+展会/品牌 newsroom 监控源在 `sources.json` 的 `event_press_sources`。
+单独重跑分类（不联网）：`python3 collector/classify.py --date YYYY-MM-DD`。
+
+## 新鲜度与归档（schema 1.2.0）
+
+旧文档不算数：计入数据只含 180 天内条目（或已核验未来展会）；
+>180 天与无日期未核验条目写入 `data/archive.json`，不计入 manifest.total、
+每日摘要与站内默认视图。采集器为每条标注 `date_type`
+（published/updated/lastmod/seen/unknown）与 `content_hash`；
+流水线与上一发布快照比哈希——帮助中心批量 updated_at、sitemap lastmod
+在内容未变时不刷新日期，条目按原日期过期归档。规则细节见
+`docs/DATA_CONTRACT.md`「新鲜度与归档」。

@@ -1,0 +1,134 @@
+{
+ "description": "统一品牌字典：canonical 为站内唯一显示名，aliases 入库/筛选时归一到 canonical。萤石与EZVIZ海外、eufy与Eufy海外不得重复计数。",
+ "brands": [
+  {
+   "canonical": "eufy",
+   "aliases": [
+    "Eufy",
+    "Eufy海外",
+    "Anker eufy",
+    "eufy Security"
+   ],
+   "hub": "HomeBase 3/S380, HomeBase Professional S1"
+  },
+  {
+   "canonical": "Tapo",
+   "aliases": [
+    "TP-Link Tapo",
+    "TP-Link"
+   ],
+   "hub": "Tapo Hub H200/H500 (H100/H110不支持摄像机)"
+  },
+  {
+   "canonical": "Reolink",
+   "aliases": [],
+   "hub": "Home Hub / Home Hub Pro / NVR"
+  },
+  {
+   "canonical": "Arlo",
+   "aliases": [],
+   "hub": "SmartHub / Base Station"
+  },
+  {
+   "canonical": "Ring",
+   "aliases": [],
+   "hub": "无基站（云端为主，对照组）"
+  },
+  {
+   "canonical": "Blink",
+   "aliases": [],
+   "hub": "Sync Module 2"
+  },
+  {
+   "canonical": "Wyze",
+   "aliases": [],
+   "hub": "无专用基站（本地microSD）"
+  },
+  {
+   "canonical": "aosu",
+   "aliases": [
+    "Aosu"
+   ],
+   "hub": "aosu HomeBase"
+  },
+  {
+   "canonical": "Aqara",
+   "aliases": [
+    "绿米 Aqara"
+   ],
+   "hub": "Camera Hub G2H/G3, Hub M3"
+  },
+  {
+   "canonical": "SwitchBot",
+   "aliases": [],
+   "hub": "AI Hub / Hub 2"
+  },
+  {
+   "canonical": "Swann",
+   "aliases": [],
+   "hub": "NVR/Hub"
+  },
+  {
+   "canonical": "Lorex",
+   "aliases": [],
+   "hub": "NVR"
+  },
+  {
+   "canonical": "ANNKE",
+   "aliases": [],
+   "hub": "NVR"
+  },
+  {
+   "canonical": "Amcrest",
+   "aliases": [],
+   "hub": "NVR"
+  },
+  {
+   "canonical": "EZVIZ",
+   "aliases": [
+    "萤石海外",
+    "EZVIZ海外"
+   ],
+   "hub": "W2D/W2H基站（部分套装）"
+  },
+  {
+   "canonical": "萤石",
+   "aliases": [
+    "EZVIZ中国",
+    "萤石云"
+   ],
+   "hub": "与EZVIZ海外同品牌不同区域，站内统一为萤石（EZVIZ）"
+  },
+  {
+   "canonical": "乐橙 Imou",
+   "aliases": [
+    "Imou",
+    "乐橙",
+    "Dahua乐橙"
+   ],
+   "hub": "Imou Hub"
+  },
+  {
+   "canonical": "米家",
+   "aliases": [
+    "小米",
+    "Xiaomi",
+    "Mi Home"
+   ],
+   "hub": "小米网关/中枢"
+  },
+  {
+   "canonical": "Google Home",
+   "aliases": [
+    "Nest",
+    "Google Nest"
+   ],
+   "hub": "无基站（Gemini云端AI）"
+  },
+  {
+   "canonical": "Foscam",
+   "aliases": [],
+   "hub": "无基站"
+  }
+ ]
+}

@@ -1,0 +1,1027 @@
+[
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "eufy 支持",
+  "title": "Introducing the Cross-Camera Tracking Function in the eufy App",
+  "url": "https://support.eufy.com/s/article/Introducing-the-Cross-Camera-Tracking-Function-in-the-eufy-App",
+  "excerpt": "BionicMind identifies the same individual across multiple cameras and merges footage into a single video in the security report; non-BionicMind cameras need 5-6 min look-back analysis.",
+  "themes": [
+   "cross_camera_tracking",
+   "ai_enhancement",
+   "security_daily_report"
+  ],
+  "hub_model": "HomeBase 3",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "Anker 支持",
+  "title": "Cross-Camera Tracking Function Compatibility",
+  "url": "https://service.anker.com/article-description/Cross-Camera-Tracking-Function-Compatibility?brand=eufy",
+  "excerpt": "Requires HomeBase 3 v3.3.2.0+ and app v4.7.2+; real-time vs look-back tiers by camera model, some models evaluating or not supported.",
+  "themes": [
+   "cross_camera_tracking",
+   "add_camera_via_hub"
+  ],
+  "hub_model": "HomeBase 3",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "Anker 支持",
+  "title": "Set up the Cross-Camera Tracking Function under HomeBase Professional S1's system",
+  "url": "https://service.anker.com/uk/article-description/Set-up-the-Cross-Camera-Tracking-Function-under-HomeBase-Professional-S1-s-system?brand=eufy",
+  "excerpt": "Smart > Vision Guard > Cross-Camera Tracking; select cameras, local on-device processing, no monthly fee; mount 2-3m high.",
+  "themes": [
+   "cross_camera_tracking",
+   "ai_enhancement"
+  ],
+  "hub_model": "HomeBase Professional S1",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Reolink",
+  "source": "Reolink 支持",
+  "title": "Introduction to Reolink Cross-Camera Events",
+  "url": "https://support.reolink.com/articles/57217747457305-Introduction-to-Reolink-Cross-Camera-Events/",
+  "excerpt": "Groups recordings from different cameras into one event by visual attributes (hair, clothing, glasses) without facial recognition; entry in Hub settings > AI; weekly report not supported.",
+  "themes": [
+   "cross_camera_tracking",
+   "ai_enhancement",
+   "security_daily_report"
+  ],
+  "hub_model": "Home Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 知识库",
+  "title": "How do I set up cross-triggering for my Arlo system?",
+  "url": "https://kb.arlo.com/000063234/How-do-I-set-up-cross-triggering-for-my-Arlo-system",
+  "excerpt": "Cross-triggering: one camera's motion triggers another via Routines > Mode > Add Device Rules; same account/location required; not identity stitching.",
+  "themes": [
+   "cross_camera_tracking",
+   "add_camera_via_hub"
+  ],
+  "hub_model": "SmartHub/Base Station",
+  "date": "2026-05-13"
+ },
+ {
+  "type": "voice",
+  "brand": "Arlo",
+  "source": "Arlo 社区",
+  "title": "Triggering another camera Arlo",
+  "url": "https://community.arlo.com/t5/Partner-Integrations/Triggering-another-camera-Arlo/m-p/1077244?cid=020718_arlopro2secondsend_us_em",
+  "excerpt": "Users ask whether trigger camera also records; separate mode rules and matched record length/sensitivity needed or later events get blocked.",
+  "themes": [
+   "cross_camera_tracking"
+  ],
+  "hub_model": "SmartHub/Base Station",
+  "date": "2016-04-24"
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "Anker 支持",
+  "title": "Setting Up eufy S380 HomeBase (HomeBase 3) in the Anker eufy app",
+  "url": "https://service.anker.com/ca/article-description/Setting-Up-eufy-S380-HomeBase-HomeBase-3-in-the-eufy-App?brand=eufy",
+  "excerpt": "Device > + > Add Device > HomeBase 3; choose/create Home profile first; connect hub to router LAN port.",
+  "themes": [
+   "hub_binding"
+  ],
+  "hub_model": "HomeBase 3 (S380)",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "eufy 支持",
+  "title": "Failed to Add S330/S300 eufyCam (eufyCam 3/3C) in the eufy App",
+  "url": "https://service.eufy.com/article-description/Failed-to-Add-S330-S300-eufyCam-eufyCam-3-3C-in-the-eufy-App",
+  "excerpt": "HomeBase 3 must be bound first, phone and hub on same router, correct model selected; SYNC 2s for beep, pairing distance within 1m, noise affects audio pairing.",
+  "themes": [
+   "hub_binding",
+   "add_camera_via_hub"
+  ],
+  "hub_model": "HomeBase 3",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "eufy 支持",
+  "title": "eufy Cameras Failed to Pair With HomeBase",
+  "url": "https://service.eufy.com/article-description/eufy-Cameras-Failed-to-Pair-With-HomeBase",
+  "excerpt": "No beep: charge first or press SYNC 5 times in 3s then hold 2s; check hub network light, restart, update firmware/app.",
+  "themes": [
+   "hub_binding",
+   "add_camera_via_hub"
+  ],
+  "hub_model": "HomeBase",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "TP-Link 支持",
+  "title": "What should I do if Tapo Camera cannot be added to Tapo Hub?",
+  "url": "https://www.tp-link.com/nordic/support/faq/4783/?app=decoUpload",
+  "excerpt": "Two errors: firmware not supporting (upgrade/check compatibility) and not on same network (IoT/guest/VLAN/AP isolation blocks discovery).",
+  "themes": [
+   "hub_binding",
+   "add_camera_via_hub"
+  ],
+  "hub_model": "Tapo Hub H200/H500",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Blink",
+  "source": "Blink 帮助",
+  "title": "Sync Module 2 FAQ",
+  "url": "https://support.blinkforhome.com/618468",
+  "excerpt": "Add by scanning DSN QR or entering serial; max 10 devices per system for local storage; some cameras work without Sync Module or can join its system.",
+  "themes": [
+   "hub_binding",
+   "add_camera_via_hub",
+   "local_storage"
+  ],
+  "hub_model": "Sync Module 2",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "SwitchBot",
+  "source": "SwitchBot 帮助中心",
+  "title": "How to Link SwitchBot Cameras to SwitchBot AI Hub",
+  "url": "https://support.switch-bot.com/hc/en-us/articles/37081327446423-How-to-Link-SwitchBot-Cameras-to-SwitchBot-AI-Hub",
+  "excerpt": "Camera and AI Hub must both be in app first, format microSD; only select camera models plus third-party RTSP; max 8 cameras; two entry points.",
+  "themes": [
+   "hub_binding",
+   "add_camera_via_hub",
+   "local_storage"
+  ],
+  "hub_model": "AI Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "乐橙 Imou",
+  "source": "Imou 官网",
+  "title": "Imou Hub Kit User Manual",
+  "url": "https://static-website.imou.com/b4e06a53-73fc-49d5-ad0e-b3eee205ac43.pdf",
+  "excerpt": "Insert microSD (up to 1TB) before power-on, scan Hub QR to add; wired by default, switch to wireless in corner.",
+  "themes": [
+   "hub_binding",
+   "local_storage"
+  ],
+  "hub_model": "Imou Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "米家",
+  "source": "小米支持",
+  "title": "Mi Home IoT devices do not bind: connection timeout",
+  "url": "https://www.mi.com/uk/support/faq/details/KA-163324/",
+  "excerpt": "Binding timeout causes: special characters in SSID/password, router MAC filtering, iOS trailing space in password, 2.4GHz requirement.",
+  "themes": [
+   "hub_binding"
+  ],
+  "hub_model": "米家网关",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Aqara",
+  "source": "Aqara 官网",
+  "title": "Aqara Hub M3",
+  "url": "https://eu.aqara.com/products/aqara-smart-hub-m3?from=migliori-sensori-intelligenti-per-sicurezza-bambini-e-monitoraggio-neonati",
+  "excerpt": "MagicPair auto-discovery on power-up; Hub Migration avoids re-pairing devices one by one, but Camera Hub G2H cannot migrate.",
+  "themes": [
+   "hub_binding",
+   "add_camera_via_hub"
+  ],
+  "hub_model": "Hub M3",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 知识库",
+  "title": "Arlo SmartHub and Base Station Compatibility",
+  "url": "https://kb.arlo.com/000062284",
+  "excerpt": "SmartHub/Base Station creates a dedicated secure network for compatible cameras; same-location devices can cross-trigger; per-model compatibility table.",
+  "themes": [
+   "hub_binding",
+   "add_camera_via_hub",
+   "cross_camera_tracking"
+  ],
+  "hub_model": "SmartHub/Base Station",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "Anker 支持",
+  "title": "S330/S300 eufyCam FAQ - Before You Buy",
+  "url": "https://service.anker.com/ca/article-description/S330-S300-eufyCam-eufyCam-3-3C-FAQ-Before-You-Buy?brand=eufy",
+  "excerpt": "One HomeBase 3 supports up to 16 cameras plus 34 sensors.",
+  "themes": [
+   "add_camera_via_hub"
+  ],
+  "hub_model": "HomeBase 3",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "Anker 支持",
+  "title": "eufy Security: Complete HomeBase Compatibility Guide",
+  "url": "https://service.anker.com/ca/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide?brand=eufy",
+  "excerpt": "Same camera model differs across HomeBase mini/2/3; e.g. eufyCam S4 only HomeBase 3, eufyCam 3C not on mini.",
+  "themes": [
+   "add_camera_via_hub",
+   "hub_binding"
+  ],
+  "hub_model": "HomeBase",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Reolink",
+  "source": "Reolink 博客",
+  "title": "2026 Complete Guide to Reolink Home Hub Compatibility",
+  "url": "https://reolink.com/blog/reolink-home-hub-compatibility/",
+  "excerpt": "Compatibility depends on model, UID prefix, hardware version and firmware; 4G cameras unsupported; Home Hub 8 cameras, Pro 12 or 24 by hardware.",
+  "themes": [
+   "add_camera_via_hub",
+   "hub_binding"
+  ],
+  "hub_model": "Home Hub/Pro",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Reolink",
+  "source": "Reolink 官网",
+  "title": "Reolink Home Hub Series",
+  "url": "https://reolink.com/lp/reolink-home-hub-series/",
+  "excerpt": "Add cameras via LAN device list or QR scan; one camera can join only one Hub/NVR and must share LAN with hub.",
+  "themes": [
+   "add_camera_via_hub",
+   "hub_binding",
+   "local_storage"
+  ],
+  "hub_model": "Home Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "Tapo 官网 FAQ",
+  "title": "Which TP-Link Tapo Cameras/Devices Are Compatible with Tapo Hub",
+  "url": "https://tapo.com/us/faqs/which-tp-link-tapo-camerasdevices-are-compatible-with-tapo-hub",
+  "excerpt": "Compatibility by model and hardware version (e.g. C400 V1 no/V2 yes); some models have future compatibility dates pending firmware; H100/H110 do not support cameras.",
+  "themes": [
+   "add_camera_via_hub",
+   "hub_binding"
+  ],
+  "hub_model": "Tapo Hub H200/H500",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "TP-Link 支持",
+  "title": "Tapo Hub: How to Connect Tapo Cameras and Doorbells",
+  "url": "https://www.tp-link.com/hk/support/faq/4337/?app=t.",
+  "excerpt": "Wi-Fi Backup and Hub Storage are two separate settings in different places; Sub-G cameras only connect via hub with no Wi-Fi Backup.",
+  "themes": [
+   "add_camera_via_hub",
+   "local_storage",
+   "hub_binding"
+  ],
+  "hub_model": "Tapo Hub H200/H500",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "TP-Link 支持",
+  "title": "How Many Devices Can Connect to a Tapo Hub at the Same Time?",
+  "url": "https://www.tp-link.com/nordic/support/faq/3120/?app=tpmifi",
+  "excerpt": "H200 4 cameras, H500 16 cameras/doorbells, but max 4 continuous recording at once; dual-lens camera takes 2 slots; device binds to one hub only.",
+  "themes": [
+   "add_camera_via_hub"
+  ],
+  "hub_model": "Tapo Hub H200/H500",
+  "date": "2026-07-31"
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "Tapo 官网 FAQ",
+  "title": "How to Enable and Use Aireal Features in the Tapo App",
+  "url": "https://tapo.com/us/faqs/how-to-enable-and-use-aireal-features-in-the-tapo-app",
+  "excerpt": "Aireal AI via Tapo Care plans: AI Chat, facial recognition, AI video search, intelligent summaries, daily summaries, weekly reports; video-analysis features need Cloud Advanced AI plan and supported devices.",
+  "themes": [
+   "ai_enhancement",
+   "security_daily_report"
+  ],
+  "hub_model": "Tapo Hub/云端AI",
+  "date": ""
+ },
+ {
+  "type": "voice",
+  "brand": "eufy",
+  "source": "eufy 社区",
+  "title": "SoloCam S340 AI Tracking Freeze/Failure Tracking lock",
+  "url": "https://community.eufy.com/t/solocam-s340-ai-tracking-freeze-failure-tracking-lock/5756093",
+  "excerpt": "PTZ tracking stops when subject walks under camera; adding HomeBase does not fix; user reports month-long support loop. Single-camera tracking, often confused with cross-camera.",
+  "themes": [
+   "cross_camera_tracking",
+   "ai_enhancement"
+  ],
+  "hub_model": "HomeBase",
+  "date": "2025-09-19"
+ },
+ {
+  "type": "voice",
+  "brand": "eufy",
+  "source": "eufy 社区",
+  "title": "My eufy s4 some (bullet-to-PTZ tracking turns off)",
+  "url": "https://community.eufy.com/t/my-eufy-s4-some/5790668",
+  "excerpt": "Bullet-to-PTZ tracking disables itself, re-adding camera does not help; official reply says known app bug.",
+  "themes": [
+   "cross_camera_tracking",
+   "ai_enhancement"
+  ],
+  "hub_model": "HomeBase 3",
+  "date": "2026-05-11"
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "eufy 官网",
+  "title": "Introducing HomeBase S380 Smart Features",
+  "url": "https://www.eufy.com/security-features",
+  "excerpt": "BionicMind local AI: face/person/vehicle/package/pet recognition, cross-camera tracking, event search by keywords.",
+  "themes": [
+   "ai_enhancement",
+   "cross_camera_tracking"
+  ],
+  "hub_model": "HomeBase S380",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 博客",
+  "title": "Long Weekends Are Safer with Arlo Cameras",
+  "url": "https://blog.arlo.com/arlo-innovations/arlo-cameras-and-arlo-intelligence/",
+  "excerpt": "Arlo Intelligence: person/vehicle/animal/package/audio/fire/custom detection; explicitly no AI notifications without subscription.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2026-11-16"
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 新闻",
+  "title": "Arlo Announces Secure 5",
+  "url": "https://asia.arlo.com/blogs/news/arlo-announces-secure-5-next-generation-of-smart-home-security-powered-by-arlo-intelligence",
+  "excerpt": "Person/vehicle recognition plus trainable Custom Detection (garage door, dog on sofa).",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2024-09-24"
+ },
+ {
+  "type": "official",
+  "brand": "Ring",
+  "source": "Ring 支持",
+  "title": "Video Descriptions, Single Event Alert and Unusual Event Alert",
+  "url": "https://ring.com/support/articles/97l0i/Ring-Video-Descriptions-Beta",
+  "excerpt": "Generative text descriptions, merged similar alerts and unusual-event alerts under one Video Intelligence switch.",
+  "themes": [
+   "ai_enhancement",
+   "security_daily_report"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Ring",
+  "source": "Ring 支持",
+  "title": "Getting started with Video Search",
+  "url": "https://ring.com/gb/en/support/articles/4l5lb/video-search",
+  "excerpt": "Natural-language search of event history; subscription required, end-to-end encryption must be off, unavailable in Illinois.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Google Home",
+  "source": "Google 支持",
+  "title": "Learn about Gemini for Home camera features",
+  "url": "https://support.google.com/googlehome/answer/15542305",
+  "excerpt": "AI descriptions/notifications, Home Brief daily overview in Activity tab (Premium Advanced), Ask Home search, Pet Memory.",
+  "themes": [
+   "ai_enhancement",
+   "security_daily_report"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "TP-Link 官网",
+  "title": "Tapo C260",
+  "url": "https://www.tp-link.com/en/home-networking/cloud-camera/tapo-c260/v1/",
+  "excerpt": "Facial recognition alerts only for strangers plus person/pet/vehicle/crying detection; free local AI alongside cloud subscription.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Reolink",
+  "source": "Reolink 博客",
+  "title": "Reolink Debuts Elite Floodlight WiFi with Local AI Video Search",
+  "url": "https://reolink.com/blog/reolink-debuts-elite-floodlight-wifi/",
+  "excerpt": "Local AI video search by description, ReoNeura on-device, no cloud or subscription (Beta).",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2025-07-21"
+ },
+ {
+  "type": "official",
+  "brand": "Wyze",
+  "source": "Wyze 帮助中心",
+  "title": "About Cam Plus",
+  "url": "https://support.wyze.com/hc/en-us/articles/360046278491-About-Cam-Plus",
+  "excerpt": "Cam Plus unlocks person/pet/vehicle/package/sound Smart AI — subscription-wall example.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2026-12-04"
+ },
+ {
+  "type": "official",
+  "brand": "SwitchBot",
+  "source": "SwitchBot 官网",
+  "title": "SwitchBot AI Hub",
+  "url": "https://www.switch-bot.com/products/switchbot-ai-hub",
+  "excerpt": "6T local compute, face/pet/object classification, AI keyword search and smart reports; VLM subscription $4.99/mo.",
+  "themes": [
+   "ai_enhancement",
+   "security_daily_report",
+   "hub_binding"
+  ],
+  "hub_model": "AI Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Aqara",
+  "source": "Aqara 论坛",
+  "title": "Aqara Camera Hub G5 Pro Guide",
+  "url": "https://forum.aqara.com/t/aqara-camera-hub-g5-pro-poe-wi-fi-guide/215619",
+  "excerpt": "On-device NPU: face/person/loitering/vehicle/animal/package plus cry/bark/alarm sounds, works offline; channel eMMC capacity differs 8GB vs 32GB.",
+  "themes": [
+   "ai_enhancement",
+   "local_storage"
+  ],
+  "hub_model": "Camera Hub G5 Pro",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "EZVIZ",
+  "source": "EZVIZ 官网",
+  "title": "EZVIZ AI Practices Overview",
+  "url": "https://www.ezviz.com/page/ezviz-ai-practices-overview",
+  "excerpt": "Local AI chips, human/vehicle/pet shape detection; explicitly no facial biometrics except doorbell familiar faces.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "乐橙 Imou",
+  "source": "Imou 新闻",
+  "title": "IMOU SENSE launch",
+  "url": "https://www.imou.com/me/about-us/newsroom/124",
+  "excerpt": "Algorithm matrix: person/vehicle/package/face/pet/fall/abnormal sound detection.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2023-04-10"
+ },
+ {
+  "type": "official",
+  "brand": "aosu",
+  "source": "aosu 官网",
+  "title": "aosu T2 Ultra",
+  "url": "https://www.aosulife.com/pages/aosu-t2-ultra",
+  "excerpt": "Radar+PIR+AI triple detection, on-device person/vehicle/pet, Edge AI face ReID, cross-camera tracking.",
+  "themes": [
+   "ai_enhancement",
+   "cross_camera_tracking"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Blink",
+  "source": "Blink 帮助",
+  "title": "Using Smart Detection Features",
+  "url": "https://support.blinkforhome.com/en_GB/using-smart-detection-features",
+  "excerpt": "Smart Detection covers person/vehicle only and is a subscription feature; no pet category.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "Sync Module",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "SwitchBot",
+  "source": "SwitchBot 帮助中心",
+  "title": "What is AI+ service?",
+  "url": "https://support.switch-bot.com/hc/en-us/articles/32062865273367-What-is-AI-service",
+  "excerpt": "AI+ paid cloud model: real-time event descriptions plus daily report with Care/Security/Pet profiles.",
+  "themes": [
+   "security_daily_report",
+   "ai_enhancement"
+  ],
+  "hub_model": "AI Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "SwitchBot",
+  "source": "SwitchBot 帮助中心",
+  "title": "If I Don't Subscribe to AI+...",
+  "url": "https://support.switch-bot.com/hc/en-us/articles/38655910492439-If-I-Don-t-Subscribe-to-the-AI-Service-Will-SwitchBot-AI-Hub-Store-Events-Categorized-by-Facial-Recognition-Vehicles-or-Animals",
+  "excerpt": "Without AI+, categorized event log (face/vehicle/animal) remains — daily report is paid layer, classification is free layer.",
+  "themes": [
+   "security_daily_report",
+   "ai_enhancement"
+  ],
+  "hub_model": "AI Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "eufy 官网",
+  "title": "eufy HomeBase S380 — Daily Security Briefings",
+  "url": "https://www.eufy.com/products/t80301d1?variant=_removed_",
+  "excerpt": "Daily Security Briefings / Daily Safety Report with categorized events at a glance.",
+  "themes": [
+   "security_daily_report",
+   "local_storage"
+  ],
+  "hub_model": "HomeBase S380",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 博客",
+  "title": "Arlo Secure 7: Early Warning System upgrade",
+  "url": "https://blog.arlo.com/arlo-innovations/arlo-secure-7/",
+  "excerpt": "Arlo Summary reviews past 24h on demand, filters routine activity, AI recap at top of Feed, all-clear on quiet days.",
+  "themes": [
+   "security_daily_report",
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2026-09-15"
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 知识库",
+  "title": "Arlo Summary Troubleshooting",
+  "url": "https://kb.arlo.com/000063776/Arlo-Summary-Troubleshooting",
+  "excerpt": "Daily summary depends on Event Captions + subscription; can generate only once per day, resets at midnight.",
+  "themes": [
+   "security_daily_report"
+  ],
+  "hub_model": "",
+  "date": "2026-09-15"
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "TP-Link 支持",
+  "title": "What is Video Summary",
+  "url": "https://www.tp-link.com/hk/support/faq/4771/?app=vigi.",
+  "excerpt": "Daily highlight clip montage; needs Tapo Care, at least 3 clips and >30s total or nothing is generated.",
+  "themes": [
+   "security_daily_report"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Reolink",
+  "source": "Reolink 支持",
+  "title": "Introduction to Smart Surveillance Analytics",
+  "url": "https://support.reolink.com/articles/30167512591257-Introduction-to-Smart-Surveillance-Analytics/",
+  "excerpt": "Daily/weekly/monthly trend reports counting alerts by type and camera — report-style rather than narrative.",
+  "themes": [
+   "security_daily_report",
+   "ai_enhancement"
+  ],
+  "hub_model": "Home Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Wyze",
+  "source": "Wyze 官网",
+  "title": "Introducing: Wyze Stories",
+  "url": "https://www.wyze.com/pages/stories",
+  "excerpt": "Multi-camera events merged into one Story with one notification, importance scoring, claimed 76% fewer notifications; Pro subscription.",
+  "themes": [
+   "security_daily_report",
+   "cross_camera_tracking",
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Wyze",
+  "source": "Wyze 帮助中心",
+  "title": "What are Wyze Stories?",
+  "url": "https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories",
+  "excerpt": "Five clips merged into titled summary like 'Package picked up at front door, 9:03-9:05 AM'.",
+  "themes": [
+   "security_daily_report"
+  ],
+  "hub_model": "",
+  "date": "2026-09-01"
+ },
+ {
+  "type": "official",
+  "brand": "EZVIZ",
+  "source": "EZVIZ 官网",
+  "title": "EZVIZ AI CoreX",
+  "url": "https://www.ezviz.com/inter/product/tj100/342327",
+  "excerpt": "Today's Summary grouped events, Week's Vlog AI narration, one-sentence video search on local AI core.",
+  "themes": [
+   "security_daily_report",
+   "ai_enhancement"
+  ],
+  "hub_model": "AI CoreX",
+  "date": ""
+ },
+ {
+  "type": "voice",
+  "brand": "eufy",
+  "source": "eufy 社区",
+  "title": "Face Recognition Inaccuracy – Every New Visitor Misidentified",
+  "url": "https://community.eufy.com/t/face-recognition-inaccuracy-every-new-visitor-misidentified/5632296",
+  "excerpt": "Every stranger matched to a familiar face regardless of appearance; user considers wiping face database.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "HomeBase",
+  "date": "2025-07-10"
+ },
+ {
+  "type": "voice",
+  "brand": "eufy",
+  "source": "eufy 社区",
+  "title": "Issues with Face Management",
+  "url": "https://community.eufy.com/t/issues-with-face-management/5637030",
+  "excerpt": "Cannot merge/correct misidentified faces, frequent visitors not auto-added; still reported in 2026.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "HomeBase",
+  "date": "2025-07-14"
+ },
+ {
+  "type": "voice",
+  "brand": "Wyze",
+  "source": "Wyze 论坛",
+  "title": "AI sometimes failing to ID obvious person or package",
+  "url": "https://forums.wyze.com/t/ai-sometimes-failing-to-id-obvious-person-or-package/348348",
+  "excerpt": "Cam Plus misses obvious delivery person/package; hats and high mounting angles worsen misses.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2026-12-03"
+ },
+ {
+  "type": "voice",
+  "brand": "Wyze",
+  "source": "Wyze 论坛",
+  "title": "Keeps marking false events",
+  "url": "https://forums.wyze.com/t/keeps-marking-false-events/348277",
+  "excerpt": "Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
+  "themes": [
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2026-12-01"
+ },
+ {
+  "type": "official",
+  "brand": "eufy",
+  "source": "eufy 官网",
+  "title": "eufy HomeBase S380 (HomeBase 3)",
+  "url": "https://www.eufy.com/products/t80301d1",
+  "excerpt": "16GB eMMC built in, expandable to 16TB 2.5in SATA (5V only, formatted on first use); USB port for video backup; local recording no monthly fee.",
+  "themes": [
+   "local_storage",
+   "hub_binding"
+  ],
+  "hub_model": "HomeBase 3 S380",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Blink",
+  "source": "Blink 帮助",
+  "title": "Troubleshooting a USB drive or MicroSD card",
+  "url": "https://support.blinkforhome.com/933140",
+  "excerpt": "Sync Module Core has no local storage/backup; XR uses microSD, Module 2 uses USB (1-256GB); incompatible/format/full are top failure classes.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "Sync Module 2/XR/Core",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 知识库",
+  "title": "What is Direct Storage Access?",
+  "url": "https://kb.arlo.com/000062997",
+  "excerpt": "App shows only last 30 days of local recordings, older needs card/USB in computer; remote access needs VPN/port forwarding; no thumbnails, cannot delete single clips in app.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "SmartHub VMB5000/VMB4540",
+  "date": "2026-09-15"
+ },
+ {
+  "type": "official",
+  "brand": "Arlo",
+  "source": "Arlo 知识库",
+  "title": "How do I set up local storage backups?",
+  "url": "https://kb.arlo.com/1146857",
+  "excerpt": "VMB5000 microSD only, others USB; FAT32 up to 2TB, min 16GB free; NAS/multi-partition unsupported; only auto-triggered recordings stored locally.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "SmartHub/Base Station",
+  "date": "2026-09-15"
+ },
+ {
+  "type": "official",
+  "brand": "Tapo",
+  "source": "TP-Link 官网",
+  "title": "Tapo Smart Hub H200",
+  "url": "https://www.tp-link.com/en/home-networking/cloud-camera/tapo-h200/",
+  "excerpt": "Hub microSD slot up to 512GB (card sold separately), centrally stores up to 4 camera/doorbell recordings.",
+  "themes": [
+   "local_storage",
+   "add_camera_via_hub"
+  ],
+  "hub_model": "Tapo Hub H200",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Reolink",
+  "source": "Reolink 博客",
+  "title": "Reolink Home Hub vs. NVR: Full Comparison",
+  "url": "https://reolink.com/blog/reolink-home-hub-vs-nvr/",
+  "excerpt": "Home Hub dual microSD + AES-128, records offline, no monthly fee; NVR HDD 2-6TB expandable, HDMI direct; Pro 2TB HDD expandable to 16TB. Capacity figures differ across official pages.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "Home Hub/Pro/NVR",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Reolink",
+  "source": "Reolink 支持",
+  "title": "Reolink Home Hub Series SD Card Troubleshooting Guide",
+  "url": "https://support.reolink.com/articles/37655880327833-Reolink-Home-Hub-Series-SD-Card-Troubleshooting-Guide/",
+  "excerpt": "Official failure classes: card not recognized, formatting, full/bad card stops recording, corrupted files fail playback.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "Home Hub/Pro",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Aqara",
+  "source": "Aqara 官网",
+  "title": "Aqara Hub M3 local storage",
+  "url": "https://eu.aqara.com/products/aqara-smart-hub-m3",
+  "excerpt": "8GB eMMC encrypted local storage currently stores device list/config/automation data, not recordings — 'local storage' wording trap.",
+  "themes": [
+   "local_storage",
+   "hub_binding"
+  ],
+  "hub_model": "Hub M3",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Aqara",
+  "source": "Aqara 官网",
+  "title": "Aqara Camera Hub G5 Pro",
+  "url": "https://eu.aqara.com/products/aqara-camera-hub-g5-pro",
+  "excerpt": "Built-in encrypted eMMC, no microSD slot; RTSP local streaming and SMB NAS expansion; 30-day cloud trial.",
+  "themes": [
+   "local_storage",
+   "ai_enhancement"
+  ],
+  "hub_model": "Camera Hub G5 Pro",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "EZVIZ",
+  "source": "EZVIZ 官网",
+  "title": "EZVIZ X5S-16L2 NVR",
+  "url": "https://www.ezviz.com/product/X5S-16L2/12544",
+  "excerpt": "Dual SATA up to 8TB each, 1:1 dual-disk simultaneous recording backup, USB backup; cloud optional subscription.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "NVR X5S",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "米家",
+  "source": "小米官网",
+  "title": "小米米家智能摄像机云台版存储方式",
+  "url": "http://www.mi.com/camera-360/",
+  "excerpt": "Three storage modes: local microSD loop recording, NAS transfer backup from SD, cloud storage; SD playback 1/4/16x.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "乐橙 Imou",
+  "source": "Imou 官网",
+  "title": "Imou N118-8P NVR",
+  "url": "https://www.imou.com/product/detail/n118-8p",
+  "excerpt": "18-channel PoE NVR up to 16TB HDD, HDMI 4K, Smart Search without subscription, ONVIF Profile T.",
+  "themes": [
+   "local_storage",
+   "ai_enhancement"
+  ],
+  "hub_model": "NVR",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Lorex",
+  "source": "Lorex 官网",
+  "title": "Lorex Fusion 4K+ NVR",
+  "url": "https://www.lorex.com/products/n910a62-fusion-4k-12mp-16-channel-nvr?yoReviewsPage=4",
+  "excerpt": "2TB security HDD expandable to 16TB, wired+Wi-Fi Fusion cameras on same disk, no monthly fees; battery cameras cannot record 24/7 to NVR.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "NVR",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Swann",
+  "source": "Swann 官网",
+  "title": "Swann AllSecure4K Camera Kit",
+  "url": "https://us.swann.com/products/swnvk-as4k800sd3-us",
+  "excerpt": "Hub includes 64GB microSD loop recording, USB expansion to 4TB, backup to personal Dropbox or USB drive.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "AllSecure4K Hub",
+  "date": ""
+ },
+ {
+  "type": "official",
+  "brand": "Wyze",
+  "source": "Wyze 帮助中心",
+  "title": "Is 24/7 Local Recording going away?",
+  "url": "https://support.wyze.com/hc/en-us/articles/32776621952539-Is-24-7-Local-Recording-going-away",
+  "excerpt": "24/7 local recording stays free (continuous or events only); finding specific events needs manual scrubbing, AI search is paid; battery cams need plugged in for continuous.",
+  "themes": [
+   "local_storage",
+   "ai_enhancement"
+  ],
+  "hub_model": "",
+  "date": "2026-12-04"
+ },
+ {
+  "type": "official",
+  "brand": "Wyze",
+  "source": "Wyze 帮助中心",
+  "title": "How do I view playback on my Wyze Cam v3?",
+  "url": "https://support.wyze.com/hc/en-us/articles/41537827622939-How-do-I-view-playback-on-my-Wyze-Cam-v3",
+  "excerpt": "Playback button renamed 'SD Card' triggered subscription fears; official clarification that local playback is free.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "",
+  "date": "2025-09-28"
+ },
+ {
+  "type": "voice",
+  "brand": "Arlo",
+  "source": "Arlo 社区",
+  "title": "Unable to view local recordings",
+  "url": "https://community.arlo.com/t5/Arlo-Secure/Unable-to-view-local-recordings/m-p/2472000",
+  "excerpt": "After forced trial ends, local recordings vanish (Feed>Local: No Events); support blamed hub hardware; iOS local-network permission fixed it for some.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "SmartHub VMB4540/VMB5000",
+  "date": ""
+ },
+ {
+  "type": "voice",
+  "brand": "eufy",
+  "source": "eufy 社区",
+  "title": "SSD not found (HomeBase 3)",
+  "url": "https://community.eufy.com/t/ssd-not-found/4567676",
+  "excerpt": "SSD/HDD not recognized across FAT32/NTFS/exFAT; no official compatible-drive list; support suggested reset losing all camera configs or RMA.",
+  "themes": [
+   "local_storage",
+   "hub_binding"
+  ],
+  "hub_model": "HomeBase 3 S380",
+  "date": "2024-10-31"
+ },
+ {
+  "type": "voice",
+  "brand": "Tapo",
+  "source": "TP-Link 社区",
+  "title": "Formatting stops at 47%",
+  "url": "https://community.tp-link.com/en/home/forum/topic/869170",
+  "excerpt": "microSD formatting stuck at 47%; hidden conditions include compatibility list, high-endurance cards, card encrypted by another Tapo must be decrypted in original camera.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "",
+  "date": ""
+ },
+ {
+  "type": "voice",
+  "brand": "米家",
+  "source": "V2EX",
+  "title": "有没有遇到过小米室外摄像头持续烧 sd 卡的情况",
+  "url": "https://www.v2ex.com/t/1149989#reply2",
+  "excerpt": "Multiple users report Xiaomi cameras killing SD cards in days/months, playback gone, pushed to cloud storage; heat and write endurance blamed.",
+  "themes": [
+   "local_storage"
+  ],
+  "hub_model": "",
+  "date": "2025-08-05"
+ }
+]

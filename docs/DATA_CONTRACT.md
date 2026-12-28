@@ -1,0 +1,166 @@
+# Lumo 数据契约
+
+# 字段定义
+
+## data/*.json 顶层
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| collected_at | string (ISO 8601 UTC) | 采集时间 |
+| count | int | items 条数 |
+| items | array | 条目数组，按 date 降序 |
+
+## items[] 每条
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| id | string | `off-`/`voi-` + 来源 URL 的 SHA1 前 12 位，稳定去重键 |
+| type | string | `official` 官方动态 / `voice` 社区吐槽 |
+| brand | string | 品牌名（与站内品牌名一致，如 `萤石`、`米家`、`乐橙 Imou`） |
+| source | string | 来源名，如 `Wyze 帮助中心`、`App Store US`、`eufy 论坛` |
+| title | string | 标题（sitemap 条目由 URL slug 生成） |
+| url | string | 原文链接，每条必填、可追溯 |
+| date | string | `YYYY-MM-DD`，可能为空（sitemap 无 lastmod 时）；不编造日期 |
+| tags | string[] | 站内主题标签：安全报告/家庭共享/设备配网/故障恢复/消息与事件/录像回放/实时画面/智能联动/硬件状态/界面变化 |
+| issue | string | 仅 voice：detection/ads/overlap/replay/alerts/connection/connected/pair/subscription/privacy/battery/night/audio/storage/crash/firmware/other |
+| excerpt | string | 短摘录（≤约 240 字，已去除用户名/邮箱/链接）；无正文时回退为标题 |
+| version | string? | App 版本号（仅 App Store 条目） |
+| rating | number? | App 平均评分（仅 App Store 条目） |
+| image_url | string | 图片 URL（热链，带来源标注；校验过存活） |
+| image_type | string | product/app-screenshot/article/video-thumbnail/community 为真实条目图；brand-fallback/category-fallback 为兜底示意图，**不是本条截图** |
+| image_source | string | 图片出处（文章正文/og:image/App Store/sitemap/兜底说明） |
+| image_alt | string | 图片替代文本 |
+| collected_at | string | 本条采集时间 |
+
+CSV 与 JSON 同字段，tags 用 `;` 分隔，UTF-8 with BOM（Excel 可直接打开）。
+
+## 映射到站内结构
+
+RADAR item：`{id, kind:"official", brand, title, url, date, tags, source, notes:excerpt, version, image_url, image_type, image_source, image_alt, sig, seen, status, first, changed}`
+
+LUMO_DAILY item：`{id, type:"voice", brand, url, date, issue, quote:excerpt, title, source, tags, image_url, image_type, image_source, image_alt}`
+
+图片显示：卡片/详情用 `image_url` 懒加载（`loading="lazy"`，`onerror` 隐藏）；
+`image_type` 含 `fallback` 时必须标注“品牌/品类示意图（非本条截图）”。
+
+excerpts：`{ [id]: excerpt }`（短摘录，≤300 条烤入即可，其余用 item.quote）
+
+## source-registry 字段
+
+brand / source / url（接口或 feed 地址）/ type（official|voice）/ access_method（接入方式）/
+last_checked / item_count（本次采集条数）/ status（ok|failed|blocked/skipped）/ error（失败原因）
+
+## 第三轮新增字段
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| themes | string[] | cross_camera_tracking/ai_enhancement/security_daily_report/local_storage/hub_binding/add_camera_via_hub |
+| theme_labels | string[] | 跨镜追踪/AI增强/安全日报/本地存储/绑定基站/从基站添加摄像机 |
+| concept_tags | string[] | 中文概念标签（由 synonyms.json 匹配 title/excerpt + 主题标签），供中文搜索 |
+| hub_model | string | 条目提到的基站/Hub 型号，未提及为空 |
+| brand_canonical | string | 统一品牌名（brands.json），筛选/计数用此字段 |
+| round | int? | 3 = 第三轮新增；空 = 前两轮存量 |
+CSV 中 tags/themes/theme_labels/concept_tags 用 `;` 分隔。
+
+
+## 仓库数据文件
+
+- `data/official.json` / `data/voice.json`：计入条目（≤180天）按 type 拆分，合计为计入总数；
+  过期/无日期条目在 `data/archive.json`，不计入总数（见「新鲜度与归档」）。
+- `data/themes.json`：带 `themes` 的子集，与 official/voice 重叠，**不要**与全量相加。
+- `data/manifest.json`：生成时间、计数、品牌/主题分布与图片覆盖率，前台对账以此为准。
+- `data/synonyms.json`：中文概念词 → 英文同义词，站内中文搜索必须使用。
+- `data/brands.json`：统一品牌字典，筛选与计数使用 `brand_canonical`。
+- `data/source-registry.json`：数据源注册表与最近状态。
+
+## 分类与优先级（schema 1.1.0，collector/classify.py）
+
+用户目标：每天最新采集全网 IPC 摄像机 + 基站动态，先按优先级分类好，
+Codex 读取数据分析、打标签，呈现为可阅读的每日视图。
+
+### category 主分类（11 类，categories[] 含全部适用类）
+
+| category_key | category | 说明 |
+|---|---|---|
+| product_launch | 产品发布 | 新品/新系列发布（标题含发布信号） |
+| product_update | 产品更新 | App/固件/版本更新；无更强信号的官方资料参考也归此 |
+| feature_update | 功能更新 | 功能上线/增强（含 AI、安全日报类功能） |
+| official_blog | 官方博客 | 官方博客/新闻稿 |
+| event_expo | 发布会/展会 | CES/IFA/MWC/ISC West/CPSE 安博会/品牌发布会 |
+| experience_pain | 体验痛点 | 交互摩擦类吐槽（检测/遮挡/回放/通知/配网/看不到画面） |
+| user_complaint | 用户吐槽 | 其他社区吐槽 |
+| hub_theme | 基站专题 | 六专题：跨镜追踪/AI增强/安全日报/本地存储/绑定基站/从基站添加摄像机 |
+| privacy_security | 隐私安全 | 隐私政策/安全事件/漏洞/加密 |
+| subscription_pricing | 订阅与价格 | 订阅套餐/价格/付费墙变化 |
+| industry | 行业动态 | 合作/收购/标准（Matter/ONVIF）/市场信号 |
+
+与既有字段映射不丢失：type（official/voice）、tags、issue、themes/theme_labels、
+concept_tags 全部保留；category 是阅读层主分类，categories[] 是多标签全集。
+
+### 新增字段
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| category / category_key | string | 主分类中文名 / 英文键 |
+| categories | string[] | 全部适用分类（中文） |
+| subcategory | string | 子类（如专题名、问题类型、展会名） |
+| priority | string | P0 今日必读 / P1 本周重要 / P2 参考 / P3 存档 |
+| priority_score | int | 0-100 规则评分 |
+| priority_reasons | string[] | 得分理由（可解释，不黑盒） |
+| designer_tags | string[] | 中文设计标签（分类+专题+概念+问题+基站型号，≤8） |
+| reading_summary_zh | string | 中文阅读摘要：仅由标题/摘录/来源模板生成，英文摘录为原文引用不翻译编造 |
+| why_it_matters_zh | string | 设计师视角“为什么重要”（分类/专题模板） |
+| event_name / event_date | string | 仅条目明示展会时填写，不猜日期 |
+
+### 优先级评分规则（priority_score）
+
+- 新鲜度（≤1天30 / ≤3天26 / ≤7天22 / ≤14天17 / ≤30天12 / ≤90天7 / ≤180天4 / ≤365天2）
+- 类别权重（发布/展会/隐私安全22、功能18、基站专题16、订阅15、更新/吐槽12、博客10、行业8）
+- 品牌重要度（核心竞品12、中坚8、其他5）；基站强专题+10、弱专题+5；中文概念标签≤+6
+- 吐槽同品牌同问题聚集热度≤+6；官方一手来源+8、官方+5、社区+4；真实图+3
+- 发布信号词+8、安全事件信号+10；帮助中心批量更新日期降权-8、how-to 文档-8、
+  仅标题/slug 无摘录-12、超过2年-10、无日期-3
+- 阈值：P0≥72 且必须满足门槛（发布/展会/隐私安全，或带发布信号的官方功能/基站/订阅变化，
+  且14天内；帮助中心与社区帖不进 P0，安全事件除外）；P1≥58；P2≥38；其余 P3。
+  超过90天最高 P2（展会除外）。流水线校验 P0≤5%、P0+P1≤25%，超限不发布。
+
+### 每日阅读摘要与展会日历
+
+- `data/daily-digest.json` + `docs/daily-digest.md`：Codex 每天先读 manifest，
+  再读 digest（今日必读 P0/P1 Top20 品牌限流、按类别分组、痛点升温近30天vs前30天、
+  基站专题动态、即将到来的发布会/展会、数据对账），最后按需读 data/*.json 原始条目。
+- `data/events.json`（源 `collector/events.json`）：只收已核验日期+来源的展会；
+  未核验的（MWC/CPSE 等）只列监控源，不编造日期。
+- `collector/sources.json` 的 `event_press_sources`：展会/品牌 newsroom 监控与
+  公开 RSS/sitemap 接入点；只抓公开 feed/sitemap，遵守 robots/ToS，不抓展会站全站。
+
+## 新鲜度与归档（schema 1.2.0，用户 2026-12-28 定：旧文档不算数）
+
+抓取时必须区分日期性质，旧文档不得混入最新数据计数：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| date_type | string | published（发布时间）/ updated（帮助中心 updated_at，弱信号）/ lastmod（sitemap，弱信号）/ seen（首次发现）/ unknown（无日期） |
+| freshness_status | string | fresh ≤30天 / recent 31-90天 / aging 91-180天 / stale >180天 / undated 无日期 |
+| is_counted | bool | 是否计入总数、每日摘要、优先级计数与站内默认视图 |
+| archive_reason | string | stale_over_180_days / undated_unverified / future_date_unverified；计入条目为空 |
+| freshness_exception | string | future_verified_event（已核验未来展会）等例外说明；无例外为空 |
+| content_hash | string | title+excerpt+url 的 SHA1 前16位，用于变更检测 |
+| change_status | string | new / changed / unchanged / unverified（无上一快照可比时） |
+
+规则（collector/classify.py `apply_freshness`，流水线强制校验）：
+
+- **计入（counted）**：日期在 180 天内；或未来日期且为已核验发布会/展会条目。
+  现行产品页只有在有变更/新近发现证据支持其现行性时才可例外计入，无证据按不计入处理。
+- **归档（archive）**：>180 天（stale）与无日期未核验（undated）条目移入
+  `data/archive.json`，**不计入** manifest.total、每日摘要、优先级/分类计数与站内默认视图。
+  归档仅供参考，Codex 不得把归档条目呈现为最新动态；如展示必须明确标注“归档/过期”。
+- **批量更新不算新**：帮助中心 `updated_at` 与 sitemap `lastmod` 是弱信号。
+  只有与上一发布快照相比 `content_hash` 变化（changed）或条目为新增（new），
+  才算一次新鲜更新；内容未变（unchanged）时保留旧日期，条目按原日期自然过期归档，
+  不得靠批量刷 updated_at/lastmod 续命。
+- 无日期条目先隔离归档，待核验到真实日期或内容变更后再决定是否计入，不编造日期。
+- 对账：`manifest.total` = 计入条数；`manifest.archive_count` 单列；
+  `grand_total_including_archive` = 两者之和。`by_priority/by_category/by_brand*`
+  只统计计入条目；`by_freshness` 含归档分布，`by_archive_reason` 说明归档原因。
+- `data/official.json`/`voice.json`/`themes.json` 只含计入条目；
+  themes 是计入条目的子集。归档条目的图片/链接/标签完整保留。
