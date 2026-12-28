@@ -53,12 +53,24 @@ test("loads every counted shard once, with matching totals and priority groups",
   assert.ok(run("searchResults(words('Tapo')).every(r=>itemBrand(r)==='Tapo')"));
   assert.equal(run("searchMatch({title:'available fails',themes:[]},words('AI'))"),false);
   for(const group of [["误报","false alert"],["安全日报","日报","daily report","Home Brief"],
-    ["本地存储","microSD","local storage","NAS"],["绑定基站"],["跨镜追踪"],["AI增强"]]){
+    ["本地存储","microSD","local storage","NAS"],["绑定基站","hub setup","pair HomeBase"],["跨镜追踪"],["AI增强"]]){
     const ids=term=>Array.from(run(`searchResults(words("${term}"))`),r=>r.id);
     const first=ids(group[0]);
     assert.ok(first.length,group[0]);
     for(const alias of group.slice(1))assert.deepEqual(ids(alias),first);
   }
+});
+
+test("ambiguous device names do not count as pairing or storage evidence",()=>{
+  const {run}=browser();
+  run(`initSynonyms(${JSON.stringify(data("data/synonyms.json").synonyms)})`);
+  const matches=(title,concept,theme=[])=>run(`searchMatch(${JSON.stringify({
+    title,concept_tags:[concept],themes:theme
+  })},words("${concept}"))`);
+  assert.equal(matches("EE smart hub 7 router connectivity","绑定基站",["hub_binding"]),false);
+  assert.equal(matches("How to pair the cameras with the Base Station","绑定基站"),true);
+  assert.equal(matches("Camera antennas for 100nas","本地存储"),false);
+  assert.equal(matches("Recording on NAS with 100nas","本地存储"),true);
 });
 
 test("rejects an incomplete or mixed snapshot instead of displaying partial counts",async()=>{

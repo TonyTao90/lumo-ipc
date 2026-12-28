@@ -48,6 +48,7 @@ function words(query){
   return terms;
 }
 const searchTerms=new WeakMap();
+const pairingAction=/\b(?:pair(?:ed|ing)?|bind(?:ing)?|link(?:ing|ed)?|set ?up|add(?:ed|ing)?|connect(?:ing)?)\b|配对|绑定|连接|添加/i;
 function searchMatch(r,terms){
   if(!terms.length)return true;
   if(!searchTerms.has(r)){
@@ -60,11 +61,22 @@ function searchMatch(r,terms){
       ...r.theme_labels||[],...themeLabels(r),...[...brands].map(brandName),
       !r.rows&&directAdd(r)?"首页直连添加摄像机":""].filter(Boolean);
     const index=[...fields,r.subcategory,...r.designer_tags||[]].filter(Boolean).map(fold).join(" ");
-    searchTerms.set(r,{brands,ai:/\bai\b/i.test(text),text:fields.join(" "),index});
+    // A router called "smart hub" or a model ending in "nas" can inherit an unrelated tag.
+    const binding=r.rows||termIndex.get("绑定基站").test(text)||
+      (termIndex.get("基站").test(text)&&pairingAction.test(text)&&!/\bsmart ?hub\s*\d*\s*router\b/i.test(text));
+    const storageNoise=!r.themes?.includes("local_storage")&&/\w(?:nas|nvr)\b/i.test(text)&&
+      !termIndex.get("本地存储").test(text);
+    searchTerms.set(r,{brands,ai:/\bai\b/i.test(text),binding,storageNoise,text:fields.join(" "),index});
   }
   const entry=searchTerms.get(r);
-  return terms.every(t=>t.brand?entry.brands.has(t.brand):t.key==="ai"?entry.ai:
-    t.pattern?t.pattern.test(entry.text):entry.index.includes(t.key));
+  return terms.every(t=>{
+    if(t.brand)return entry.brands.has(t.brand);
+    if(t.key==="ai")return entry.ai;
+    if(!t.pattern)return entry.index.includes(t.key);
+    if(t.pattern===termIndex.get("绑定基站")&&!entry.binding)return false;
+    if(t.pattern===termIndex.get("本地存储")&&entry.storageNoise)return false;
+    return t.pattern.test(entry.text);
+  });
 }
 function searchResults(terms){
   const scope=terms.find(t=>t.brand)?.brand;
@@ -72,7 +84,11 @@ function searchResults(terms){
   const results=pool.filter(r=>searchMatch(r,terms));
   const concepts=terms.filter(t=>t.pattern&&!t.brand);
   if(concepts.length){
-    const relevance=r=>concepts.reduce((s,t)=>s+(t.pattern.test(r.title)?2:t.pattern.test(r.excerpt||"")?1:0),0);
+    const relevance=r=>concepts.reduce((s,t)=>{
+      if(t.pattern.test(r.title))return s+3;
+      if(t.pattern===termIndex.get("绑定基站")&&pairingAction.test(r.title))return s+2;
+      return s+Number(t.pattern.test(r.excerpt||""));
+    },0);
     results.sort((a,b)=>relevance(b)-relevance(a));
   }
   return results;
