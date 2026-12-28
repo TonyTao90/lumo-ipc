@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Daily Lumo data pipeline: collect -> theme merge -> enrich images -> classify priority/category -> daily digest -> validate -> publish data/*.json + docs/daily-digest.md.
+
+Run from repo root:  python3 collector/pipeline.py
+Validation failures exit non-zero and leave data/ untouched, so bad data is never committed.
+Only public sources; no login/captcha/paywall bypass (see collector.py).
+"""
+import json, subprocess, sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from classify import (classify_items, build_digest, render_digest_md,
+                      apply_freshness, split_counted_archive, build_manifest, parse_date,
+                      dump_dataset, load_dataset, COUNTED_MAX_AGE_DAYS)
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+WORK = HERE / ".work"
+DATA = ROOT / "data"
+THEME_KEYS = ["cross_camera_tracking", "ai_enhancement", "security_daily_report",
+              "local_storage", "hub_binding", "add_camera_via_hub"]
+
+def run(script, *args):
+    print(f"== {script} {' '.join(args)}", flush=True)
+    subprocess.run([sys.executable, str(HERE / script), *args], check=True, cwd=ROOT)
+
+def coverage(sub):
+    real = sum(1 for i in sub if i.get("image_url") and "fallback" not in i.get("image_type", ""))
+    fb = sum(1 for i in sub if "fallback" in i.get("image_type", ""))
+    return {"total": len(sub), "real": real, "fallback": fb, "none": len(sub) - real - fb,
+            "real_pct": round(100 * real / len(sub), 1) if sub else 0}
+
+def main():
+    WORK.mkdir(exist_ok=True); DATA.mkdir(exist_ok=True)
+    run("collector.py")
+    run("themes_collector.py")
+    run("round3_merge.py")
+    run("enrich_images.py")
+
+    items = json.loads((WORK / "dataset.json").read_text(encoding="utf-8"))["items"]
+    ref = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+    items = classify_items(items, ref)
+    # Previous published snapshot (counted + archive) for hash-change detection:
+    # help-center bulk updated_at / sitemap lastmod churn without a body change
+    # must not refresh an item's date (see classify.apply_freshness).
+    previous = {}
+    for name in ("official.json", "voice.json", "archive.json"):
+        path = DATA / name
+        if path.exists():
+            for old_it in load_dataset(path):
+                previous[old_it["id"]] = old_it
+                previous[(old_it.get("url") or "").split("?")[0].rstrip("/").lower()] = old_it
+    items = apply_freshness(items, ref, previous=previous, baseline=not previous)
+    counted, archive = split_counted_archive(items)
+    official = [i for i in counted if i["type"] == "official"]
+    voice = [i for i in counted if i["type"] == "voice"]
+    themes = [i for i in counted if i.get("themes")]
+
+    # --- validation: fail loudly, publish nothing on error ---
+    errors = []
+    ids = [i["id"] for i in items]
+    if len(ids) != len(set(ids)): errors.append("duplicate ids")
+    urls = [(i["url"] or "").split("?")[0].rstrip("/").lower() for i in items]
+    if len(urls) != len(set(urls)): errors.append("duplicate urls")
+    counted_ids = {i["id"] for i in counted}
+    if counted_ids & {i["id"] for i in archive}: errors.append("counted/archive overlap")
+    for i in items:
+        if not i.get("url"): errors.append(f"missing url {i.get('id')}"); break
+        if not i.get("image_url"): errors.append(f"missing image_url {i.get('id')}"); break
+        if not i.get("category") or i.get("priority") not in ("P0", "P1", "P2", "P3"):
+            errors.append(f"missing category/priority {i.get('id')}"); break
+        if "is_counted" not in i or not i.get("freshness_status") or not i.get("date_type"):
+            errors.append(f"missing freshness fields {i.get('id')}"); break
+    for i in counted:
+        d = parse_date(i.get("date"))
+        if d is None and not i.get("freshness_exception"):
+            errors.append(f"undated item counted {i.get('id')}"); break
+        if d is not None and (ref - d).days > COUNTED_MAX_AGE_DAYS:
+            errors.append(f"stale item counted {i.get('id')} date={i.get('date')}"); break
+    for i in archive:
+        if i.get("is_counted") or not i.get("archive_reason"):
+            errors.append(f"archive item miscounted {i.get('id')}"); break
+    prio = Counter(i["priority"] for i in counted)
+    if counted and prio["P0"] / len(counted) > 0.05: errors.append(f"P0 share too high: {prio}")
+    if counted and (prio["P0"] + prio["P1"]) / len(counted) > 0.25: errors.append(f"P0+P1 share too high: {prio}")
+    old = {}
+    if (DATA / "manifest.json").exists():
+        old = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))
+    if old and old.get("schema_version", "") >= "1.2.0":
+        # floors compare counted-vs-counted only; archive is excluded from totals
+        floors = {"total": 0.90, "official": 0.85, "voice": 0.85, "themes": 0.80}
+        new_counts = {"total": len(counted), "official": len(official),
+                      "voice": len(voice), "themes": len(themes)}
+        old_counts = {"total": old.get("total", 0), **old.get("counts", {})}
+        for k, ratio in floors.items():
+            if old_counts.get(k) and new_counts[k] < old_counts[k] * ratio:
+                errors.append(f"counted count collapse {k}: {old_counts[k]} -> {new_counts[k]}")
+    if errors:
+        print("VALIDATION FAILED:", "; ".join(errors), file=sys.stderr)
+        sys.exit(1)
+
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    def dump(name, subset):
+        dump_dataset(DATA, name, subset, now)
+    dump("official.json", official); dump("voice.json", voice); dump("themes.json", themes)
+    dump("archive.json", archive)
+    events = []
+    if (HERE / "events.json").exists():
+        events = json.loads((HERE / "events.json").read_text(encoding="utf-8")).get("events", [])
+        (DATA / "events.json").write_text(json.dumps(
+            {"generated_at": now, "events": events}, ensure_ascii=False, indent=2), encoding="utf-8")
+    digest = build_digest(counted, ref, events, archive_count=len(archive))
+    (DATA / "daily-digest.json").write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
+    (ROOT / "docs").mkdir(exist_ok=True)
+    (ROOT / "docs" / "daily-digest.md").write_text(render_digest_md(digest), encoding="utf-8")
+    for name in ("synonyms.json", "brands.json"):
+        (DATA / name).write_text((HERE / name).read_text(encoding="utf-8"), encoding="utf-8")
+    manifest = build_manifest(counted, archive, themes, digest, now, ref)
+    (DATA / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({"total": len(counted), "archive_count": len(archive), "counts": manifest["counts"],
+                      "by_theme": manifest["by_theme"]}, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

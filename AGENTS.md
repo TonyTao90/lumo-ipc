@@ -1,0 +1,92 @@
+# Lumo 协作约定（Muse + Codex 共读）
+
+这个仓库是 Lumo（IPC 摄像机竞品洞察网站）的共享工作台。Muse 和 Codex 不直接对话，
+通过本仓库的文件、Issue 和 PR 协作。用户只做决策和批准，不做数据搬运。
+
+## 分工
+
+- **Muse**：数据。采集、清洗、打标、配图、洞察；维护 `data/`、`collector/`、`docs/`；
+  数据异常、来源被拦截、新主题时开 Issue（标签 `muse-data`）。
+- **Codex**：界面。维护 `index.html` 及前端代码；读 Issue（标签 `codex-ui`）干活；
+  不直接改 `data/` 里的生成文件，数据问题开 Issue 给 Muse。
+- **GitHub Actions**：每天 07:00（Asia/Shanghai）自动跑 `collector/pipeline.py` 更新 `data/`，
+  校验不过不提交。见 `.github/workflows/daily-data.yml`。
+- **用户**：批准 PR、做取舍决定。
+
+## 数据契约
+
+字段定义见 `docs/DATA_CONTRACT.md`，计数对账以 `data/manifest.json` 为准。
+
+- `data/official.json` + `data/voice.json` = 计入数据（≤180天，见下「新鲜度规则」）；
+  `data/themes.json` 是计入子集，不要相加；`data/archive.json` 是过期/无日期归档，不计入总数。
+- 每条必须有原文 `url` 和 `image_url`。不编造条目、日期、计数。
+- 品牌筛选与计数使用 `brand_canonical`（字典 `data/brands.json`）：
+  萤石 = EZVIZ 海外、eufy = Eufy 海外，各合并为一家，三页筛选必须一致。
+- 中文搜索必须使用 `data/synonyms.json` + 每条的 `concept_tags`：
+  误报 = false alert、本地存储 = local storage / microSD / NAS、日报 = daily report / Home Brief。
+  短词（如 AI）用词边界匹配，不做英文子串匹配；搜品牌不混入其他品牌。
+- 六专题入口：跨镜追踪 / AI增强 / 安全日报 / 本地存储 / 绑定基站 / 从基站添加摄像机
+  （`themes` 字段 + `theme_labels`）。“添加摄像机”要区分从基站入口添加与首页直连添加。
+  洞察背景见 `docs/theme-insights.md`，已知站点问题见 `docs/SITE_FIXES.md`。
+
+## 图片规则
+
+- 每张列表卡有缩略图，详情有大图 + 摘要 + 日期 + 来源 + 原文链接；懒加载，坏图隐藏。
+- `image_type` 含 `fallback` 的是兜底示意图，**不是本条截图**，必须标注
+  “示意图 · 非本条截图”；页脚放真图/兜底图例。真实图与兜底图不得混淆呈现。
+- 图片只存 URL 热链并标注 `image_source`，不下载转载大图。
+
+## 验收
+
+任何界面或数据变更，部署前按 `docs/acceptance-checklist.md` 逐项自检，
+并在 PR 里回报实测数字（六个中文搜索词各几条、三页品牌数、展示总数与 manifest 对账），
+不要用“基本完成”代替。未通过项说明原因。
+
+## Codex 第一个任务（本 PR 合并后）
+
+把 `index.html` 从“数据打包进 HTML”改成运行时读取 `data/*.json`，并完成：
+
+1. 每卡缩略图 + 详情大图，兜底图标注“示意图 · 非本条截图”，修复首屏右卡裁切。
+2. 三页品牌筛选统一（用 `brand_canonical`），含 Tapo / Arlo / Ring / 米家 / 乐橙。
+3. 中文同义词搜索（`synonyms.json` + `concept_tags`），品牌精确匹配，AI 词边界匹配。
+4. 六专题入口/标签；“添加摄像机”区分基站入口与直连。
+5. 页脚数据对账：全量 = 官方 + 吐槽、专题子集、导入日期与去重口径，以 manifest 为准。
+6. 修子路径刷新/分享 404、粘性栏遮挡标题、标题粘连（如 Tapokasa）与 slug 标题。
+
+完成后按验收清单回报实测数字，Muse 再验收线上站。
+
+## 每日目标与阅读工作流（用户 2026-12-28 定）
+
+目标：每天最新采集全网 IPC 摄像机 + 基站动态——产品发布、产品更新、功能更新、
+官方博客、发布会/展会（CES/IFA/MWC/ISC West/CPSE 安博会等）、体验痛点、
+用户吐槽、隐私安全、订阅与价格、行业动态——**先按优先级分类好**，
+Codex 读取数据分析、打标签，呈现为用户可直接阅读的每日视图。
+
+- 每条数据带 `category/categories/subcategory/priority(P0-P3)/priority_score/
+  designer_tags/reading_summary_zh/why_it_matters_zh`，规则见 `docs/DATA_CONTRACT.md`。
+- **Codex 每日阅读顺序**：`data/manifest.json`（对账）→ `data/daily-digest.json`
+  或 `docs/daily-digest.md`（今日必读/类别分组/痛点升温/基站专题/展会预告）
+  → 按需读 `data/official.json|voice.json|themes.json` 原始条目。
+- Codex 呈现阅读视图时：按 P0→P1→P2 排序，保留品牌/分类/日期/原文链接与图片，
+  兜底图标注“示意图·非本条截图”；摘要只能基于条目字段改写，
+  **不得编造条目、日期、计数或展会时间**；发现分类/优先级明显错误开 Issue（`muse-data`）。
+- 展会日期只认 `data/events.json` 中已核验条目；未核验展会只写监控中，不猜日期。
+- Actions 每日流水线：采集（含展会/品牌 newsroom 监控源）→ 专题合并 → 配图 →
+  分类打优先级 → 生成 daily digest → 校验（计数/图片/链接/优先级分布）→ 提交。
+
+## 新鲜度规则（用户 2026-12-28 定：旧文档不算数）
+
+- 头条总数只报计入数据（≤180 天，或已核验未来展会）：以 `data/manifest.json` 的
+  `total` 为准。过期（>180 天）与无日期条目在 `data/archive.json`，单独报
+  `archive_count`，**不得**与总数相加冒充最新数据量。
+- 站内默认视图（新变化/今日必读/每日摘要）只用计入条目，按
+  `freshness_status`（fresh/recent/aging）与日期排序筛选；
+  归档如需展示必须明确标注“归档/过期”，不得混入今日必读或新变化。
+- 抓取区分日期性质（`date_type`）：帮助中心批量 `updated_at` 与 sitemap `lastmod`
+  不算新，只有内容哈希变化或新增才算新鲜更新；无日期条目隔离归档，不编造日期。
+- Codex 验收回报须含：计入总数、归档数、fresh/recent/aging 分布，
+  并确认默认视图无 stale/undated 条目。
+
+> 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。
+
+> 工作流启用说明：Muse GitHub App 无 workflows 权限，无法直接写入 `.github/workflows/`。工作流副本在 `docs/daily-data-workflow.yml`，请 Codex 或用户将其复制为 `.github/workflows/daily-data.yml` 并提交，即可启用每日 07:00（Asia/Shanghai）自动采集。

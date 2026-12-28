@@ -1,0 +1,123 @@
+{
+ "description": "中文概念词 -> 英文/同义检索词。站内搜索应先查此表扩展查询，再做子串匹配；AI 等短词须整词匹配，避免 fails/available 误命中。",
+ "synonyms": {
+  "误报": [
+   "false alert",
+   "false alarm",
+   "false detection",
+   "false positive",
+   "误检",
+   "乱报"
+  ],
+  "漏报": [
+   "missed detection",
+   "not detect",
+   "漏检",
+   "没录到"
+  ],
+  "跨镜追踪": [
+   "cross-camera tracking",
+   "cross camera tracking",
+   "cross-cam tracking",
+   "multi-camera tracking",
+   "cross-camera events",
+   "跨摄像头追踪",
+   "接力追踪"
+  ],
+  "安全日报": [
+   "security report",
+   "daily report",
+   "daily summary",
+   "daily recap",
+   "daily digest",
+   "smart report",
+   "每日报告",
+   "日报"
+  ],
+  "本地存储": [
+   "local storage",
+   "microSD",
+   "SD card",
+   "NAS",
+   "NVR",
+   "hub storage",
+   "本地录像",
+   "内存卡",
+   "存储卡"
+  ],
+  "绑定基站": [
+   "pair HomeBase",
+   "bind hub",
+   "base station setup",
+   "Sync Module setup",
+   "hub pairing",
+   "基站配对",
+   "添加基站"
+  ],
+  "从基站添加摄像机": [
+   "add camera to HomeBase",
+   "add camera to hub",
+   "add camera to NVR",
+   "how many cameras",
+   "camera compatibility hub",
+   "基站添加摄像"
+  ],
+  "AI增强": [
+   "AI detection",
+   "face recognition",
+   "vehicle detection",
+   "package detection",
+   "pet detection",
+   "AI search",
+   "AI summary",
+   "BionicMind",
+   "Aireal",
+   "人脸识别",
+   "车辆识别"
+  ],
+  "基站": [
+   "HomeBase",
+   "base station",
+   "Sync Module",
+   "SmartHub",
+   "hub",
+   "Home Hub",
+   "网关"
+  ],
+  "订阅": [
+   "subscription",
+   "cloud plan",
+   "paywall",
+   "premium",
+   "会员",
+   "收费",
+   "月费"
+  ],
+  "离线": [
+   "offline",
+   "disconnect",
+   "掉线",
+   "断连",
+   "断网"
+  ],
+  "回放": [
+   "playback",
+   "replay",
+   "录像回放",
+   "看录像"
+  ],
+  "夜视": [
+   "night vision",
+   "夜视",
+   "看不清",
+   "画质"
+  ],
+  "配网": [
+   "setup",
+   "pairing",
+   "add device",
+   "添加设备",
+   "连接Wi-Fi"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-28T00:00:00Z",
+  "count": 3092,
+  "chunked": true,
+  "parts": [
+    "data/official-1.json",
+    "data/official-2.json"
+  ],
+  "items": []
+}

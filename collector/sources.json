@@ -1,0 +1,545 @@
+{
+ "apps": [
+  {
+   "brand": "Blink",
+   "id": 1013961111,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "乐橙 Imou",
+   "id": 1071165451,
+   "regions": [
+    "us",
+    "cn"
+   ]
+  },
+  {
+   "brand": "EZVIZ",
+   "id": 886947564,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "萤石",
+   "id": 571195405,
+   "regions": [
+    "cn"
+   ]
+  },
+  {
+   "brand": "Aqara",
+   "id": 1248669703,
+   "regions": [
+    "us",
+    "cn"
+   ]
+  },
+  {
+   "brand": "米家",
+   "id": 957323480,
+   "regions": [
+    "us",
+    "cn"
+   ]
+  },
+  {
+   "brand": "Google Home",
+   "id": 680819774,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Nest",
+   "id": 464988855,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Lorex",
+   "id": 6504659499,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Lorex",
+   "id": 1346653498,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Amcrest",
+   "id": 1603166166,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Amcrest",
+   "id": 1458437712,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Foscam",
+   "id": 924381688,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "ANNKE",
+   "id": 1121463741,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Tapo",
+   "id": 1472718009,
+   "regions": [
+    "us",
+    "gb",
+    "de",
+    "jp",
+    "au",
+    "ca",
+    "cn"
+   ]
+  },
+  {
+   "brand": "Arlo",
+   "id": 1459289784,
+   "regions": [
+    "us",
+    "gb",
+    "de",
+    "jp",
+    "au",
+    "ca"
+   ]
+  },
+  {
+   "brand": "Ring",
+   "id": 926252661,
+   "regions": [
+    "us",
+    "gb",
+    "de",
+    "jp",
+    "au",
+    "ca"
+   ]
+  },
+  {
+   "brand": "eufy",
+   "id": 1424956516,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Reolink",
+   "id": 995927563,
+   "regions": [
+    "us",
+    "gb",
+    "de",
+    "jp",
+    "au",
+    "ca",
+    "cn"
+   ]
+  },
+  {
+   "brand": "Wyze",
+   "id": 1288415553,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "aosu",
+   "id": 1577324124,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "SwitchBot",
+   "id": 1087374760,
+   "regions": [
+    "us"
+   ]
+  },
+  {
+   "brand": "Swann",
+   "id": 1453620213,
+   "regions": [
+    "us"
+   ]
+  }
+ ],
+ "description": "Lumo IPC competitor data sources. Public endpoints only; no login/captcha bypass. Edit caps/brands here, then re-run collector.py.",
+ "discourse": [
+  {
+   "brand": "Wyze",
+   "cap": 220,
+   "host": "forums.wyze.com",
+   "pages": 8
+  },
+  {
+   "brand": "aosu",
+   "cap": 220,
+   "host": "community.aosulife.com",
+   "pages": 8
+  },
+  {
+   "brand": "eufy",
+   "cap": 220,
+   "host": "community.eufy.com",
+   "pages": 8
+  },
+  {
+   "brand": "Aqara",
+   "cap": 220,
+   "host": "forum.aqara.com",
+   "pages": 8
+  }
+ ],
+ "known_blocked": [
+  {
+   "name": "Reddit public JSON",
+   "reason": "403 Blocked without OAuth app credentials; use official Reddit API with user-owned app credentials as a future option"
+  },
+  {
+   "name": "App Store customer reviews RSS",
+   "reason": "Feed returns 200 but zero entries (US/CN/GB tested 2026-12-28); app metadata/release notes via iTunes Lookup still work"
+  },
+  {
+   "name": "Xiaohongshu/Douyin/WeChat",
+   "reason": "Login/anti-scraping restrictions; intentionally not scraped"
+  },
+  {
+   "name": "Arlo Community (community.arlo.com)",
+   "reason": "Board/API pages return 403 or connection dropped (2026-12-28); sitemap_nodes.xml is public but post pages are blocked, so no Arlo community posts collected"
+  },
+  {
+   "name": "Reolink Community (community.reolink.com)",
+   "reason": "Site shows 'System Maintenance' page (2026-12-28); no posts collected"
+  },
+  {
+   "name": "Reolink help center API (support.reolink.com)",
+   "reason": "Zendesk API 403 / connection dropped; round 2 uses reolink.com support-article sitemaps instead (titles/dates only)"
+  },
+  {
+   "name": "Ring Community en locale",
+   "reason": "community.ring.com/en/* topic pages 404; en_GB locale works and is used instead"
+  },
+  {
+   "name": "YouTube channel RSS",
+   "reason": "youtube.com/feeds/videos.xml returned 503 (2026-12-28); retry later or use YouTube Data API with own key"
+  },
+  {
+   "name": "TP-Link/Reolink/Ring/Arlo firmware download areas",
+   "reason": "Reolink robots.txt disallows /firmware/; others are per-model download pages without a public index feed — covered indirectly via support/FAQ sitemaps"
+  }
+ ],
+ "request_delay_seconds": 0.35,
+ "rss": [
+  {
+   "brand": "综合论坛",
+   "cap": 120,
+   "name": "IPCamTalk",
+   "url": "https://ipcamtalk.com/forums/-/index.rss"
+  }
+ ],
+ "sitemaps": [
+  {
+   "brand": "Blink",
+   "cap": 180,
+   "include": "camera|doorbell|blink|motion|video|sync|app|battery|floodlight",
+   "name": "Blink 帮助",
+   "url": "https://support.blinkforhome.com/sitemap.xml"
+  },
+  {
+   "brand": "EZVIZ",
+   "cap": 150,
+   "include": "camera|doorbell|product|support|security|video|ezviz",
+   "name": "EZVIZ 官网",
+   "url": "https://www.ezviz.com/sitemap.xml"
+  },
+  {
+   "brand": "乐橙 Imou",
+   "cap": 150,
+   "include": "camera|doorbell|product|support|security|video|imou",
+   "name": "Imou 官网",
+   "url": "https://www.imoulife.com/sitemap.xml"
+  },
+  {
+   "brand": "Lorex",
+   "cap": 150,
+   "include": "camera|doorbell|security|video|nvr|dvr|lorex|support",
+   "name": "Lorex 官网/帮助",
+   "url": "https://help.lorex.com/sitemap.xml"
+  },
+  {
+   "brand": "Tapo",
+   "cap": 180,
+   "name": "TP-Link 官网 US",
+   "url": "https://www.tp-link.com/us/sitemap.xml",
+   "include": "cloud-camera|smart-doorbell|tapo-[cd]\\d|technology/tapo",
+   "image_type": "product"
+  },
+  {
+   "brand": "Tapo",
+   "cap": 240,
+   "name": "Tapo 官网 US FAQ/博客/产品",
+   "url": "https://www.tapo.com/sitemap/us.xml",
+   "include": "/us/(faqs|blog)/|/us/product/tapo-[cd]\\d|/us/product/.*(camera|doorbell)",
+   "exclude": "vacuum|bulb|plug|strip|sensor|hub|lock|switch",
+   "image_type": "article"
+  },
+  {
+   "brand": "Reolink",
+   "cap": 260,
+   "name": "Reolink 支持文章 sitemap",
+   "url": "https://reolink.com/support-sitemap-1.xml",
+   "include": "support\\.reolink\\.com/articles/",
+   "image_type": "article"
+  },
+  {
+   "brand": "Reolink",
+   "cap": 160,
+   "name": "Reolink 支持文章 sitemap 2",
+   "url": "https://reolink.com/support-sitemap-2.xml",
+   "include": "support\\.reolink\\.com/articles/",
+   "image_type": "article"
+  },
+  {
+   "brand": "Reolink",
+   "cap": 140,
+   "name": "Reolink 博客",
+   "url": "https://reolink.com/blog-sitemap-1.xml",
+   "include": "/blog/.*(camera|doorbell|app|firmware|motion|night|battery|wifi|poe|detection|recording)",
+   "exclude": "aufloesung|vergleich|ueberwachung|kamera-|-kamera|anleitung",
+   "image_type": "article"
+  },
+  {
+   "brand": "Reolink",
+   "cap": 90,
+   "name": "Reolink 产品页",
+   "url": "https://reolink.com/product-sitemap-1.xml",
+   "include": "/product/",
+   "image_type": "product",
+   "dedupe_slug": true
+  },
+  {
+   "brand": "Arlo",
+   "cap": 80,
+   "name": "Arlo 官方新闻/文章",
+   "url": "https://us.arlo.com/sitemap_articles_1.xml",
+   "include": "arlo|camera|doorbell|security",
+   "image_type": "article"
+  },
+  {
+   "brand": "Arlo",
+   "cap": 90,
+   "name": "Arlo 支持/产品页",
+   "url": "https://us.arlo.com/sitemap_pages_1.xml?from=143508930879&to=167107854655",
+   "include": "support|camera|doorbell|security|arlo-pro|arlo-essential|arlo-ultra|floodlight",
+   "exclude": "privacy|legal|trademark|accessibility|data-sharing|style-guide",
+   "image_type": "article"
+  },
+  {
+   "brand": "Arlo",
+   "cap": 70,
+   "name": "Arlo 产品页",
+   "url": "https://us.arlo.com/sitemap_products_1.xml?from=9949617029439&to=15451154022719",
+   "include": "/products/",
+   "image_type": "product"
+  },
+  {
+   "brand": "Ring",
+   "cap": 190,
+   "name": "Ring 博客",
+   "url": "https://ring.com/sitemap_blog.xml?locale=en-us",
+   "include": "/blog/(products-innovation|home-security)/",
+   "exclude": "gift|holiday|deals|black-friday|neighborhood-stories",
+   "image_type": "article"
+  },
+  {
+   "brand": "Ring",
+   "cap": 40,
+   "name": "Ring 官网专题页",
+   "url": "https://ring.com/sitemap_marketing.xml?locale=en-us",
+   "include": "camera|doorbell|plans|security|motion|battery",
+   "image_type": "product"
+  },
+  {
+   "brand": "Ring",
+   "cap": 130,
+   "name": "Ring 产品页",
+   "url": "https://ring.com/sitemap_products.xml?locale=en-us",
+   "include": "/products/.*(camera|doorbell|cam|floodlight|spotlight|stick-up|indoor|outdoor)",
+   "exclude": "sensor|chime|mount|battery-pack|charger|solar-panel|wedge|corner|spare|alarm",
+   "image_type": "product"
+  }
+ ],
+ "zendesk_centers": [
+  {
+   "brand": "Wyze",
+   "cap": 350,
+   "host": "support.wyze.com",
+   "max_pages": 6
+  },
+  {
+   "brand": "Swann",
+   "cap": 400,
+   "host": "support.swann.com",
+   "max_pages": 8
+  },
+  {
+   "brand": "SwitchBot",
+   "cap": 250,
+   "host": "support.switch-bot.com",
+   "max_pages": 10,
+   "require": "camera|\\bcam\\b|doorbell|security|hub|video|motion|detection"
+  },
+  {
+   "brand": "ANNKE",
+   "cap": 400,
+   "host": "help.annke.com",
+   "max_pages": 8
+  },
+  {
+   "brand": "Amcrest",
+   "cap": 400,
+   "host": "support.amcrest.com",
+   "max_pages": 8
+  },
+  {
+   "brand": "Reolink",
+   "cap": 250,
+   "host": "support.reolink.com",
+   "max_pages": 4
+  },
+  {
+   "brand": "eufy",
+   "cap": 150,
+   "host": "support.eufy.com",
+   "max_pages": 2
+  },
+  {
+   "brand": "乐橙 Imou",
+   "cap": 150,
+   "host": "support.imou.com",
+   "max_pages": 2
+  }
+ ],
+ "zendesk_community": [
+  {
+   "brand": "Wyze",
+   "cap": 250,
+   "host": "support.wyze.com",
+   "max_pages": 6
+  },
+  {
+   "brand": "Swann",
+   "cap": 250,
+   "host": "support.swann.com",
+   "max_pages": 6
+  },
+  {
+   "brand": "ANNKE",
+   "cap": 250,
+   "host": "help.annke.com",
+   "max_pages": 6
+  }
+ ],
+ "tplink_community": [
+  {
+   "brand": "Tapo",
+   "cap": 220,
+   "pages": 16,
+   "name": "TP-Link 社区 Smart Home",
+   "url": "https://community.tp-link.com/us/smart-home/threads",
+   "require": "camera|tapo|doorbell|kasa cam|\\bcam\\b|nvr|dvr"
+  }
+ ],
+ "ring_community": [
+  {
+   "brand": "Ring",
+   "cap": 160,
+   "name": "Ring 社区 (en_GB)",
+   "topics": [
+    "https://community.ring.com/en_GB/topics/ring-security-cameras/66622297e864ca0a795d55d1",
+    "https://community.ring.com/en_GB/topics/ring-video-doorbells/6662225ee864ca0a795c9843",
+    "https://community.ring.com/en_GB/topics/ringapp/66622108e864ca0a7958308e",
+    "https://community.ring.com/en_GB/topics/ring-updates/666222bfe864ca0a795dd374",
+    "https://community.ring.com/en_GB/topics/ring-device-tips/666222dde864ca0a795e32b7",
+    "https://community.ring.com/en_GB/topics/ring-protect-plan/6662219ae864ca0a795a0103",
+    "https://community.ring.com/en_GB/topics/feature-request-board/666221aee864ca0a795a4147"
+   ]
+  }
+ ],
+ "youtube_rss": [
+  {
+   "brand": "Reolink",
+   "cap": 15,
+   "name": "Reolink YouTube RSS",
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEHKZX6fFVtWd4tnnRkzrMA"
+  }
+ ],
+ "event_press_sources": [
+  {
+   "name": "CES 官网/新闻（监控）",
+   "kind": "monitor",
+   "brand": "综合展会",
+   "url": "https://www.ces.tech/",
+   "note": "CES 2027 2027-01-06~09，媒体日01-04~05；只监控官方日期/新闻页，不抓展会站全站。品牌发布走各品牌 blog/newsroom sitemap。"
+  },
+  {
+   "name": "IFA Berlin 官网/新闻（监控）",
+   "kind": "monitor",
+   "brand": "综合展会",
+   "url": "https://www.ifa-berlin.com/faq",
+   "note": "IFA 2027 2027-09-03~07。"
+  },
+  {
+   "name": "ISC 官网（原 ISC West，监控）",
+   "kind": "monitor",
+   "brand": "综合展会",
+   "url": "https://iscevents.com/",
+   "note": "ISC 2027 2027-04-05~09，展厅04-07~09。"
+  },
+  {
+   "name": "MWC 官网（监控，日期未核验）",
+   "kind": "monitor",
+   "brand": "综合展会",
+   "url": "https://www.mwcbarcelona.com/",
+   "note": "日期核验后写入 collector/events.json 再进摘要。"
+  },
+  {
+   "name": "CPSE 安博会（监控，日期未核验）",
+   "kind": "monitor",
+   "brand": "综合展会",
+   "url": "https://www.cpse.com.cn/",
+   "note": "日期核验后写入 collector/events.json 再进摘要。"
+  },
+  {
+   "name": "品牌 newsroom/blog（已覆盖）",
+   "kind": "monitor",
+   "brand": "多品牌",
+   "url": "",
+   "note": "Ring博客/Reolink博客/Tapo官网博客/Arlo官方新闻等已由 sitemaps 配置覆盖；新增品牌发布页时在此加 kind=rss|sitemap 条目（公开 feed/sitemap，遵守 robots/ToS）。"
+  }
+ ]
+}
