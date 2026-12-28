@@ -38,3 +38,5 @@ python3 collector/pipeline.py
 流水线与上一发布快照比哈希——帮助中心批量 updated_at、sitemap lastmod
 在内容未变时不刷新日期，条目按原日期过期归档。规则细节见
 `docs/DATA_CONTRACT.md`「新鲜度与归档」。
+
+> 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。

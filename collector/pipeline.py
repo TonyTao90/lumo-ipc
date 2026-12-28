@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from classify import (classify_items, build_digest, render_digest_md,
                       apply_freshness, split_counted_archive, build_manifest, parse_date,
-                      COUNTED_MAX_AGE_DAYS)
+                      dump_dataset, load_dataset, COUNTED_MAX_AGE_DAYS)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -49,7 +49,7 @@ def main():
     for name in ("official.json", "voice.json", "archive.json"):
         path = DATA / name
         if path.exists():
-            for old_it in json.loads(path.read_text(encoding="utf-8"))["items"]:
+            for old_it in load_dataset(path):
                 previous[old_it["id"]] = old_it
                 previous[(old_it.get("url") or "").split("?")[0].rstrip("/").lower()] = old_it
     items = apply_freshness(items, ref, previous=previous, baseline=not previous)
@@ -103,9 +103,7 @@ def main():
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     def dump(name, subset):
-        (DATA / name).write_text(json.dumps(
-            {"generated_at": now, "count": len(subset), "items": subset},
-            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        dump_dataset(DATA, name, subset, now)
     dump("official.json", official); dump("voice.json", voice); dump("themes.json", themes)
     dump("archive.json", archive)
     events = []

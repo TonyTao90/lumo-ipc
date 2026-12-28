@@ -227,7 +227,10 @@
     "data/source-registry.json",
     "data/daily-digest.json",
     "data/events.json",
-    "docs/daily-digest.md"
+    "docs/daily-digest.md",
+    "data/official-1.json",
+    "data/official-2.json"
   ],
-  "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. archive.json holds stale/undated reference items and is NOT part of total. themes.json is the counted subset of official+voice; do not add it to total. Fallback images are labelled and are not item screenshots."
+  "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. archive.json holds stale/undated reference items and is NOT part of total. themes.json is the counted subset of official+voice; do not add it to total. Fallback images are labelled and are not item screenshots.",
+  "chunking": "Datasets over 3.5MB are split into <stem>-N.json parts; <stem>.json is then an index with chunked=true and parts[] (items empty). Readers must load all parts. Currently official.json is chunked."
 }

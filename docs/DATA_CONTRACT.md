@@ -164,3 +164,5 @@ concept_tags 全部保留；category 是阅读层主分类，categories[] 是多
   只统计计入条目；`by_freshness` 含归档分布，`by_archive_reason` 说明归档原因。
 - `data/official.json`/`voice.json`/`themes.json` 只含计入条目；
   themes 是计入条目的子集。归档条目的图片/链接/标签完整保留。
+
+> 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。

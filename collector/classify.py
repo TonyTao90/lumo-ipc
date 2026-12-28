@@ -539,6 +539,52 @@ def render_digest_md(digest):
     return "\n".join(lines)
 
 
+MAX_FILE_BYTES = 3_500_000  # GitHub push/API body limits: chunk larger datasets
+
+def dump_dataset(data_dir, name, subset, now):
+    """Write {generated_at,count,items}; if >MAX_FILE_BYTES, split into
+    <stem>-1.json, <stem>-2.json ... and make <name> an index with parts[].
+    Readers must follow parts when present (see load_dataset)."""
+    payload = {"generated_at": now, "count": len(subset), "items": subset}
+    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    stem = name[:-5] if name.endswith(".json") else name
+    if len(text.encode("utf-8")) <= MAX_FILE_BYTES:
+        (data_dir / name).write_text(text, encoding="utf-8")
+        return [name]
+    parts, chunk, size = [], [], 0
+    for it in subset:
+        n = len(json.dumps(it, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + 1
+        if chunk and size + n > MAX_FILE_BYTES:
+            parts.append(chunk); chunk, size = [], 0
+        chunk.append(it); size += n
+    if chunk: parts.append(chunk)
+    names = []
+    for idx, part in enumerate(parts, 1):
+        pname = f"{stem}-{idx}.json"; names.append(pname)
+        (data_dir / pname).write_text(json.dumps(
+            {"generated_at": now, "count": len(part), "part": idx,
+             "parts_total": len(parts), "items": part},
+            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (data_dir / name).write_text(json.dumps(
+        {"generated_at": now, "count": len(subset), "chunked": True,
+         "parts": [f"data/{n}" for n in names], "items": []},
+        ensure_ascii=False, indent=2), encoding="utf-8")
+    return [name] + names
+
+def load_dataset(path):
+    """Load a dataset file, following chunk parts[] when present."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not data.get("chunked"):
+        return data.get("items", [])
+    items = []
+    for rel in data.get("parts", []):
+        part_path = Path(path).parent.parent / rel
+        if not part_path.exists():
+            part_path = Path(path).parent / Path(rel).name
+        items += json.loads(part_path.read_text(encoding="utf-8")).get("items", [])
+    return items
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=date.today().isoformat(), help="reference date YYYY-MM-DD")
@@ -549,7 +595,7 @@ def main():
     for name in ("official.json", "voice.json", "archive.json"):
         path = DATA / name
         if path.exists():
-            for it in json.loads(path.read_text(encoding="utf-8"))["items"]:
+            for it in load_dataset(path):
                 by_id.setdefault(it["id"], it)
     items = classify_items(list(by_id.values()), ref)
     # No previous published snapshot in standalone mode: change unverified.
@@ -561,9 +607,7 @@ def main():
     now = f"{ref.isoformat()}T00:00:00Z"
     for name, subset in [("official.json", official), ("voice.json", voice),
                          ("themes.json", themes), ("archive.json", archive)]:
-        (DATA / name).write_text(json.dumps(
-            {"generated_at": now, "count": len(subset), "items": subset},
-            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        dump_dataset(DATA, name, subset, now)
     events = []
     ev_path = HERE / "events.json"
     if ev_path.exists():

@@ -86,3 +86,7 @@ Codex 读取数据分析、打标签，呈现为用户可直接阅读的每日�
   不算新，只有内容哈希变化或新增才算新鲜更新；无日期条目隔离归档，不编造日期。
 - Codex 验收回报须含：计入总数、归档数、fresh/recent/aging 分布，
   并确认默认视图无 stale/undated 条目。
+
+> 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。
+
+> 工作流启用说明：Muse GitHub App 无 workflows 权限，无法直接写入 `.github/workflows/`。工作流副本在 `docs/daily-data-workflow.yml`，请 Codex 或用户将其复制为 `.github/workflows/daily-data.yml` 并提交，即可启用每日 07:00（Asia/Shanghai）自动采集。
