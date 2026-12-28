@@ -1,0 +1,3244 @@
+{
+  "date": "2026-12-28",
+  "generated_for": "Codex 每日阅读：先读 manifest.json，再读本 digest，最后按需读 data/*.json 原始条目",
+  "counts": {
+    "total": 3662,
+    "archive_excluded": 2213,
+    "official": 3092,
+    "voice": 570,
+    "themes_subset": 398,
+    "by_priority": {
+      "P1": 54,
+      "P0": 1,
+      "P2": 1360,
+      "P3": 2247
+    },
+    "by_category": {
+      "产品更新": 2318,
+      "用户吐槽": 395,
+      "官方博客": 331,
+      "基站专题": 155,
+      "体验痛点": 154,
+      "功能更新": 131,
+      "行业动态": 83,
+      "订阅与价格": 64,
+      "隐私安全": 19,
+      "产品发布": 9,
+      "发布会/展会": 3
+    }
+  },
+  "must_read_top20": [
+    {
+      "id": "voi-76874bb1699e",
+      "priority": "P1",
+      "priority_score": 82,
+      "category": "基站专题",
+      "subcategory": "绑定基站",
+      "brand_canonical": "Ring",
+      "source": "Ring 社区 (en_GB)",
+      "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
+      "date": "2026-12-27",
+      "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+      "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
+      "designer_tags": [
+        "基站专题",
+        "绑定基站",
+        "基站",
+        "离线断连"
+      ],
+      "theme_labels": [
+        "绑定基站"
+      ],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-a7277930c3c8",
+      "priority": "P1",
+      "priority_score": 80,
+      "category": "基站专题",
+      "subcategory": "从基站添加摄像机",
+      "brand_canonical": "eufy",
+      "source": "eufy 论坛",
+      "title": "Need help on ho",
+      "date": "2026-12-21",
+      "url": "https://community.eufy.com/t/need-help-on-ho/5835163",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【eufy·eufy 论坛】Need help on ho。原文摘录：Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
+      "why_it_matters_zh": "从基站加机的入口与台数口径，决定扩容体验是否顺畅、预期是否被管理好。",
+      "designer_tags": [
+        "基站专题",
+        "从基站添加摄像机",
+        "本地存储",
+        "配网/添加设备",
+        "NVR",
+        "基站"
+      ],
+      "theme_labels": [
+        "从基站添加摄像机"
+      ],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-8b10e05d59c1",
+      "priority": "P0",
+      "priority_score": 72,
+      "category": "基站专题",
+      "subcategory": "本地存储",
+      "brand_canonical": "eufy",
+      "source": "App Store US",
+      "title": "Anker eufy · 6.1.60",
+      "date": "2026-12-26",
+      "url": "https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/96/57/63/965763b0-db2c-5733-baf2-b2c21c209c42/IOS-5.5-1.jpg/392x696bb.jpg",
+      "image_type": "app-screenshot",
+      "reading_summary_zh": "【eufy·App Store US】Anker eufy · 6.1.60。原文摘录：· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duratio",
+      "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+      "designer_tags": [
+        "基站专题",
+        "本地存储",
+        "基站"
+      ],
+      "theme_labels": [
+        "本地存储"
+      ],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-4cb27df97657",
+      "priority": "P1",
+      "priority_score": 71,
+      "category": "用户吐槽",
+      "subcategory": "存储录像",
+      "brand_canonical": "eufy",
+      "source": "eufy 论坛",
+      "title": "Eufy C35 Cam keeps telling me to format the SD CARD",
+      "date": "2026-12-21",
+      "url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【eufy·eufy 论坛】Eufy C35 Cam keeps telling me to format the SD CARD。原文摘录：Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside wi",
+      "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+      "designer_tags": [
+        "用户吐槽",
+        "本地存储",
+        "基站",
+        "存储录像"
+      ],
+      "theme_labels": [
+        "本地存储"
+      ],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-956536e5ab1f",
+      "priority": "P1",
+      "priority_score": 70,
+      "category": "基站专题",
+      "subcategory": "本地存储",
+      "brand_canonical": "aosu",
+      "source": "App Store US",
+      "title": "Aosu · 5.12.40",
+      "date": "2026-12-25",
+      "url": "https://apps.apple.com/us/app/aosu/id1577324124?uo=4",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/9e/d3/b29ed3b4-0931-555d-4d8d-22e279488693/0f7f1da1-8401-4f0c-a539-b21644838100_iPhone_8_Plus@3x.png/392x696bb.png",
+      "image_type": "app-screenshot",
+      "reading_summary_zh": "【aosu·App Store US】Aosu · 5.12.40。原文摘录：1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, ev",
+      "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+      "designer_tags": [
+        "基站专题",
+        "本地存储",
+        "回放",
+        "基站"
+      ],
+      "theme_labels": [
+        "本地存储"
+      ],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-1bb79875f6b2",
+      "priority": "P1",
+      "priority_score": 70,
+      "category": "体验痛点",
+      "subcategory": "检测误报/漏报",
+      "brand_canonical": "Aqara",
+      "source": "Aqara 论坛",
+      "title": "FP300 in Garage",
+      "date": "2026-12-27",
+      "url": "https://forum.aqara.com/t/fp300-in-garage/373924",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【Aqara·Aqara 论坛】FP300 in Garage。原文摘录：Anyone uses FP300 in their garage with parked cars? Wondering how the presence detection works with static parked cars in the garage. Any fa",
+      "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+      "designer_tags": [
+        "体验痛点",
+        "误报",
+        "检测误报/漏报"
+      ],
+      "theme_labels": [],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-451072dbbf47",
+      "priority": "P1",
+      "priority_score": 68,
+      "category": "体验痛点",
+      "subcategory": "检测误报/漏报",
+      "brand_canonical": "Aqara",
+      "source": "Aqara 论坛",
+      "title": "Could camera events show why a clip wasn’t saved?",
+      "date": "2026-12-27",
+      "url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【Aqara·Aqara 论坛】Could camera events show why a clip wasn’t saved?。原文摘录：If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the ",
+      "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+      "designer_tags": [
+        "体验痛点",
+        "检测误报/漏报"
+      ],
+      "theme_labels": [],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-d581cafe0c37",
+      "priority": "P1",
+      "priority_score": 67,
+      "category": "发布会/展会",
+      "subcategory": "IFA",
+      "brand_canonical": "Aqara",
+      "source": "Aqara 论坛",
+      "title": "How to correctly use the gesture recognition function of Aqara cameras",
+      "date": "2026-12-19",
+      "url": "https://forum.aqara.com/t/how-to-correctly-use-the-gesture-recognition-function-of-aqara-cameras/371324",
+      "image_url": "https://forum-static.aqara.com/original/3X/2/b/2ba5776b34c2f4c651932c42673a93aab73a296d.png",
+      "image_type": "community",
+      "reading_summary_zh": "【Aqara·Aqara 论坛】How to correctly use the gesture recognition function of Aqara cameras。原文摘录：At this year’s IFA, we demonstrated a scene where the G350 camera’s dynamic gesture recognition controls lighting adjustments. Many visitors",
+      "why_it_matters_zh": "发布会/展会是新品与路线图集中释放的窗口，提前排期能抢到第一手对比素材。",
+      "designer_tags": [
+        "发布会/展会",
+        "配网/添加设备"
+      ],
+      "theme_labels": [],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-016da1ebe3cf",
+      "priority": "P1",
+      "priority_score": 66,
+      "category": "订阅与价格",
+      "subcategory": "订阅套餐/价格变化",
+      "brand_canonical": "Wyze",
+      "source": "Wyze 论坛",
+      "title": "Keeps marking false events",
+      "date": "2026-12-01",
+      "url": "https://forums.wyze.com/t/keeps-marking-false-events/348277",
+      "image_url": "https://us1.discourse-cdn.com/wyze/original/3X/c/a/ca326df08cccf9b45495042b0f1c6d839f183af1.jpeg",
+      "image_type": "community",
+      "reading_summary_zh": "【Wyze·Wyze 论坛】Keeps marking false events。原文摘录：Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
+      "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+      "designer_tags": [
+        "订阅与价格",
+        "AI增强",
+        "本地存储",
+        "订阅",
+        "订阅收费",
+        "基站"
+      ],
+      "theme_labels": [
+        "AI增强",
+        "本地存储"
+      ],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-b09416d7386b",
+      "priority": "P1",
+      "priority_score": 66,
+      "category": "订阅与价格",
+      "subcategory": "订阅套餐/价格变化",
+      "brand_canonical": "Wyze",
+      "source": "Wyze 论坛（专题搜索）",
+      "title": "Constant nickel-and-diming",
+      "date": "2026-12-20",
+      "url": "https://forums.wyze.com/t/constant-nickel-and-diming/348735",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】Constant nickel-and-diming。原文摘录：I have a general aversion to recurring subscriptions and used to use the Cams without any plan (using local microSD card storage only), but ",
+      "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+      "designer_tags": [
+        "订阅与价格",
+        "本地存储",
+        "订阅",
+        "订阅收费",
+        "基站"
+      ],
+      "theme_labels": [
+        "本地存储"
+      ],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-e52860d3c094",
+      "priority": "P1",
+      "priority_score": 66,
+      "category": "订阅与价格",
+      "subcategory": "订阅套餐/价格变化",
+      "brand_canonical": "SwitchBot",
+      "source": "SwitchBot 帮助中心",
+      "title": "What is AI+ service?",
+      "date": "2026-12-28",
+      "url": "https://support.switch-bot.com/hc/en-us/articles/46132036487831-What-is-AI-service",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】What is AI+ service?。原文摘录：AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of d",
+      "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+      "designer_tags": [
+        "订阅与价格",
+        "AI增强",
+        "安全日报",
+        "基站",
+        "订阅",
+        "AI Hub"
+      ],
+      "theme_labels": [
+        "AI增强",
+        "安全日报"
+      ],
+      "date_type": "updated",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-92c487f98990",
+      "priority": "P1",
+      "priority_score": 65,
+      "category": "体验痛点",
+      "subcategory": "配网/添加设备",
+      "brand_canonical": "aosu",
+      "source": "aosu 论坛",
+      "title": "Need app for PC and Laptop",
+      "date": "2026-12-27",
+      "url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/b7/2b/f7b72b31-098c-15c7-0bb6-c6d5014fe576/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【aosu·aosu 论坛】Need app for PC and Laptop。原文摘录：Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look ",
+      "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+      "designer_tags": [
+        "体验痛点",
+        "配网/添加设备"
+      ],
+      "theme_labels": [],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-fd76e9be526b",
+      "priority": "P1",
+      "priority_score": 65,
+      "category": "功能更新",
+      "subcategory": "功能上线/增强",
+      "brand_canonical": "Swann",
+      "source": "Swann 帮助中心",
+      "title": "NVR-EliteX™ series",
+      "date": "2026-12-28",
+      "url": "https://support.swann.com/hc/en-us/articles/52162802091929-NVR-EliteX-series",
+      "image_url": "https://support.swann.com/hc/article_attachments/52215783823897",
+      "image_type": "article",
+      "reading_summary_zh": "【Swann·Swann 帮助中心】NVR-EliteX™ series。原文摘录：The Swann EliteX™ is a 24/7 wired security system designed for comprehensive property surveillance. Its key feature is proactive crime preve",
+      "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+      "designer_tags": [
+        "功能更新",
+        "AI增强",
+        "本地存储",
+        "NVR",
+        "基站"
+      ],
+      "theme_labels": [
+        "AI增强"
+      ],
+      "date_type": "updated",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-9a6361856096",
+      "priority": "P1",
+      "priority_score": 62,
+      "category": "体验痛点",
+      "subcategory": "配网/添加设备",
+      "brand_canonical": "aosu",
+      "source": "aosu 论坛",
+      "title": "Wanted to share this with the community.",
+      "date": "2026-12-22",
+      "url": "https://community.aosulife.com/t/wanted-to-share-this-with-the-community/7309",
+      "image_url": "https://canada1.discourse-cdn.com/flex034/uploads/aosulife/optimized/2X/d/db6ac2e5cdd382db381e0de37e66ab355d441181_2_1024x573.jpeg",
+      "image_type": "community",
+      "reading_summary_zh": "【aosu·aosu 论坛】Wanted to share this with the community.。原文摘录：I am so happy to have the opportunity to be a tester for this camera! Initially, I was skeptical about whether it would even work for my set",
+      "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+      "designer_tags": [
+        "体验痛点",
+        "配网",
+        "配网/添加设备"
+      ],
+      "theme_labels": [],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-bfa16cc75e70",
+      "priority": "P1",
+      "priority_score": 62,
+      "category": "功能更新",
+      "subcategory": "功能上线/增强",
+      "brand_canonical": "ANNKE",
+      "source": "ANNKE 帮助中心",
+      "title": "Annke Vision -- How to Setup the 24 Hours Recording? (AI Detection DVR)",
+      "date": "2026-12-28",
+      "url": "https://help.annke.com/hc/en-us/articles/19364841620377-Annke-Vision-How-to-Setup-the-24-Hours-Recording-AI-Detection-DVR",
+      "image_url": "https://help.annke.com/hc/article_attachments/19364296880793",
+      "image_type": "article",
+      "reading_summary_zh": "【ANNKE·ANNKE 帮助中心】Annke Vision -- How to Setup the 24 Hours Recording? (AI Detection DVR)。原文摘录：Applies to: DW81KD/DW61LD/DW41JD/S500/S300/FC200 Purpose: The article will introduce how to continuous recording. Please note that this inst",
+      "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+      "designer_tags": [
+        "功能更新",
+        "AI增强",
+        "配网",
+        "基站"
+      ],
+      "theme_labels": [
+        "AI增强"
+      ],
+      "date_type": "updated",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-cfb63c8f1eb8",
+      "priority": "P1",
+      "priority_score": 60,
+      "category": "基站专题",
+      "subcategory": "从基站添加摄像机",
+      "brand_canonical": "ANNKE",
+      "source": "ANNKE 帮助中心",
+      "title": "Annke Sight - How to Add a Camera to NVR with an Ethernet Cable?（For N48WHR New UI）",
+      "date": "2026-12-16",
+      "url": "https://help.annke.com/hc/en-us/articles/36456934411289-Annke-Sight-How-to-Add-a-Camera-to-NVR-with-an-Ethernet-Cable-For-N48WHR-New-UI",
+      "image_url": "https://help.annke.com/hc/article_attachments/36715539147033",
+      "image_type": "article",
+      "reading_summary_zh": "【ANNKE·ANNKE 帮助中心】Annke Sight - How to Add a Camera to NVR with an Ethernet Cable?（For N48WHR New UI）。原文摘录：Applies to: N48WHR/N48WEE/N98WHR Purpose: The wireless NVR should be connected to the IP camera to acquire and record video. If the wireless",
+      "why_it_matters_zh": "从基站加机的入口与台数口径，决定扩容体验是否顺畅、预期是否被管理好。",
+      "designer_tags": [
+        "基站专题",
+        "从基站添加摄像机",
+        "本地存储",
+        "NVR",
+        "基站"
+      ],
+      "theme_labels": [
+        "从基站添加摄像机"
+      ],
+      "date_type": "updated",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-a5834736b044",
+      "priority": "P1",
+      "priority_score": 60,
+      "category": "功能更新",
+      "subcategory": "功能上线/增强",
+      "brand_canonical": "SwitchBot",
+      "source": "SwitchBot 帮助中心",
+      "title": "Updates to our Home Guard Plan / AI Guard Plan",
+      "date": "2026-12-28",
+      "url": "https://support.switch-bot.com/hc/en-us/articles/46132421797527-Updates-to-our-Home-Guard-Plan-AI-Guard-Plan",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】Updates to our Home Guard Plan / AI Guard Plan。原文摘录：Related Products: SwitchBot Pan/Tilt Cam Plus 2K, SwitchBot Pan/Tilt Cam Plus 3K, SwitchBot Smart Video Doorbell, SwitchBot Vision Doorbell,",
+      "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+      "designer_tags": [
+        "功能更新",
+        "AI增强",
+        "基站"
+      ],
+      "theme_labels": [
+        "AI增强"
+      ],
+      "date_type": "updated",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-4d7d9cb88935",
+      "priority": "P1",
+      "priority_score": 60,
+      "category": "基站专题",
+      "subcategory": "本地存储",
+      "brand_canonical": "SwitchBot",
+      "source": "SwitchBot 帮助中心",
+      "title": "Can I Export the Videos Stored in the SwitchBot Pan/Tilt Cam 2K?",
+      "date": "2026-12-28",
+      "url": "https://support.switch-bot.com/hc/en-us/articles/46132014372631-Can-I-Export-the-Videos-Stored-in-the-SwitchBot-Pan-Tilt-Cam-2K",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】Can I Export the Videos Stored in the SwitchBot Pan/Tilt Cam 2K?。原文摘录：Applicable to: SwitchBot Pan/Tilt Cam 2K App version: 6.13 or newer Firmware version: V33.9.8 or newer Yes. You can export your favorite mom",
+      "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+      "designer_tags": [
+        "基站专题",
+        "本地存储",
+        "回放",
+        "基站"
+      ],
+      "theme_labels": [
+        "本地存储"
+      ],
+      "date_type": "updated",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "voi-9b87dd74c40e",
+      "priority": "P1",
+      "priority_score": 59,
+      "category": "用户吐槽",
+      "subcategory": "存储录像",
+      "brand_canonical": "ANNKE",
+      "source": "ANNKE 社区",
+      "title": "iraq kurdstan",
+      "date": "2026-12-25",
+      "url": "https://help.annke.com/hc/en-us/community/posts/65782894043289-iraq-kurdstan",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/c8/54/38c85411-fd83-f49b-e2da-44d06b4e2cea/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+      "image_type": "brand-fallback",
+      "reading_summary_zh": "【ANNKE·ANNKE 社区】iraq kurdstan。原文摘录：Dear ANNKE Support Team, I forgot my NVR administrator password. Please help me reset or change it. Device Model: H48P8B Serial Number: F645",
+      "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+      "designer_tags": [
+        "用户吐槽",
+        "本地存储",
+        "存储录像"
+      ],
+      "theme_labels": [],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    },
+    {
+      "id": "off-757cac658c01",
+      "priority": "P1",
+      "priority_score": 58,
+      "category": "功能更新",
+      "subcategory": "功能上线/增强",
+      "brand_canonical": "Google Home",
+      "source": "App Store US",
+      "title": "Google Home · 4.43.26",
+      "date": "2026-12-16",
+      "url": "https://apps.apple.com/us/app/google-home/id680819774?uo=4",
+      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3d/3e/00/3d3e00bc-3934-6857-90f9-39b2ef2ad57a/APP_IPHONE_55-0.png/392x696bb.png",
+      "image_type": "app-screenshot",
+      "reading_summary_zh": "【Google Home·App Store US】Google Home · 4.43.26。原文摘录：New in this update: We improve the app with new features, improvements and bug fixes each release.",
+      "why_it_matters_zh": "功能上线节奏与付费墙位置，决定用户感知到的‘智能’差异，是体验设计的主战场。",
+      "designer_tags": [
+        "功能更新"
+      ],
+      "theme_labels": [],
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "unverified"
+    }
+  ],
+  "must_read_all_ids": [
+    "voi-76874bb1699e",
+    "voi-a7277930c3c8",
+    "off-8b10e05d59c1",
+    "voi-4cb27df97657",
+    "voi-18ff057bb10f",
+    "off-956536e5ab1f",
+    "voi-1bb79875f6b2",
+    "voi-451072dbbf47",
+    "voi-d581cafe0c37",
+    "voi-a7ba7d2016d6",
+    "voi-016da1ebe3cf",
+    "voi-b09416d7386b",
+    "voi-5c28c8a1895c",
+    "off-e52860d3c094",
+    "voi-42f6df31e744",
+    "voi-92c487f98990",
+    "off-fd76e9be526b",
+    "voi-06c0af063960",
+    "voi-bd8916f8c720",
+    "voi-351dbb72f20b",
+    "voi-1f5abdfaf9a2",
+    "voi-9a6361856096",
+    "voi-973e8b2cf3af",
+    "voi-5f519db295bc",
+    "voi-afdbef40f1c3",
+    "voi-2f217640bce1",
+    "voi-f245c8665108",
+    "voi-05c3ea80e13d",
+    "off-bfa16cc75e70",
+    "off-cfb63c8f1eb8",
+    "voi-51992ea21f27",
+    "voi-482260889e0d",
+    "off-a5834736b044",
+    "off-78e2d3c46625",
+    "off-4d7d9cb88935",
+    "off-5f328fc86e69",
+    "voi-588e34e3908d",
+    "voi-f2d6215d9c2a",
+    "voi-1679e0ae4e33",
+    "voi-a3f87a170b3b",
+    "voi-1134177661be",
+    "voi-d8fa8d43ebf6",
+    "voi-2c67918bbf32",
+    "voi-3eb86176170b",
+    "off-1606b95968da",
+    "off-fcd5b8ace073",
+    "voi-9b87dd74c40e",
+    "off-757cac658c01",
+    "voi-f715047d4ae2",
+    "voi-c44f9076d276",
+    "voi-d493441d44ca",
+    "voi-e700a2ad5adf",
+    "voi-846d0bc4690d",
+    "off-f36226b21c23",
+    "off-1ff156ba4fc4"
+  ],
+  "by_category": {
+    "产品发布": {
+      "count": 9,
+      "p0_p1": 0,
+      "top": [
+        {
+          "id": "off-7bcd80278617",
+          "priority": "P2",
+          "priority_score": 56,
+          "category": "产品发布",
+          "subcategory": "新品/新系列发布",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 帮助中心",
+          "title": "Introducing Wyze Battery Cam",
+          "date": "2026-10-20",
+          "url": "https://support.wyze.com/hc/en-us/articles/57172852976155-Introducing-Wyze-Battery-Cam",
+          "image_url": "https://support.wyze.com/hc/article_attachments/57449981906971",
+          "image_type": "article",
+          "reading_summary_zh": "【Wyze·Wyze 帮助中心】Introducing Wyze Battery Cam。原文摘录：Our most affordable wireless 2K camera. Features we love about Wyze Battery Cam : Maintenance-Free Battery Power: Affordable, battery-power ",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "产品发布",
+            "AI增强",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "updated",
+          "freshness_status": "recent",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-8b07a87fbc0d",
+          "priority": "P2",
+          "priority_score": 49,
+          "category": "产品发布",
+          "subcategory": "新品/新系列发布",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 帮助中心",
+          "title": "Introducing Wyze Solar Cam",
+          "date": "2026-10-20",
+          "url": "https://support.wyze.com/hc/en-us/articles/57172884186523-Introducing-Wyze-Solar-Cam",
+          "image_url": "https://support.wyze.com/hc/article_attachments/57447082448795",
+          "image_type": "article",
+          "reading_summary_zh": "【Wyze·Wyze 帮助中心】Introducing Wyze Solar Cam。原文摘录：Zero Wires. Zero Maintenance. 2K Solar-Powered Security. Features we love about Wyze Solar Cam : Maintenance-Free Battery Power with Solar C",
+          "why_it_matters_zh": "新品定义与定位信号：看它主打什么场景、砍掉什么、基站/订阅如何绑定，直接影响竞品矩阵。",
+          "designer_tags": [
+            "产品发布"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "recent",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-17cc957fea5c",
+          "priority": "P2",
+          "priority_score": 48,
+          "category": "产品发布",
+          "subcategory": "新品/新系列发布",
+          "brand_canonical": "Ring",
+          "source": "Ring 博客",
+          "title": "Ring announces smart lock expands 4k camera lineup and introduces new pan tilt 2k indoor camera",
+          "date": "2026-10-10",
+          "url": "https://ring.com/blog/products-innovation/ring-announces-smart-lock-expands-4k-camera-lineup-and-introduces-new-pan-tilt-2k-indoor-camera",
+          "image_url": "https://images.ctfassets.net/a3peezndovsu/wp-asset-hero-8867/38c6534a06a357b4da9400326947818f/smart-lock.jpg",
+          "image_type": "article",
+          "reading_summary_zh": "【Ring·Ring 博客】Ring announces smart lock expands 4k camera lineup and introduces new pan tilt 2k indoor camera。原文摘录：ring announces smart lock expands 4k camera lineup and introduces new pan tilt 2k indoor camera",
+          "why_it_matters_zh": "新品定义与定位信号：看它主打什么场景、砍掉什么、基站/订阅如何绑定，直接影响竞品矩阵。",
+          "designer_tags": [
+            "产品发布"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "recent",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-cc81850a841c",
+          "priority": "P2",
+          "priority_score": 46,
+          "category": "产品发布",
+          "subcategory": "新品/新系列发布",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 帮助中心",
+          "title": "Introducing Wyze Bulb Cam",
+          "date": "2026-10-21",
+          "url": "https://support.wyze.com/hc/en-us/articles/36848775908379-Introducing-Wyze-Bulb-Cam",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Wyze·Wyze 帮助中心】Introducing Wyze Bulb Cam。原文摘录：Smart outdoor security powered by any light fixture. Features that make Wyze Bulb Cam stand out: Video Surveillance and Smart Lighting Combi",
+          "why_it_matters_zh": "新品定义与定位信号：看它主打什么场景、砍掉什么、基站/订阅如何绑定，直接影响竞品矩阵。",
+          "designer_tags": [
+            "产品发布"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "recent",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-0a20fc960551",
+          "priority": "P2",
+          "priority_score": 46,
+          "category": "产品发布",
+          "subcategory": "新品/新系列发布",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 帮助中心",
+          "title": "Introducing Wyze Bulb Cam Pan Color",
+          "date": "2026-10-22",
+          "url": "https://support.wyze.com/hc/en-us/articles/57272632918683-Introducing-Wyze-Bulb-Cam-Pan-Color",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Wyze·Wyze 帮助中心】Introducing Wyze Bulb Cam Pan Color。原文摘录：A color bulb. A pan camera. Together. Features that make Wyze Bulb Cam Pan Color turn heads. Video Surveillance. Smart Lighting. Total Contr",
+          "why_it_matters_zh": "新品定义与定位信号：看它主打什么场景、砍掉什么、基站/订阅如何绑定，直接影响竞品矩阵。",
+          "designer_tags": [
+            "产品发布"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "recent",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "产品更新": {
+      "count": 2318,
+      "p0_p1": 0,
+      "top": [
+        {
+          "id": "off-ad84ddaa5fc6",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "产品更新",
+          "subcategory": "App/固件/版本更新",
+          "brand_canonical": "乐橙 Imou",
+          "source": "App Store US",
+          "title": "Imou Life · 10.10.2",
+          "date": "2026-12-21",
+          "url": "https://apps.apple.com/us/app/imou-life/id1071165451?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fe/ba/84/feba84c4-3a43-b0ab-4dae-3d1e172f12d3/f673b767-aa0f-40f4-bb36-f32179088a54_2208-1.png/392x696bb.png",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【乐橙 Imou·App Store US】Imou Life · 10.10.2。原文摘录：1、Bug fixes and performance improvements",
+          "why_it_matters_zh": "版本/固件变化能看出竞品在补什么短板、改什么交互，适合做改版前后对比。",
+          "designer_tags": [
+            "产品更新"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-33ed6a2a389a",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "产品更新",
+          "subcategory": "App/固件/版本更新",
+          "brand_canonical": "Ring",
+          "source": "App Store US",
+          "title": "Ring - Always Home · 5.122.0",
+          "date": "2026-12-21",
+          "url": "https://apps.apple.com/us/app/ring-always-home/id926252661?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/13/1c/ae/131caec9-b555-0be5-c50a-f4d4cd1cb020/EN_ring_ios_5-5inch_screenshot_01.jpg/392x696bb.jpg",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【Ring·App Store US】Ring - Always Home · 5.122.0。原文摘录：Enjoy a fresh new Ring app update, including bug fixes and improvements. By using this app, you agree to Ring’s Terms of Service (ring.com/t",
+          "why_it_matters_zh": "版本/固件变化能看出竞品在补什么短板、改什么交互，适合做改版前后对比。",
+          "designer_tags": [
+            "产品更新"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-24ae6cf4bc69",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "产品更新",
+          "subcategory": "App/固件/版本更新",
+          "brand_canonical": "萤石（EZVIZ）",
+          "source": "App Store CN",
+          "title": "萤石云视频 · 7.9.11",
+          "date": "2026-12-22",
+          "url": "https://apps.apple.com/cn/app/%E8%90%A4%E7%9F%B3%E4%BA%91%E8%A7%86%E9%A2%91/id571195405?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8f/10/da/8f10da28-05a3-d581-e1d0-5d2d2e22e197/0-1242-2208_U5907_U4efd.png/392x696bb.png",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【萤石（EZVIZ）·App Store CN】萤石云视频 · 7.9.11。原文摘录：1.首页封面优化时间戳显示 2.添加支持自动检索蓝牙设备",
+          "why_it_matters_zh": "版本/固件变化能看出竞品在补什么短板、改什么交互，适合做改版前后对比。",
+          "designer_tags": [
+            "产品更新"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-1107453ae551",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "产品更新",
+          "subcategory": "App/固件/版本更新",
+          "brand_canonical": "Tapo",
+          "source": "App Store US",
+          "title": "TP-Link Tapo · 3.23.502",
+          "date": "2026-12-23",
+          "url": "https://apps.apple.com/us/app/tp-link-tapo/id1472718009?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/9a/ce/dd/9aceddc9-94c6-d29a-b8ea-ac7c81e73e9a/ca504c21-560e-4dbe-b5d7-af90876d22ff__U7ba1_U7406_U4fbf_U6377__U5907_U4efd_7.jpg/392x696bb.jpg",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【Tapo·App Store US】TP-Link Tapo · 3.23.502。原文摘录：- Fixed some bugs and improved stability.",
+          "why_it_matters_zh": "版本/固件变化能看出竞品在补什么短板、改什么交互，适合做改版前后对比。",
+          "designer_tags": [
+            "产品更新"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-bc2141ce2e58",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "产品更新",
+          "subcategory": "App/固件/版本更新",
+          "brand_canonical": "米家",
+          "source": "App Store US",
+          "title": "Xiaomi Home · 11.11.202",
+          "date": "2026-12-24",
+          "url": "https://apps.apple.com/us/app/xiaomi-home/id957323480?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/51/5f/d4/515fd45a-e377-54ef-e11a-3585e18d47b5/_U9996_U9875-en.png/320x480bb.jpg",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【米家·App Store US】Xiaomi Home · 11.11.202。原文摘录：Fixed: • Fixed some bugs",
+          "why_it_matters_zh": "版本/固件变化能看出竞品在补什么短板、改什么交互，适合做改版前后对比。",
+          "designer_tags": [
+            "产品更新"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "功能更新": {
+      "count": 131,
+      "p0_p1": 5,
+      "top": [
+        {
+          "id": "off-fd76e9be526b",
+          "priority": "P1",
+          "priority_score": 65,
+          "category": "功能更新",
+          "subcategory": "功能上线/增强",
+          "brand_canonical": "Swann",
+          "source": "Swann 帮助中心",
+          "title": "NVR-EliteX™ series",
+          "date": "2026-12-28",
+          "url": "https://support.swann.com/hc/en-us/articles/52162802091929-NVR-EliteX-series",
+          "image_url": "https://support.swann.com/hc/article_attachments/52215783823897",
+          "image_type": "article",
+          "reading_summary_zh": "【Swann·Swann 帮助中心】NVR-EliteX™ series。原文摘录：The Swann EliteX™ is a 24/7 wired security system designed for comprehensive property surveillance. Its key feature is proactive crime preve",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "功能更新",
+            "AI增强",
+            "本地存储",
+            "NVR",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-bfa16cc75e70",
+          "priority": "P1",
+          "priority_score": 62,
+          "category": "功能更新",
+          "subcategory": "功能上线/增强",
+          "brand_canonical": "ANNKE",
+          "source": "ANNKE 帮助中心",
+          "title": "Annke Vision -- How to Setup the 24 Hours Recording? (AI Detection DVR)",
+          "date": "2026-12-28",
+          "url": "https://help.annke.com/hc/en-us/articles/19364841620377-Annke-Vision-How-to-Setup-the-24-Hours-Recording-AI-Detection-DVR",
+          "image_url": "https://help.annke.com/hc/article_attachments/19364296880793",
+          "image_type": "article",
+          "reading_summary_zh": "【ANNKE·ANNKE 帮助中心】Annke Vision -- How to Setup the 24 Hours Recording? (AI Detection DVR)。原文摘录：Applies to: DW81KD/DW61LD/DW41JD/S500/S300/FC200 Purpose: The article will introduce how to continuous recording. Please note that this inst",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "功能更新",
+            "AI增强",
+            "配网",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-a5834736b044",
+          "priority": "P1",
+          "priority_score": 60,
+          "category": "功能更新",
+          "subcategory": "功能上线/增强",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "Updates to our Home Guard Plan / AI Guard Plan",
+          "date": "2026-12-28",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/46132421797527-Updates-to-our-Home-Guard-Plan-AI-Guard-Plan",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】Updates to our Home Guard Plan / AI Guard Plan。原文摘录：Related Products: SwitchBot Pan/Tilt Cam Plus 2K, SwitchBot Pan/Tilt Cam Plus 3K, SwitchBot Smart Video Doorbell, SwitchBot Vision Doorbell,",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "功能更新",
+            "AI增强",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-78e2d3c46625",
+          "priority": "P1",
+          "priority_score": 60,
+          "category": "功能更新",
+          "subcategory": "功能上线/增强",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "Updates to our Home Guard Plan / AI Guard Plan",
+          "date": "2026-12-28",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/46132421769367-Updates-to-our-Home-Guard-Plan-AI-Guard-Plan",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】Updates to our Home Guard Plan / AI Guard Plan。原文摘录：Related Products: SwitchBot Pan/Tilt Cam Plus 2K, SwitchBot Pan/Tilt Cam Plus 3K, SwitchBot Smart Video Doorbell, SwitchBot Vision Doorbell,",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "功能更新",
+            "AI增强",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-1ece3ab757b7",
+          "priority": "P2",
+          "priority_score": 59,
+          "category": "功能更新",
+          "subcategory": "功能上线/增强",
+          "brand_canonical": "Arlo",
+          "source": "Arlo 博客",
+          "title": "Arlo Secure 7: Early Warning System upgrade",
+          "date": "2026-09-15",
+          "url": "https://blog.arlo.com/arlo-innovations/arlo-secure-7/",
+          "image_url": "https://blog.arlo.com/wp-content/uploads/2026/09/On-smartphone-scaled.jpg",
+          "image_type": "article",
+          "reading_summary_zh": "【Arlo·Arlo 博客】Arlo Secure 7: Early Warning System upgrade。原文摘录：Arlo Summary reviews past 24h on demand, filters routine activity, AI recap at top of Feed, all-clear on quiet days.",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "功能更新",
+            "AI增强",
+            "安全日报",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强",
+            "安全日报"
+          ],
+          "date_type": "published",
+          "freshness_status": "aging",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "官方博客": {
+      "count": 331,
+      "p0_p1": 0,
+      "top": [
+        {
+          "id": "off-79e61e56c2b4",
+          "priority": "P2",
+          "priority_score": 49,
+          "category": "官方博客",
+          "subcategory": "官方博客/新闻稿",
+          "brand_canonical": "Tapo",
+          "source": "Tapo 官网 US FAQ/博客/产品",
+          "title": "Tapo sd card playback issues fix video playback problems on your camera",
+          "date": "2026-12-23",
+          "url": "https://www.tapo.com/us/faqs/tapo-sd-card-playback-issues-fix-video-playback-problems-on-your-camera",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/30/d6/e330d6a0-d793-998b-e4ac-16e4818223bb/AppIcon-0-0-1x_U007epad-0-11-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Tapo·Tapo 官网 US FAQ/博客/产品】Tapo sd card playback issues fix video playback problems on your camera。原文摘录：tapo sd card playback issues fix video playback problems on your camera",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "官方博客",
+            "本地存储",
+            "回放",
+            "基站"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-0410b2412546",
+          "priority": "P2",
+          "priority_score": 47,
+          "category": "官方博客",
+          "subcategory": "官方博客/新闻稿",
+          "brand_canonical": "Tapo",
+          "source": "Tapo 官网 US FAQ/博客/产品",
+          "title": "Tapo c110 security camera",
+          "date": "2026-12-25",
+          "url": "https://www.tapo.com/us/product/tapo-c110-security-camera",
+          "image_url": "https://static.tp-link.com/upload/image-line/01_normal_20231010075812k.jpg",
+          "image_type": "article",
+          "reading_summary_zh": "【Tapo·Tapo 官网 US FAQ/博客/产品】Tapo c110 security camera。原文摘录：tapo c110 security camera",
+          "why_it_matters_zh": "官方叙事口径：竞品想让用户相信什么，往往比参数表更能预示下一步产品方向。",
+          "designer_tags": [
+            "官方博客"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-b036d723e72a",
+          "priority": "P2",
+          "priority_score": 47,
+          "category": "官方博客",
+          "subcategory": "官方博客/新闻稿",
+          "brand_canonical": "Tapo",
+          "source": "Tapo 官网 US FAQ/博客/产品",
+          "title": "Tapo c110 security camera",
+          "date": "2026-12-25",
+          "url": "https://www.tapo.com/us/product/tapo-c110-security-camera/v2.20",
+          "image_url": "https://static.tp-link.com/upload/image-line/01_normal_20231010075812k.jpg",
+          "image_type": "article",
+          "reading_summary_zh": "【Tapo·Tapo 官网 US FAQ/博客/产品】Tapo c110 security camera。原文摘录：tapo c110 security camera",
+          "why_it_matters_zh": "官方叙事口径：竞品想让用户相信什么，往往比参数表更能预示下一步产品方向。",
+          "designer_tags": [
+            "官方博客"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-b64216ab6aa2",
+          "priority": "P2",
+          "priority_score": 47,
+          "category": "官方博客",
+          "subcategory": "官方博客/新闻稿",
+          "brand_canonical": "Tapo",
+          "source": "Tapo 官网 US FAQ/博客/产品",
+          "title": "Tapo c110 security camera",
+          "date": "2026-12-25",
+          "url": "https://www.tapo.com/us/product/tapo-c110-security-camera/v2.20/1-pack",
+          "image_url": "https://static.tp-link.com/upload/image-line/01_normal_20231010075812k.jpg",
+          "image_type": "article",
+          "reading_summary_zh": "【Tapo·Tapo 官网 US FAQ/博客/产品】Tapo c110 security camera。原文摘录：tapo c110 security camera",
+          "why_it_matters_zh": "官方叙事口径：竞品想让用户相信什么，往往比参数表更能预示下一步产品方向。",
+          "designer_tags": [
+            "官方博客"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-1f5fcac2bd6c",
+          "priority": "P2",
+          "priority_score": 43,
+          "category": "官方博客",
+          "subcategory": "官方博客/新闻稿",
+          "brand_canonical": "Tapo",
+          "source": "Tapo 官网 US FAQ/博客/产品",
+          "title": "Tapo c575d security camera",
+          "date": "2026-12-21",
+          "url": "https://www.tapo.com/us/product/tapo-c575d-security-camera",
+          "image_url": "https://static.tp-link.com/upload/image-line/Tapo_C575D_EU_1.0_Overview_01_normal_20260401035834w.jpg",
+          "image_type": "article",
+          "reading_summary_zh": "【Tapo·Tapo 官网 US FAQ/博客/产品】Tapo c575d security camera。原文摘录：tapo c575d security camera",
+          "why_it_matters_zh": "官方叙事口径：竞品想让用户相信什么，往往比参数表更能预示下一步产品方向。",
+          "designer_tags": [
+            "官方博客"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "发布会/展会": {
+      "count": 3,
+      "p0_p1": 1,
+      "top": [
+        {
+          "id": "voi-d581cafe0c37",
+          "priority": "P1",
+          "priority_score": 67,
+          "category": "发布会/展会",
+          "subcategory": "IFA",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "How to correctly use the gesture recognition function of Aqara cameras",
+          "date": "2026-12-19",
+          "url": "https://forum.aqara.com/t/how-to-correctly-use-the-gesture-recognition-function-of-aqara-cameras/371324",
+          "image_url": "https://forum-static.aqara.com/original/3X/2/b/2ba5776b34c2f4c651932c42673a93aab73a296d.png",
+          "image_type": "community",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】How to correctly use the gesture recognition function of Aqara cameras。原文摘录：At this year’s IFA, we demonstrated a scene where the G350 camera’s dynamic gesture recognition controls lighting adjustments. Many visitors",
+          "why_it_matters_zh": "发布会/展会是新品与路线图集中释放的窗口，提前排期能抢到第一手对比素材。",
+          "designer_tags": [
+            "发布会/展会",
+            "配网/添加设备"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-a68db15d41a9",
+          "priority": "P2",
+          "priority_score": 50,
+          "category": "发布会/展会",
+          "subcategory": "CES",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Welcome to the Gold Mine — Aqara, AI, Smart Home Engineering and Looking Ahead to CES 2027",
+          "date": "2026-12-12",
+          "url": "https://forum.aqara.com/t/welcome-to-the-gold-mine-aqara-ai-smart-home-engineering-and-looking-ahead-to-ces-2027/369100",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Welcome to the Gold Mine — Aqara, AI, Smart Home Engineering and Looking Ahead to CES 2027。原文摘录：With CES 2027 approaching, I thought this would be a great opportunity to introduce a project I’ve been working on, share some of my experie",
+          "why_it_matters_zh": "发布会/展会是新品与路线图集中释放的窗口，提前排期能抢到第一手对比素材。",
+          "designer_tags": [
+            "发布会/展会",
+            "其他吐槽"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-fa60ba7d90df",
+          "priority": "P2",
+          "priority_score": 45,
+          "category": "发布会/展会",
+          "subcategory": "CES",
+          "brand_canonical": "Tapo",
+          "source": "Tapo 官网 US FAQ/博客/产品",
+          "title": "From wi fi 7 to ai 5 must see innovations from tp link at ces 2025",
+          "date": "2026-12-09",
+          "url": "https://www.tapo.com/us/blog/from-wi-fi-7-to-ai-5-must-see-innovations-from-tp-link-at-ces-2025",
+          "image_url": "https://static.tp-link.com/upload/blog/palmkey-smart-door-lock_20250123031840n.png",
+          "image_type": "article",
+          "reading_summary_zh": "【Tapo·Tapo 官网 US FAQ/博客/产品】From wi fi 7 to ai 5 must see innovations from tp link at ces 2025。原文摘录：from wi fi 7 to ai 5 must see innovations from tp link at ces 2025",
+          "why_it_matters_zh": "发布会/展会是新品与路线图集中释放的窗口，提前排期能抢到第一手对比素材。",
+          "designer_tags": [
+            "发布会/展会"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "体验痛点": {
+      "count": 154,
+      "p0_p1": 17,
+      "top": [
+        {
+          "id": "voi-1bb79875f6b2",
+          "priority": "P1",
+          "priority_score": 70,
+          "category": "体验痛点",
+          "subcategory": "检测误报/漏报",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "FP300 in Garage",
+          "date": "2026-12-27",
+          "url": "https://forum.aqara.com/t/fp300-in-garage/373924",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】FP300 in Garage。原文摘录：Anyone uses FP300 in their garage with parked cars? Wondering how the presence detection works with static parked cars in the garage. Any fa",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "误报",
+            "检测误报/漏报"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-451072dbbf47",
+          "priority": "P1",
+          "priority_score": 68,
+          "category": "体验痛点",
+          "subcategory": "检测误报/漏报",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Could camera events show why a clip wasn’t saved?",
+          "date": "2026-12-27",
+          "url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Could camera events show why a clip wasn’t saved?。原文摘录：If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the ",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "检测误报/漏报"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-42f6df31e744",
+          "priority": "P1",
+          "priority_score": 65,
+          "category": "体验痛点",
+          "subcategory": "在线但看不到画面",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "New Feature Suggestion for G400",
+          "date": "2026-12-21",
+          "url": "https://forum.aqara.com/t/new-feature-suggestion-for-g400/372151",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】New Feature Suggestion for G400。原文摘录：Hi All I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell it",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "在线但看不到画面"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-92c487f98990",
+          "priority": "P1",
+          "priority_score": 65,
+          "category": "体验痛点",
+          "subcategory": "配网/添加设备",
+          "brand_canonical": "aosu",
+          "source": "aosu 论坛",
+          "title": "Need app for PC and Laptop",
+          "date": "2026-12-27",
+          "url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/b7/2b/f7b72b31-098c-15c7-0bb6-c6d5014fe576/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【aosu·aosu 论坛】Need app for PC and Laptop。原文摘录：Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look ",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "配网/添加设备"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-06c0af063960",
+          "priority": "P1",
+          "priority_score": 64,
+          "category": "体验痛点",
+          "subcategory": "配网/添加设备",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "My dog but idk",
+          "date": "2026-12-17",
+          "url": "https://community.eufy.com/t/my-dog-but-idk/5834741",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】My dog but idk。原文摘录：My dog but idk why it didn’t track it. I set up ai tracking and it usually works",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "体验痛点",
+            "AI增强",
+            "配网/添加设备",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "用户吐槽": {
+      "count": 395,
+      "p0_p1": 16,
+      "top": [
+        {
+          "id": "voi-4cb27df97657",
+          "priority": "P1",
+          "priority_score": 71,
+          "category": "用户吐槽",
+          "subcategory": "存储录像",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Eufy C35 Cam keeps telling me to format the SD CARD",
+          "date": "2026-12-21",
+          "url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Eufy C35 Cam keeps telling me to format the SD CARD。原文摘录：Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside wi",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "用户吐槽",
+            "本地存储",
+            "基站",
+            "存储录像"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-18ff057bb10f",
+          "priority": "P1",
+          "priority_score": 71,
+          "category": "用户吐槽",
+          "subcategory": "存储录像",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "My Eufy C35 Cam keeps asking to format SD card ?",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】My Eufy C35 Cam keeps asking to format SD card ?。原文摘录：I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebas",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "用户吐槽",
+            "本地存储",
+            "基站",
+            "存储录像"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-a7ba7d2016d6",
+          "priority": "P1",
+          "priority_score": 67,
+          "category": "用户吐槽",
+          "subcategory": "固件更新后问题",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Camera G350 tracking and face recognition issues",
+          "date": "2026-12-26",
+          "url": "https://forum.aqara.com/t/camera-g350-tracking-and-face-recognition-issues/373554",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Camera G350 tracking and face recognition issues。原文摘录：Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. E",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "用户吐槽",
+            "AI增强",
+            "固件更新后问题",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-60ad23eac39e",
+          "priority": "P2",
+          "priority_score": 66,
+          "category": "用户吐槽",
+          "subcategory": "存储录像",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 论坛（专题搜索）",
+          "title": "NEW OG cam - Records events for a while and then stops",
+          "date": "2026-08-02",
+          "url": "https://forums.wyze.com/t/new-og-cam-records-events-for-a-while-and-then-stops/344138",
+          "image_url": "https://us1.discourse-cdn.com/wyze/original/3X/d/b/db3fab2f04ff03aa604ff88e14d874dc9261b356.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】NEW OG cam - Records events for a while and then stops。原文摘录：compserv111: I also, hope that you also listen to my advice, (and all industry news, and security reports) regarding the substantial China t",
+          "why_it_matters_zh": "安全日报把事件流变成可读叙事，信息密度与噪音控制决定它会不会被关掉。",
+          "designer_tags": [
+            "用户吐槽",
+            "安全日报",
+            "存储录像",
+            "基站"
+          ],
+          "theme_labels": [
+            "安全日报"
+          ],
+          "date_type": "published",
+          "freshness_status": "aging",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-bd8916f8c720",
+          "priority": "P1",
+          "priority_score": 64,
+          "category": "用户吐槽",
+          "subcategory": "存储录像",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "​Yesterday my",
+          "date": "2026-12-21",
+          "url": "https://community.eufy.com/t/yesterday-my/5835147",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】​Yesterday my。原文摘录：​Yesterday my home Wi-Fi went down, and I expected my Eufy S4 cameras to keep recording locally to my HomeBase 3 it to the internal memory. ",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "基站",
+            "存储录像"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "基站专题": {
+      "count": 155,
+      "p0_p1": 11,
+      "top": [
+        {
+          "id": "voi-76874bb1699e",
+          "priority": "P1",
+          "priority_score": 82,
+          "category": "基站专题",
+          "subcategory": "绑定基站",
+          "brand_canonical": "Ring",
+          "source": "Ring 社区 (en_GB)",
+          "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
+          "date": "2026-12-27",
+          "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+          "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
+          "designer_tags": [
+            "基站专题",
+            "绑定基站",
+            "基站",
+            "离线断连"
+          ],
+          "theme_labels": [
+            "绑定基站"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-a7277930c3c8",
+          "priority": "P1",
+          "priority_score": 80,
+          "category": "基站专题",
+          "subcategory": "从基站添加摄像机",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Need help on ho",
+          "date": "2026-12-21",
+          "url": "https://community.eufy.com/t/need-help-on-ho/5835163",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Need help on ho。原文摘录：Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
+          "why_it_matters_zh": "从基站加机的入口与台数口径，决定扩容体验是否顺畅、预期是否被管理好。",
+          "designer_tags": [
+            "基站专题",
+            "从基站添加摄像机",
+            "本地存储",
+            "配网/添加设备",
+            "NVR",
+            "基站"
+          ],
+          "theme_labels": [
+            "从基站添加摄像机"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-8b10e05d59c1",
+          "priority": "P0",
+          "priority_score": 72,
+          "category": "基站专题",
+          "subcategory": "本地存储",
+          "brand_canonical": "eufy",
+          "source": "App Store US",
+          "title": "Anker eufy · 6.1.60",
+          "date": "2026-12-26",
+          "url": "https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/96/57/63/965763b0-db2c-5733-baf2-b2c21c209c42/IOS-5.5-1.jpg/392x696bb.jpg",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【eufy·App Store US】Anker eufy · 6.1.60。原文摘录：· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duratio",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "基站专题",
+            "本地存储",
+            "基站"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-956536e5ab1f",
+          "priority": "P1",
+          "priority_score": 70,
+          "category": "基站专题",
+          "subcategory": "本地存储",
+          "brand_canonical": "aosu",
+          "source": "App Store US",
+          "title": "Aosu · 5.12.40",
+          "date": "2026-12-25",
+          "url": "https://apps.apple.com/us/app/aosu/id1577324124?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/9e/d3/b29ed3b4-0931-555d-4d8d-22e279488693/0f7f1da1-8401-4f0c-a539-b21644838100_iPhone_8_Plus@3x.png/392x696bb.png",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【aosu·App Store US】Aosu · 5.12.40。原文摘录：1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, ev",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "基站专题",
+            "本地存储",
+            "回放",
+            "基站"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-8f1e025dbebb",
+          "priority": "P2",
+          "priority_score": 64,
+          "category": "基站专题",
+          "subcategory": "本地存储、绑定基站、从基站添加摄像机",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛（专题搜索）",
+          "title": "You don't strictly need an SD card in the eufyCam C37 if you connect it to a compatible eu",
+          "date": "2026-09-21",
+          "url": "https://community.eufy.com/t/small-bird-whic/5822682",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛（专题搜索）】You don't strictly need an SD card in the eufyCam C37 if you connect it to a compatible eu。原文摘录：You don't strictly need an SD card in the eufyCam C37 if you connect it to a compatible eufy hub (HomeBase), How Storage Works on the eufyCa",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "基站专题",
+            "本地存储",
+            "绑定基站",
+            "从基站添加摄像机",
+            "基站",
+            "存储录像",
+            "HomeBase 3"
+          ],
+          "theme_labels": [
+            "本地存储",
+            "绑定基站",
+            "从基站添加摄像机"
+          ],
+          "date_type": "published",
+          "freshness_status": "aging",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "隐私安全": {
+      "count": 19,
+      "p0_p1": 1,
+      "top": [
+        {
+          "id": "voi-5c28c8a1895c",
+          "priority": "P1",
+          "priority_score": 66,
+          "category": "隐私安全",
+          "subcategory": "隐私/安全事件与政策",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "S4 doorbell camera 2 issues",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/s4-doorbell-camera-2-issues/5835339",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】S4 doorbell camera 2 issues。原文摘录：Hi I have just installed the S; doorbell it all works apart from 2 issues. My previous E340 would record onto the chime as card. This does n",
+          "why_it_matters_zh": "隐私与安全事件会瞬间改变品牌信任与合规要求，设计上要预置透明与可控的表达。",
+          "designer_tags": [
+            "隐私安全"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-83c846dc5bc9",
+          "priority": "P2",
+          "priority_score": 60,
+          "category": "隐私安全",
+          "subcategory": "隐私/安全事件与政策",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛（专题搜索）",
+          "title": "Aqara camera setup tutorial/explanation (for beginners). Part 3 : \"Function Settings\" (Cloud Storage, Local Storage, NAS Storage)",
+          "date": "2026-09-16",
+          "url": "https://forum.aqara.com/t/aqara-camera-setup-tutorial-explanation-for-beginners-part-3-function-settings-cloud-storage-local-storage-nas-storage/335834",
+          "image_url": "https://forum-static.aqara.com/optimized/3X/9/5/95b29606e2441dfa5e2ccdbbbbefb2af22ebdd7e_2_478x1024.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【Aqara·Aqara 论坛（专题搜索）】Aqara camera setup tutorial/explanation (for beginners). Part 3 : \"Function Settings\" (Cloud Storage, Local Storage, NAS Storage)。原文摘录：Aqara camera setup tutorial/explanation (for dummies). Part 2, \"Function Settings\" (Video Settings, Sound Settings, Privacy and Security) He",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "隐私安全",
+            "本地存储",
+            "配网",
+            "基站"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "aging",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-571365b1c98f",
+          "priority": "P2",
+          "priority_score": 56,
+          "category": "隐私安全",
+          "subcategory": "隐私/安全事件与政策",
+          "brand_canonical": "aosu",
+          "source": "aosu 论坛（专题搜索）",
+          "title": "“Everything About Cloud Storage” - How to Manage AosuProtect+",
+          "date": "2026-07-15",
+          "url": "https://community.aosulife.com/t/everything-about-cloud-storage-how-to-manage-aosuprotect/6781",
+          "image_url": "https://canada1.discourse-cdn.com/flex034/uploads/aosulife/original/1X/098557a69fdc97fdc91b26fc2fd6f33d3105560f.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【aosu·aosu 论坛（专题搜索）】“Everything About Cloud Storage” - How to Manage AosuProtect+。原文摘录：Your privacy and control over your data matter to us. If you no longer want to use facial recognition or aosuProtect+, you can clear your fa",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "隐私安全",
+            "AI增强",
+            "订阅",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "published",
+          "freshness_status": "aging",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-6f7b9264121a",
+          "priority": "P2",
+          "priority_score": 49,
+          "category": "隐私安全",
+          "subcategory": "隐私/安全事件与政策",
+          "brand_canonical": "ANNKE",
+          "source": "ANNKE 帮助中心",
+          "title": "Annke Vision-How to find the verification code/encryption password for standalone camera without recorder.",
+          "date": "2026-12-21",
+          "url": "https://help.annke.com/hc/en-us/articles/48278247682969-Annke-Vision-How-to-find-the-verification-code-encryption-password-for-standalone-camera-without-recorder",
+          "image_url": "https://help.annke.com/hc/article_attachments/48278262114969",
+          "image_type": "article",
+          "reading_summary_zh": "【ANNKE·ANNKE 帮助中心】Annke Vision-How to find the verification code/encryption password for standalone camera without recorder.。原文摘录：Applies to: DW41JD/DW81KD/DW61LD/DT61BS/DT81DX/DW81KN/DW81KM/DW61LN/DW41LN/D961BB/DT81DW/DT81BH/DT81DX/DT81DP/DN31GN/DT41BG/DT41BH/DT81BG/DN",
+          "why_it_matters_zh": "隐私与安全事件会瞬间改变品牌信任与合规要求，设计上要预置透明与可控的表达。",
+          "designer_tags": [
+            "隐私安全"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-beb23a141d56",
+          "priority": "P2",
+          "priority_score": 44,
+          "category": "隐私安全",
+          "subcategory": "隐私/安全事件与政策",
+          "brand_canonical": "aosu",
+          "source": "aosu 论坛",
+          "title": "Suspicious car hacked my camera Home base",
+          "date": "2026-07-27",
+          "url": "https://community.aosulife.com/t/suspicious-car-hacked-my-camera-home-base/6831",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/b7/2b/f7b72b31-098c-15c7-0bb6-c6d5014fe576/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【aosu·aosu 论坛】Suspicious car hacked my camera Home base。原文摘录：A suspicious car parked in my driveway 3 minutes later my cameras stopped working and my camera home base started flashing like it couldn’t ",
+          "why_it_matters_zh": "隐私与安全事件会瞬间改变品牌信任与合规要求，设计上要预置透明与可控的表达。",
+          "designer_tags": [
+            "隐私安全"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "aging",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "订阅与价格": {
+      "count": 64,
+      "p0_p1": 4,
+      "top": [
+        {
+          "id": "voi-016da1ebe3cf",
+          "priority": "P1",
+          "priority_score": 66,
+          "category": "订阅与价格",
+          "subcategory": "订阅套餐/价格变化",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 论坛",
+          "title": "Keeps marking false events",
+          "date": "2026-12-01",
+          "url": "https://forums.wyze.com/t/keeps-marking-false-events/348277",
+          "image_url": "https://us1.discourse-cdn.com/wyze/original/3X/c/a/ca326df08cccf9b45495042b0f1c6d839f183af1.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【Wyze·Wyze 论坛】Keeps marking false events。原文摘录：Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "订阅与价格",
+            "AI增强",
+            "本地存储",
+            "订阅",
+            "订阅收费",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强",
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-b09416d7386b",
+          "priority": "P1",
+          "priority_score": 66,
+          "category": "订阅与价格",
+          "subcategory": "订阅套餐/价格变化",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 论坛（专题搜索）",
+          "title": "Constant nickel-and-diming",
+          "date": "2026-12-20",
+          "url": "https://forums.wyze.com/t/constant-nickel-and-diming/348735",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】Constant nickel-and-diming。原文摘录：I have a general aversion to recurring subscriptions and used to use the Cams without any plan (using local microSD card storage only), but ",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "订阅与价格",
+            "本地存储",
+            "订阅",
+            "订阅收费",
+            "基站"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-e52860d3c094",
+          "priority": "P1",
+          "priority_score": 66,
+          "category": "订阅与价格",
+          "subcategory": "订阅套餐/价格变化",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "What is AI+ service?",
+          "date": "2026-12-28",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/46132036487831-What-is-AI-service",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】What is AI+ service?。原文摘录：AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of d",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "订阅与价格",
+            "AI增强",
+            "安全日报",
+            "基站",
+            "订阅",
+            "AI Hub"
+          ],
+          "theme_labels": [
+            "AI增强",
+            "安全日报"
+          ],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-588e34e3908d",
+          "priority": "P1",
+          "priority_score": 59,
+          "category": "订阅与价格",
+          "subcategory": "订阅套餐/价格变化",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛（专题搜索）",
+          "title": "Hi, the G400's face recognition feature is available only with an Aqara subscription. Sinc",
+          "date": "2026-11-29",
+          "url": "https://forum.aqara.com/t/face-automation/364832",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛（专题搜索）】Hi, the G400's face recognition feature is available only with an Aqara subscription. Sinc。原文摘录：Hi, the G400's face recognition feature is available only with an Aqara subscription. Since it relies on a subscription, the AI recognition ",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "订阅与价格",
+            "AI增强",
+            "订阅",
+            "订阅收费",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-aeaef8dab35e",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "订阅与价格",
+          "subcategory": "订阅套餐/价格变化",
+          "brand_canonical": "Wyze",
+          "source": "App Store US",
+          "title": "The Official Wyze App · 3.27.0.23",
+          "date": "2026-12-16",
+          "url": "https://apps.apple.com/us/app/the-official-wyze-app/id1288415553?uo=4",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/ff/4d/10ff4da7-5291-93b2-4a1e-22e1b3cbad86/Screenshot_01.png/392x696bb.png",
+          "image_type": "app-screenshot",
+          "reading_summary_zh": "【Wyze·App Store US】The Official Wyze App · 3.27.0.23。原文摘录：- Redesigned the Home and Events tabs for tablets to show more content at once. - Redesigned Favorites lock cards and extended Comfortable/C",
+          "why_it_matters_zh": "订阅与价格策略直接改变功能可用性与用户预期，付费墙位置是关键体验决策。",
+          "designer_tags": [
+            "订阅与价格",
+            "订阅"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    "行业动态": {
+      "count": 83,
+      "p0_p1": 0,
+      "top": [
+        {
+          "id": "off-07e2186ec7ca",
+          "priority": "P2",
+          "priority_score": 50,
+          "category": "行业动态",
+          "subcategory": "合作/标准/行业信号",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "SwitchBot Hub 2 Matter Setup (iOS)",
+          "date": "2026-12-28",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/35214812208023-SwitchBot-Hub-2-Matter-Setup-iOS",
+          "image_url": "https://support.switch-bot.com/hc/article_attachments/35214812207511",
+          "image_type": "article",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】SwitchBot Hub 2 Matter Setup (iOS)。原文摘录：Discover which SwitchBot devices work with Matter. Click below for full compatibility details. Related Products: SwitchBot Hub 2 SwitchBot A",
+          "why_it_matters_zh": "合作/标准/并购信号预示生态走向（如 Matter/ONVIF），影响长期兼容与定位。",
+          "designer_tags": [
+            "行业动态",
+            "基站",
+            "配网",
+            "Hub 2"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-c647b8e13626",
+          "priority": "P2",
+          "priority_score": 50,
+          "category": "行业动态",
+          "subcategory": "合作/标准/行业信号",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "What should I do when the SwitchBot Bluetooth devices disconnects from SwitchBot Hubs?",
+          "date": "2026-12-28",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/7131887006231-What-should-I-do-when-the-SwitchBot-Bluetooth-devices-disconnects-from-SwitchBot-Hubs",
+          "image_url": "https://support.switch-bot.com/attachments/token/8veX7u2Pix7Tc24cz77dwtECE/?name=inline607226516.png",
+          "image_type": "article",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】What should I do when the SwitchBot Bluetooth devices disconnects from SwitchBot Hubs?。原文摘录：For app version ≥ V9.0 1. Please check the network connection of a hub If you have multiple hubs under your account, please run the checks o",
+          "why_it_matters_zh": "合作/标准/并购信号预示生态走向（如 Matter/ONVIF），影响长期兼容与定位。",
+          "designer_tags": [
+            "行业动态",
+            "基站",
+            "离线"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-c86efbda3953",
+          "priority": "P2",
+          "priority_score": 48,
+          "category": "行业动态",
+          "subcategory": "合作/标准/行业信号",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "Use SwitchBot Universal Remote to Control Your Homekit/Matter Devices",
+          "date": "2026-12-27",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/25822043912727-Use-SwitchBot-Universal-Remote-to-Control-Your-Homekit-Matter-Devices",
+          "image_url": "https://support.switch-bot.com/hc/article_attachments/25824530451735",
+          "image_type": "article",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】Use SwitchBot Universal Remote to Control Your Homekit/Matter Devices。原文摘录：Last Updated： 2024 Aug 22 Related Products: SwitchBot Universal Remote, SwitchBot Hub 2 or Hub Mini Matter Enabled SwitchBot App Version: 8.",
+          "why_it_matters_zh": "合作/标准/并购信号预示生态走向（如 Matter/ONVIF），影响长期兼容与定位。",
+          "designer_tags": [
+            "行业动态",
+            "基站"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-0720945defbc",
+          "priority": "P2",
+          "priority_score": 48,
+          "category": "行业动态",
+          "subcategory": "合作/标准/行业信号",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "Learn More About SwitchBot Hub",
+          "date": "2026-12-27",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/7257579858455-Learn-More-About-SwitchBot-Hub",
+          "image_url": "https://support.switch-bot.com/hc/article_attachments/25998138308503",
+          "image_type": "article",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】Learn More About SwitchBot Hub。原文摘录：Related Products: SwitchBot Hub Mini, SwitchBot Hub Mini Matter Enabled, SwitchBot Hub 2, SwitchBot Hub 3, SwitchBot Hub 4 Using a SwitchBot",
+          "why_it_matters_zh": "合作/标准/并购信号预示生态走向（如 Matter/ONVIF），影响长期兼容与定位。",
+          "designer_tags": [
+            "行业动态",
+            "基站",
+            "Hub 2"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "off-9ee21a5406dc",
+          "priority": "P2",
+          "priority_score": 45,
+          "category": "行业动态",
+          "subcategory": "合作/标准/行业信号",
+          "brand_canonical": "SwitchBot",
+          "source": "SwitchBot 帮助中心",
+          "title": "What Should I Do if Adding a Remote With Smart Matching Fails on Hub Mini, Hub 2, Hub 3, Hub 4, Hub Mini Matter Enabled, or Hub Plus?",
+          "date": "2026-12-27",
+          "url": "https://support.switch-bot.com/hc/en-us/articles/42888045728151-What-Should-I-Do-if-Adding-a-Remote-With-Smart-Matching-Fails-on-Hub-Mini-Hub-2-Hub-3-Hub-4-Hub-Mini-Matter-Enabled-or-Hub-Plus",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】What Should I Do if Adding a Remote With Smart Matching Fails on Hub Mini, Hub 2, Hub 3, Hub 4, Hub Mini Matter Enabled, or Hub Plus?。原文摘录：Related Products: Hub Mini, Hub 2, Hub 3, Hub 4, Hub Mini Matter Enabled, Hub Plus Make sure the remote you are trying to learn is an infrar",
+          "why_it_matters_zh": "合作/标准/并购信号预示生态走向（如 Matter/ONVIF），影响长期兼容与定位。",
+          "designer_tags": [
+            "行业动态",
+            "基站"
+          ],
+          "theme_labels": [],
+          "date_type": "updated",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    }
+  },
+  "pain_clusters": [
+    {
+      "issue": "detection",
+      "issue_zh": "检测误报/漏报",
+      "last_30d": 21,
+      "prior_30d": 9,
+      "delta": 12,
+      "brands": {
+        "Aqara": 8,
+        "Wyze": 7,
+        "eufy": 5,
+        "aosu": 1
+      },
+      "samples": [
+        {
+          "id": "voi-1bb79875f6b2",
+          "priority": "P1",
+          "priority_score": 70,
+          "category": "体验痛点",
+          "subcategory": "检测误报/漏报",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "FP300 in Garage",
+          "date": "2026-12-27",
+          "url": "https://forum.aqara.com/t/fp300-in-garage/373924",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】FP300 in Garage。原文摘录：Anyone uses FP300 in their garage with parked cars? Wondering how the presence detection works with static parked cars in the garage. Any fa",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "误报",
+            "检测误报/漏报"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-451072dbbf47",
+          "priority": "P1",
+          "priority_score": 68,
+          "category": "体验痛点",
+          "subcategory": "检测误报/漏报",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Could camera events show why a clip wasn’t saved?",
+          "date": "2026-12-27",
+          "url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Could camera events show why a clip wasn’t saved?。原文摘录：If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the ",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "检测误报/漏报"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-351dbb72f20b",
+          "priority": "P1",
+          "priority_score": 64,
+          "category": "体验痛点",
+          "subcategory": "检测误报/漏报",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Camera Hub G2H Pro",
+          "date": "2026-12-23",
+          "url": "https://forum.aqara.com/t/camera-hub-g2h-pro/372665",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Camera Hub G2H Pro。原文摘录：Why does my Aqara Camera Hub G2H Pro trigger a motion alert whenever the infrared (IR) night vision activates?",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "基站",
+            "夜视",
+            "检测误报/漏报"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    {
+      "issue": "pair",
+      "issue_zh": "配网/添加设备",
+      "last_30d": 19,
+      "prior_30d": 8,
+      "delta": 11,
+      "brands": {
+        "Aqara": 6,
+        "Wyze": 5,
+        "eufy": 4,
+        "aosu": 3,
+        "Ring": 1
+      },
+      "samples": [
+        {
+          "id": "voi-a7277930c3c8",
+          "priority": "P1",
+          "priority_score": 80,
+          "category": "基站专题",
+          "subcategory": "从基站添加摄像机",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Need help on ho",
+          "date": "2026-12-21",
+          "url": "https://community.eufy.com/t/need-help-on-ho/5835163",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Need help on ho。原文摘录：Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
+          "why_it_matters_zh": "从基站加机的入口与台数口径，决定扩容体验是否顺畅、预期是否被管理好。",
+          "designer_tags": [
+            "基站专题",
+            "从基站添加摄像机",
+            "本地存储",
+            "配网/添加设备",
+            "NVR",
+            "基站"
+          ],
+          "theme_labels": [
+            "从基站添加摄像机"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-d581cafe0c37",
+          "priority": "P1",
+          "priority_score": 67,
+          "category": "发布会/展会",
+          "subcategory": "IFA",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "How to correctly use the gesture recognition function of Aqara cameras",
+          "date": "2026-12-19",
+          "url": "https://forum.aqara.com/t/how-to-correctly-use-the-gesture-recognition-function-of-aqara-cameras/371324",
+          "image_url": "https://forum-static.aqara.com/original/3X/2/b/2ba5776b34c2f4c651932c42673a93aab73a296d.png",
+          "image_type": "community",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】How to correctly use the gesture recognition function of Aqara cameras。原文摘录：At this year’s IFA, we demonstrated a scene where the G350 camera’s dynamic gesture recognition controls lighting adjustments. Many visitors",
+          "why_it_matters_zh": "发布会/展会是新品与路线图集中释放的窗口，提前排期能抢到第一手对比素材。",
+          "designer_tags": [
+            "发布会/展会",
+            "配网/添加设备"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-92c487f98990",
+          "priority": "P1",
+          "priority_score": 65,
+          "category": "体验痛点",
+          "subcategory": "配网/添加设备",
+          "brand_canonical": "aosu",
+          "source": "aosu 论坛",
+          "title": "Need app for PC and Laptop",
+          "date": "2026-12-27",
+          "url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/b7/2b/f7b72b31-098c-15c7-0bb6-c6d5014fe576/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【aosu·aosu 论坛】Need app for PC and Laptop。原文摘录：Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look ",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "配网/添加设备"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    {
+      "issue": "alerts",
+      "issue_zh": "通知提醒问题",
+      "last_30d": 12,
+      "prior_30d": 1,
+      "delta": 11,
+      "brands": {
+        "eufy": 4,
+        "Aqara": 3,
+        "Wyze": 2,
+        "aosu": 2,
+        "Ring": 1
+      },
+      "samples": [
+        {
+          "id": "voi-44272de8acbc",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "体验痛点",
+          "subcategory": "通知提醒问题",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Package picked",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/package-picked/5835336",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Package picked。原文摘录：Package picked up notification…",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "通知提醒问题"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-b3dea1dcb8f7",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "体验痛点",
+          "subcategory": "通知提醒问题",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Early evening v",
+          "date": "2026-12-24",
+          "url": "https://community.eufy.com/t/early-evening-v/5835495",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Early evening v。原文摘录：Early evening visitor. Watched him live for about five minutes after the camera alert.",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "通知提醒问题"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-0f99591494b2",
+          "priority": "P2",
+          "priority_score": 54,
+          "category": "体验痛点",
+          "subcategory": "通知提醒问题",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Are you able to get audible notifications from Apple Home when someone presses the doorbell button on the G400?",
+          "date": "2026-12-20",
+          "url": "https://forum.aqara.com/t/are-you-able-to-get-audible-notifications-from-apple-home-when-someone-presses-the-doorbell-button-on-the-g400/371874",
+          "image_url": "https://forum-static.aqara.com/optimized/3X/e/c/ec65870e2be5b24bd52a0a4fc1d23bc431f8b981_2_471x1024.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Are you able to get audible notifications from Apple Home when someone presses the doorbell button on the G400?。原文摘录：Hi All So I just finished setting up the Aqara G400 at my home and I have it paired with Apple Home, but I seem to be having an issue where ",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "通知提醒问题"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    {
+      "issue": "storage",
+      "issue_zh": "存储录像",
+      "last_30d": 17,
+      "prior_30d": 7,
+      "delta": 10,
+      "brands": {
+        "eufy": 5,
+        "Aqara": 5,
+        "ANNKE": 3,
+        "aosu": 3,
+        "综合论坛": 1
+      },
+      "samples": [
+        {
+          "id": "voi-4cb27df97657",
+          "priority": "P1",
+          "priority_score": 71,
+          "category": "用户吐槽",
+          "subcategory": "存储录像",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Eufy C35 Cam keeps telling me to format the SD CARD",
+          "date": "2026-12-21",
+          "url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Eufy C35 Cam keeps telling me to format the SD CARD。原文摘录：Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside wi",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "用户吐槽",
+            "本地存储",
+            "基站",
+            "存储录像"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-18ff057bb10f",
+          "priority": "P1",
+          "priority_score": 71,
+          "category": "用户吐槽",
+          "subcategory": "存储录像",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "My Eufy C35 Cam keeps asking to format SD card ?",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】My Eufy C35 Cam keeps asking to format SD card ?。原文摘录：I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebas",
+          "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+          "designer_tags": [
+            "用户吐槽",
+            "本地存储",
+            "基站",
+            "存储录像"
+          ],
+          "theme_labels": [
+            "本地存储"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-bd8916f8c720",
+          "priority": "P1",
+          "priority_score": 64,
+          "category": "用户吐槽",
+          "subcategory": "存储录像",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "​Yesterday my",
+          "date": "2026-12-21",
+          "url": "https://community.eufy.com/t/yesterday-my/5835147",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】​Yesterday my。原文摘录：​Yesterday my home Wi-Fi went down, and I expected my Eufy S4 cameras to keep recording locally to my HomeBase 3 it to the internal memory. ",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "基站",
+            "存储录像"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    {
+      "issue": "connection",
+      "issue_zh": "离线断连",
+      "last_30d": 12,
+      "prior_30d": 2,
+      "delta": 10,
+      "brands": {
+        "Wyze": 4,
+        "Ring": 3,
+        "Aqara": 3,
+        "eufy": 1,
+        "综合论坛": 1
+      },
+      "samples": [
+        {
+          "id": "voi-76874bb1699e",
+          "priority": "P1",
+          "priority_score": 82,
+          "category": "基站专题",
+          "subcategory": "绑定基站",
+          "brand_canonical": "Ring",
+          "source": "Ring 社区 (en_GB)",
+          "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
+          "date": "2026-12-27",
+          "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+          "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
+          "designer_tags": [
+            "基站专题",
+            "绑定基站",
+            "基站",
+            "离线断连"
+          ],
+          "theme_labels": [
+            "绑定基站"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-5c26b8dbb0ab",
+          "priority": "P2",
+          "priority_score": 53,
+          "category": "用户吐槽",
+          "subcategory": "离线断连",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Could the G5 Pro show when its Ethernet link dropped?",
+          "date": "2026-12-15",
+          "url": "https://forum.aqara.com/t/could-the-g5-pro-show-when-its-ethernet-link-dropped/370133",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Could the G5 Pro show when its Ethernet link dropped?。原文摘录：When a PoE camera shows as offline, it would help to know whether the Ethernet link dropped or the camera stayed on the network but stopped ",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "离线",
+            "离线断连"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-7971cc328fc2",
+          "priority": "P2",
+          "priority_score": 53,
+          "category": "用户吐槽",
+          "subcategory": "离线断连",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Has someone had",
+          "date": "2026-12-17",
+          "url": "https://community.eufy.com/t/has-someone-had/5834694",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Has someone had。原文摘录：Has someone had did situation before ? All my cameras shows like this .But i can have an access of the even videos .they all suddenly got of",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "离线",
+            "离线断连"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    {
+      "issue": "night",
+      "issue_zh": "夜视画质",
+      "last_30d": 11,
+      "prior_30d": 2,
+      "delta": 9,
+      "brands": {
+        "eufy": 8,
+        "Aqara": 1,
+        "aosu": 1,
+        "Wyze": 1
+      },
+      "samples": [
+        {
+          "id": "voi-d8fa8d43ebf6",
+          "priority": "P1",
+          "priority_score": 59,
+          "category": "用户吐槽",
+          "subcategory": "夜视画质",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Loving the Dayl",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/loving-the-dayl/5835365",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Loving the Dayl。原文摘录：Loving the Daylike night vision on this camera",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "夜视",
+            "夜视画质"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-9f0e16d2b508",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "用户吐槽",
+          "subcategory": "夜视画质",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Someone just ra",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/someone-just-ra/5835364",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Someone just ra。原文摘录：Someone just ran up to our front door, tried to open it, and left. Does anyone recognize this guy or have a similar experience tonight? Plea",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "夜视画质"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-376017e55bc0",
+          "priority": "P2",
+          "priority_score": 57,
+          "category": "用户吐槽",
+          "subcategory": "夜视画质",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Our package was",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/our-package-was/5835360",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Our package was。原文摘录：Our package was stolen last night..",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "夜视画质"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    {
+      "issue": "connected",
+      "issue_zh": "在线但看不到画面",
+      "last_30d": 8,
+      "prior_30d": 0,
+      "delta": 8,
+      "brands": {
+        "Aqara": 3,
+        "Wyze": 3,
+        "eufy": 1,
+        "Ring": 1
+      },
+      "samples": [
+        {
+          "id": "voi-42f6df31e744",
+          "priority": "P1",
+          "priority_score": 65,
+          "category": "体验痛点",
+          "subcategory": "在线但看不到画面",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "New Feature Suggestion for G400",
+          "date": "2026-12-21",
+          "url": "https://forum.aqara.com/t/new-feature-suggestion-for-g400/372151",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】New Feature Suggestion for G400。原文摘录：Hi All I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell it",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "在线但看不到画面"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-31d6b5b06d55",
+          "priority": "P2",
+          "priority_score": 56,
+          "category": "体验痛点",
+          "subcategory": "在线但看不到画面",
+          "brand_canonical": "eufy",
+          "source": "eufy 论坛",
+          "title": "Thief stole our",
+          "date": "2026-12-22",
+          "url": "https://community.eufy.com/t/thief-stole-our/5835323",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【eufy·eufy 论坛】Thief stole our。原文摘录：Thief stole our amazon package in Sand Stream Rd",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "在线但看不到画面"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-7f37d75ad8fc",
+          "priority": "P2",
+          "priority_score": 55,
+          "category": "体验痛点",
+          "subcategory": "在线但看不到画面",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Aqara G5 Pro bug report: smeared frames on the main RTSP stream",
+          "date": "2026-12-18",
+          "url": "https://forum.aqara.com/t/aqara-g5-pro-bug-report-smeared-frames-on-the-main-rtsp-stream/371130",
+          "image_url": "https://forum-static.aqara.com/optimized/3X/b/0/b0a0de76a1af08a4a0faec3944f37ff2737b43ca_2_1024x576.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Aqara G5 Pro bug report: smeared frames on the main RTSP stream。原文摘录：Two Aqara G5 Pro cameras send damaged H.264 frames on the main RTSP stream (ch1, 2688x1520). The damaged frames show as a smeared lower part",
+          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
+          "designer_tags": [
+            "体验痛点",
+            "在线但看不到画面"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    },
+    {
+      "issue": "firmware",
+      "issue_zh": "固件更新后问题",
+      "last_30d": 10,
+      "prior_30d": 3,
+      "delta": 7,
+      "brands": {
+        "Wyze": 8,
+        "Aqara": 1,
+        "乐橙 Imou": 1
+      },
+      "samples": [
+        {
+          "id": "voi-a7ba7d2016d6",
+          "priority": "P1",
+          "priority_score": 67,
+          "category": "用户吐槽",
+          "subcategory": "固件更新后问题",
+          "brand_canonical": "Aqara",
+          "source": "Aqara 论坛",
+          "title": "Camera G350 tracking and face recognition issues",
+          "date": "2026-12-26",
+          "url": "https://forum.aqara.com/t/camera-g350-tracking-and-face-recognition-issues/373554",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Camera G350 tracking and face recognition issues。原文摘录：Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. E",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "用户吐槽",
+            "AI增强",
+            "固件更新后问题",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-71fb0c8b2551",
+          "priority": "P2",
+          "priority_score": 54,
+          "category": "用户吐槽",
+          "subcategory": "固件更新后问题",
+          "brand_canonical": "乐橙 Imou",
+          "source": "IPCamTalk",
+          "title": "Dahua NVR4108HS-EI fan stuck on after firmware update Eng_PN_V5.001.....",
+          "date": "2026-12-27",
+          "url": "https://ipcamtalk.com/threads/dahua-nvr4108hs-ei-fan-stuck-on-after-firmware-update-eng_pn_v5-001.87174/",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/64/2f/86/642f86e4-676d-d110-98fe-a155bdf09178/AppIcon-0-0-1x_U007emarketing-0-7-0-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【乐橙 Imou·IPCamTalk】Dahua NVR4108HS-EI fan stuck on after firmware update Eng_PN_V5.001.....。仅有标题与链接信息，需打开原文确认细节。",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "本地存储",
+            "固件更新后问题"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        },
+        {
+          "id": "voi-ecd6c178f136",
+          "priority": "P2",
+          "priority_score": 46,
+          "category": "用户吐槽",
+          "subcategory": "固件更新后问题",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 论坛",
+          "title": "Cam V4 RTSPS Issue in Firmware 4.52.17.44",
+          "date": "2026-12-21",
+          "url": "https://forums.wyze.com/t/cam-v4-rtsps-issue-in-firmware-4-52-17-44/348752",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Wyze·Wyze 论坛】Cam V4 RTSPS Issue in Firmware 4.52.17.44。仅有标题与链接信息，需打开原文确认细节。",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "固件更新后问题"
+          ],
+          "theme_labels": [],
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified"
+        }
+      ]
+    }
+  ],
+  "hub_themes": {
+    "total": 398,
+    "last_30d": 159,
+    "by_theme": {
+      "绑定基站": 20,
+      "从基站添加摄像机": 17,
+      "本地存储": 208,
+      "AI增强": 175,
+      "安全日报": 15,
+      "跨镜追踪": 2
+    },
+    "top_recent": [
+      {
+        "id": "voi-76874bb1699e",
+        "priority": "P1",
+        "priority_score": 82,
+        "category": "基站专题",
+        "subcategory": "绑定基站",
+        "brand_canonical": "Ring",
+        "source": "Ring 社区 (en_GB)",
+        "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
+        "date": "2026-12-27",
+        "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        "image_type": "brand-fallback",
+        "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+        "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
+        "designer_tags": [
+          "基站专题",
+          "绑定基站",
+          "基站",
+          "离线断连"
+        ],
+        "theme_labels": [
+          "绑定基站"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "voi-a7277930c3c8",
+        "priority": "P1",
+        "priority_score": 80,
+        "category": "基站专题",
+        "subcategory": "从基站添加摄像机",
+        "brand_canonical": "eufy",
+        "source": "eufy 论坛",
+        "title": "Need help on ho",
+        "date": "2026-12-21",
+        "url": "https://community.eufy.com/t/need-help-on-ho/5835163",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        "image_type": "brand-fallback",
+        "reading_summary_zh": "【eufy·eufy 论坛】Need help on ho。原文摘录：Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
+        "why_it_matters_zh": "从基站加机的入口与台数口径，决定扩容体验是否顺畅、预期是否被管理好。",
+        "designer_tags": [
+          "基站专题",
+          "从基站添加摄像机",
+          "本地存储",
+          "配网/添加设备",
+          "NVR",
+          "基站"
+        ],
+        "theme_labels": [
+          "从基站添加摄像机"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "off-8b10e05d59c1",
+        "priority": "P0",
+        "priority_score": 72,
+        "category": "基站专题",
+        "subcategory": "本地存储",
+        "brand_canonical": "eufy",
+        "source": "App Store US",
+        "title": "Anker eufy · 6.1.60",
+        "date": "2026-12-26",
+        "url": "https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/96/57/63/965763b0-db2c-5733-baf2-b2c21c209c42/IOS-5.5-1.jpg/392x696bb.jpg",
+        "image_type": "app-screenshot",
+        "reading_summary_zh": "【eufy·App Store US】Anker eufy · 6.1.60。原文摘录：· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duratio",
+        "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+        "designer_tags": [
+          "基站专题",
+          "本地存储",
+          "基站"
+        ],
+        "theme_labels": [
+          "本地存储"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "voi-4cb27df97657",
+        "priority": "P1",
+        "priority_score": 71,
+        "category": "用户吐槽",
+        "subcategory": "存储录像",
+        "brand_canonical": "eufy",
+        "source": "eufy 论坛",
+        "title": "Eufy C35 Cam keeps telling me to format the SD CARD",
+        "date": "2026-12-21",
+        "url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        "image_type": "brand-fallback",
+        "reading_summary_zh": "【eufy·eufy 论坛】Eufy C35 Cam keeps telling me to format the SD CARD。原文摘录：Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside wi",
+        "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+        "designer_tags": [
+          "用户吐槽",
+          "本地存储",
+          "基站",
+          "存储录像"
+        ],
+        "theme_labels": [
+          "本地存储"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "voi-18ff057bb10f",
+        "priority": "P1",
+        "priority_score": 71,
+        "category": "用户吐槽",
+        "subcategory": "存储录像",
+        "brand_canonical": "eufy",
+        "source": "eufy 论坛",
+        "title": "My Eufy C35 Cam keeps asking to format SD card ?",
+        "date": "2026-12-22",
+        "url": "https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+        "image_type": "brand-fallback",
+        "reading_summary_zh": "【eufy·eufy 论坛】My Eufy C35 Cam keeps asking to format SD card ?。原文摘录：I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebas",
+        "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+        "designer_tags": [
+          "用户吐槽",
+          "本地存储",
+          "基站",
+          "存储录像"
+        ],
+        "theme_labels": [
+          "本地存储"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "off-956536e5ab1f",
+        "priority": "P1",
+        "priority_score": 70,
+        "category": "基站专题",
+        "subcategory": "本地存储",
+        "brand_canonical": "aosu",
+        "source": "App Store US",
+        "title": "Aosu · 5.12.40",
+        "date": "2026-12-25",
+        "url": "https://apps.apple.com/us/app/aosu/id1577324124?uo=4",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/9e/d3/b29ed3b4-0931-555d-4d8d-22e279488693/0f7f1da1-8401-4f0c-a539-b21644838100_iPhone_8_Plus@3x.png/392x696bb.png",
+        "image_type": "app-screenshot",
+        "reading_summary_zh": "【aosu·App Store US】Aosu · 5.12.40。原文摘录：1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, ev",
+        "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+        "designer_tags": [
+          "基站专题",
+          "本地存储",
+          "回放",
+          "基站"
+        ],
+        "theme_labels": [
+          "本地存储"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "voi-a7ba7d2016d6",
+        "priority": "P1",
+        "priority_score": 67,
+        "category": "用户吐槽",
+        "subcategory": "固件更新后问题",
+        "brand_canonical": "Aqara",
+        "source": "Aqara 论坛",
+        "title": "Camera G350 tracking and face recognition issues",
+        "date": "2026-12-26",
+        "url": "https://forum.aqara.com/t/camera-g350-tracking-and-face-recognition-issues/373554",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+        "image_type": "brand-fallback",
+        "reading_summary_zh": "【Aqara·Aqara 论坛】Camera G350 tracking and face recognition issues。原文摘录：Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. E",
+        "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+        "designer_tags": [
+          "用户吐槽",
+          "AI增强",
+          "固件更新后问题",
+          "基站"
+        ],
+        "theme_labels": [
+          "AI增强"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "voi-016da1ebe3cf",
+        "priority": "P1",
+        "priority_score": 66,
+        "category": "订阅与价格",
+        "subcategory": "订阅套餐/价格变化",
+        "brand_canonical": "Wyze",
+        "source": "Wyze 论坛",
+        "title": "Keeps marking false events",
+        "date": "2026-12-01",
+        "url": "https://forums.wyze.com/t/keeps-marking-false-events/348277",
+        "image_url": "https://us1.discourse-cdn.com/wyze/original/3X/c/a/ca326df08cccf9b45495042b0f1c6d839f183af1.jpeg",
+        "image_type": "community",
+        "reading_summary_zh": "【Wyze·Wyze 论坛】Keeps marking false events。原文摘录：Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
+        "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+        "designer_tags": [
+          "订阅与价格",
+          "AI增强",
+          "本地存储",
+          "订阅",
+          "订阅收费",
+          "基站"
+        ],
+        "theme_labels": [
+          "AI增强",
+          "本地存储"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "voi-b09416d7386b",
+        "priority": "P1",
+        "priority_score": 66,
+        "category": "订阅与价格",
+        "subcategory": "订阅套餐/价格变化",
+        "brand_canonical": "Wyze",
+        "source": "Wyze 论坛（专题搜索）",
+        "title": "Constant nickel-and-diming",
+        "date": "2026-12-20",
+        "url": "https://forums.wyze.com/t/constant-nickel-and-diming/348735",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+        "image_type": "brand-fallback",
+        "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】Constant nickel-and-diming。原文摘录：I have a general aversion to recurring subscriptions and used to use the Cams without any plan (using local microSD card storage only), but ",
+        "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
+        "designer_tags": [
+          "订阅与价格",
+          "本地存储",
+          "订阅",
+          "订阅收费",
+          "基站"
+        ],
+        "theme_labels": [
+          "本地存储"
+        ],
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      },
+      {
+        "id": "off-e52860d3c094",
+        "priority": "P1",
+        "priority_score": 66,
+        "category": "订阅与价格",
+        "subcategory": "订阅套餐/价格变化",
+        "brand_canonical": "SwitchBot",
+        "source": "SwitchBot 帮助中心",
+        "title": "What is AI+ service?",
+        "date": "2026-12-28",
+        "url": "https://support.switch-bot.com/hc/en-us/articles/46132036487831-What-is-AI-service",
+        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/4e/88/784e881c-a124-d441-c729-2eb6cd596407/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+        "image_type": "brand-fallback",
+        "reading_summary_zh": "【SwitchBot·SwitchBot 帮助中心】What is AI+ service?。原文摘录：AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of d",
+        "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+        "designer_tags": [
+          "订阅与价格",
+          "AI增强",
+          "安全日报",
+          "基站",
+          "订阅",
+          "AI Hub"
+        ],
+        "theme_labels": [
+          "AI增强",
+          "安全日报"
+        ],
+        "date_type": "updated",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "unverified"
+      }
+    ]
+  },
+  "upcoming_events": [
+    {
+      "end_date": "2027-01-09",
+      "location": "Las Vegas",
+      "monitor_url": "https://www.ces.tech/",
+      "name": "CES 2027",
+      "note": "展会 1月6-9日；媒体日 1月4-5日（品牌发布会集中期，IPC/智能家居新品重点窗口）。日期经 CTA 公布信息核验（2026-12-28 查）。",
+      "source_url": "https://www.theshortcut.com/p/ces",
+      "start_date": "2027-01-06"
+    },
+    {
+      "end_date": "2027-04-09",
+      "location": "The Venetian Expo, Las Vegas",
+      "monitor_url": "https://iscevents.com/",
+      "name": "ISC 2027（原 ISC West）",
+      "note": "安防行业展，展厅 4月7-9日；摄像机/门禁/报警厂商集中发布。SIA 官方公布日期。",
+      "source_url": "https://www.securityindustry.org/2026/04/20/sia-and-isc-open-call-for-proposals-for-isc-east-2026-and-isc-west-2027/",
+      "start_date": "2027-04-05"
+    },
+    {
+      "end_date": "2027-09-07",
+      "location": "Messe Berlin",
+      "monitor_url": "https://www.ifa-berlin.com/",
+      "name": "IFA Berlin 2027",
+      "note": "消费电子展，智能家居/安防新品窗口。IFA 官网公布日期。",
+      "source_url": "https://www.ifa-berlin.com/faq",
+      "start_date": "2027-09-03"
+    }
+  ],
+  "event_monitor_sources": [
+    "CES 官网 ces.tech（CTA）",
+    "IFA Berlin 官网 ifa-berlin.com",
+    "MWC 官网 mwcbarcelona.com",
+    "ISC 官网 iscevents.com（原 ISC West）",
+    "CPSE 安博会官网",
+    "各品牌 newsroom/press/blog RSS 与 sitemap"
+  ],
+  "notes": "本摘要只含计入数据（<=180天或已核验未来展会）；过期/无日期条目在 data/archive.json，不计入总数、不进今日必读。优先级为规则评分（见 docs/DATA_CONTRACT.md）；摘要仅由标题/摘录模板生成，英文摘录为原文引用；兜底图 image_type 含 fallback，必须标注“示意图·非本条截图”；不得编造条目/日期/计数。"
+}

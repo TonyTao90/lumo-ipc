@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.2.0",
+  "source_package_version": "round3-2026-12-28",
+  "generated_at": "2026-12-28T00:00:00Z",
+  "reference_date": "2026-12-28",
+  "total": 3662,
+  "archive_count": 2213,
+  "grand_total_including_archive": 5875,
+  "counts": {
+    "official": 3092,
+    "voice": 570,
+    "themes": 398
+  },
+  "archive_counts": {
+    "official": 1273,
+    "voice": 940,
+    "themes": 672
+  },
+  "freshness_policy": {
+    "counted_max_age_days": 180,
+    "counted": "date within 180 days, or future-dated verified event",
+    "archive": "stale >180 days or undated-unverified -> data/archive.json, excluded from total/digest/site defaults",
+    "bulk_update_rule": "help-center updated_at / sitemap lastmod only count as a fresh update when content_hash changed vs previous snapshot or item is new"
+  },
+  "by_freshness": {
+    "fresh": 1971,
+    "recent": 1073,
+    "aging": 618,
+    "stale": 1693,
+    "undated": 520
+  },
+  "by_freshness_counted": {
+    "fresh": 1971,
+    "recent": 1073,
+    "aging": 618
+  },
+  "by_archive_reason": {
+    "stale_over_180_days": 1693,
+    "undated_unverified": 520
+  },
+  "by_brand_canonical": {
+    "Wyze": 454,
+    "ANNKE": 450,
+    "Reolink": 444,
+    "Swann": 405,
+    "Amcrest": 400,
+    "SwitchBot": 331,
+    "Tapo": 272,
+    "eufy": 188,
+    "Lorex": 159,
+    "乐橙 Imou": 155,
+    "aosu": 139,
+    "Arlo": 128,
+    "Aqara": 77,
+    "Ring": 49,
+    "综合论坛": 3,
+    "米家": 2,
+    "萤石（EZVIZ）": 2,
+    "Google Home": 2,
+    "Blink": 1,
+    "Foscam": 1
+  },
+  "by_brand": {
+    "Wyze": 454,
+    "ANNKE": 450,
+    "Reolink": 444,
+    "Swann": 405,
+    "Amcrest": 400,
+    "SwitchBot": 331,
+    "Tapo": 272,
+    "eufy": 188,
+    "Lorex": 159,
+    "乐橙 Imou": 155,
+    "aosu": 139,
+    "Arlo": 128,
+    "Aqara": 77,
+    "Ring": 49,
+    "综合论坛": 3,
+    "米家": 2,
+    "萤石": 1,
+    "Google Home": 1,
+    "Blink": 1,
+    "EZVIZ": 1,
+    "Nest": 1,
+    "Foscam": 1
+  },
+  "by_theme": {
+    "cross_camera_tracking": 2,
+    "ai_enhancement": 175,
+    "security_daily_report": 15,
+    "local_storage": 208,
+    "hub_binding": 20,
+    "add_camera_via_hub": 17
+  },
+  "by_priority": {
+    "P2": 1360,
+    "P1": 54,
+    "P3": 2247,
+    "P0": 1
+  },
+  "by_category": {
+    "产品更新": 2318,
+    "用户吐槽": 395,
+    "官方博客": 331,
+    "基站专题": 155,
+    "体验痛点": 154,
+    "功能更新": 131,
+    "行业动态": 83,
+    "订阅与价格": 64,
+    "隐私安全": 19,
+    "产品发布": 9,
+    "发布会/展会": 3
+  },
+  "by_category_key": {
+    "product_update": 2318,
+    "user_complaint": 395,
+    "official_blog": 331,
+    "hub_theme": 155,
+    "experience_pain": 154,
+    "feature_update": 131,
+    "industry": 83,
+    "subscription_pricing": 64,
+    "privacy_security": 19,
+    "product_launch": 9,
+    "event_expo": 3
+  },
+  "by_source": {
+    "Swann 帮助中心": 400,
+    "Amcrest 帮助中心": 400,
+    "ANNKE 帮助中心": 396,
+    "Wyze 帮助中心": 351,
+    "SwitchBot 帮助中心": 252,
+    "Tapo 官网 US FAQ/博客/产品": 240,
+    "eufy 论坛": 183,
+    "Reolink 支持文章 sitemap 2": 160,
+    "Lorex 官网/帮助": 150,
+    "Imou 官网": 150,
+    "Reolink 支持文章 sitemap": 141,
+    "aosu 论坛": 135,
+    "Reolink 产品页": 90,
+    "SwitchBot 帮助中心（专题搜索）": 78,
+    "Wyze 论坛": 75,
+    "Arlo 产品页": 61,
+    "Aqara 论坛": 60,
+    "Arlo 支持/产品页": 54,
+    "Reolink 博客": 52,
+    "ANNKE 社区": 52,
+    "Ring 博客": 32,
+    "Tapo 官网 US FAQ/博客/产品（专题）": 30,
+    "Wyze 论坛（专题搜索）": 20,
+    "App Store US": 18,
+    "Ring 社区 (en_GB)": 16,
+    "Aqara 论坛（专题搜索）": 15,
+    "Lorex 官网/帮助（专题）": 8,
+    "Arlo 官方新闻/文章": 7,
+    "Wyze 帮助中心（专题搜索）": 7,
+    "IPCamTalk": 7,
+    "Swann 帮助中心（专题搜索）": 4,
+    "eufy 论坛（专题搜索）": 4,
+    "App Store CN": 3,
+    "Arlo 知识库": 3,
+    "aosu 论坛（专题搜索）": 3,
+    "Arlo 博客": 2,
+    "ANNKE 帮助中心（专题搜索）": 2,
+    "TP-Link 支持": 1
+  },
+  "digest": {
+    "date": "2026-12-28",
+    "must_read_p0_p1": 55,
+    "files": [
+      "data/daily-digest.json",
+      "docs/daily-digest.md"
+    ]
+  },
+  "image_coverage": {
+    "all": {
+      "total": 3662,
+      "real": 1684,
+      "fallback": 1978,
+      "none": 0,
+      "real_pct": 46.0
+    },
+    "archive": {
+      "total": 2213,
+      "real": 560,
+      "fallback": 1653,
+      "none": 0,
+      "real_pct": 25.3
+    },
+    "official": {
+      "total": 3092,
+      "real": 1640,
+      "fallback": 1452,
+      "none": 0,
+      "real_pct": 53.0
+    },
+    "voice": {
+      "total": 570,
+      "real": 44,
+      "fallback": 526,
+      "none": 0,
+      "real_pct": 7.7
+    },
+    "themes": {
+      "total": 398,
+      "real": 150,
+      "fallback": 248,
+      "none": 0,
+      "real_pct": 37.7
+    },
+    "by_image_type": {
+      "brand-fallback": 1975,
+      "article": 1558,
+      "product": 61,
+      "community": 44,
+      "app-screenshot": 21,
+      "category-fallback": 3
+    }
+  },
+  "files": [
+    "data/official.json",
+    "data/voice.json",
+    "data/themes.json",
+    "data/archive.json",
+    "data/synonyms.json",
+    "data/brands.json",
+    "data/source-registry.json",
+    "data/daily-digest.json",
+    "data/events.json",
+    "docs/daily-digest.md",
+    "data/official-1.json",
+    "data/official-2.json"
+  ],
+  "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. archive.json holds stale/undated reference items and is NOT part of total. themes.json is the counted subset of official+voice; do not add it to total. Fallback images are labelled and are not item screenshots.",
+  "chunking": "Datasets over 3.5MB are split into <stem>-N.json parts; <stem>.json is then an index with chunked=true and parts[] (items empty). Readers must load all parts. Currently official.json is chunked."
+}
