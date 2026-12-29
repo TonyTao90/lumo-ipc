@@ -48,7 +48,9 @@ const sourceText=refs=>unique(refs.map(r=>`${meta(r)}\n${(r.urls||[r.url]).join(
 function citation(id,part){
   const item=all.find(item=>item.id===id);
   const r=item.rows?scopedStudy(item,brand):item;
-  if(r.type)return [r.title,summaryText(r),sourceText([r])].join("\n");
+  if(r.type)return [r.title,summaryText(r),r.is_thin&&pendingLabel,
+    r.summary_zh&&`${L("中文摘要","Chinese summary")} (${analysisLabels[r.analysis_source]||"Muse"})：${cleanExcerpt(r.summary_zh)}`,
+    sourceText([r])].filter(Boolean).join("\n");
   const refs=part==="take"?r.rows.filter(x=>x.brand===r.example):r.rows;
   return [r.title,part==="take"?say(r.take):part==="avoid"?say(r.caution):r.summary,sourceText(refs)].join("\n");
 }
@@ -108,6 +110,14 @@ document.addEventListener("error",e=>{
   const img=e.target;
   if(!(img instanceof HTMLImageElement))return;
   if(img.classList.contains("appIcon")){img.hidden=true;return}
+  const thumb=img.closest(".galleryStrip button");
+  if(thumb){
+    const strip=thumb.parentElement,active=thumb.getAttribute("aria-pressed")==="true";
+    thumb.remove();
+    if(active)strip.firstElementChild?.click();
+    if(strip.childElementCount<2)strip.remove();
+    return;
+  }
   if(!img.dataset.fallback)return;
   const src=img.classList.contains("substitute")?"assets/lumo.svg":img.dataset.fallback;
   if(img.getAttribute("src")===src)return;
@@ -124,7 +134,7 @@ function changeCard(r){
     <div class="copyBlock">
       <div class="byline">${appIcon(b)}<span>${esc([brandName(b),r.category,r.date].join(" · "))}</span></div>
       <h2><button class="stretch" data-act="open:${r.id}" dir="auto">${esc(r.title)}</button></h2>
-      <p class="checkLine" dir="auto">${esc(summaryText(r))}</p>
+      ${summaries(r)}
       <span class="readMore">${L("查看详情","View details")}${icon("ChevronRight",16)}</span>
     </div>
   </article>`;
@@ -206,7 +216,21 @@ function largeImage(key,title,b){
 }
 function openDetail(id){
   const r=library.find(item=>item.id===id);
-  if(r)modal(r.title,detailBody(r),r.id,"resourceDetail");
+  if(!r)return;
+  modal(r.title,detailBody(r),r.id,"resourceDetail");
+  const strip=dialog.querySelector(".galleryStrip");
+  if(!strip)return;
+  const photo=dialog.querySelector(".photo img"),credit=dialog.querySelector(".credit span");
+  strip.onclick=e=>{
+    const button=e.target.closest("button");
+    if(!button)return;
+    const next=button.querySelector("img");
+    for(const thumb of strip.children)thumb.setAttribute("aria-pressed",thumb===button);
+    photo.className=next.src===r.image_url&&isFallback(r)?"example":"original";
+    photo.alt=next.alt;
+    photo.src=next.src;
+    credit.textContent=button.dataset.source;
+  };
 }
 const searchLabel=L("全站搜索","Search all");
 function picker(saved=false){
@@ -227,7 +251,7 @@ function picker(saved=false){
       results.querySelector(".moreHits")?.remove();
       results.insertAdjacentHTML("beforeend",list.slice(cursor,cursor+25).map(r=>{
         const tag=r.rows?"a":"button",attr=r.rows?`href="${studyUrl(r,scope)}"`:`data-act="open:${r.id}"`;
-        const info=[r.rows?[pages.compare,brandName(scope)].filter(Boolean).join(" · "):meta(r),...themeLabels(r)].join(" · ");
+        const info=[r.is_thin&&pendingLabel,r.rows?[pages.compare,brandName(scope)].filter(Boolean).join(" · "):meta(r),...themeLabels(r)].filter(Boolean).join(" · ");
         const image=r.rows?picture(r.rows[0].frames[0].image,"",r.rows[0].brand):itemPicture(r);
         return `<div class="line"><${tag} class="hit" ${attr}><span class="hitImage">${image}</span><span>${esc(r.title)}<small>${esc(info)}</small></span></${tag}>${saveControl(r.id)}</div>`;
       }).join(""));
@@ -356,6 +380,8 @@ function navigate(){
     `<section id="library" tabindex="-1"></section>`+libraryFooter();
   updateStamp();
   bindLibrary(params,route,brands,themeOffset);
+  const notes=$(".archiveInfo details");
+  notes.ontoggle=()=>{if(notes.open)notes.scrollIntoView({block:"nearest"})};
   measureRails=[...main.querySelectorAll(".rail,.featured,.steps")].map(bindRail);
   const active=$(".brandStrip [aria-current]");
   if(active){

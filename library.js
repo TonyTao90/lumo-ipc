@@ -53,14 +53,14 @@ function searchMatch(r,terms){
   if(!terms.length)return true;
   if(!searchTerms.has(r)){
     const brands=new Set((r.rows||[r]).map(itemBrand));
-    const text=[r.title,r.excerpt,r.source,r.hub_model,r.version,r.summary,r.take,r.caution,
+    const text=[r.title,r.excerpt,...r.detail_outline||[],r.source,r.hub_model,r.version,r.summary,r.take,r.caution,
       r.rows?.flatMap(x=>x.frames.map(f=>f.label)).join(" ")].join(" ");
     // Compound editorial labels (e.g. 误报/漏报) aren't evidence of either issue.
     const fields=[text,r.date,r.category,r.url&&new URL(r.url).hostname,r.rows?"怎么做 操作流程":
       r.type==="voice"?"用户吐槽 用户反馈 社区讨论":"怎么做 官方资料",...r.tags||[],...r.concept_tags||[],
       ...r.theme_labels||[],...themeLabels(r),...[...brands].map(brandName),
       !r.rows&&directAdd(r)?"首页直连添加摄像机":""].filter(Boolean);
-    const index=[...fields,r.subcategory,...r.designer_tags||[]].filter(Boolean).map(fold).join(" ");
+    const index=[...fields,r.summary_zh,r.subcategory,...r.designer_tags||[]].filter(Boolean).map(fold).join(" ");
     // A router called "smart hub" or a model ending in "nas" can inherit an unrelated tag.
     const binding=r.rows||termIndex.get("绑定基站").test(text)||
       (termIndex.get("基站").test(text)&&pairingAction.test(text)&&!/\bsmart ?hub\s*\d*\s*router\b/i.test(text));
@@ -99,14 +99,30 @@ function libraryAnchor(){
 }
 function libraryFooter(){
   const {total,counts,archive_count,reference_date,by_freshness:f}=manifest,n=formatCount;
-  return `<footer class="archiveInfo">
-    <p>${L(`计入 ${n(total)} 条 = 官方 ${n(counts.official)} + 吐槽 ${n(counts.voice)}。专题 ${n(counts.themes)} 条为其中子集。另有归档 ${n(archive_count)} 条，不计入。`,
-      `${n(total)} counted = ${n(counts.official)} official + ${n(counts.voice)} feedback. Includes ${n(counts.themes)} themed items. ${n(archive_count)} archived and excluded.`)}</p>
-    <p>v${esc(manifest.schema_version)} · ${L(`导入 ${updatedDay}（北京时间）。以 ${esc(reference_date)} 为准，计入近 180 天及已核验的未来展会。过期 ${n(f.stale||0)} 条、无日期 ${n(f.undated||0)} 条已归档。`,
-      `Imported ${updatedDay} (Beijing). Last 180 days as of ${esc(reference_date)}, plus verified future events. Archived: ${n(f.stale||0)} expired, ${n(f.undated||0)} undated.`)}</p>
-    <p>${L("按条目 ID 与原文网址去重（去参数、去末尾斜杠、转小写）。首页精选，列表按筛选条件分页，操作流程不计入。","Unique IDs and source URLs (lowercase, no query or trailing slash). Highlights are selections, lists filtered and paginated, task flows excluded.")}</p>
-    <p>${L("未标注为来源配图；品牌或品类替代图标有","Unmarked images are source images. Replacements are labeled ")}「${illustration}」。</p>
-  </footer>`;
+  return `<footer class="archiveInfo"><details>
+    <summary>
+      <span>${L(`全站 ${n(total)} 条`,`${n(total)} items`)}</span>
+      <time datetime="${updatedDay}" aria-label="${L(`更新于 ${updatedDay}`,`Updated ${updatedDay}`)}">${L(`${updatedDay} 更新`,updatedDay)}</time>
+      <span class="dataToggle">${L("数据说明","Data notes")}${icon("ChevronDown",14)}</span>
+    </summary>
+    <dl>
+      <dt>${L("收录","Included")}</dt>
+      <dd>${L(`官方 ${n(counts.official)} + 吐槽 ${n(counts.voice)} = ${n(total)} 条，含专题 ${n(counts.themes)} 条。`,
+        `${n(counts.official)} official + ${n(counts.voice)} feedback = ${n(total)} items, including ${n(counts.themes)} themed items.`)}</dd>
+      <dt>${L("时间","Dates")}</dt>
+      <dd>${L(`近 180 天及已核验的未来展会${reference_date===updatedDay?"":`（截至 ${esc(reference_date)}）`}。${updatedDay} 导入。`,
+        `Last 180 days as of ${esc(reference_date)}, plus verified future events. Imported ${updatedDay} (Beijing).`)}</dd>
+      <dt>${L("归档","Archive")}</dt>
+      <dd>${L(`${n(archive_count)} 条未计入：过期 ${n(f.stale||0)} 条，无日期 ${n(f.undated||0)} 条。`,
+        `${n(archive_count)} excluded: ${n(f.stale||0)} expired, ${n(f.undated||0)} undated.`)}</dd>
+      <dt>${L("去重","Duplicates")}</dt>
+      <dd>${L("按条目 ID 和原文网址去重，忽略网址参数、末尾斜杠和大小写。","Unique IDs and source URLs (lowercase, no query or trailing slash).")}</dd>
+      <dt>${L("展示","Lists")}</dt>
+      <dd>${L("首页展示精选，列表按筛选结果分页。操作流程另计。","Home highlights a selection. Lists are filtered and paginated. Task flows are excluded.")}</dd>
+      <dt>${L("配图","Images")}</dt>
+      <dd>${L(`原文配图不标注，替代图注明「${illustration}」。`,`Source images are unmarked. Replacements are labeled “${illustration}”.`)}</dd>
+    </dl>
+  </details></footer>`;
 }
 function emptyState(route,filtered){
   const message=filtered?L("近 180 天暂无匹配资料，不代表产品不支持。","No matching sources in 180 days. Feature support is unverified."):
@@ -122,6 +138,7 @@ function resourceCard(r){
     <div class="resourceBody">
       <div class="line"><div class="byline">${appIcon(b)}${esc(brandName(b))}</div>${saveControl(r.id)}</div>
       <h3><button class="stretch" data-act="open:${r.id}" dir="auto">${esc(r.title)}</button></h3>
+      ${summaries(r)}
       <small>${esc(detail)}</small>
     </div></article>`;
 }
@@ -243,18 +260,64 @@ function bindLibrary(params,route,brands,themeOffset){
   };
   filter(false);
 }
+const pendingLabel=L("详情待补全","Details pending");
 function summaryText(r){
-  if(r.excerpt&&cleanTitle(r.excerpt)!==r.title)return splitLabels(r.excerpt);
-  if(!en&&r.reading_summary_zh)return splitLabels(r.reading_summary_zh);
-  return [r.source,r.subcategory||r.category,...r.designer_tags].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(" · ");
+  const text=cleanExcerpt(r.excerpt);
+  return cleanTitle(text)===r.title?"":text;
+}
+const analysisLabels={
+  curated:L("人工撰写","Editorial"),
+  glossary_rule:L("术语规则生成","Glossary rules"),
+  template:L("主题摘要","Topic template")
+};
+const pendingReasons={
+  http_403:L("来源限制访问","Source access restricted"),
+  robots_unavailable_403_assume_disallowed:L("来源未开放采集","Crawling not permitted"),
+  detail_page_no_body_text:L("未获取到正文","No body text available")
+};
+function summaries(r,full=false){
+  const excerpt=summaryText(r),reason=full&&pendingReasons[r.enrichment_error];
+  const provenance=full&&analysisLabels[r.analysis_source];
+  return `${r.is_thin?`<span class="pending">${pendingLabel}${reason?" · "+reason:""}</span>`:""}
+    ${excerpt?`<p class="${full?"summary":"checkLine"}" dir="auto">${esc(excerpt)}</p>`:""}
+    ${r.summary_zh?`<p class="translation" lang="zh-CN"><strong>${L("中文摘要","Chinese summary")}</strong>${esc(cleanExcerpt(r.summary_zh))}</p>`:""}
+    ${provenance?`<small class="analysisSource">${provenance}</small>`:""}`;
+}
+function designNotes(r){
+  const voice=r.type==="voice";
+  const cause=voice&&r.cause_zh?.replace(/^可能原因[：:]\s*/,"");
+  const suggestion=r.suggestion_zh?.replace(/^设计(?:建议|启示)[：:]\s*/,"");
+  if(!cause&&!suggestion)return "";
+  return `<aside class="designNotes" lang="zh-CN">
+    ${cause?`<p><strong>${L("可能原因","Possible cause")}</strong><small>${L("推断","Inference")}</small>${esc(cause)}</p>`:""}
+    ${suggestion?`<p><strong>${voice?L("设计建议","Design suggestion"):L("设计启示","Design takeaway")}</strong>${esc(suggestion)}</p>`:""}
+  </aside>`;
+}
+function gallery(r){
+  const photos=new Map([[r.image_url,{alt:r.image_alt||r.title,source:r.image_source}]]);
+  for(const image of r.images||[]){
+    if(!photos.has(image.url)&&!image.type?.includes("fallback"))photos.set(image.url,image);
+  }
+  const strip=photos.size>1?`<div class="galleryStrip" role="group" aria-label="${L("原文图片","Source images")}">
+    ${[...photos].map(([url,img],i)=>`<button type="button" aria-pressed="${i===0}"
+      aria-label="${esc(`${i+1} / ${photos.size} · ${img.alt||r.title}`)}" data-source="${esc(img.source||r.image_source)}">
+      <img src="${esc(url)}" alt="${esc(img.alt||r.title)}" loading="lazy" decoding="async">
+    </button>`).join("")}</div>`:"";
+  return `<div class="photo">${itemPicture(r)}</div>
+    <div class="credit"><small>${L("图片来源","Image source")} · <span>${esc(r.image_source)}</span></small></div>${strip}`;
 }
 function detailBody(r){
   const tags=unique([r.priority,r.category,...themeLabels(r),...r.concept_tags,r.hub_model].filter(Boolean));
-  return `<div class="byline">${appIcon(itemBrand(r))}${esc(sourceMeta(r))}</div>
-    <p class="summary" dir="auto"><span>${L("摘要","Summary")}</span>${esc(summaryText(r))}</p>
+  const outline=r.detail_outline?.length?`<section class="outline"><h3>${L("原文大纲","Article outline")}</h3>
+    <ul>${r.detail_outline.map(line=>`<li dir="auto">${esc(cleanExcerpt(line))}</li>`).join("")}</ul></section>`:"";
+  return `<div class="line wrap sourceLinks"><div class="byline">${appIcon(itemBrand(r))}<span>${esc(sourceMeta(r))}</span></div>
+      ${external(r.url,L("查看原文","View source"))}</div>
+    ${summaries(r,true)}
+    ${designNotes(r)}
+    ${gallery(r)}
+    ${outline}
+    ${r.reading_summary_zh?`<details class="readingSummary"><summary>${L("资料摘录","Reading notes")}</summary>
+      <p lang="zh-CN">${esc(cleanExcerpt(r.reading_summary_zh))}</p></details>`:""}
     <p class="detailTags">${esc(tags.join(" · "))}</p>
-    <div class="photo">${itemPicture(r)}</div>
-    <div class="credit"><small>${L("图片来源","Image source")} · ${esc(r.image_source)}</small></div>
-    <div class="line wrap sourceLinks">${external(r.url,L("查看原文","View source"))}
-      ${tool("Copy",L("复制资料和出处","Copy with source"),"text:"+r.id)}</div>`;
+    <div class="line wrap sourceLinks">${tool("Copy",L("复制资料和出处","Copy with source"),"text:"+r.id)}</div>`;
 }

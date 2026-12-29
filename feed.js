@@ -13,10 +13,13 @@ const itemBrand=r=>canonical(r.brand_canonical||r.brand);
 let manifest,digest,events,official,discussions,library,changes,all,brandList,updatedDay;
 
 const splitLabels=value=>value.replace(/\btapokasa\b/gi,"Tapo / Kasa").replace(/\bcamerasdevices\b/gi,"Cameras / Devices");
+const cleanExcerpt=text=>splitLabels(text||"").replace(/https?:\/\/VIDEO_URL\?\S+/gi,"").trim();
+const imageURL=value=>/^https?:\/\/[^\s/]+/i.test(value)?value.replace(/^http:/i,"https:"):"";
 function cleanTitle(value){
-  let title=splitLabels(value.trim()).replace(/^[\da-z_-]+$/,s=>s.replace(/[-_]+/g," "))
+  const raw=value.trim();
+  let title=splitLabels(raw).replace(/^[\da-z_-]+$/,s=>s.replace(/[-_]+/g," "))
     .replace(/\btp[ -]link\b/gi,"TP-Link").replace(/\btapo\b/gi,"Tapo").replace(/\b(ai|nas|nvr|sd|ipc|ptz|usb|hd)\b/gi,s=>s.toUpperCase());
-  if(!/[A-Z]/.test(title))title=title.replace(/[a-z]/,s=>s.toUpperCase());
+  if(!/[A-Z]/.test(raw))title=title.replace(/^([^a-zA-Z]*)([a-z])/,(_,prefix,c)=>prefix+c.toUpperCase());
   return title;
 }
 async function readJSON(path,version){
@@ -50,8 +53,9 @@ async function loadFeed(){
     verify(rows.length===root.count&&rows.length===m.counts[stem],stem);
     return rows;
   }
+  // The verified event calendar has its own revision date, independent of the counted shards.
   const [daily,calendar,brands,words,docs,posts,topics]=await Promise.all([
-    read("data/daily-digest.json"),read("data/events.json"),read("data/brands.json"),read("data/synonyms.json"),
+    read("data/daily-digest.json"),readJSON("data/events.json",version),read("data/brands.json"),read("data/synonyms.json"),
     dataset("official"),dataset("voice"),dataset("themes")
   ]);
   verify(daily.date===m.reference_date&&daily.counts.total===m.total,"digest");
@@ -64,13 +68,15 @@ async function loadFeed(){
       e.name===r.event_name&&r.date>=e.start_date&&r.date<=e.end_date);
     verify(r.is_counted===true&&["fresh","recent","aging"].includes(r.freshness_status)&&
       (age>=0&&age<=180||future),r.id);
-    verify(/^(off|voi)-[a-f0-9]{12}$/.test(r.id)&&/^https:\/\//.test(r.url)&&/^https:\/\//.test(r.image_url),r.id);
+    r.image_url=imageURL(r.image_url);
+    verify(/^(off|voi)-[a-f0-9]{12}$/.test(r.id)&&/^https:\/\//.test(r.url)&&r.image_url,r.id);
+    r.images=(r.images||[]).map(img=>({...img,url:imageURL(img.url)})).filter(img=>img.url);
     ids.set(r.id,r);
     urls.add(r.url.split("?")[0].replace(/\/+$/,"").toLowerCase());
     // Some community titles end mid-word. Only expand a verbatim prefix.
     const cut=r.type==="voice"&&r.title.length<30&&r.excerpt?.startsWith(r.title)&&
       /^[a-z]/i.test(r.excerpt.slice(r.title.length))&&r.excerpt.length<=100;
-    r.title=cleanTitle(cut?r.excerpt:r.title);
+    r.title=cleanTitle(cut?cleanExcerpt(r.excerpt)||r.title:r.title);
   }
   verify(rows.length===m.total&&urls.size===m.total&&ids.size===m.total,"totals");
   verify(new Set(topics.map(t=>t.id)).size===topics.length&&topics.every(t=>ids.get(t.id)?.themes.length)
