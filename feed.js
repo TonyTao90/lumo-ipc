@@ -14,7 +14,6 @@ const validSource=s=>!s||/^https:\/\/[^\s/]+/i.test(s);
 function validateBoard(name,data){
   const keys=new Set(),picks=name==="picks";
   verify((picks||name==="pains")&&Array.isArray(data?.items)&&data.count===data.items.length&&
-    (!picks||data.count<=10)&&
     optionalText(data,["generated_at","reference_date"])&&
     (!data.generated_at||Number.isFinite(Date.parse(data.generated_at)))&&
     (!data.reference_date||Number.isFinite(Date.parse(data.reference_date))),name);
@@ -38,29 +37,42 @@ function validateBoard(name,data){
 
 // Keep independent last-known-good boards, including across a reload during deployment.
 const boards=new Map(),inflight=new Map(),staleBoards=new Set(),recheck=new Set();
+const boardKey=name=>`lumo:${location.pathname}:${name}`;
+function cachedBoard(name){
+  if(!boards.has(name)){
+    try{
+      const saved=localStorage.getItem(boardKey(name));
+      if(saved){
+        boards.set(name,validateBoard(name,JSON.parse(saved)));
+        recheck.add(name);
+      }
+    }catch{}
+  }
+  return boards.get(name);
+}
 async function loadBoard(name){
   verify(Object.hasOwn(boardPaths,name),name);
   if(inflight.has(name))return inflight.get(name);
-  const key=`lumo:${location.pathname}:${name}`;
+  const previous=cachedBoard(name);
   const request=async()=>{
     try{
       const path=boardPaths[name];
       const res=await fetch(`${path}?v=${Date.now()}`,{cache:"no-store",signal:AbortSignal.timeout(8000)});
       if(!res.ok)throw Error(`${path}: ${res.status}`);
       const data=validateBoard(name,await res.json());
-      boards.set(name,data);
       recheck.delete(name);
       staleBoards.delete(name);
-      try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+      // Reuse the same object so an unchanged refresh never resets the reader's view.
+      const snapshot=JSON.stringify(data);
+      if(previous&&JSON.stringify(previous)===snapshot)return {data:previous,stale:false};
+      boards.set(name,data);
+      try{localStorage.setItem(boardKey(name),snapshot)}catch{}
       return {data,stale:false};
     }catch(error){
-      let data=boards.get(name);
-      if(!data)try{data=validateBoard(name,JSON.parse(localStorage.getItem(key)))}catch{}
-      if(!data)throw error;
-      boards.set(name,data);
+      if(!previous)throw error;
       recheck.delete(name);
       staleBoards.add(name);
-      return {data,stale:true};
+      return {data:previous,stale:true};
     }
   };
   const promise=request().finally(()=>inflight.delete(name));
