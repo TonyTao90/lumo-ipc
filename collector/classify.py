@@ -105,7 +105,8 @@ def parse_date(s):
 COUNTED_MAX_AGE_DAYS = 180
 
 def content_hash(it):
-    basis = "\n".join([it.get("title", ""), it.get("excerpt", ""), it.get("url", "")])
+    basis = "\n".join([it.get("title", ""), it.get("excerpt", ""), it.get("url", ""),
+                       "|".join(it.get("detail_outline") or [])])
     return hashlib.sha1(basis.encode("utf-8")).hexdigest()[:16]
 
 def infer_date_type(it):
@@ -187,7 +188,7 @@ def build_manifest(counted, archive, themes, digest, now, ref):
     """Headline total = counted only. Archive is reported separately and
     never added into total/by_priority/by_category."""
     return {
-        "schema_version": "1.2.0", "source_package_version": "daily-pipeline",
+        "schema_version": "1.3.0", "source_package_version": "daily-pipeline",
         "generated_at": now, "reference_date": ref.isoformat(),
         "total": len(counted), "archive_count": len(archive),
         "grand_total_including_archive": len(counted) + len(archive),
@@ -215,6 +216,17 @@ def build_manifest(counted, archive, themes, digest, now, ref):
         "by_category": dict(Counter(i["category"] for i in counted).most_common()),
         "by_category_key": dict(Counter(i["category_key"] for i in counted).most_common()),
         "by_source": dict(Counter(i["source"] for i in counted).most_common()),
+        "enrichment": {
+            "thin_counted": sum(1 for i in counted if i.get("is_thin")),
+            "thin_rate_counted": round(sum(1 for i in counted if i.get("is_thin")) / len(counted), 4) if counted else 0,
+            "thin_themes": sum(1 for i in themes if i.get("is_thin")),
+            "by_status": dict(Counter(i.get("enrichment_status") or "unknown" for i in counted)),
+            "with_gallery_images": sum(1 for i in counted if i.get("images")),
+            "note": "thin = sitemap/list-only record without a real body excerpt; "
+                    "detail enrichment fetches the original page (robots honoured, "
+                    "cached in collector/enrichment_cache.json). Fallback images "
+                    "remain labelled and are never item screenshots.",
+        },
         "digest": {"date": ref.isoformat(), "must_read_p0_p1": len(digest["must_read_all_ids"]),
                    "files": ["data/daily-digest.json", "docs/daily-digest.md"]},
         "image_coverage": {"all": coverage(counted), "archive": coverage(archive),
@@ -224,7 +236,8 @@ def build_manifest(counted, archive, themes, digest, now, ref):
                            "by_image_type": dict(Counter(i.get("image_type") or "none" for i in counted).most_common())},
         "files": ["data/official.json", "data/voice.json", "data/themes.json", "data/archive.json",
                   "data/synonyms.json", "data/brands.json", "data/source-registry.json",
-                  "data/daily-digest.json", "data/events.json", "docs/daily-digest.md"],
+                  "data/daily-digest.json", "data/events.json", "docs/daily-digest.md"]
+                 + [f"data/{q.name}" for q in sorted(DATA.glob("official-*.json"))],
         "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. "
                  "archive.json holds stale/undated reference items and is NOT part of total. "
                  "themes.json is the counted subset of official+voice; do not add it to total. "
@@ -308,6 +321,8 @@ def classify_one(it, ref, cluster_sizes):
         age = 0
     recency = [(1, 30), (3, 26), (7, 22), (14, 17), (30, 12), (90, 7), (180, 4), (365, 2)]
     r = next((v for limit, v in recency if age is not None and age <= limit), 0)
+    if it.get("date_type") == "lastmod" and it.get("change_status") != "changed":
+        r //= 2  # sitemap lastmod is a weak bulk signal, not a launch date
     score += r
     if r >= 22: reasons.append(f"新鲜度高（{age}天内）")
     cat_w = {"product_launch": 22, "event_expo": 22, "privacy_security": 22,
@@ -344,6 +359,9 @@ def classify_one(it, ref, cluster_sizes):
         score -= 8
     if "帮助中心" in source or "帮助" in source:
         score -= 8  # help-center date is bulk updated_at, not a launch date
+    if "产品页" in source or "FAQ" in source:
+        score -= 15  # evergreen product/FAQ reference page; lastmod != launch
+        reasons.append("产品/FAQ参考页（非发布动态）")
     if not excerpt or excerpt.strip().lower() == title.strip().lower():
         score -= 12  # slug-only product/support pages carry little reading value
     if age is not None and age > 730:
@@ -366,7 +384,8 @@ def classify_one(it, ref, cluster_sizes):
     p0_signal = primary in ("product_launch", "event_expo", "privacy_security") or (
         primary in ("feature_update", "hub_theme", "subscription_pricing")
         and (NOVEL_PAT.search(title) or source.startswith("App Store"))
-        and "帮助" not in source and it["type"] == "official")
+        and not any(k in source for k in ("帮助", "产品页", "FAQ", "sitemap"))
+        and it["type"] == "official")
     if priority == "P0" and (not p0_signal or age is None or age > 14):
         priority = "P1"
         reasons.append("P0门槛未满足（类别/时效）降为P1")
@@ -390,6 +409,9 @@ def classify_one(it, ref, cluster_sizes):
     brand_zh = brand
     if excerpt and excerpt.strip() != title.strip():
         summary = f"【{brand_zh}·{source}】{title}。原文摘录：{excerpt[:140]}"
+        outline = [o for o in (it.get("detail_outline") or []) if o][:3]
+        if outline:
+            summary += " 结构：" + " / ".join(outline)
     else:
         summary = f"【{brand_zh}·{source}】{title}。仅有标题与链接信息，需打开原文确认细节。"
     why = next((THEME_WHY[t] for t in themes if t in THEME_WHY), WHY[primary])
@@ -420,7 +442,8 @@ def _brief(it):
             ("id", "priority", "priority_score", "category", "subcategory", "brand_canonical",
              "source", "title", "date", "url", "image_url", "image_type",
              "reading_summary_zh", "why_it_matters_zh", "designer_tags", "theme_labels",
-             "date_type", "freshness_status", "is_counted", "change_status")}
+             "date_type", "freshness_status", "is_counted", "change_status",
+             "images", "detail_outline", "enrichment_status", "is_thin")}
 
 
 def build_digest(items, ref, events=None, archive_count=0):

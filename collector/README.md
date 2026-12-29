@@ -40,3 +40,13 @@ python3 collector/pipeline.py
 `docs/DATA_CONTRACT.md`「新鲜度与归档」。
 
 > 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。
+
+## 详情富集（schema 1.3.0）
+
+sitemap 来源只有标题+日期，详情靠第二遍富集 `enrich_details.py`：
+对薄记录抓原文页提取短摘录、结构大纲、原文图片画廊与日期核验，
+遵守 robots、按域名限速、缓存 `enrichment_cache.json`（每日只抓新增/变更，
+专题与 P0-P2 优先，预算 400/日）。流水线在配图前自动执行；
+存量回填：`python3 collector/enrich_details.py --backfill`。
+support.reolink.com 对脚本与 robots 均返回 403，按 RFC 9309 视为禁止抓取，
+不绕过；人工核验条目标 ok_verified_cache，其余标明失败原因。
