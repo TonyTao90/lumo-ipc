@@ -15,10 +15,12 @@ Standalone (classify staged data + digest + manifest, no network):
   python3 collector/classify.py --date 2026-12-28
 Pipeline imports classify_items() / build_digest() / render_digest_md().
 """
-import argparse, hashlib, json, re
+import argparse, hashlib, json, re, sys
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from analyze_zh import analyze_items, analysis_coverage
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -188,7 +190,7 @@ def build_manifest(counted, archive, themes, digest, now, ref):
     """Headline total = counted only. Archive is reported separately and
     never added into total/by_priority/by_category."""
     return {
-        "schema_version": "1.3.0", "source_package_version": "daily-pipeline",
+        "schema_version": "1.4.0", "source_package_version": "daily-pipeline",
         "generated_at": now, "reference_date": ref.isoformat(),
         "total": len(counted), "archive_count": len(archive),
         "grand_total_including_archive": len(counted) + len(archive),
@@ -227,6 +229,7 @@ def build_manifest(counted, archive, themes, digest, now, ref):
                     "cached in collector/enrichment_cache.json). Fallback images "
                     "remain labelled and are never item screenshots.",
         },
+        "analysis_zh": analysis_coverage(counted),
         "digest": {"date": ref.isoformat(), "must_read_p0_p1": len(digest["must_read_all_ids"]),
                    "files": ["data/daily-digest.json", "docs/daily-digest.md"]},
         "image_coverage": {"all": coverage(counted), "archive": coverage(archive),
@@ -237,7 +240,8 @@ def build_manifest(counted, archive, themes, digest, now, ref):
         "files": ["data/official.json", "data/voice.json", "data/themes.json", "data/archive.json",
                   "data/synonyms.json", "data/brands.json", "data/source-registry.json",
                   "data/daily-digest.json", "data/events.json", "docs/daily-digest.md"]
-                 + [f"data/{q.name}" for q in sorted(DATA.glob("official-*.json"))],
+                 + [f"data/{q.name}" for q in sorted(DATA.glob("official-*.json"))]
+                 + [f"data/{q.name}" for q in sorted(DATA.glob("archive-*.json"))],
         "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. "
                  "archive.json holds stale/undated reference items and is NOT part of total. "
                  "themes.json is the counted subset of official+voice; do not add it to total. "
@@ -434,6 +438,9 @@ def classify_items(items, ref=None):
                        for i in items if i["type"] == "voice")
     for it in items:
         classify_one(it, ref, clusters)
+    # Chinese analysis layer (schema 1.4.0): summary_zh / cause_zh /
+    # suggestion_zh below the English source; Muse owns content, Codex renders.
+    analyze_items(items)
     return items
 
 
@@ -442,6 +449,8 @@ def _brief(it):
             ("id", "priority", "priority_score", "category", "subcategory", "brand_canonical",
              "source", "title", "date", "url", "image_url", "image_type",
              "reading_summary_zh", "why_it_matters_zh", "designer_tags", "theme_labels",
+             "summary_zh", "cause_zh", "suggestion_zh", "analysis_source",
+             "analysis_confidence", "excerpt",
              "date_type", "freshness_status", "is_counted", "change_status",
              "images", "detail_outline", "enrichment_status", "is_thin")}
 
@@ -518,7 +527,9 @@ def build_digest(items, ref, events=None, archive_count=0):
             "CES 官网 ces.tech（CTA）", "IFA Berlin 官网 ifa-berlin.com", "MWC 官网 mwcbarcelona.com",
             "ISC 官网 iscevents.com（原 ISC West）", "CPSE 安博会官网", "各品牌 newsroom/press/blog RSS 与 sitemap"],
         "notes": "本摘要只含计入数据（<=180天或已核验未来展会）；过期/无日期条目在 data/archive.json，不计入总数、不进今日必读。"
-                 "优先级为规则评分（见 docs/DATA_CONTRACT.md）；摘要仅由标题/摘录模板生成，英文摘录为原文引用；"
+                 "优先级为规则评分（见 docs/DATA_CONTRACT.md）；英文摘录为原文引用，"
+                 "其下中文摘要/可能原因/设计建议为 Muse 数据层分析（analysis_source 标明 curated/glossary_rule/template，"
+                 "规则生成不是人工翻译，可能原因为推断）；"
                  "兜底图 image_type 含 fallback，必须标注“示意图·非本条截图”；不得编造条目/日期/计数。",
     }
 
@@ -534,7 +545,12 @@ def render_digest_md(digest):
     for i in digest["must_read_top20"]:
         lines.append(f"- **[{i['priority']}·{i['priority_score']}] {i['brand_canonical']}｜{i['category']}** "
                      f"{i['title']}（{i['date'] or '日期未标注'}，{i['source']}）")
-        lines.append(f"  - {i['reading_summary_zh']}")
+        lines.append(f"  - 英文摘要：{i.get('excerpt') or i['title']}")
+        lines.append(f"  - 中文摘要：{i.get('summary_zh') or i['reading_summary_zh']}")
+        if i.get("cause_zh"):
+            lines.append(f"  - {i['cause_zh']}")
+        if i.get("suggestion_zh"):
+            lines.append(f"  - {i['suggestion_zh']}")
         lines.append(f"  - 为什么重要：{i['why_it_matters_zh']} 原文：{i['url']}")
     lines += ["", "## 按类别分组", ""]
     for zh, g in digest["by_category"].items():

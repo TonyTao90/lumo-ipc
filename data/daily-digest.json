@@ -8,21 +8,21 @@
     "voice": 570,
     "themes_subset": 398,
     "by_priority": {
-      "P1": 65,
+      "P1": 67,
       "P0": 1,
-      "P2": 1518,
+      "P2": 1516,
       "P3": 2078
     },
     "by_category": {
-      "产品更新": 2299,
+      "产品更新": 2298,
       "用户吐槽": 395,
       "官方博客": 269,
-      "功能更新": 180,
-      "基站专题": 155,
+      "功能更新": 175,
+      "基站专题": 154,
       "体验痛点": 152,
+      "订阅与价格": 94,
       "行业动态": 92,
-      "订阅与价格": 88,
-      "隐私安全": 20,
+      "隐私安全": 21,
       "产品发布": 9,
       "发布会/展会": 3
     }
@@ -31,7 +31,7 @@
     {
       "id": "voi-76874bb1699e",
       "priority": "P1",
-      "priority_score": 82,
+      "priority_score": 85,
       "category": "基站专题",
       "subcategory": "绑定基站",
       "brand_canonical": "Ring",
@@ -39,9 +39,9 @@
       "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
       "date": "2026-12-27",
       "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
-      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-      "image_type": "brand-fallback",
-      "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+      "image_url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+      "image_type": "article",
+      "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the 结构：Didn't find an answer ?",
       "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
       "designer_tags": [
         "基站专题",
@@ -52,13 +52,28 @@
       "theme_labels": [
         "绑定基站"
       ],
+      "summary_zh": "Ring：响铃门铃 2 EE 智能基站 7 路由器连接。’ 响铃门铃 2 电池供电 3 . No . ’ 下一步路由器路由器 . Recently 新 EE 智能基站 7 路由器住宅响铃 …",
+      "cause_zh": "可能原因：基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+      "suggestion_zh": "设计建议：基站页明示已绑台数/上限与每台状态，基站离线时摄像机降级策略对用户可见。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the doorway. Recently got a new EE smart hub 7 router and everything in my house connects bar the ring…",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
-      "images": [],
-      "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "images": [
+        {
+          "url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+          "alt": "",
+          "type": "article",
+          "source": "og:image"
+        }
+      ],
+      "detail_outline": [
+        "Didn't find an answer ?"
+      ],
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -87,13 +102,19 @@
       "theme_labels": [
         "从基站添加摄像机"
       ],
+      "summary_zh": "eufy：需要帮助。需要帮助如何 NVR 录像机",
+      "cause_zh": "可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关。",
+      "suggestion_zh": "设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -119,6 +140,12 @@
       "theme_labels": [
         "本地存储"
       ],
+      "summary_zh": "eufy App 6.1.60 更新：部分设备刷新 AI 助手欢迎页；移动网络看视频前增加流量提醒；部分设备可自定义迎宾灯时长；门铃 SD 卡插入/移除时给出提醒；优化禁区与地毯区域检测（原文摘录在此截断，余项见英文原文）。",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：流量提醒与 SD 卡插拔提醒都是“事前/事中告知”型设计，把用户容易踩坑的时刻前置提醒，比事后报错更省客服与差评；迎宾灯时长自定义则说明氛围类参数也要给用户控制权。",
+      "analysis_source": "curated",
+      "analysis_confidence": "high",
+      "excerpt": "· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duration on some devices · Alerts when a doorbell SD card is added or removed · Better no-go zone and carpe…",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -159,6 +186,12 @@
       "theme_labels": [
         "本地存储"
       ],
+      "summary_zh": "aosu：Aosu · 5.12.40。1. 已添加支持 2× MicroSD 回放设备。 2. 设置录像回放， 之后 . 3. 优化变焦角度 …",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, even after restarting the app. 3. Improved zoom controls and transitions between wide-angle and teleph…",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -196,13 +229,19 @@
         "检测误报/漏报"
       ],
       "theme_labels": [],
+      "summary_zh": "Aqara：FP300 车库。有人 FP300 车库 ? Wondering 检测适用车库。 Any ? Was 车库灯光",
+      "cause_zh": "可能原因：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
+      "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "medium",
+      "excerpt": "Anyone uses FP300 in their garage with parked cars? Wondering how the presence detection works with static parked cars in the garage. Any false positives? Was hoping to use these to automate some garage lights.",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -229,13 +268,19 @@
       "theme_labels": [
         "AI增强"
       ],
+      "summary_zh": "Aqara：摄像机 G350 追踪人脸识别。Hello Since 固件更新 ’ 追踪人 350 摄像机人脸识别 ’ 适用。 Everything ’ 请帮助",
+      "cause_zh": "可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。",
+      "suggestion_zh": "设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. Everything is checked for porpouse but isn’t working Please help",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -258,13 +303,19 @@
         "检测误报/漏报"
       ],
       "theme_labels": [],
+      "summary_zh": "Aqara：Could 摄像机片段 ’ ?。摄像机移动提醒片段 , 困难检查第一。 Could 录像 ? 例如， 录像定时计划， 摄像机",
+      "cause_zh": "可能原因：通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。",
+      "suggestion_zh": "设计建议：通知设置页做送达自检并引导关闭系统省电限制，重要告警多通道兜底。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera c",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -291,13 +342,19 @@
       "theme_labels": [
         "本地存储"
       ],
+      "summary_zh": "eufy：Eufy C35 Cam 格式化 SD 卡。Mine 新， PNY Pro Elite 高 Endurance 256 GB. ’ HomeBase 基站。 安装太阳能板 SD 卡 . 安装 2 , 每天 提醒 \" 格式化",
+      "cause_zh": "可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+      "suggestion_zh": "设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "medium",
+      "excerpt": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -327,13 +384,19 @@
         "AI增强",
         "安全日报"
       ],
+      "summary_zh": "SwitchBot：What AI+ 服务 ?。AI+ 服务付费订阅增强 AI 基站云端 AI 型号。 : View 实时文字描述检测到安全日报重要事件 . Set 多台摄像机 …",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：日报价值在信息密度与噪音控制，生成失败/无事件时要有体面的空状态，而不是空白或报错。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of detected events and a daily report summarizing important events in the app. Set up multiple cameras w…",
       "date_type": "updated",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -361,6 +424,12 @@
       "theme_labels": [
         "AI增强"
       ],
+      "summary_zh": "Swann：NVR 录像机 -EliteX™ 系列。Swann EliteX™ 24/7 有线安防系统设计房产监控。 功能主动犯罪预防， 结合 6K/12MP 视频， 智能 AI 检测， , 震慑入侵者。 …",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "The Swann EliteX™ is a 24/7 wired security system designed for comprehensive property surveillance. Its key feature is proactive crime prevention, combining 6K/12MP video, smart AI detection, spotlights, and sirens to deter intruders. Choos…",
       "date_type": "updated",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -397,6 +466,12 @@
         "续航供电"
       ],
       "theme_labels": [],
+      "summary_zh": "Wyze：Son 升级 Wyze Wyze 电池 Cam Pro。续航很差 ! 需要可充电每 24 . 沮丧摄像机。 已变化设置拍摄人行道住宅电池 . 小时活动天 .",
+      "cause_zh": "可能原因：续航远低于预期，可能与检测灵敏度过高、频繁唤醒或信号弱导致反复重连有关。",
+      "suggestion_zh": "设计建议：电量页给出“耗电归因”（唤醒次数/信号强度），并在配网时预估续航、引导调低灵敏度或改善安装位置。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains. Missing a couple hours of activity a day because of the batteries.",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -433,6 +508,12 @@
         "AI增强",
         "本地存储"
       ],
+      "summary_zh": "Wyze 的订阅与价格条目，主题涉及AI增强、本地存储、订阅、订阅与价格。英文要点见上方摘要，中文术语对照见标签。",
+      "cause_zh": "可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。",
+      "suggestion_zh": "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。",
+      "analysis_source": "template",
+      "analysis_confidence": "low",
+      "excerpt": "Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -462,7 +543,7 @@
       "url": "https://forums.wyze.com/t/constant-nickel-and-diming/348735",
       "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
       "image_type": "brand-fallback",
-      "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】Constant nickel-and-diming。原文摘录：I have a general aversion to recurring subscriptions and used to use the Cams without any plan (using local microSD card storage only), but ",
+      "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】Constant nickel-and-diming。原文摘录：Getting really tired of the constant nickel-and-diming I’ve stuck with Wyze because the hardware value used to be hard to beat, but lately t",
       "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
       "designer_tags": [
         "订阅与价格",
@@ -474,13 +555,19 @@
       "theme_labels": [
         "本地存储"
       ],
+      "summary_zh": "Wyze 的订阅与价格条目，主题涉及本地存储、订阅、订阅与价格。英文要点见上方摘要，中文术语对照见标签。",
+      "cause_zh": "可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配；回放/加载卡顿，可能与本地存储读取、网络带宽、基站性能或云端转码延迟有关。",
+      "suggestion_zh": "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。",
+      "analysis_source": "template",
+      "analysis_confidence": "low",
+      "excerpt": "Getting really tired of the constant nickel-and-diming I’ve stuck with Wyze because the hardware value used to be hard to beat, but lately the constant nickel-and-diming is wearing thin. Between subscription prompts, paywalled features, and basic playback/thumbnail hiccups on mul",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -503,13 +590,19 @@
         "配网/添加设备"
       ],
       "theme_labels": [],
+      "summary_zh": "aosu：需要 PC Laptop。使用手机 . 30 安装公寓楼。 麻烦查看手机。 Most 点击打开摄像机摄像机离线。 通知手机",
+      "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；多摄像机用户缺少大屏管理端，手机逐台查看效率低。",
+      "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone w",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
       "change_status": "unverified",
       "images": [],
       "detail_outline": [],
-      "enrichment_status": "not_needed",
+      "enrichment_status": "ok",
       "is_thin": false
     },
     {
@@ -535,6 +628,12 @@
       "theme_labels": [
         "AI增强"
       ],
+      "summary_zh": "Lorex：4 Ultra 安防系统 4 8 主动威慑智能移动侦测人脸识别智能家居语音控制。Equip 房产摄像机 4K Ultra HD 主动威慑安防系统 Lorex. Featuring 锐利 4K 分辨率录像， 全彩夜视， 105° 广角 , 确保顶部画质安防视频",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "Equip your property with this six-camera 4K Ultra HD Active Deterrence security system from Lorex. Featuring exceptionally sharp and detailed 4K resolution recording, Color Night Vision, and 105° wide angle lenses, the cameras included here ensure top quality security video aroun",
       "date_type": "updated",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -629,6 +728,12 @@
       "theme_labels": [
         "AI增强"
       ],
+      "summary_zh": "Lorex：2 可视门铃人形检测有线。联系销售顾问关于产品。 Mon - Fri: 8:00 - 8:00 EST Sat - Sun: 9:00 - 6:00 EST 2K 分辨率清晰视频画质",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "Speak to a sales agent regarding this product. Mon - Fri: 8:00 am - 8:00 pm EST Sat - Sun: 9:00 am - 6:00 pm EST With impressive 2K resolution you will have clear video quality.",
       "date_type": "updated",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -720,6 +825,12 @@
         "本地存储"
       ],
       "theme_labels": [],
+      "summary_zh": "Arlo：Ms1001 100 NAS 存储。第一安防传感器 8 检测设计优化防护。 Get 门 , 移动检测到 ,",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：对照改版前后交互变化，判断竞品在补哪类短板。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "The first security sensor with 8 detection functions in one compact design gives you ultimate flexibility to place anywhere inside your home for better protection. Get notified when a door is opened or closed, when motion is detected in your home, or even when a water leak is det",
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -805,6 +916,12 @@
       "theme_labels": [
         "AI增强"
       ],
+      "summary_zh": "ANNKE：Annke Vision -- 如何设置/安装 24 小时录像 ? ( AI 检测 DVR 录像机 )。Applies : DW81KD/DW61LD/DW41JD/S500/S300/FC200 目的 : 介绍如何全天连续录像。 请注意说明适用 AI 检测 DVR 录像机。 之前设置 : Kindly 请确认 …",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "medium",
+      "excerpt": "Applies to: DW81KD/DW61LD/DW41JD/S500/S300/FC200 Purpose: The article will introduce how to continuous recording. Please note that this instruction only works for the AI Detection DVR. Before you start the setting: Kindly please confirm tha…",
       "date_type": "updated",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -844,6 +961,12 @@
       "theme_labels": [
         "本地存储"
       ],
+      "summary_zh": "Lorex：安防摄像机存储 Hdd Microsd。Extend 录像确保 , , 存储监控 - 困难 .",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "medium",
+      "excerpt": "Extend your recording time and ensure reliable, secure, and private local footage storage with surveillance-grade hard drives and microSD cards.",
       "date_type": "updated",
       "freshness_status": "fresh",
       "is_counted": true,
@@ -933,6 +1056,12 @@
         "产品发布"
       ],
       "theme_labels": [],
+      "summary_zh": "Arlo 的产品发布条目，主题涉及产品发布。英文要点见上方摘要，中文术语对照见标签。",
+      "cause_zh": "",
+      "suggestion_zh": "设计启示：记录其定位、价格带与基站/订阅绑定方式，更新竞品矩阵。",
+      "analysis_source": "template",
+      "analysis_confidence": "low",
+      "excerpt": "Powerful protection with an Integrated Solar Panel and Category-Leading Battery that Deliver up to Six Months of Power Even Without Sunlight CARLSBAD, Calif. — September 29, 2026 — Arlo Technologies, Inc. (NYSE: ARLO), a leading smart home security brand, today introduced the Ess",
       "date_type": "published",
       "freshness_status": "recent",
       "is_counted": true,
@@ -1017,6 +1146,7 @@
     "off-ff1acd9d0594",
     "off-3fa3e18b7a4c",
     "off-bfa16cc75e70",
+    "voi-069bf42f2859",
     "voi-1f5abdfaf9a2",
     "off-ed1ba532c8db",
     "off-ed1890e88c7d",
@@ -1034,6 +1164,7 @@
     "off-4d7d9cb88935",
     "off-5f328fc86e69",
     "voi-6afe631f9791",
+    "off-0cd485e4552e",
     "voi-a3f87a170b3b",
     "voi-bd8916f8c720",
     "voi-67daf19725dc",
@@ -1084,6 +1215,12 @@
             "产品发布"
           ],
           "theme_labels": [],
+          "summary_zh": "Arlo 的产品发布条目，主题涉及产品发布。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：记录其定位、价格带与基站/订阅绑定方式，更新竞品矩阵。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Powerful protection with an Integrated Solar Panel and Category-Leading Battery that Deliver up to Six Months of Power Even Without Sunlight CARLSBAD, Calif. — September 29, 2026 — Arlo Technologies, Inc. (NYSE: ARLO), a leading smart home security brand, today introduced the Ess",
           "date_type": "published",
           "freshness_status": "recent",
           "is_counted": true,
@@ -1161,6 +1298,12 @@
             "产品发布"
           ],
           "theme_labels": [],
+          "summary_zh": "Ring：响铃宣布智能 4 摄像机新 2 室内摄像机。Big 响铃， 第一 - 智能电池 , Retinal Vision 4K 摄像机 , 新 Pan-Tilt 室内 Cam 2K. 前门每 , ’",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：记录其定位、价格带与基站/订阅绑定方式，更新竞品矩阵。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Big things are happening at Ring, as we announce our first-ever smart lock with a battery you can recharge by hand, an expanded Retinal Vision 4K camera lineup, and an all-new Pan-Tilt Indoor Cam 2K. From the front door to every corner of your home, we’re giving you more ways to",
           "date_type": "published",
           "freshness_status": "recent",
           "is_counted": true,
@@ -1249,6 +1392,12 @@
             "产品发布"
           ],
           "theme_labels": [],
+          "summary_zh": "Ring：发布响铃 4 安防。Today, ’ 响铃 Dome Cam 4K — 新安防摄像机画质性能小 , 新 . Ri",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：新品定位看它主打场景与基站/订阅绑定方式，直接更新竞品矩阵与价格带对比。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Today, we’re announcing the Ring Dome Cam 4K — a new security camera that brings professional quality performance to small and mid-sized businesses and residential environments, while giving the professional installers who serve them a flexible new tool in their portfolio. The Ri",
           "date_type": "published",
           "freshness_status": "aging",
           "is_counted": true,
@@ -1342,6 +1491,12 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Wyze：发布 Wyze 电池 Cam。Our 无线 2K 摄像机。 功能 Wyze 电池 Cam : Maintenance- 免费电池供电 : Affordable, 电池 - 供电 AI- 供电人形检测 : Detects 人。 View 自定义录像 Wyze . 2K HD Re…",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Our most affordable wireless 2K camera. Features we love about Wyze Battery Cam : Maintenance-Free Battery Power: Affordable, battery-power AI-Powered Person Detection: Detects people. View and customize recordings in the Wyze app. 2K HD Re…",
           "date_type": "updated",
           "freshness_status": "recent",
           "is_counted": true,
@@ -1377,6 +1532,12 @@
             "产品发布"
           ],
           "theme_labels": [],
+          "summary_zh": "Wyze：发布 Wyze 太阳能 Cam。Zero Wires. Zero Maintenance. 2K 太阳能 - 供电安防。 功能 Wyze 太阳能 Cam : Maintenance- 免费电池供电太阳能充电 — 高 - ETFE 太阳能板连续供电 ( 免费 …",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：新品定位看它主打场景与基站/订阅绑定方式，直接更新竞品矩阵与价格带对比。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Zero Wires. Zero Maintenance. 2K Solar-Powered Security. Features we love about Wyze Solar Cam : Maintenance-Free Battery Power with Solar Charging — An integrated high-efficiency ETFE solar panel delivers continuous power (maintenance free…",
           "date_type": "updated",
           "freshness_status": "recent",
           "is_counted": true,
@@ -1396,7 +1557,7 @@
       ]
     },
     "产品更新": {
-      "count": 2299,
+      "count": 2298,
       "p0_p1": 1,
       "top": [
         {
@@ -1419,6 +1580,12 @@
             "本地存储"
           ],
           "theme_labels": [],
+          "summary_zh": "Arlo：Ms1001 100 NAS 存储。第一安防传感器 8 检测设计优化防护。 Get 门 , 移动检测到 ,",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：对照改版前后交互变化，判断竞品在补哪类短板。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "The first security sensor with 8 detection functions in one compact design gives you ultimate flexibility to place anywhere inside your home for better protection. Get notified when a door is opened or closed, when motion is detected in your home, or even when a water leak is det",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1499,6 +1666,12 @@
             "产品更新"
           ],
           "theme_labels": [],
+          "summary_zh": "乐橙 Imou 的产品更新条目，主题涉及产品更新。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：对照改版前后交互变化，判断竞品在补哪类短板。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Download Imou Life by Huacheng Network(hk) Technology Limited on the App Store. See screenshots, ratings and reviews, user tips, and more apps like Imou Life.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1547,6 +1720,12 @@
             "产品更新"
           ],
           "theme_labels": [],
+          "summary_zh": "Ring：响铃 - 总是 Home · 5.122.0。Enjoy 新响铃 App 更新， 包括缺陷修复 . 使用 , 响铃 ’ 条款服务 ( 响铃。/ 条款 ). You 响铃 ’ 隐私通知响铃。/ 隐私 - 通知",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：隐私/安全表达要可验证（状态页、权限清单），口号式承诺反而削弱信任。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Enjoy a fresh new Ring app update, including bug fixes and improvements. By using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1582,6 +1761,12 @@
             "产品更新"
           ],
           "theme_labels": [],
+          "summary_zh": "萤石（EZVIZ）：萤石云视频 · 7.9.11。在 App Store 下载“Hangzhou Ezviz 网络 Co., Ltd”的“萤石云视频”。查看截屏、评分及评论、用户提示以及更多类似“萤石云视频”的 App",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：对照改版前后交互变化，判断竞品在补哪类短板。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "在 App Store 下载“Hangzhou Ezviz Network Co., Ltd”的“萤石云视频”。查看截屏、评分及评论、用户提示以及更多类似“萤石云视频”的 App。",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1630,6 +1815,12 @@
             "产品更新"
           ],
           "theme_labels": [],
+          "summary_zh": "Tapo 的产品更新条目，主题涉及产品更新。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：对照改版前后交互变化，判断竞品在补哪类短板。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Download TP-Link Tapo by TP-Link Systems Inc. on the App Store. See screenshots, ratings and reviews, user tips, and more apps like TP-Link Tapo.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1662,8 +1853,8 @@
       ]
     },
     "功能更新": {
-      "count": 180,
-      "p0_p1": 9,
+      "count": 175,
+      "p0_p1": 10,
       "top": [
         {
           "id": "off-fd76e9be526b",
@@ -1690,6 +1881,12 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Swann：NVR 录像机 -EliteX™ 系列。Swann EliteX™ 24/7 有线安防系统设计房产监控。 功能主动犯罪预防， 结合 6K/12MP 视频， 智能 AI 检测， , 震慑入侵者。 …",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "The Swann EliteX™ is a 24/7 wired security system designed for comprehensive property surveillance. Its key feature is proactive crime prevention, combining 6K/12MP video, smart AI detection, spotlights, and sirens to deter intruders. Choos…",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1729,6 +1926,12 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Lorex：4 Ultra 安防系统 4 8 主动威慑智能移动侦测人脸识别智能家居语音控制。Equip 房产摄像机 4K Ultra HD 主动威慑安防系统 Lorex. Featuring 锐利 4K 分辨率录像， 全彩夜视， 105° 广角 , 确保顶部画质安防视频",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Equip your property with this six-camera 4K Ultra HD Active Deterrence security system from Lorex. Featuring exceptionally sharp and detailed 4K resolution recording, Color Night Vision, and 105° wide angle lenses, the cameras included here ensure top quality security video aroun",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1823,6 +2026,12 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Lorex：2 可视门铃人形检测有线。联系销售顾问关于产品。 Mon - Fri: 8:00 - 8:00 EST Sat - Sun: 9:00 - 6:00 EST 2K 分辨率清晰视频画质",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Speak to a sales agent regarding this product. Mon - Fri: 8:00 am - 8:00 pm EST Sat - Sun: 9:00 am - 6:00 pm EST With impressive 2K resolution you will have clear video quality.",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -1917,6 +2126,12 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Lorex：4 Ultra 安防系统 4 8 主动威慑智能移动侦测人脸识别智能家居语音控制 1。Equip 房产摄像机 4K Ultra HD 主动威慑安防系统 Lorex. Featuring 锐利 4K 分辨率录像， 全彩夜视， 105° 广角 , 确保顶部画质安防视频",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Equip your property with this six-camera 4K Ultra HD Active Deterrence security system from Lorex. Featuring exceptionally sharp and detailed 4K resolution recording, Color Night Vision, and 105° wide angle lenses, the cameras included here ensure top quality security video aroun",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2012,6 +2227,12 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "ANNKE：Annke Vision -- 如何设置/安装 24 小时录像 ? ( AI 检测 DVR 录像机 )。Applies : DW81KD/DW61LD/DW41JD/S500/S300/FC200 目的 : 介绍如何全天连续录像。 请注意说明适用 AI 检测 DVR 录像机。 之前设置 : Kindly 请确认 …",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Applies to: DW81KD/DW61LD/DW41JD/S500/S300/FC200 Purpose: The article will introduce how to continuous recording. Please note that this instruction only works for the AI Detection DVR. Before you start the setting: Kindly please confirm tha…",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2053,6 +2274,12 @@
             "官方博客"
           ],
           "theme_labels": [],
+          "summary_zh": "Reolink 的官方博客条目，主题涉及官方博客。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：看官方叙事口径，预判其下一步产品方向。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Apple TV kann als Steuerzentrale sein. Wir zeigen Ihnen, wie Sie es einrichten, Optionen vergleichen und Ihr Hausautomationssystem effektiv optimieren.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2136,6 +2363,12 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "Tapo：Tapo SD 卡回放修复视频回放摄像机。TP-Link 摄像机支持录像存储 , 本地存储云存储。 本地存储视频内存卡。 回放视频内存卡",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "TP-Link camera supports two recording storage methods, local storage and cloud storage. Local storage refers to video stored in a microSD card. This article specifically introduces the potential issues that may arise when watching playback videos stored in the microSD card and ho",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2220,6 +2453,12 @@
             "官方博客"
           ],
           "theme_labels": [],
+          "summary_zh": "Arlo 的官方博客条目，主题涉及官方博客。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：看官方叙事口径，预判其下一步产品方向。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Carlsbad, California – October 27, 2026 – Arlo Technologies, Inc. (NYSE: ARLO), a leading provider of smart home security services, recently announced that its Board of Directors has approved the repurchase of up to an aggregate of $100 million of shares of its common stock throu",
           "date_type": "published",
           "freshness_status": "recent",
           "is_counted": true,
@@ -2297,6 +2536,12 @@
             "官方博客"
           ],
           "theme_labels": [],
+          "summary_zh": "Arlo 的官方博客条目，主题涉及官方博客。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：看官方叙事口径，预判其下一步产品方向。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Designed to Complement a Range of Exterior Aesthetics, Battery-Powered and Hardwired Solutions Offer Flexible Power and Continuous Recording Options for Smarter Home Protection Carlsbad, California – November 11, 2026 – Arlo Technologies, Inc. (NYSE: ARLO), a leading provider of",
           "date_type": "published",
           "freshness_status": "recent",
           "is_counted": true,
@@ -2374,6 +2619,12 @@
             "官方博客"
           ],
           "theme_labels": [],
+          "summary_zh": "Arlo：Give 防护智能家居安防。Arlo 优惠安防升级 AI-driven , 2K , 隐私防护 CARLSBAD, Calif. – December 8, 2026 – Arlo Technologies, Inc. (NYSE: ARLO), 智能家居安防服务",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Arlo offers the ultimate home security upgrade with powerful AI-driven intelligence, advanced 2K cameras, and industry-leading privacy protection CARLSBAD, Calif. – December 8, 2026 – Arlo Technologies, Inc. (NYSE: ARLO), a leading provider of smart home security services, is mak",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2458,6 +2709,12 @@
             "配网/添加设备"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：如何识别 Aqara。年 ’ IFA, 场景 G350 摄像机 ’ 识别 . Many . They Aqara 摄像机识别 …",
+          "cause_zh": "可能原因：配网/添加流程受阻，失败归因不清。",
+          "suggestion_zh": "设计建议：区分基站添加与直连添加，失败按步骤定位。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "At this year’s IFA, we demonstrated a scene where the G350 camera’s dynamic gesture recognition controls lighting adjustments. Many visitors were impressed. They were unaware that Aqara camera gesture recognition has adv…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2487,20 +2744,39 @@
           "url": "https://forum.aqara.com/t/welcome-to-the-gold-mine-aqara-ai-smart-home-engineering-and-looking-ahead-to-ces-2027/369100",
           "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
           "image_type": "brand-fallback",
-          "reading_summary_zh": "【Aqara·Aqara 论坛】Welcome to the Gold Mine — Aqara, AI, Smart Home Engineering and Looking Ahead to CES 2027。原文摘录：With CES 2027 approaching, I thought this would be a great opportunity to introduce a project I’ve been working on, share some of my experie",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】Welcome to the Gold Mine — Aqara, AI, Smart Home Engineering and Looking Ahead to CES 2027。原文摘录：With CES 2027 approaching, I thought this would be a great opportunity to introduce a project I’ve been working on, share some of my experie 结构：Aqara’s role in the Gold Mine / Cameras — Tommyknocker’s eyes and ears / Sensors — How Tommyknocker feels the Gold Mine",
           "why_it_matters_zh": "发布会/展会是新品与路线图集中释放的窗口，提前排期能抢到第一手对比素材。",
           "designer_tags": [
             "发布会/展会",
             "其他吐槽"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara 的发布会/展会条目，主题涉及发布会/展会、其他吐槽。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "可能原因：用户体验与预期存在落差，具体场景见英文原文。",
+          "suggestion_zh": "设计建议：同类反馈聚集时优先复现并公开处理进度。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "With CES 2027 approaching, I thought this would be a great opportunity to introduce a project I’ve been working on, share some of my experiences with Aqara products, revisit some historical camera engineering challenges, and talk about what I’m looking forward to in the smart-hom",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
-          "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "detail_outline": [
+            "Aqara’s role in the Gold Mine",
+            "Cameras — Tommyknocker’s eyes and ears",
+            "Sensors — How Tommyknocker feels the Gold Mine",
+            "Lighting and electrical control",
+            "Security, home safety and everyday living",
+            "Lighting projects — Bringing the Gold Mine to life",
+            "A diverse and interconnected ecosystem",
+            "Why camera reliability is particularly important",
+            "Revisiting the G410 engineering investigation",
+            "Where the G410 stands today",
+            "Broader camera engineering experience",
+            "Some encouraging developments"
+          ],
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2522,6 +2798,12 @@
             "发布会/展会"
           ],
           "theme_labels": [],
+          "summary_zh": "Tapo：7 5 2025。CES 2025, TP-Link 新产品智能家居。 Were 快 Wi-Fi， 安防， AI , .",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "At CES 2025, TP-Link was there showcasing a host of exciting new products for the smart home. Were talking about lightning-fast Wi-Fi, cutting-edge home security, even a glimpse into the future of AI in the home, and so much more.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2579,7 +2861,7 @@
     },
     "体验痛点": {
       "count": 152,
-      "p0_p1": 14,
+      "p0_p1": 15,
       "top": [
         {
           "id": "voi-1bb79875f6b2",
@@ -2602,13 +2884,19 @@
             "检测误报/漏报"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：FP300 车库。有人 FP300 车库 ? Wondering 检测适用车库。 Any ? Was 车库灯光",
+          "cause_zh": "可能原因：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
+          "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Anyone uses FP300 in their garage with parked cars? Wondering how the presence detection works with static parked cars in the garage. Any false positives? Was hoping to use these to automate some garage lights.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2631,13 +2919,19 @@
             "检测误报/漏报"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：Could 摄像机片段 ’ ?。摄像机移动提醒片段 , 困难检查第一。 Could 录像 ? 例如， 录像定时计划， 摄像机",
+          "cause_zh": "可能原因：通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。",
+          "suggestion_zh": "设计建议：通知设置页做送达自检并引导关闭系统省电限制，重要告警多通道兜底。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera c",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2653,20 +2947,26 @@
           "url": "https://forum.aqara.com/t/new-feature-suggestion-for-g400/372151",
           "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
           "image_type": "brand-fallback",
-          "reading_summary_zh": "【Aqara·Aqara 论坛】New Feature Suggestion for G400。原文摘录：Hi All I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell it",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】New Feature Suggestion for G400。原文摘录：I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell itself wh",
           "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
           "designer_tags": [
             "体验痛点",
             "在线但看不到画面"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：新功能 Suggestion G400。新用户 G400, 之后使用天， 变化响铃灯光门铃 Stream 录制。 Over 天， ( ),",
+          "cause_zh": "可能原因：显示在线但看不到画面，状态与实际可用性不一致。",
+          "suggestion_zh": "设计建议：在线状态以码流可用为准，分层自检恢复。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell itself when you have it set to Stream and Record. Over the last few days, I have had several deliveries to my home (holidays and all), and I think th",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2691,13 +2991,19 @@
             "检测误报/漏报"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：摄像机基站 G2H Pro。Why Aqara 摄像机基站 G2H Pro 移动提醒 (IR) 夜视 ?",
+          "cause_zh": "可能原因：夜视效果不达预期，可能与红外补光距离、玻璃反光、安装角度或全彩夜视光源不足有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：安装引导里加入夜视预览与反光检测，夜视模式切换原因对用户可见。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Why does my Aqara Camera Hub G2H Pro trigger a motion alert whenever the infrared (IR) night vision activates?",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2720,13 +3026,19 @@
             "配网/添加设备"
           ],
           "theme_labels": [],
+          "summary_zh": "aosu：需要 PC Laptop。使用手机 . 30 安装公寓楼。 麻烦查看手机。 Most 点击打开摄像机摄像机离线。 通知手机",
+          "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；多摄像机用户缺少大屏管理端，手机逐台查看效率低。",
+          "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone w",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         }
       ]
@@ -2759,13 +3071,19 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Aqara：摄像机 G350 追踪人脸识别。Hello Since 固件更新 ’ 追踪人 350 摄像机人脸识别 ’ 适用。 Everything ’ 请帮助",
+          "cause_zh": "可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。",
+          "suggestion_zh": "设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. Everything is checked for porpouse but isn’t working Please help",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2792,13 +3110,19 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "eufy：Eufy C35 Cam 格式化 SD 卡。Mine 新， PNY Pro Elite 高 Endurance 256 GB. ’ HomeBase 基站。 安装太阳能板 SD 卡 . 安装 2 , 每天 提醒 \" 格式化",
+          "cause_zh": "可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2825,13 +3149,19 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "eufy：My Eufy C35 Cam 格式化 SD 卡 ?。新， 内存卡。 PNY Pro Elite 高 Endurance 256 GB Flash Card. ’ HomeBase 基站。 安装， 录像 . 后院太阳能板 .",
+          "cause_zh": "可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebase. I formatted the card in the app during installation, and it records fine. It is set up in my backyard with the solar panel hooked up.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2854,6 +3184,12 @@
             "续航供电"
           ],
           "theme_labels": [],
+          "summary_zh": "Wyze：Son 升级 Wyze Wyze 电池 Cam Pro。续航很差 ! 需要可充电每 24 . 沮丧摄像机。 已变化设置拍摄人行道住宅电池 . 小时活动天 .",
+          "cause_zh": "可能原因：续航远低于预期，可能与检测灵敏度过高、频繁唤醒或信号弱导致反复重连有关。",
+          "suggestion_zh": "设计建议：电量页给出“耗电归因”（唤醒次数/信号强度），并在配网时预估续航、引导调低灵敏度或改善安装位置。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains. Missing a couple hours of activity a day because of the batteries.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -2887,6 +3223,12 @@
           "theme_labels": [
             "安全日报"
           ],
+          "summary_zh": "Wyze：新 OG - 录像。111: , , ( 新闻， 安防 ) 关于 China . . Listen, , , …",
+          "cause_zh": "可能原因：本地存储/回放限制与免订阅预期落差。",
+          "suggestion_zh": "设计建议：剩余天数与满盘策略明示。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "compserv111: I also, hope that you also listen to my advice, (and all industry news, and security reports) regarding the substantial China threats. as they are not going away. Listen, I get it, you're passionate about this, and you should b…",
           "date_type": "published",
           "freshness_status": "aging",
           "is_counted": true,
@@ -2906,13 +3248,13 @@
       ]
     },
     "基站专题": {
-      "count": 155,
+      "count": 154,
       "p0_p1": 15,
       "top": [
         {
           "id": "voi-76874bb1699e",
           "priority": "P1",
-          "priority_score": 82,
+          "priority_score": 85,
           "category": "基站专题",
           "subcategory": "绑定基站",
           "brand_canonical": "Ring",
@@ -2920,9 +3262,9 @@
           "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
           "date": "2026-12-27",
           "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
-          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-          "image_type": "brand-fallback",
-          "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+          "image_url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+          "image_type": "article",
+          "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the 结构：Didn't find an answer ?",
           "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
           "designer_tags": [
             "基站专题",
@@ -2933,13 +3275,28 @@
           "theme_labels": [
             "绑定基站"
           ],
+          "summary_zh": "Ring：响铃门铃 2 EE 智能基站 7 路由器连接。’ 响铃门铃 2 电池供电 3 . No . ’ 下一步路由器路由器 . Recently 新 EE 智能基站 7 路由器住宅响铃 …",
+          "cause_zh": "可能原因：基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：基站页明示已绑台数/上限与每台状态，基站离线时摄像机降级策略对用户可见。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the doorway. Recently got a new EE smart hub 7 router and everything in my house connects bar the ring…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
-          "images": [],
-          "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "images": [
+            {
+              "url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+              "alt": "",
+              "type": "article",
+              "source": "og:image"
+            }
+          ],
+          "detail_outline": [
+            "Didn't find an answer ?"
+          ],
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -2968,13 +3325,19 @@
           "theme_labels": [
             "从基站添加摄像机"
           ],
+          "summary_zh": "eufy：需要帮助。需要帮助如何 NVR 录像机",
+          "cause_zh": "可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关。",
+          "suggestion_zh": "设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -3000,6 +3363,12 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "eufy App 6.1.60 更新：部分设备刷新 AI 助手欢迎页；移动网络看视频前增加流量提醒；部分设备可自定义迎宾灯时长；门铃 SD 卡插入/移除时给出提醒；优化禁区与地毯区域检测（原文摘录在此截断，余项见英文原文）。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：流量提醒与 SD 卡插拔提醒都是“事前/事中告知”型设计，把用户容易踩坑的时刻前置提醒，比事后报错更省客服与差评；迎宾灯时长自定义则说明氛围类参数也要给用户控制权。",
+          "analysis_source": "curated",
+          "analysis_confidence": "high",
+          "excerpt": "· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duration on some devices · Alerts when a doorbell SD card is added or removed · Better no-go zone and carpe…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3040,6 +3409,12 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "aosu：Aosu · 5.12.40。1. 已添加支持 2× MicroSD 回放设备。 2. 设置录像回放， 之后 . 3. 优化变焦角度 …",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, even after restarting the app. 3. Improved zoom controls and transitions between wide-angle and teleph…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3079,6 +3454,12 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "Lorex：安防摄像机存储 Hdd Microsd。Extend 录像确保 , , 存储监控 - 困难 .",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Extend your recording time and ensure reliable, secure, and private local footage storage with surveillance-grade hard drives and microSD cards.",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3152,7 +3533,7 @@
       ]
     },
     "隐私安全": {
-      "count": 20,
+      "count": 21,
       "p0_p1": 2,
       "top": [
         {
@@ -3174,13 +3555,19 @@
             "隐私安全"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy：S4 门铃摄像机 2。Hi 安装 S; 门铃适用 2 . My E340 录制门铃响铃器 . S3 安防包括录像。 No ’ 想要",
+          "cause_zh": "可能原因：隐私/安全信任问题，权限与通报不透明。",
+          "suggestion_zh": "设计建议：权限清单可审计，异常主动提醒。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Hi I have just installed the S; doorbell it all works apart from 2 issues. My previous E340 would record onto the chime as card. This does not seem possible on the S3 which makes it exposed to a security risk of being taken including your recordings. No I don’t want to pay for cl",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -3207,6 +3594,12 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "Aqara：Aqara 摄像机设置/安装教程 / ( ). Part 3 : \"Function 设置 \" ( 云存储， 本地存储， NAS 存储存储 )。Aqara 摄像机设置/安装教程 / ( ). Part 2, \"Function 设置 \" ( 视频设置， 声音设置， 隐私安防 ) Hello! Let's 教程 / 使用 G5 摄像机 — 用户 …",
+          "cause_zh": "可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关；双向语音体验差，可能与降噪/回声消除、扬声器音量或网络延迟有关。",
+          "suggestion_zh": "设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Aqara camera setup tutorial/explanation (for dummies). Part 2, \"Function Settings\" (Video Settings, Sound Settings, Privacy and Security) Hello! Let's continue the tutorial/explanation using the G5 camera as an example—specifically for user…",
           "date_type": "published",
           "freshness_status": "aging",
           "is_counted": true,
@@ -3243,6 +3636,12 @@
             "基站"
           ],
           "theme_labels": [],
+          "summary_zh": "Reolink：Home 基站基站 Mini。Reolink Home 基站基站 Mini， 安防 , 支持本地存储， 2.4/5GHz 双 - Wi-Fi， AES-128 加密， 访问， 智能回放",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Reolink Home Hub Mini, an all-in-one security center, supports local storage, 2.4/5GHz dual-band Wi-Fi, AES-128 bank-level encryption, remote access, and smart playback.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3336,6 +3735,12 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "aosu：“Everything About 云存储 ” - 如何 Manage AosuProtect+。Your 隐私 Matter . 想要识别 +, 清晰识别 App 订阅以下 …",
+          "cause_zh": "可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配；隐私/安全信任受损，可能与账号保护、共享权限不透明或事件通报不及时有关。",
+          "suggestion_zh": "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Your privacy and control over your data matter to us. If you no longer want to use facial recognition or aosuProtect+, you can clear your facial recognition data directly in the aosu App and cancel your subscription by following the instruc…",
           "date_type": "published",
           "freshness_status": "aging",
           "is_counted": true,
@@ -3353,44 +3758,43 @@
           "is_thin": false
         },
         {
-          "id": "off-6f7b9264121a",
+          "id": "off-a23afaff6850",
           "priority": "P2",
-          "priority_score": 49,
+          "priority_score": 53,
           "category": "隐私安全",
           "subcategory": "隐私/安全事件与政策",
-          "brand_canonical": "ANNKE",
-          "source": "ANNKE 帮助中心",
-          "title": "Annke Vision-How to find the verification code/encryption password for standalone camera without recorder.",
-          "date": "2026-12-21",
-          "url": "https://help.annke.com/hc/en-us/articles/48278247682969-Annke-Vision-How-to-find-the-verification-code-encryption-password-for-standalone-camera-without-recorder",
-          "image_url": "https://help.annke.com/hc/article_attachments/48278262114969",
-          "image_type": "article",
-          "reading_summary_zh": "【ANNKE·ANNKE 帮助中心】Annke Vision-How to find the verification code/encryption password for standalone camera without recorder.。原文摘录：Applies to: DW41JD/DW81KD/DW61LD/DT61BS/DT81DX/DW81KN/DW81KM/DW61LN/DW41LN/D961BB/DT81DW/DT81BH/DT81DX/DT81DP/DN31GN/DT41BG/DT41BH/DT81BG/DN",
+          "brand_canonical": "Swann",
+          "source": "Swann 帮助中心",
+          "title": "Can Your Wireless System Connect to a Hidden Wi-Fi or SSID",
+          "date": "2026-12-26",
+          "url": "https://support.swann.com/hc/en-us/articles/12240651333657-Can-Your-Wireless-System-Connect-to-a-Hidden-Wi-Fi-or-SSID",
+          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c2/d7/24/c2d724c2-96c0-61ee-6773-f9b993ebf3c7/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
+          "image_type": "brand-fallback",
+          "reading_summary_zh": "【Swann·Swann 帮助中心】Can Your Wireless System Connect to a Hidden Wi-Fi or SSID。原文摘录：This isn't a setup we recommend. Hiding the SSID does not significantly enhance its security. A strong password and encryption provide the b",
           "why_it_matters_zh": "隐私与安全事件会瞬间改变品牌信任与合规要求，设计上要预置透明与可控的表达。",
           "designer_tags": [
             "隐私安全"
           ],
           "theme_labels": [],
+          "summary_zh": "Swann：Can Your 无线系统 Connect Hidden Wi-Fi SSID。设置/安装推荐。 Hiding SSID 安防。 密码加密最佳安防。 Keeping Wi-Fi 摄像机 ’ 性能可靠性， , .",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：隐私/安全表达要可验证（状态页、权限清单），口号式承诺反而削弱信任。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "This isn't a setup we recommend. Hiding the SSID does not significantly enhance its security. A strong password and encryption provide the best security. Keeping your Wi-Fi visible also improves your camera’s performance and reliability, ensuring smooth, uninterrupted operation.",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
-          "images": [
-            {
-              "url": "https://help.annke.com/hc/article_attachments/48278262114969",
-              "alt": "Annke Vision-How to find the verification code/encryption password for standalone camera without recorder.",
-              "type": "article",
-              "source": "ANNKE help center article body"
-            }
-          ],
+          "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         }
       ]
     },
     "订阅与价格": {
-      "count": 88,
+      "count": 94,
       "p0_p1": 5,
       "top": [
         {
@@ -3420,13 +3824,19 @@
             "AI增强",
             "安全日报"
           ],
+          "summary_zh": "SwitchBot：What AI+ 服务 ?。AI+ 服务付费订阅增强 AI 基站云端 AI 型号。 : View 实时文字描述检测到安全日报重要事件 . Set 多台摄像机 …",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：日报价值在信息密度与噪音控制，生成失败/无事件时要有体面的空状态，而不是空白或报错。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of detected events and a daily report summarizing important events in the app. Set up multiple cameras w…",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -3456,6 +3866,12 @@
             "AI增强",
             "本地存储"
           ],
+          "summary_zh": "Wyze 的订阅与价格条目，主题涉及AI增强、本地存储、订阅、订阅与价格。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。",
+          "suggestion_zh": "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3485,7 +3901,7 @@
           "url": "https://forums.wyze.com/t/constant-nickel-and-diming/348735",
           "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
           "image_type": "brand-fallback",
-          "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】Constant nickel-and-diming。原文摘录：I have a general aversion to recurring subscriptions and used to use the Cams without any plan (using local microSD card storage only), but ",
+          "reading_summary_zh": "【Wyze·Wyze 论坛（专题搜索）】Constant nickel-and-diming。原文摘录：Getting really tired of the constant nickel-and-diming I’ve stuck with Wyze because the hardware value used to be hard to beat, but lately t",
           "why_it_matters_zh": "本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。",
           "designer_tags": [
             "订阅与价格",
@@ -3497,13 +3913,19 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "Wyze 的订阅与价格条目，主题涉及本地存储、订阅、订阅与价格。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配；回放/加载卡顿，可能与本地存储读取、网络带宽、基站性能或云端转码延迟有关。",
+          "suggestion_zh": "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Getting really tired of the constant nickel-and-diming I’ve stuck with Wyze because the hardware value used to be hard to beat, but lately the constant nickel-and-diming is wearing thin. Between subscription prompts, paywalled features, and basic playback/thumbnail hiccups on mul",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -3525,6 +3947,12 @@
             "订阅与价格"
           ],
           "theme_labels": [],
+          "summary_zh": "米家：米家 · 11.11.202。米家 App 是你家里的智能硬件管理平台，通过米家 App，你可以完成手机与智能硬件之间便捷快速的交互，并实现智能设备之间的互联互通。 通过米家 App，你还可以获得智能家庭的酷玩资讯，完成高品质智能硬件的轻松选购。 你与智能生活，只差一个米家 App 的距离。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：订阅变更要提前告知影响范围与生效时间，付费墙位置决定用户感知到的功能完整度。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "米家 App 是你家里的智能硬件管理平台，通过米家 App，你可以完成手机与智能硬件之间便捷快速的交互，并实现智能设备之间的互联互通。 通过米家 App，你还可以获得智能家庭的酷玩资讯，完成高品质智能硬件的轻松选购。 你与智能生活，只差一个米家 App 的距离。 l 联动操控，轻松易用 可快速掌握的设备添加与操作，实现智能设备间互联互通 l 个性定制，随你喜好 按照自己的使用习惯，设置个性化的智能场景 l 设备分享，乐趣传递 分享设备给家人朋友，共同感受科技乐趣 l 有品商城，精品优选 层层甄选的科技范与性价比，给你品质生活 【小米摄像机云存储自动订阅服",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3585,13 +4013,19 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Aqara：Hi, G400' 人脸识别功能可用 Aqara 订阅。 Sinc。Hi, G400' 人脸识别功能可用 Aqara 订阅。 Since 订阅， AI 识别 . I've 功能， : AI …",
+          "cause_zh": "可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。",
+          "suggestion_zh": "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Hi, the G400's face recognition feature is available only with an Aqara subscription. Since it relies on a subscription, the AI recognition process takes place in the cloud. I've tested this feature, and it has a major drawback: the AI proc…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         }
       ]
@@ -3622,6 +4056,12 @@
             "Hub 2"
           ],
           "theme_labels": [],
+          "summary_zh": "SwitchBot：SwitchBot 基站 2 Matter 设置/安装 ()。Discover SwitchBot 设备 Matter。 点击下方已满 . 适用产品 : SwitchBot 基站 2 SwitchBot App: 9.17 Preparation 之前设置设备使用 Matter， 需要以下 : S…",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：基站台数口径（可连接≠可连续录像）与绑定关系要在添加流程中明示，扩容预期提前管理。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Discover which SwitchBot devices work with Matter. Click below for full compatibility details. Related Products: SwitchBot Hub 2 SwitchBot App: 9.17 or newer Preparation Before setting up devices using Matter, you will need the following: S…",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3659,6 +4099,12 @@
             "离线"
           ],
           "theme_labels": [],
+          "summary_zh": "SwitchBot：What SwitchBot Bluetooth 设备 SwitchBot Hubs?。App 版本 ≥ V9.0 1. 请检查网络连接基站在 账号， 请 . 可用基站型号 : 基站 2, 基站 Mini， 基站 Mini Matter Enabled, 基站 P…",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：基站台数口径（可连接≠可连续录像）与绑定关系要在添加流程中明示，扩容预期提前管理。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "For app version ≥ V9.0 1. Please check the network connection of a hub If you have multiple hubs under your account, please run the checks on all of them one by one. Available hub models: Hub 2, Hub Mini, Hub Mini with Matter Enabled, Hub P…",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3695,6 +4141,12 @@
             "基站"
           ],
           "theme_labels": [],
+          "summary_zh": "SwitchBot 的行业动态条目，主题涉及基站、行业动态。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：基站台数口径（可连接≠可连续录像）与绑定关系要在添加流程中明示，扩容预期提前管理。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Last Updated： 2024 Aug 22 Related Products: SwitchBot Universal Remote, SwitchBot Hub 2 or Hub Mini Matter Enabled SwitchBot App Version: 8.8 or newer Firmware Version: 3.1 or newer Preparation Before setting up devices using Matter, you wi…",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3732,6 +4184,12 @@
             "Hub 2"
           ],
           "theme_labels": [],
+          "summary_zh": "SwitchBot 的行业动态条目，主题涉及基站、行业动态。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：基站台数口径（可连接≠可连续录像）与绑定关系要在添加流程中明示，扩容预期提前管理。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Related Products: SwitchBot Hub Mini, SwitchBot Hub Mini Matter Enabled, SwitchBot Hub 2, SwitchBot Hub 3, SwitchBot Hub 4 Using a SwitchBot Hub as a bridge Currently, all SwitchBot products can be divided into two main categories: Wi-Fi-in…",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3768,6 +4226,12 @@
             "本地存储"
           ],
           "theme_labels": [],
+          "summary_zh": "Lorex：N42 82 2 2 有线 NVR 录像机系统。体验 Lorex's 4K+ 安防系统。 12MP 画面传感器 50% 4K, .",
+          "cause_zh": "",
+          "suggestion_zh": "设计启示：合作/标准信号影响长期兼容与生态定位，纳入路线图观察。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Experience unmatched detail with Lorex's 4K+ security system. The 12MP image sensor captures 50% more pixels than standard 4K, revealing fine details others miss.",
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3877,13 +4341,19 @@
             "检测误报/漏报"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：FP300 车库。有人 FP300 车库 ? Wondering 检测适用车库。 Any ? Was 车库灯光",
+          "cause_zh": "可能原因：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
+          "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Anyone uses FP300 in their garage with parked cars? Wondering how the presence detection works with static parked cars in the garage. Any false positives? Was hoping to use these to automate some garage lights.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -3906,13 +4376,19 @@
             "检测误报/漏报"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：Could 摄像机片段 ’ ?。摄像机移动提醒片段 , 困难检查第一。 Could 录像 ? 例如， 录像定时计划， 摄像机",
+          "cause_zh": "可能原因：通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。",
+          "suggestion_zh": "设计建议：通知设置页做送达自检并引导关闭系统省电限制，重要告警多通道兜底。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera c",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -3937,13 +4413,19 @@
             "检测误报/漏报"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：摄像机基站 G2H Pro。Why Aqara 摄像机基站 G2H Pro 移动提醒 (IR) 夜视 ?",
+          "cause_zh": "可能原因：夜视效果不达预期，可能与红外补光距离、玻璃反光、安装角度或全彩夜视光源不足有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：安装引导里加入夜视预览与反光检测，夜视模式切换原因对用户可见。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Why does my Aqara Camera Hub G2H Pro trigger a motion alert whenever the infrared (IR) night vision activates?",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         }
       ]
@@ -3988,13 +4470,19 @@
           "theme_labels": [
             "从基站添加摄像机"
           ],
+          "summary_zh": "eufy：需要帮助。需要帮助如何 NVR 录像机",
+          "cause_zh": "可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关。",
+          "suggestion_zh": "设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -4017,6 +4505,12 @@
             "配网/添加设备"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：如何识别 Aqara。年 ’ IFA, 场景 G350 摄像机 ’ 识别 . Many . They Aqara 摄像机识别 …",
+          "cause_zh": "可能原因：配网/添加流程受阻，失败归因不清。",
+          "suggestion_zh": "设计建议：区分基站添加与直连添加，失败按步骤定位。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "At this year’s IFA, we demonstrated a scene where the G350 camera’s dynamic gesture recognition controls lighting adjustments. Many visitors were impressed. They were unaware that Aqara camera gesture recognition has adv…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4053,13 +4547,19 @@
             "配网/添加设备"
           ],
           "theme_labels": [],
+          "summary_zh": "aosu：需要 PC Laptop。使用手机 . 30 安装公寓楼。 麻烦查看手机。 Most 点击打开摄像机摄像机离线。 通知手机",
+          "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；多摄像机用户缺少大屏管理端，手机逐台查看效率低。",
+          "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone w",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         }
       ]
@@ -4098,6 +4598,12 @@
             "通知提醒问题"
           ],
           "theme_labels": [],
+          "summary_zh": "Wyze：门铃通知门铃。有人门铃， 通知 “ 有人 ”. , 通知门铃 . 门铃通知",
+          "cause_zh": "可能原因：通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。",
+          "suggestion_zh": "设计建议：通知设置页做送达自检并引导关闭系统省电限制，重要告警多通道兜底。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "when someone rings my doorbell, i get a push notification that says “someone is calling you”. unfortunately, I have two doorbells and this notification does not indicate which doorbell is being rung. would be useful to include the doorbell name in the notification.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4127,6 +4633,12 @@
             "通知提醒问题"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy：包裹。包裹通知 … :// 视频 _URL? 视频 _=0585774942983690381",
+          "cause_zh": "可能原因：通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。",
+          "suggestion_zh": "设计建议：通知设置页做送达自检并引导关闭系统省电限制，重要告警多通道兜底。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Package picked up notification… https://VIDEO_URL?video_id=0e5857beaf74d9e42a9a836fa90f38b1nUV",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4149,20 +4661,26 @@
           "url": "https://community.eufy.com/t/early-evening-v/5835495",
           "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/8a/d6/388ad6b9-d88e-f15e-cae1-6dcd167f71bb/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
           "image_type": "brand-fallback",
-          "reading_summary_zh": "【eufy·eufy 论坛】Early evening v。原文摘录：Early evening visitor. Watched him live for about five minutes after the camera alert.",
+          "reading_summary_zh": "【eufy·eufy 论坛】Early evening v。原文摘录：Early evening visitor. Watched him live for about five minutes after the camera alert. https://VIDEO_URL?video_id=d4a2a4438a2884c48fbed8ec27",
           "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
           "designer_tags": [
             "体验痛点",
             "通知提醒问题"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy：Early。Early 访客。 Watched 分钟之后摄像机提醒。 :// 视频 _URL? 视频 _=4244382884488270012",
+          "cause_zh": "可能原因：通知提醒不及时或过载，可能与推送通道/系统省电/灵敏度有关。",
+          "suggestion_zh": "设计建议：通知送达自检 + 聚合静默策略。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Early evening visitor. Watched him live for about five minutes after the camera alert. https://VIDEO_URL?video_id=d4a2a4438a2884c48fbed8ec27001cdftB2",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         }
       ]
@@ -4205,13 +4723,19 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "eufy：Eufy C35 Cam 格式化 SD 卡。Mine 新， PNY Pro Elite 高 Endurance 256 GB. ’ HomeBase 基站。 安装太阳能板 SD 卡 . 安装 2 , 每天 提醒 \" 格式化",
+          "cause_zh": "可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -4238,13 +4762,19 @@
           "theme_labels": [
             "本地存储"
           ],
+          "summary_zh": "eufy：My Eufy C35 Cam 格式化 SD 卡 ?。新， 内存卡。 PNY Pro Elite 高 Endurance 256 GB Flash Card. ’ HomeBase 基站。 安装， 录像 . 后院太阳能板 .",
+          "cause_zh": "可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebase. I formatted the card in the app during installation, and it records fine. It is set up in my backyard with the solar panel hooked up.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -4268,13 +4798,19 @@
             "存储录像"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy 的用户吐槽条目，主题涉及基站、用户吐槽。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "可能原因：基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：基站页明示已绑台数/上限与每台状态，基站离线时摄像机降级策略对用户可见。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "​Yesterday my home Wi-Fi went down, and I expected my Eufy S4 cameras to keep recording locally to my HomeBase 3 it to the internal memory. However, when the internet came back, there were no recordings from the outage period at all—I even asked my neighbor to come over and check",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         }
       ]
@@ -4296,7 +4832,7 @@
         {
           "id": "voi-76874bb1699e",
           "priority": "P1",
-          "priority_score": 82,
+          "priority_score": 85,
           "category": "基站专题",
           "subcategory": "绑定基站",
           "brand_canonical": "Ring",
@@ -4304,9 +4840,9 @@
           "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
           "date": "2026-12-27",
           "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
-          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-          "image_type": "brand-fallback",
-          "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+          "image_url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+          "image_type": "article",
+          "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the 结构：Didn't find an answer ?",
           "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
           "designer_tags": [
             "基站专题",
@@ -4317,13 +4853,73 @@
           "theme_labels": [
             "绑定基站"
           ],
+          "summary_zh": "Ring：响铃门铃 2 EE 智能基站 7 路由器连接。’ 响铃门铃 2 电池供电 3 . No . ’ 下一步路由器路由器 . Recently 新 EE 智能基站 7 路由器住宅响铃 …",
+          "cause_zh": "可能原因：基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+          "suggestion_zh": "设计建议：基站页明示已绑台数/上限与每台状态，基站离线时摄像机降级策略对用户可见。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the doorway. Recently got a new EE smart hub 7 router and everything in my house connects bar the ring…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
-          "images": [],
-          "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "images": [
+            {
+              "url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+              "alt": "",
+              "type": "article",
+              "source": "og:image"
+            }
+          ],
+          "detail_outline": [
+            "Didn't find an answer ?"
+          ],
+          "enrichment_status": "ok",
+          "is_thin": false
+        },
+        {
+          "id": "voi-0f907fe90d27",
+          "priority": "P2",
+          "priority_score": 56,
+          "category": "用户吐槽",
+          "subcategory": "离线断连",
+          "brand_canonical": "Ring",
+          "source": "Ring 社区 (en_GB)",
+          "title": "Ring spotlight cam plus failure to connect as trying to do update",
+          "date": "2026-12-19",
+          "url": "https://community.ring.com/en_GB/conversations/ring-updates/ring-spotlight-cam-plus-failure-to-connect-as-trying-to-do-update/6b26b05659d4a7d93c9357aa",
+          "image_url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+          "image_type": "article",
+          "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring spotlight cam plus failure to connect as trying to do update。原文摘录：Our Ring outdoor camera stopped working on live mode, it seemed to have gotten stuck whilst trying to do an update. We have totally disconne 结构：Didn't find an answer ?",
+          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
+          "designer_tags": [
+            "用户吐槽",
+            "离线",
+            "离线断连"
+          ],
+          "theme_labels": [],
+          "summary_zh": "Ring：响铃聚光灯 Plus 更新。Our 响铃户外摄像机停止工作模式， 更新。 We 供电重置 / 重启被移除 , …",
+          "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。",
+          "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Our Ring outdoor camera stopped working on live mode, it seemed to have gotten stuck whilst trying to do an update. We have totally disconnected it from any power source and tried to do a reset/reboot even removed it from the app, but it wo…",
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "unverified",
+          "images": [
+            {
+              "url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+              "alt": "",
+              "type": "article",
+              "source": "og:image"
+            }
+          ],
+          "detail_outline": [
+            "Didn't find an answer ?"
+          ],
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -4347,41 +4943,17 @@
             "离线断连"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：Could G5 Pro Ethernet ?。PoE 供电摄像机离线， 帮助 Ethernet 摄像机网络 Aqara Home. Could G5 Pro Ethernet 下一步 ’ 离线在线 ?",
+          "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关。",
+          "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "When a PoE camera shows as offline, it would help to know whether the Ethernet link dropped or the camera stayed on the network but stopped responding in Aqara Home. Could the G5 Pro show the last Ethernet link-down and reconnect times next to the app’s offline and online times?",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
-          "detail_outline": [],
-          "enrichment_status": "not_needed",
-          "is_thin": false
-        },
-        {
-          "id": "voi-217ed0bea72a",
-          "priority": "P2",
-          "priority_score": 53,
-          "category": "用户吐槽",
-          "subcategory": "离线断连",
-          "brand_canonical": "Wyze",
-          "source": "Wyze 论坛",
-          "title": "Camera disconnects and needs to be power cycled",
-          "date": "2026-12-16",
-          "url": "https://forums.wyze.com/t/camera-disconnects-and-needs-to-be-power-cycled/348628",
-          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-          "image_type": "brand-fallback",
-          "reading_summary_zh": "【Wyze·Wyze 论坛】Camera disconnects and needs to be power cycled。原文摘录：One of my four v4 disconnects occasionally from the WiFi and does not reconnect until power cycled. The Eero hub it connects to is only 15 f",
-          "why_it_matters_zh": "用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。",
-          "designer_tags": [
-            "用户吐槽",
-            "离线",
-            "离线断连"
-          ],
-          "theme_labels": [],
-          "date_type": "published",
-          "freshness_status": "fresh",
-          "is_counted": true,
-          "change_status": "unverified",
-          "images": "",
           "detail_outline": [],
           "enrichment_status": "ok",
           "is_thin": false
@@ -4422,6 +4994,12 @@
             "夜视画质"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy 的用户吐槽条目，主题涉及夜视、用户吐槽。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "可能原因：夜视效果不达预期，可能与红外补光距离、玻璃反光、安装角度或全彩夜视光源不足有关。",
+          "suggestion_zh": "设计建议：安装引导里加入夜视预览与反光检测，夜视模式切换原因对用户可见。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Loving the Daylike night vision on this camera https://VIDEO_URL?video_id=b5169f95fdbdbb071c958db78a8fa80eFbq",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4451,13 +5029,19 @@
             "夜视画质"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy：有人。有人前门， 打开 , 左。 Does 有人识别体验 ? 请 ! :// 视频 _URL? 视频 _=3168989635757754323808114",
+          "cause_zh": "可能原因：夜视效果不达预期，可能与红外补光距离、玻璃反光、安装角度或全彩夜视光源不足有关。",
+          "suggestion_zh": "设计建议：安装引导里加入夜视预览与反光检测，夜视模式切换原因对用户可见。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Someone just ran up to our front door, tried to open it, and left. Does anyone recognize this guy or have a similar experience tonight? Please keep your doors locked! https://VIDEO_URL?video_id=31e6f89a89635757e75d43b23f80811dE4n",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -4480,6 +5064,12 @@
             "夜视画质"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy：Our 包裹。Our 包裹 .. :// 视频 _URL? 视频 _=7764328141226591266071",
+          "cause_zh": "可能原因：夜视效果不达预期，可能与红外补光距离、玻璃反光、安装角度或全彩夜视光源不足有关。",
+          "suggestion_zh": "设计建议：安装引导里加入夜视预览与反光检测，夜视模式切换原因对用户可见。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "Our package was stolen last night.. https://VIDEO_URL?video_id=7f76432814e1aad226f591dc26607d1bSZs",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4517,20 +5107,26 @@
           "url": "https://forum.aqara.com/t/new-feature-suggestion-for-g400/372151",
           "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
           "image_type": "brand-fallback",
-          "reading_summary_zh": "【Aqara·Aqara 论坛】New Feature Suggestion for G400。原文摘录：Hi All I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell it",
+          "reading_summary_zh": "【Aqara·Aqara 论坛】New Feature Suggestion for G400。原文摘录：I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell itself wh",
           "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
           "designer_tags": [
             "体验痛点",
             "在线但看不到画面"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara：新功能 Suggestion G400。新用户 G400, 之后使用天， 变化响铃灯光门铃 Stream 录制。 Over 天， ( ),",
+          "cause_zh": "可能原因：显示在线但看不到画面，状态与实际可用性不一致。",
+          "suggestion_zh": "设计建议：在线状态以码流可用为准，分层自检恢复。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell itself when you have it set to Stream and Record. Over the last few days, I have had several deliveries to my home (holidays and all), and I think th",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -4553,6 +5149,12 @@
             "在线但看不到画面"
           ],
           "theme_labels": [],
+          "summary_zh": "eufy 的体验痛点条目，主题涉及体验痛点、在线但看不到画面。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "可能原因：显示在线但看不到画面，状态与实际可用性不一致。",
+          "suggestion_zh": "设计建议：在线状态以码流可用为准，分层自检恢复。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Thief stole our amazon package in Sand Stream Rd https://VIDEO_URL?video_id=1d753d9ca911806bb4ef79c915b62fe7iuo",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4582,6 +5184,12 @@
             "在线但看不到画面"
           ],
           "theme_labels": [],
+          "summary_zh": "Aqara 的体验痛点条目，主题涉及体验痛点、在线但看不到画面。英文要点见上方摘要，中文术语对照见标签。",
+          "cause_zh": "可能原因：实时画面不可用，可能与设备在线状态误报、码流协商失败或 App 播放器兼容性有关。",
+          "suggestion_zh": "设计建议：看不到画面时分层自检（设备/基站/网络/App）并展示正在恢复的进度，避免用户反复重启。",
+          "analysis_source": "template",
+          "analysis_confidence": "low",
+          "excerpt": "Two Aqara G5 Pro cameras send damaged H.264 frames on the main RTSP stream (ch1, 2688x1520). The damaged frames show as a smeared lower part of the picture in live view and recordings. Over 24 hours, 59% and 63% of 10-se…",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4636,13 +5244,19 @@
           "theme_labels": [
             "AI增强"
           ],
+          "summary_zh": "Aqara：摄像机 G350 追踪人脸识别。Hello Since 固件更新 ’ 追踪人 350 摄像机人脸识别 ’ 适用。 Everything ’ 请帮助",
+          "cause_zh": "可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。",
+          "suggestion_zh": "设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. Everything is checked for porpouse but isn’t working Please help",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
           "change_status": "unverified",
           "images": [],
           "detail_outline": [],
-          "enrichment_status": "not_needed",
+          "enrichment_status": "ok",
           "is_thin": false
         },
         {
@@ -4665,6 +5279,12 @@
             "固件更新后问题"
           ],
           "theme_labels": [],
+          "summary_zh": "Wyze：Cam V4 RTSPS 问题固件 4.52.17.44。’ 安装 V4 Synology NAS 存储监控 Station. 第一固件更新已更新 4.52.17.37. RTSPS .",
+          "cause_zh": "可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。",
+          "suggestion_zh": "设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "medium",
+          "excerpt": "I’ve just installed several V4 cams and set them up to stream to a Synology NAS running Surveillance Station. The first few cameras prompted for a firmware update and were updated to 4.52.17.37. I was then able to set up RTSPS streaming and everything worked fine.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4694,6 +5314,12 @@
             "固件更新后问题"
           ],
           "theme_labels": [],
+          "summary_zh": "Wyze：之后更新， 4 每 20- 秒。My Wyze Cam 4 更新， 连接每 20 秒。 ( 总是 ) , ’ . Is 修复 ?",
+          "cause_zh": "可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。",
+          "suggestion_zh": "设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "My Wyze Cam v4 was working fine until the latest update, and now when streaming the connection breaks every 20 or so seconds. It usually (not always) reconnects quickly, but it’s still distracting and irritating. Is there some kind of fix for this?",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -4721,7 +5347,7 @@
       {
         "id": "voi-76874bb1699e",
         "priority": "P1",
-        "priority_score": 82,
+        "priority_score": 85,
         "category": "基站专题",
         "subcategory": "绑定基站",
         "brand_canonical": "Ring",
@@ -4729,9 +5355,9 @@
         "title": "Ring doorbell gen2 and EE smart hub 7 router connectivity",
         "date": "2026-12-27",
         "url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e",
-        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/5e/01/335e0191-f1c5-0c00-33df-d1d864f465a8/AppIcon-NH-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
-        "image_type": "brand-fallback",
-        "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the",
+        "image_url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+        "image_type": "article",
+        "reading_summary_zh": "【Ring·Ring 社区 (en_GB)】Ring doorbell gen2 and EE smart hub 7 router connectivity。原文摘录：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the 结构：Didn't find an answer ?",
         "why_it_matters_zh": "绑定基站是整套系统的第一印象，失败归因是否清楚决定退货率与客服量。",
         "designer_tags": [
           "基站专题",
@@ -4742,13 +5368,28 @@
         "theme_labels": [
           "绑定基站"
         ],
+        "summary_zh": "Ring：响铃门铃 2 EE 智能基站 7 路由器连接。’ 响铃门铃 2 电池供电 3 . No . ’ 下一步路由器路由器 . Recently 新 EE 智能基站 7 路由器住宅响铃 …",
+        "cause_zh": "可能原因：基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+        "suggestion_zh": "设计建议：基站页明示已绑台数/上限与每台状态，基站离线时摄像机降级策略对用户可见。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "high",
+        "excerpt": "I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the doorway. Recently got a new EE smart hub 7 router and everything in my house connects bar the ring…",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
         "change_status": "unverified",
-        "images": [],
-        "detail_outline": [],
-        "enrichment_status": "not_needed",
+        "images": [
+          {
+            "url": "https://sprcdn-assets.sprinklr.com/674/aaf8017c-26ec-40a7-879a-0b6f1129330b-3005654366.png",
+            "alt": "",
+            "type": "article",
+            "source": "og:image"
+          }
+        ],
+        "detail_outline": [
+          "Didn't find an answer ?"
+        ],
+        "enrichment_status": "ok",
         "is_thin": false
       },
       {
@@ -4777,13 +5418,19 @@
         "theme_labels": [
           "从基站添加摄像机"
         ],
+        "summary_zh": "eufy：需要帮助。需要帮助如何 NVR 录像机",
+        "cause_zh": "可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关。",
+        "suggestion_zh": "设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "high",
+        "excerpt": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
         "change_status": "unverified",
         "images": [],
         "detail_outline": [],
-        "enrichment_status": "not_needed",
+        "enrichment_status": "ok",
         "is_thin": false
       },
       {
@@ -4809,6 +5456,12 @@
         "theme_labels": [
           "本地存储"
         ],
+        "summary_zh": "eufy App 6.1.60 更新：部分设备刷新 AI 助手欢迎页；移动网络看视频前增加流量提醒；部分设备可自定义迎宾灯时长；门铃 SD 卡插入/移除时给出提醒；优化禁区与地毯区域检测（原文摘录在此截断，余项见英文原文）。",
+        "cause_zh": "",
+        "suggestion_zh": "设计启示：流量提醒与 SD 卡插拔提醒都是“事前/事中告知”型设计，把用户容易踩坑的时刻前置提醒，比事后报错更省客服与差评；迎宾灯时长自定义则说明氛围类参数也要给用户控制权。",
+        "analysis_source": "curated",
+        "analysis_confidence": "high",
+        "excerpt": "· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duration on some devices · Alerts when a doorbell SD card is added or removed · Better no-go zone and carpe…",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
@@ -4849,6 +5502,12 @@
         "theme_labels": [
           "本地存储"
         ],
+        "summary_zh": "aosu：Aosu · 5.12.40。1. 已添加支持 2× MicroSD 回放设备。 2. 设置录像回放， 之后 . 3. 优化变焦角度 …",
+        "cause_zh": "",
+        "suggestion_zh": "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "high",
+        "excerpt": "1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, even after restarting the app. 3. Improved zoom controls and transitions between wide-angle and teleph…",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
@@ -4889,13 +5548,19 @@
         "theme_labels": [
           "AI增强"
         ],
+        "summary_zh": "Aqara：摄像机 G350 追踪人脸识别。Hello Since 固件更新 ’ 追踪人 350 摄像机人脸识别 ’ 适用。 Everything ’ 请帮助",
+        "cause_zh": "可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。",
+        "suggestion_zh": "设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "high",
+        "excerpt": "Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. Everything is checked for porpouse but isn’t working Please help",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
         "change_status": "unverified",
         "images": [],
         "detail_outline": [],
-        "enrichment_status": "not_needed",
+        "enrichment_status": "ok",
         "is_thin": false
       },
       {
@@ -4922,13 +5587,19 @@
         "theme_labels": [
           "本地存储"
         ],
+        "summary_zh": "eufy：Eufy C35 Cam 格式化 SD 卡。Mine 新， PNY Pro Elite 高 Endurance 256 GB. ’ HomeBase 基站。 安装太阳能板 SD 卡 . 安装 2 , 每天 提醒 \" 格式化",
+        "cause_zh": "可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+        "suggestion_zh": "设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "medium",
+        "excerpt": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
         "change_status": "unverified",
         "images": [],
         "detail_outline": [],
-        "enrichment_status": "not_needed",
+        "enrichment_status": "ok",
         "is_thin": false
       },
       {
@@ -4955,13 +5626,19 @@
         "theme_labels": [
           "本地存储"
         ],
+        "summary_zh": "eufy：My Eufy C35 Cam 格式化 SD 卡 ?。新， 内存卡。 PNY Pro Elite 高 Endurance 256 GB Flash Card. ’ HomeBase 基站。 安装， 录像 . 后院太阳能板 .",
+        "cause_zh": "可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。",
+        "suggestion_zh": "设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "medium",
+        "excerpt": "I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebase. I formatted the card in the app during installation, and it records fine. It is set up in my backyard with the solar panel hooked up.",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
         "change_status": "unverified",
         "images": [],
         "detail_outline": [],
-        "enrichment_status": "not_needed",
+        "enrichment_status": "ok",
         "is_thin": false
       },
       {
@@ -4991,13 +5668,19 @@
           "AI增强",
           "安全日报"
         ],
+        "summary_zh": "SwitchBot：What AI+ 服务 ?。AI+ 服务付费订阅增强 AI 基站云端 AI 型号。 : View 实时文字描述检测到安全日报重要事件 . Set 多台摄像机 …",
+        "cause_zh": "",
+        "suggestion_zh": "设计启示：日报价值在信息密度与噪音控制，生成失败/无事件时要有体面的空状态，而不是空白或报错。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "high",
+        "excerpt": "AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of detected events and a daily report summarizing important events in the app. Set up multiple cameras w…",
         "date_type": "updated",
         "freshness_status": "fresh",
         "is_counted": true,
         "change_status": "unverified",
         "images": [],
         "detail_outline": [],
-        "enrichment_status": "not_needed",
+        "enrichment_status": "ok",
         "is_thin": false
       },
       {
@@ -5025,6 +5708,12 @@
         "theme_labels": [
           "AI增强"
         ],
+        "summary_zh": "Swann：NVR 录像机 -EliteX™ 系列。Swann EliteX™ 24/7 有线安防系统设计房产监控。 功能主动犯罪预防， 结合 6K/12MP 视频， 智能 AI 检测， , 震慑入侵者。 …",
+        "cause_zh": "",
+        "suggestion_zh": "设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "high",
+        "excerpt": "The Swann EliteX™ is a 24/7 wired security system designed for comprehensive property surveillance. Its key feature is proactive crime prevention, combining 6K/12MP video, smart AI detection, spotlights, and sirens to deter intruders. Choos…",
         "date_type": "updated",
         "freshness_status": "fresh",
         "is_counted": true,
@@ -5068,6 +5757,12 @@
           "AI增强",
           "本地存储"
         ],
+        "summary_zh": "Wyze 的订阅与价格条目，主题涉及AI增强、本地存储、订阅、订阅与价格。英文要点见上方摘要，中文术语对照见标签。",
+        "cause_zh": "可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。",
+        "suggestion_zh": "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。",
+        "analysis_source": "template",
+        "analysis_confidence": "low",
+        "excerpt": "Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
         "date_type": "published",
         "freshness_status": "fresh",
         "is_counted": true,
@@ -5123,5 +5818,5 @@
     "CPSE 安博会官网",
     "各品牌 newsroom/press/blog RSS 与 sitemap"
   ],
-  "notes": "本摘要只含计入数据（<=180天或已核验未来展会）；过期/无日期条目在 data/archive.json，不计入总数、不进今日必读。优先级为规则评分（见 docs/DATA_CONTRACT.md）；摘要仅由标题/摘录模板生成，英文摘录为原文引用；兜底图 image_type 含 fallback，必须标注“示意图·非本条截图”；不得编造条目/日期/计数。"
+  "notes": "本摘要只含计入数据（<=180天或已核验未来展会）；过期/无日期条目在 data/archive.json，不计入总数、不进今日必读。优先级为规则评分（见 docs/DATA_CONTRACT.md）；英文摘录为原文引用，其下中文摘要/可能原因/设计建议为 Muse 数据层分析（analysis_source 标明 curated/glossary_rule/template，规则生成不是人工翻译，可能原因为推断）；兜底图 image_type 含 fallback，必须标注“示意图·非本条截图”；不得编造条目/日期/计数。"
 }
