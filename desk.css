@@ -31,6 +31,18 @@ body.explore{background:var(--base);overflow-wrap:anywhere}
 .moreBrands a:hover{background:var(--base)}
 .moreBrands img{width:22px;height:22px}
 .stale{color:var(--muted);margin-bottom:18px}
+.featureBar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-6px 0 var(--heading-gap);padding:3px 0}
+.featureBar button{flex:none;min-height:36px;padding:0 15px;color:var(--muted);border-radius:18px;white-space:nowrap}
+.featureBar button:hover{color:var(--selection-ink);background:#ececef}
+.featureBar button[aria-pressed=true]{color:var(--selection-ink);background:#e5e5e9;font-weight:600}
+.featureBar button:focus-visible{outline-offset:-2px}
+.showMore{display:flex;margin:24px auto 0;min-height:44px;gap:6px;color:var(--selection-ink)}
+.skeleton .paper{min-height:200px;justify-content:center;padding:24px;gap:16px}
+.skeleton i{display:block;border-radius:6px;background:#eff0f2;height:12px;width:44%}
+.skeleton i:nth-child(2){width:80%;height:20px}
+.skeleton i:last-child{width:65%}
+.picker .skeleton{grid-template-columns:1fr}
+.picker .skeleton .paper{min-height:90px;padding:12px}
 .papers,.featured,.lessons{display:grid;gap:var(--desk-gap)}
 .papers{grid-template-columns:repeat(var(--across),minmax(0,1fr))}
 .steps>[data-stop]{scroll-snap-align:start}
@@ -134,7 +146,7 @@ body.explore{background:var(--base);overflow-wrap:anywhere}
 .long .steps li{flex:1 0 calc((100% - 48px)/4)}
 .stepFrame button{width:100%;height:388px;display:flex;cursor:zoom-in;background:#f7f8f9;padding:10px;border-radius:14px}
 .stepFrame button:focus-visible{outline-offset:-3px}
-.stepFrame img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.stepFrame img{max-width:100%;height:100%;object-fit:contain;border-radius:8px}
 .caption{margin-top:10px;min-height:34px;line-height:1.5}
 .caption b{font-size:12px;flex:none;border-radius:50%;background:#eff0f1;display:grid;place-items:center;width:23px;height:23px}
 .picCopy{margin-left:auto}
@@ -195,6 +207,8 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
   .tab.on:after{bottom:3px}
   .frame h1{font-size:24px}
   .deskHeading time,.deskHeading p{font-size:12px}
+  .featureBar{gap:2px;justify-content:space-between;margin-top:-4px}
+  .featureBar button{font-size:13px;min-width:40px;padding:0 7px}
   .brandBar{gap:10px}
   .brandStrip a{gap:5px;font-size:13px}
   .moreBrands>div{top:calc(100% - 4px);padding:7px}
@@ -222,6 +236,7 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
   .pageDots button{width:30px}
 }
 @media(max-width:375px){
+  .featureBar{gap:0}
   .change{padding:16px;gap:10px}
   .frame .hero h2{font-size:23px}
   .change .byline{font-size:12px}

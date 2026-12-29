@@ -43,6 +43,32 @@ test("only requests a selected board; concurrent requests share a single fetch",
   assert.deepEqual(requests,["data/picks.json","data/pains.json"]);
 });
 
+test("unbounded picks restore synchronously and reuse an unchanged snapshot",async()=>{
+  const expand=(_,d)=>{
+    d.items=Array.from({length:37},(_,i)=>({...d.items[0],id:`p${i}`,change_zh:`Change ${i}`}));
+    d.count=d.items.length;
+  };
+  const first=browser(expand);
+  await first.run(`loadBoard("picks")`);
+  const next=browser(expand,first.storage);
+  const before=next.run(`cachedBoard("picks")`);
+  assert.equal(before.items.length,37);
+  assert.deepEqual(next.requests,[]);
+  assert.equal((await next.run(`loadBoard("picks")`)).data,before);
+  const bad=browser((_,d)=>{expand(_,d);d.count--},first.storage);
+  const result=await bad.run(`loadBoard("picks")`);
+  assert.equal(result.stale,true);
+  assert.equal(result.data.count,37);
+});
+
+test("corrupt local content is skipped before a fresh request",async()=>{
+  for(const value of ["not json",JSON.stringify({count:1,items:[{}]})]){
+    const page=browser(undefined,new Map([["lumo:/lumo-ipc/:picks",value]]));
+    assert.equal(page.run(`cachedBoard("picks")`),undefined);
+    assert.equal((await page.run(`loadBoard("picks")`)).stale,false);
+  }
+});
+
 test("a bad deployment preserves both last good snapshots independently across reloads",async()=>{
   const {storage,run}=browser();
   await run(`Promise.all([loadBoard("picks"),loadBoard("pains")])`);
@@ -121,7 +147,7 @@ test("search uses evidence, canonical brands and whole terms; release notes are 
 
 test("editorial cards contain short changes, specific checks and attributed full text",()=>{
   const picks=data("data/picks.json");
-  assert.ok(picks.count<=10);
+  assert.equal(picks.count,picks.items.length);
   assert.equal(new Set(picks.items.map(r=>r.change_zh)).size,picks.count);
   for(const r of picks.items){
     for(const key of ["brand","version","date","feature","change_zh","check_zh","image_note","source_url","original_text"])
@@ -155,7 +181,8 @@ test("both 30-day windows and brand counts reconcile with cleaned community post
         brands[r.brand_canonical]=(brands[r.brand_canonical]||0)+1;
       }else if(age>=30&&age<60)previous++;
     }
-    assert.deepEqual([group.count_30d,group.count_prev_30d,group.brands],[current,previous,brands],group.issue);
+    assert.deepEqual([group.count_30d,group.brands],[current,brands],group.issue);
+    if(group.count_prev_30d!=null&&group.count_prev_30d!=="")assert.equal(group.count_prev_30d,previous,group.issue);
     for(const p of group.items)assert.ok(p.original_text&&p.title_zh&&/^https:\/\//.test(p.source_url));
   }
 });

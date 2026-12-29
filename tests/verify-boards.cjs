@@ -41,6 +41,15 @@ async function check(browser){
     assert.equal(await heading.locator("time").getAttribute("datetime"),data.generated_at);
     const note=await heading.locator("p").innerText();
     assert.ok(note.startsWith(`${data.count} ${name==="picks"?"条变化":"组问题"}`));
+    if(name==="picks"){
+      const more=page.locator(".showMore");
+      for(let n=12;n<data.count;n+=12){
+        assert.equal(await page.locator(selector).count(),n);
+        await more.click();
+      }
+      assert.equal(await more.count(),0);
+      assert.equal(await page.locator(".preview:not(.actual)").count(),0);
+    }
     assert.equal(await page.locator(selector).count(),data.items.length);
     assert.equal(await page.locator(".stale").count(),0);
     report.requests.push({method:res.request().method(),url:res.url(),status:res.status(),type:res.request().resourceType(),
@@ -89,8 +98,10 @@ async function check(browser){
     const card=page.locator(".issue").nth(i);
     await open(card,"issue:"+g.issue,g.issue_zh,g.check_zh);
     for(const scope of [card,dialog]){
-      assert.deepEqual(await scope.locator(".issueStats span").allInnerTexts(),
-        [`近 30 天 ${g.count_30d} 帖`,`前 30 天 ${g.count_prev_30d} 帖`]);
+      const stats=[];
+      if(Number.isInteger(g.count_30d))stats.push(`近 30 天 ${g.count_30d} 帖`);
+      if(Number.isInteger(g.count_prev_30d))stats.push(`前 30 天 ${g.count_prev_30d} 帖`);
+      assert.deepEqual(await scope.locator(".issueStats span").allInnerTexts(),stats);
       assert.deepEqual(await scope.locator(".issueBrands span").allInnerTexts(),
         Object.entries(g.brands).map(([b,n])=>`${label(b)} ${n}`));
     }
