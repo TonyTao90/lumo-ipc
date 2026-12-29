@@ -20,6 +20,7 @@ from dedupe import dedupe_items
 from backfill_quality import provenance_audit
 from image_provenance import enforce_image_provenance
 from picks import write_curated
+from topics_validate import validate_topics
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -165,6 +166,11 @@ def main():
     print("curated:", json.dumps(curated_report, ensure_ascii=False))
     if curated_errors:
         print("CURATED VALIDATION FAILED:", "; ".join(curated_errors), file=sys.stderr)
+        sys.exit(1)
+    topics_report, topics_errors = validate_topics()
+    print("topics:", json.dumps(topics_report, ensure_ascii=False))
+    if topics_errors:
+        print("TOPICS VALIDATION FAILED:", "; ".join(topics_errors), file=sys.stderr)
         sys.exit(1)
     def dump(name, subset):
         dump_dataset(DATA, name, subset, now)

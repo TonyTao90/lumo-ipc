@@ -1,0 +1,1598 @@
+{
+ "schema_version": "1.0.0",
+ "generated_at": "2026-12-29",
+ "description": "怎么做专题素材：5 专题 × 5 品牌，同一任务横向对比。步骤与截图只来自各品牌官方页面；查不到写“未找到”，不推测。",
+ "brands": [
+  "eufy",
+  "aosu",
+  "Reolink",
+  "Tapo",
+  "Arlo"
+ ],
+ "distinctive_brand": {
+  "brand": "Arlo",
+  "reason": "SmartHub 基站双路添加、Feed 事件筛选与自然语言搜索、共享权限独立开关，做法有代表性"
+ },
+ "topics": [
+  {
+   "id": "add_camera",
+   "topic_zh": "添加摄像机",
+   "comparison_notes_zh": "同一任务两条路径：直连是摄像机直接连 Wi-Fi/账号；经基站须先有基站在线，再把摄像机配到基站下，后续共享与存储多经基站管理。Arlo 双路在同一流程第 9 步分叉；eufy/Tapo 套装须先加基站；aosu 经基站路径仅见 SolarCam Pro + aosuBase H1L 官方回复。",
+   "brands": [
+    {
+     "brand": "eufy",
+     "path": "direct",
+     "path_zh": "直接添加",
+     "found": true,
+     "steps_zh": [
+      "打开 eufy App，按页面提示添加 SoloCam E20/E40",
+      "选择 2.4GHz Wi-Fi 并输入密码",
+      "按提示完成摄像机与 App 的配对",
+      "命名设备并完成设置"
+     ],
+     "original_text": [
+      "1. Tap Add Device and choose SoloCam (eufyCam Solo/Pro) in the Device tab.",
+      "2. Select the Wi-Fi network you are going to connect and input your password. Please only use 2.4 GHz Wi-Fi.",
+      "3. Tap Next to press the SYNC button until you hear a beep. The LED is flashing blue.",
+      "4. Tap “Heard a Beep” and wait until the camera is connected to the phone.",
+      "5. Scan the QR code on the phone with the camera. The distance between the camera and the QR code should be within 8 inches (20cm). Once scanned, you will hear two beeps.",
+      "6. Tap “Heard Two Beeps” and the camera will automatically connect to the selected Wi-Fi network.",
+      "7. Your camera will show it is added successfully.",
+      "8. Tap “Next” to name your camera."
+     ],
+     "screenshots": [
+      {
+       "url": "https://lh6.googleusercontent.com/tmHE1ScQIVbYloZVm-CJE4SX-nx7IWJHv47TDOEfB5je1vrtWc0ZhTTebVSkAvOHUXMwq_kel3zFlQmtNFM5FnjOjZIwY9k_NItEiK3z5bpK6jLIWouajHGOnD1NUSV4P_Wyq2rO-w-8q0Lc_vQWuuA9EpqARB4WQx9bTWzejY0gQTrDSz4UXAs3QhuSsw",
+       "alt": "",
+       "source_url": "https://support.eufy.com/s/article/Setting-Up-Your-eufy-SoloCam-E20-E40-in-eufy-App"
+      },
+      {
+       "url": "https://lh6.googleusercontent.com/hJteyDzxq1VAkjo-_TMidWIVAh0jih_q7raKykAB-_TN3aIXdJ6MWMLt_0RPyFjXIJBXoriwruVbylorbpcZ8b33BOX4O47BEFaS4v1Esa_MSqjOEzD8IHVOAVJ23G0h-V3W2myZrd2pWJQgerd_G53ghJPXSJ9r6aijpXcBhKnBlqyvaF3Q64aFAWc5yw",
+       "alt": "",
+       "source_url": "https://support.eufy.com/s/article/Setting-Up-Your-eufy-SoloCam-E20-E40-in-eufy-App"
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/VCwOhuOfK13XfZMRd56VuRUOqvR4Z4fMnkNcVJMl9-h-Laqo6iPkBNCpAKzJ3kwLUQ1bODAb_vvPIsckPRthPcXzFpiiFMr3qMLox2bzlNGK-wgShryOkmPUGiC-5bRV4lJUiJhTCDrqSB8dp7-xACx14OFXhlRsYW7_NkG4L02hLH9VKcQcm17f727nog",
+       "alt": "",
+       "source_url": "https://support.eufy.com/s/article/Setting-Up-Your-eufy-SoloCam-E20-E40-in-eufy-App"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.eufy.com/s/article/Setting-Up-Your-eufy-SoloCam-E20-E40-in-eufy-App"
+     ],
+     "applicable_models": "SoloCam E20/E40 (SoloCam eufyCam Solo/Pro)",
+     "date": "",
+     "date_type": "",
+     "verification_status": "verified_official",
+     "note": "Direct Wi-Fi add (no HomeBase) example; page shows no date."
+    },
+    {
+     "brand": "eufy",
+     "path": "via_hub",
+     "path_zh": "添加到基站",
+     "found": true,
+     "steps_zh": [
+      "先把 HomeBase 3 添加到 eufy App 并完成联网",
+      "在 App 中选择添加 eufyCam 3/3C",
+      "按提示把摄像机与 HomeBase 3 配对",
+      "命名摄像机并完成设置"
+     ],
+     "original_text": [
+      "Add eufy HomeBase 3 in the App: 1. Device Page > ”+” icon > Add Device > HomeBase 3.",
+      "2. Choose an existing Home profile or create a new Home profile.",
+      "3. Follow the instructions on your mobile device’s screen to add your HomeBase 3. Connect the HomeBase 3 to your WiFi router’s LAN Port. Power on the HomeBase 3. Wait one minute until the HomeBase’s LED indicator light turns from Red to Blue.",
+      "4. Tap Next and scan the QR code located at the bottom of the HomeBase 3.",
+      "5. When the HomeBase 3 is emitting a sound, please press and hold the SYNC/ALARM OFF button located at the bottom of the HomeBase 3 for two seconds until you hear a short beeping sound.",
+      "6. Your HomeBase 3 will be successfully connected shortly, please create a name for the HomeBase 3 to complete the setup process.",
+      "Add eufyCam 3/3C to the HomeBase 3: 1. Take off the plastic protection film on the camera before setup.",
+      "2. Device Page > ”+” icon > Add Device > eufyCam 3 / eufyCam 3C.",
+      "3. Choose HomeBase 3 as the base station, and then connect your eufyCam 3/3C to the HomeBase 3 that you have already successfully added in the previous step.",
+      "4. Press and hold the SYNC button on the camera for two seconds until you hear a short beeping sound.",
+      "5. Tap Next and the HomeBase 3 will emit a sound to discover the eufyCam 3/3C.",
+      "6. The eufyCam 3/3C will be added to the HomeBase 3 successfully.",
+      "7. Create a name for the camera."
+     ],
+     "screenshots": [
+      {
+       "url": "https://support.eufy.com/servlet/rtaImage?eid=ka0e2000000Fa1Z&feoid=00N5g000006VvPN&refid=0EM5g000002KTUw",
+       "alt": "image.png",
+       "source_url": "http://support.eufy.com/s/article/Setting-Up-S330-S300-eufyCam-eufyCam-3-3C-in-the-eufy-App"
+      },
+      {
+       "url": "https://lh6.googleusercontent.com/OjR0rdjG5-R9fKmQTQcGIAnxwnZwqo9hQYsTQt4t3ereFUUxnmNTKne8zKyGT_FVSNN6b9kDNg7XW94Urh8tnajRcxSm30AQ6tYd06SKjxxDwwvNgq4-VEURJz9tNXXQAH4yJcY_a0Lzs8QvcEpTZk-1WHjN09qhWK0yK34QQRsz51l5vFiNkZeicbkqbA",
+       "alt": "",
+       "source_url": "http://support.eufy.com/s/article/Setting-Up-S330-S300-eufyCam-eufyCam-3-3C-in-the-eufy-App"
+      },
+      {
+       "url": "https://lh6.googleusercontent.com/IiQiSqKenFVDa6wLqMzTjGhwCcWacGw7AEToz-7W87GUqAWfv_1yhx95fQkM-GR3UkYMzXQ1MVq9MSbnA-hrDg5oEJviYjyRO8-FYYdkiD0sUp8L7beOX0kXltySOmwwqfbAr7UpUVAbRg05UI7ysy59dVCAVmepadQZgIkcwkez4nVV6m-xjqTKVp5NBQ",
+       "alt": "",
+       "source_url": "http://support.eufy.com/s/article/Setting-Up-S330-S300-eufyCam-eufyCam-3-3C-in-the-eufy-App"
+      },
+      {
+       "url": "https://lh3.googleusercontent.com/--OFGraFH-X57QuUPikPUV93q__CN6S3KyEBkUEViX0axaNR3Dqrmzyu-KbZMbzZVZBU_3z8lSJsoLAA6562MLaFi14JYMR8vlzwCy7NR7Mu-UmA0gwiuoIrf-a_OWTY_qBJU1h3QtTVYvcDUqXxca-3zfSTgpoWcyTC3CSKEtF-lR6_SVuDkb_9DAPVIQ",
+       "alt": "",
+       "source_url": "http://support.eufy.com/s/article/Setting-Up-S330-S300-eufyCam-eufyCam-3-3C-in-the-eufy-App"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "http://support.eufy.com/s/article/Setting-Up-S330-S300-eufyCam-eufyCam-3-3C-in-the-eufy-App"
+     ],
+     "applicable_models": "S330/S300 eufyCam (eufyCam 3/3C) + HomeBase 3",
+     "date": "",
+     "date_type": "",
+     "verification_status": "verified_official",
+     "note": "Page shows no date; screenshots are camera-to-HomeBase section images (page has additional HomeBase setup images)."
+    },
+    {
+     "brand": "aosu",
+     "path": "direct",
+     "path_zh": "直接添加",
+     "found": true,
+     "steps_zh": [
+      "点“+”添加设备，选择 IndoorCam P1 型号",
+      "扫描摄像机底部的二维码",
+      "接通电源，长按同步键 5 秒",
+      "输入 Wi-Fi 名称和密码",
+      "把手机上的二维码对准摄像机（10–15cm）",
+      "听到连接成功语音提示后，个性化设置摄像机"
+     ],
+     "original_text": [
+      "1. click the “+” to add a device, and select the model of “IndoorCam P1”",
+      "2. scan the QR code on the bottom of the camera",
+      "3. Use the power adapter to power on",
+      "4. Long press the SNYC button … for 5 seconds",
+      "5. Enter the Wi-Fi name and password",
+      "6. Point the QR code on the phone screen to the camera … 10-15cm/4-6 inches",
+      "7. voice prompts the camera and the router to establish communication",
+      "8. voice prompt of the successful connection",
+      "9. Start personalizing the camera"
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://community.aosulife.com/t/network-guidline-connect-network/30"
+     ],
+     "applicable_models": [
+      "IndoorCam P1"
+     ],
+     "date": null,
+     "date_type": "unknown_not_shown_on_fetched_page",
+     "verification_status": "verified_official",
+     "note": "官方 community.aosulife.com Quick Tips & Guides 页；support.aosulife.com 未检索到结果。原文拼写 SNYC。"
+    },
+    {
+     "brand": "aosu",
+     "path": "via_hub",
+     "path_zh": "添加到基站",
+     "found": true,
+     "steps_zh": [
+      "打开 aosu App，点“+”添加新设备",
+      "选择“Add Camera”，选 SolarCam Pro / C7P2BH11 型号",
+      "出现提示时选择“Add to aosuBase”",
+      "选择已有的 aosuBase H1L",
+      "长按摄像机同步键 3–5 秒",
+      "等待 App 完成配对，命名并分配位置"
+     ],
+     "original_text": [
+      "1. Open the aosu App",
+      "2. Tap the “+” button … to add a new device",
+      "3. Choose “Add Camera” → select your model (SolarCam Pro / C7P2BH11)",
+      "4. Choose “Add to aosuBase” when prompted",
+      "5. Select your existing aosuBase (H1L)",
+      "6. Press and hold the Sync button … for 3–5 seconds",
+      "7. Wait for the app to pair the camera with the aosuBase",
+      "8. Name the camera, assign it to a location"
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://community.aosulife.com/t/adding-a-camera-to-a-two-camera-system/1266/2"
+     ],
+     "applicable_models": [
+      "SolarCam Pro / C7P2BH11",
+      "aosuBase H1L"
+     ],
+     "date": "2025-07-21",
+     "date_type": "published_post_date_aosu_Captain",
+     "verification_status": "verified_official",
+     "note": "官方 community 页 aosu_Captain 回复；前提：aosuBase H1L 已通电联网、相机充电、App 最新。非 HomeBase 通用流程。"
+    },
+    {
+     "brand": "Reolink",
+     "path": "direct",
+     "path_zh": "直接添加",
+     "found": true,
+     "steps_zh": [
+      "打开 Reolink App 添加设备",
+      "用扫码/UID、局域网、IP 或 Link 等官方方法之一添加",
+      "按提示完成连接与命名"
+     ],
+     "original_text": [
+      "Method 1: Add via QR Code or UID (Recommended) — 1. Tap the “+” icon in the Reolink App.",
+      "2. Scan the device’s QR code (or check your photo album if you saved it) Or tap Manual Input > UID and enter the UID, tap Next.",
+      "3. Enter the device password (for non-battery models, the default username is admin) to access it.",
+      "Method 2: Add via LAN (Local Network) — 1. Ensure your phone/tablet and device are on the same LAN (subnet).",
+      "2. Tap the “+” icon > LAN > Add.",
+      "3. Enter the device password (for non-battery models, the default username is admin) to access it.",
+      "Method 3: Add via IP Address (Advanced) — 1. Find the device IP address: If already added in another Reolink software: Go to Settings > Network > IP Address; If not yet added: Log in to your router and check the connected devices list to find the device IP.",
+      "2. In the App, tap “+” > Manual Input > IP, enter the IP and tap Next. (The App uses the media port which by default is 9000)",
+      "3. Enter the device password (the default username is admin) to access it.",
+      "Method 4: Add via Link (Advanced Sharing) — 1. On the original admin account, create a new admin/user and generate a sharing link.",
+      "2. In the App, tap “+” > Manual Input > Link.",
+      "3. Paste the link and tap Next to add the device."
+     ],
+     "screenshots": [
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57688103425049",
+       "alt": "Tap on Add button",
+       "source_url": "https://support.reolink.com/articles/900000518883-How-to-Add-Reolink-Devices-to-Reolink-App/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/51058820397849",
+       "alt": "LAN",
+       "source_url": "https://support.reolink.com/articles/900000518883-How-to-Add-Reolink-Devices-to-Reolink-App/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/51058833020569",
+       "alt": "input ip",
+       "source_url": "https://support.reolink.com/articles/900000518883-How-to-Add-Reolink-Devices-to-Reolink-App/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/51058820402969",
+       "alt": "Link",
+       "source_url": "https://support.reolink.com/articles/900000518883-How-to-Add-Reolink-Devices-to-Reolink-App/"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.reolink.com/articles/900000518883-How-to-Add-Reolink-Devices-to-Reolink-App/"
+     ],
+     "applicable_models": [
+      "All Reolink devices（Applies to 原文）"
+     ],
+     "date": "2026-12-29",
+     "date_type": "crawl_date（页面抓取日，非发布/更新日期；官方页未显示日期，搜索索引 Last Updated: UNKNOWN）",
+     "verification_status": "verified_official",
+     "note": "官方页 How to Add Reolink Devices to Reolink App；适用于已初始化设备直接添加（非经 Hub）。新设备首次初始化另见官方 How to Initially Set up Reolink Devices（本页内链，未单独收录步骤）。support.reolink.com 本次经搜索/页面抓取可读，未遇 403；未使用任何绕过手段。"
+    },
+    {
+     "brand": "Reolink",
+     "path": "via_hub",
+     "path_zh": "添加到基站",
+     "found": true,
+     "steps_zh": [
+      "打开 Reolink App，选择添加到 Home Hub 系列",
+      "按已有摄像机、新摄像机或 Pro 网口等情形选择路径",
+      "完成配对后，账号与共享经 Hub 管理"
+     ],
+     "original_text": [
+      "Adding Existing Reolink Cameras to Home Hubs / Reolink App — Step 1. Initial Setup (if required): If your camera hasn’t been configured, follow the standard setup procedure outlined in our guide, \"How to Initially Set up Reolink Devices.\" If your camera has already been set up on the App, you can skip this step.",
+      "Step 2. Accessing Home Hub Interface: Launch the Reolink App, tap [enter button] to navigate to the Home Hub settings section, and tap the [add button] to add cameras.",
+      "Step 3. Adding via Scan, LAN or Device List: Only the initial administrator of the Hub and administrators with valid authorization are allowed to manage it. Scan: Tap \"Scan\" to add a camera by scanning its UID code. LAN: Alternatively, utilize the LAN option to detect and add all online cameras within your local network, even if they haven't been initialized. Device List: Previously set up cameras appearing in LAN in your Reolink App’s device list can be directly connected. Simply tap “Connect” beside the desired camera.",
+      "Step 4. Confirmation of Connection: Upon successful connection, you will receive a prompt stating \"Device and Home Hub Connection Succeeded.\" Confirm this notification to proceed.",
+      "Step 5. Naming and Finalizing Integration: Assign a unique and descriptive name to your camera to easily identify it within the Home Hub system. The final \"Device added to Home Hub\" notification confirms successful integration.",
+      "Adding New or Reset Reolink Cameras to Home Hubs / Reolink App — Step 1. Adding via Reolink App's main interface or home hub management area: Use the \"Add\" feature accessible either from the Reolink App's main interface or directly within the Home Hub management area. When utilizing the general \"+\" button from the Reolink App's main interface, a prompt will ask you whether you intend to integrate the camera into the Home Hub or configure it independently.",
+      "Step 2. Adding by scanning QR or with UID: Scan the QR code or manually input the camera's UID to commence the pairing process.",
+      "Directly Connect the Camera to the LAN Port of the Home Hub Pro / Adding Existing Reolink Cameras — Step 1. After plugging the network cable into the LAN port of Home Hub Pro, you'll find that the camera can no longer be used standalone. At the same time, the camera shows up on the Home Hub Pro and displays a password error, tap the camera with \"incorrect password\".",
+      "Step 2. Enter the camera password to add it to the Home Hub Pro. The connection is now complete."
+     ],
+     "screenshots": [
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/56842421574681",
+       "alt": "ADD HOME HUB",
+       "source_url": "https://support.reolink.com/articles/30121826721817-How-to-Add-Reolink-Camera-to-Home-Hub-Series/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/56842380246041",
+       "alt": "Scan UID to add camera",
+       "source_url": "https://support.reolink.com/articles/30121826721817-How-to-Add-Reolink-Camera-to-Home-Hub-Series/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57920107097753",
+       "alt": "connect from devcie list",
+       "source_url": "https://support.reolink.com/articles/30121826721817-How-to-Add-Reolink-Camera-to-Home-Hub-Series/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/31653757263257",
+       "alt": "device and home hub connection succeeded",
+       "source_url": "https://support.reolink.com/articles/30121826721817-How-to-Add-Reolink-Camera-to-Home-Hub-Series/"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.reolink.com/articles/30121826721817-How-to-Add-Reolink-Camera-to-Home-Hub-Series/"
+     ],
+     "applicable_models": [
+      "Reolink Home Hub Pro",
+      "Hub P1",
+      "Reolink Home Hub",
+      "Hub 1",
+      "Reolink Home Hub Mini",
+      "Hub 1 Lite"
+     ],
+     "date": "2026-12-29",
+     "date_type": "crawl_date（页面抓取日，非发布/更新日期；官方页未显示日期，搜索索引 Last Updated: UNKNOWN）",
+     "verification_status": "verified_official",
+     "note": "官方页 How to Add Reolink Camera to Home Hub Series。原文另含 Reolink Client 路径与 Home Hub Pro LAN 口直连新机（免添加步骤）；兼容摄像机清单在官方 Reolink Home Hub Compatibility 页（本页内链）。注：连 Hub 后单机账号/共享仅经 Hub（原文：Once the camera is connected to Home Hub, account access and sharing options for individual devices will only be available through Home Hub.）。"
+    },
+    {
+     "brand": "Tapo",
+     "path": "direct",
+     "path_zh": "直接添加",
+     "found": true,
+     "steps_zh": [
+      "打开 Tapo App 添加摄像机",
+      "按提示选择型号并连接 Wi-Fi",
+      "完成配对后命名设备"
+     ],
+     "original_text": [
+      "Step 1: Add Your Camera in the Tapo App — Open the Tapo app and tap the + icon, then select Add Device. From the device list, search for your camera model or select it by choosing the appropriate product type, such as Indoor Cameras or Outdoor Cameras.",
+      "Step 2: Select Your Connection Method (Ethernet-Capable Models Only) — You can choose either Ethernet (Wired/PoE) or Wireless.",
+      "Step 3: Power On and Confirm Pairing Mode — Plug in your Tapo camera to power it on. For a battery-powered camera, press and hold the Power button for three seconds to turn it on. Wait about 30 seconds for the camera to start up.",
+      "Step 4: Connect to Your Camera — The app will guide you to connect to your camera via Wi-Fi or Bluetooth. Follow the on-screen instructions for your device.",
+      "Step 5: Connect Your Camera to Your Home Wi-Fi — Once the camera is found, select your 2.4GHz home Wi-Fi network and enter the password when prompted.",
+      "Step 6: Enter Your Network Password and Join — Select your 2.4GHz network from the list of available networks and enter your password. Tap Next to continue.",
+      "Step 7: Name Your Camera and Finish Setup — Once pairing is complete, give your camera a unique name and select its location for easy identification in the app. Tap Next to finish.",
+      "Step 8: Setup Complete — When the Complete screen appears, your camera has been successfully added to your account. Tap Done to start using it."
+     ],
+     "screenshots": [
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260402144309-3_20260402064312d.png",
+       "alt": "apo app home screen with the plus icon highlighted",
+       "source_url": "https://www.tp-link.com/bd/support/faq/2710/"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260402144309-4_20260402064312w.png",
+       "alt": "Add a Device screen showing indoor and outdoor camera categories.",
+       "source_url": "https://www.tp-link.com/bd/support/faq/2710/"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260402144309-11_20260402064313p.png",
+       "alt": "Tapo app Choose Your Network screen showing available 2.4GHz networks, next to the Enter Your Network Password screen.",
+       "source_url": "https://www.tp-link.com/bd/support/faq/2710/"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260402144309-14_20260402064312f.png",
+       "alt": "Tapo app Complete screen with camera icon and checkmark confirming successful camera setup.",
+       "source_url": "https://www.tp-link.com/bd/support/faq/2710/"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://www.tp-link.com/bd/support/faq/2710/"
+     ],
+     "applicable_models": [
+      "any TP-Link Tapo security camera, including indoor and outdoor models"
+     ],
+     "date": "2026-09-04",
+     "date_type": "Updated",
+     "verification_status": "verified_official",
+     "note": "Official FAQ 2710. Page states Published: 2019-11-26; Updated: 2026-09-04. No specific model list on page; scope quoted in models."
+    },
+    {
+     "brand": "Tapo",
+     "path": "via_hub",
+     "path_zh": "添加到基站",
+     "found": true,
+     "steps_zh": [
+      "先添加并设置 Tapo Hub H200/H500",
+      "在 Hub 的 Connected Devices 中添加兼容摄像机/门铃",
+      "H500 套装须先配 Hub 再加摄像机",
+      "注意 Sub-G 设备经 Hub 仅联网，不支持 Wi-Fi Backup"
+     ],
+     "original_text": [
+      "[FAQ4337 Connected Devices] Step 1. Ensure the Camera/Doorbell and Hub are connected to the same local area network.",
+      "[FAQ4337 Connected Devices] Step 2. Go to the Tapo app Home page, tap the Hub device card, then tap Connected Devices. Tap plus icon in the top right corner and select Connect Existing Devices.",
+      "[FAQ4337 Connected Devices] Step 3. After adding the device, tap it to manage Wi-Fi Backup and Storage Location settings.",
+      "[FAQ4337 Wi-Fi Backup] Step 1. Connect your hub to the same Local Area Network as the camera/doorbell (the simplest way is to connect to the same router).",
+      "[FAQ4337 Wi-Fi Backup] Step 2. Navigate to Tapo app > camera/doorbell Device Settings > Network Connection > Wi-Fi Backup to turn on the Wi-Fi Backup feature.",
+      "[FAQ4337 Wi-Fi Backup] Step 3. Tap Hub AP and click the appropriate Hub for your Tapo Camera/Doorbell.",
+      "[FAQ4337 Wi-Fi Backup] Step 4. Once setup is complete, the camera will automatically connect to whichever device — hub or router — has the strongest signal.",
+      "[FAQ5343 H500 kit] Step 3: Set Up the CentralHub — Option 1: Tap the + button in the Tapo app and select “Add Device”. Option 2: Tap the + Button in the Tapo app and select “Scan QR code.”",
+      "[FAQ5343 H500 kit] Step 4: Set Up the Camera — 1. After finishing setting up the CentralHub, you will see the following option and select “A Set of Devices”.",
+      "[FAQ5343 H500 kit] Step 4: Set Up the Camera — 2. Move your camera close to the hub and your phone. Power up your camera, press the reset button for at least five seconds until the LED blinks red, and then wait until the camera's LED blinks red and green; the phone will find and set up the camera automatically.",
+      "[FAQ5343 H500 kit] Step 5: Add More Cameras to CentralHub — After the camera setup is complete, follow the in-app instructions to add more devices to the CentralHub."
+     ],
+     "screenshots": [
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260624160529-12_20260624080530s.png",
+       "alt": "A picture showing the path to connect devices to Tapo Hub via Hub Status page.",
+       "source_url": "https://www.tp-link.com/hk/support/faq/4337/?app=t."
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260624160529-13_20260624080530u.png",
+       "alt": "A path to enable both Hub Storage and Wi-Fi Backup via Hub Connected Devices page.",
+       "source_url": "https://www.tp-link.com/hk/support/faq/4337/?app=t."
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20261014182738-6_20261014102739f.png",
+       "alt": "The select device type page includes CentralHub Only and A Set of Devices options.",
+       "source_url": "https://www.tp-link.com/ae/support/faq/5343/?app=tpplc."
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20261014182738-9_20261014102742p.png",
+       "alt": "The CentralHub is searching for more devices.",
+       "source_url": "https://www.tp-link.com/ae/support/faq/5343/?app=tpplc."
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://www.tp-link.com/hk/support/faq/4337/?app=t.",
+      "https://www.tp-link.com/ae/support/faq/5343/?app=tpplc."
+     ],
+     "applicable_models": [
+      "Tapo H200",
+      "Tapo H500",
+      "compatible Tapo cameras and doorbells",
+      "Tapo HB610",
+      "Tapo HB410",
+      "Tapo HB112"
+     ],
+     "date": "2026-06-24 / 2026-10-14",
+     "date_type": "Updated (FAQ4337) / Published (FAQ5343)",
+     "verification_status": "verified_official",
+     "note": "FAQ4337: The Tapo H200 and H500 support Wi-Fi Backup and Hub Storage for Tapo cameras and doorbells; Sub-G cameras and doorbells connect to the hub for network access only and do not support Wi-Fi Backup. FAQ5343 covers H500 2-Cam Kit (HB610/HB410/HB112 includes one Tapo H500 and two Tapo Camera units; set up H500 first)."
+    },
+    {
+     "brand": "Arlo",
+     "path": "direct",
+     "path_zh": "直接添加",
+     "found": true,
+     "steps_zh": [
+      "打开 Arlo App 添加 Essential Outdoor 2nd Gen",
+      "开启蓝牙，按配对键进入配对",
+      "第 9 步选择 Wi-Fi 直连",
+      "完成连接与命名"
+     ],
+     "original_text": [
+      "1. Launch the Arlo Secure App and tap Devices.",
+      "2. Tap [add icon].",
+      "3. Press and hold the Sync/Pairing button for up to 3 seconds, and follow the in-app instructions. Alternatively, tap Choose From Device List.",
+      "4. Select Cameras > Essential Series > Battery Cameras > Outdoor Camera 2nd Generation.",
+      "5. Check that the camera has a pairing button on top and tap Continue.",
+      "6. Press and hold the Pairing Button for 3 seconds.",
+      "7. When the LED is flashing blue, tap Continue.",
+      "8. Find a location to place the camera that is near an outlet and within range of your Wi-Fi network.",
+      "9. Select the connection you want to use for your Arlo camera. For Wi-Fi Installation: Select the Wi-Fi network that you want to use and tap Continue. Enter your Password and tap Continue.",
+      "10. After the camera is found, name your Arlo camera and tap Continue.",
+      "11. Position your Arlo camera and tap Continue."
+     ],
+     "screenshots": [
+      {
+       "url": "https://downloads.arlo.com/files/answer_media/EXTERNAL_KB/Essential%202/Press%20Pair.png",
+       "alt": "Press Pair (pairing button illustration on the same official page; no alt text provided)",
+       "source_url": "https://kb.arlo.com/000063196/How-to-set-up-the-Arlo-Essential-Outdoor-Camera-2nd-Generation"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://kb.arlo.com/000063196/How-to-set-up-the-Arlo-Essential-Outdoor-Camera-2nd-Generation"
+     ],
+     "applicable_models": [
+      "Arlo Essential Outdoor Camera (2nd Generation)",
+      "Arlo Essential XL Outdoor Camera (2nd Generation)"
+     ],
+     "date": "2026-03-27",
+     "date_type": "last_updated",
+     "verification_status": "verified_official",
+     "note": "同一官方页并列 Wi-Fi 直连与 SmartHub/Base Station 两路；前置条件原文：2.4Ghz Wi-Fi network、Arlo Secure App 4.0、Bluetooth enabled mobile device、An Arlo SmartHub or Base Station (optional)。直连路不经基站。"
+    },
+    {
+     "brand": "Arlo",
+     "path": "via_hub",
+     "path_zh": "添加到基站",
+     "found": true,
+     "steps_zh": [
+      "打开 Arlo App 添加摄像机",
+      "开启蓝牙，按配对键进入配对",
+      "第 9 步选择 Connect with SmartHub（多个基站时选一个）",
+      "完成连接与命名"
+     ],
+     "original_text": [
+      "1. Launch the Arlo Secure App and tap Devices.",
+      "2. Tap [add icon].",
+      "3. Press and hold the Sync/Pairing button for up to 3 seconds, and follow the in-app instructions. Alternatively, tap Choose From Device List.",
+      "4. Select Cameras > Essential Series > Battery Cameras > Outdoor Camera 2nd Generation.",
+      "5. Check that the camera has a pairing button on top and tap Continue.",
+      "6. Press and hold the Pairing Button for 3 seconds.",
+      "7. When the LED is flashing blue, tap Continue.",
+      "8. Find a location to place the camera that is near an outlet and within range of your Wi-Fi network.",
+      "9. Select the connection you want to use for your Arlo camera. For SmartHub/Base Station Installation: Tap Connect with SmartHub. If your have one Arlo SmartHub or Base Station, tap Continue. If you have multiple Arlo SmartHubs or Base Stations, select the one you want to use. Arlo will begin looking for your camera.",
+      "10. After the camera is found, name your Arlo camera and tap Continue.",
+      "11. Position your Arlo camera and tap Continue."
+     ],
+     "screenshots": [
+      {
+       "url": "https://downloads.arlo.com/files/answer_media/EXTERNAL_KB/Essential%202/Press%20Pair.png",
+       "alt": "Press Pair (pairing button illustration on the same official page; no alt text provided)",
+       "source_url": "https://kb.arlo.com/000063196/How-to-set-up-the-Arlo-Essential-Outdoor-Camera-2nd-Generation"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://kb.arlo.com/000063196/How-to-set-up-the-Arlo-Essential-Outdoor-Camera-2nd-Generation"
+     ],
+     "applicable_models": [
+      "Arlo Essential Outdoor Camera (2nd Generation)",
+      "Arlo Essential XL Outdoor Camera (2nd Generation)",
+      "Arlo SmartHub (optional)",
+      "Arlo Base Station (optional)"
+     ],
+     "date": "2026-03-27",
+     "date_type": "last_updated",
+     "verification_status": "verified_official",
+     "note": "与 direct 为同一官方页、同一前置流程，差异仅在第 9 步连接选择：Connect with SmartHub 后选已有 SmartHub/Base Station（多个时需选择）。原文拼写 'If your have one' 照录。"
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "topic_zh": "事件列表与搜索",
+   "comparison_notes_zh": "Arlo 筛选维度最细且有自然语言 Video Search（需订阅）；eufy 有人脸/时间筛选；Tapo 只有日期+检测类型筛选，未见关键词搜索；Reolink Event History 仅近 7 天；aosu 官方仅给通用筛选方法，未给出 App 专有菜单路径。",
+   "brands": [
+    {
+     "brand": "eufy",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "在 App 中打开摄像机查看录像/事件",
+      "用 Event Smart Filter 按人脸、时间范围等条件筛选事件"
+     ],
+     "original_text": [
+      "1. Access the Events Screen - Tap the Events tab on the home screen. - Slide up the menu in the live view screen and tap the Events icon.",
+      "2. Video Snapshots & Timeline - Video snapshots and timelines of the events detected by the camera. - Events are labeled with detection time and activity type. - Use the timeline to scroll through all recorded events.",
+      "3. Event Details - Specific Device / Detected Time / Activity Type (Motion, Human, Pet, Sound, Crying).",
+      "4. Person/Face/Pet List - When the camera detects people, faces, or pets, their preview photos will be displayed via thumbnails when notifications are sent to your phone or tablet.",
+      "View Video Details: Tap on a specific event to view the recorded video.",
+      "Manage Event History: 1. Delete Recorded Events - select the videos you want to delete (or select all) and tap the Delete button to confirm.",
+      "Event Smart Filter: There should be a Face Filter and a Time Range Filter on the Event Page, which consist of the Event Smart Filter.",
+      "Face Filter: 1. showing the people who appeared on the day 2. if there are no faces shown out, it means no people have been spotted",
+      "Time Range Filter: With Time Range Filter, users can search the videos within a certain time period of a day."
+     ],
+     "screenshots": [
+      {
+       "url": "https://lh4.googleusercontent.com/I6pcqe7f_LJIWmDg0r2gZAEz5j0IaLvW-6UxUHYhpKEneD-WyK9Q5ari8izkVsUqp-y9lsbPH9i3lIFyPIUrxZ2MvosgkHbMFpHJlHD9fINL985OEwYQKj5NE7jxQhh1GBXc9PS3ASBdc8qgoueOq0W6pWxPVE-TEKPhotumeGNbzzlkHZ4wR8BORzuiUQ",
+       "alt": "",
+       "source_url": "https://support.eufy.com/s/article/What-is-the-Event-Smart-Filter-of-S330-S300-eufyCam-eufyCam-3-3C"
+      },
+      {
+       "url": "https://lh5.googleusercontent.com/tRvwr9qhGDwvQtdU5DTx91xhPvk1He4oEPW1zmj4FmKzV5VVAS8fCs3NCPZrF827aT8HBbgClrgNSQ_je7q4TARK22sxTA7MjhopBJtHnQjdG17s-ih4OQU18GEvYYX-4KFqi3IJcjn78aecA3CavMSvG4dHSCykIeHsLBe4-jfXSAUmIlZcX8K7t-bJbg",
+       "alt": "",
+       "source_url": "https://support.eufy.com/s/article/What-is-the-Event-Smart-Filter-of-S330-S300-eufyCam-eufyCam-3-3C"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.eufy.com/s/article/ndoor-Cam-E30-How-Do-I-View-Video-Recordings-on-My-Camera",
+      "https://support.eufy.com/s/article/What-is-the-Event-Smart-Filter-of-S330-S300-eufyCam-eufyCam-3-3C"
+     ],
+     "applicable_models": "Indoor Cam E30; S330/S300 eufyCam (eufyCam 3/3C) for Event Smart Filter",
+     "date": "",
+     "date_type": "",
+     "verification_status": "verified_official",
+     "note": "Search/filter covered via Face Filter + Time Range Filter; Indoor Cam E30 page fetch showed no article images. Pages show no date."
+    },
+    {
+     "brand": "aosu",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "打开 Events 查看全部录像并回放历史",
+      "先用一个条件筛选：日期、摄像机或事件类型",
+      "看预览图确认人物、车辆或包裹区域",
+      "打开事件后点下载图标保存片段"
+     ],
+     "original_text": [
+      "1. Events: All recording videos are here, can play back the history",
+      "2. Filter by date, time, and available event type",
+      "3. Apply one useful filter first, such as the date, selected camera, or an available event category",
+      "4. scan preview images for the expected person, vehicle, package area, or direction of travel",
+      "5. open Events, choose the saved event … tap the download symbol"
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://www.aosulife.com/blogs/help-and-troubleshooting/locate-event-security-camera-footage",
+      "https://community.aosulife.com/t/app-manual/213",
+      "https://www.aosulife.com/blogs/help-and-troubleshooting/security-camera-footage-how-to-download-back-up-and-share-a-useful-clip"
+     ],
+     "applicable_models": "未找到",
+     "date": "2026-11-05",
+     "date_type": "published_blog_date; app manual 2025-03-20 also cited",
+     "verification_status": "verified_official",
+     "note": "官网博客为通用事件搜索方法，未给出 aosu App 内专有筛选菜单路径；App manual 仅说明 Events 入口。型号未指定。"
+    },
+    {
+     "brand": "Reolink",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "在 Event History 查看近 7 天事件录像",
+      "在 Playback 按日期和时间轴搜索录像"
+     ],
+     "original_text": [
+      "Smart Surveillance Analytics / Home Hub / NVR Series via Reolink App — Step 1: Accessing the Feature: Tap [enter hub settings icon] to navigate to the Home Hub / NVR settings and select “Event History.”",
+      "Step 2: Exploring the Interface: You'll see a detailed list of events with motion types, timestamps, and durations. Tap [icon for weekly summary] for \"Weekly Summary\", a concise breakdown of weekly and daily alarm frequencies by type and camera. Select time periods to navigate between different weeks for more detailed analysis.",
+      "Step 3: Filtering Alarm Events: At the top of Event History, the selected date，event count and All (channels) are shown. To narrow your search, select a date, select an event type, or select a channel. Note: Event history only shows recordings within a seven-day range.",
+      "Viewing Playback: Simply tap on an event record to start playing the recorded incident right away.",
+      "Downloading Footage: To download Reolink camera history, tap the download button in the upper right corner. The footage will be automatically saved to your phone album.",
+      "How to Search Recordings / Via Reolink App — Step 1. Launch the Reolink App, and enter the Live View interface of the camera. You will see the Playback button on the bottom, click it to continue.",
+      "Step 2. Choose the date on which you want to search for videos. The date with recordings will be in black while the date without recordings will be in grey, and the date you choose will be in blue.",
+      "Step 3. Slide the timeline below to filter to the approximate time range, then you can scroll the video above to more precisely locate the specific clip you want to check."
+     ],
+     "screenshots": [
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57880687459609",
+       "alt": "event history",
+       "source_url": "https://support.reolink.com/articles/30167512591257-Introduction-to-Smart-Surveillance-Analytics/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57880687462937",
+       "alt": "filter",
+       "source_url": "https://support.reolink.com/articles/30167512591257-Introduction-to-Smart-Surveillance-Analytics/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57880672231705",
+       "alt": "select dates",
+       "source_url": "https://support.reolink.com/articles/30167512591257-Introduction-to-Smart-Surveillance-Analytics/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57880672232729",
+       "alt": "select tape",
+       "source_url": "https://support.reolink.com/articles/30167512591257-Introduction-to-Smart-Surveillance-Analytics/"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.reolink.com/articles/30167512591257-Introduction-to-Smart-Surveillance-Analytics/",
+      "https://support.reolink.com/articles/900000657026-How-to-Search-Recordings/"
+     ],
+     "applicable_models": [
+      "Reolink Home Hub",
+      "Hub 1",
+      "Reolink Home Hub Pro",
+      "Hub P1",
+      "RLN8-410 (New UI)",
+      "RLN16-410 (New UI)",
+      "RLN36",
+      "NVS36",
+      "RLN12W",
+      "All Reolink device（How to Search Recordings Applies to 原文）"
+     ],
+     "date": "2026-12-29",
+     "date_type": "crawl_date（页面抓取日，非发布/更新日期；官方页未显示日期，搜索索引 Last Updated: UNKNOWN）",
+     "verification_status": "verified_official",
+     "note": "事件列表=Event History（Smart Surveillance Analytics，Hub/NVR）；单机搜索=Playback 按日期+时间轴（How to Search Recordings）。另有官方 AI Video Search（文本搜索）与按事件类型过滤连续录像两页，本次未收录步骤，仅备查：https://support.reolink.com/articles/44949969778713-Introduction-to-Reolink-AI-Video-Search/ ；https://support.reolink.com/articles/15785632026009-How-to-Filter-out-Motion-Alarm-triggered-Videos-from-Continuous-Recordings-When-Playing-back-via-Reolink-App-or-Client/"
+    },
+    {
+     "brand": "Tapo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "打开 Activity Center 查看事件",
+      "按日期查看，用 Filter 按检测类型筛选"
+     ],
+     "original_text": [
+      "Step 1. Enable the detection. On the Home page of the Tapo app: Click on the camera model to go to the Live View page. Tap the settings icon at the top right corner to go to the Device Settings page. Click on Detection to check if the related detection types are enabled.",
+      "Step 2. On the Live View page, tap Playback & Download to view detection recordings.",
+      "Case 1: For Cloud Videos — If you have subscribed to the Tapo/Kasa Care service, please tap the Cloud icon and select the date to find your desired detection recordings.",
+      "Tap the three dots icon at the top right corner, and you have Select and Filter options. Filter: It helps you filter the recordings according to the detection type.",
+      "Note: You can also watch the cloud detection recordings on the Tapo app > Cameras tab > Activity Center; the Activity Center will show all your camera detection recordings.",
+      "Case 2: For Local Videos — On the camera’s Live View > Playback & Download > Playback page, tap the SD Card icon, select the date, and then drag the timeline to find the detection recordings you want to view."
+     ],
+     "screenshots": [
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20251211100248-3_20251211020250h.png",
+       "alt": "The Playback & Download button under device live view page.",
+       "source_url": "https://www.tp-link.com/us/support/faq/2626/?app="
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20251211100248-4_20251211020250z.png",
+       "alt": "The cloud video button and date choose button.",
+       "source_url": "https://www.tp-link.com/us/support/faq/2626/?app="
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20251211100248-5_20251211020251m.png",
+       "alt": "The location of select and filter function at the top right corner.",
+       "source_url": "https://www.tp-link.com/us/support/faq/2626/?app="
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20251211100248-8_20251211020250d.png",
+       "alt": "The location of Activity center function under camera page.",
+       "source_url": "https://www.tp-link.com/us/support/faq/2626/?app="
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://www.tp-link.com/us/support/faq/2626/?app="
+     ],
+     "applicable_models": [
+      "Tapo & Kasa cameras"
+     ],
+     "date": "2026-02-02",
+     "date_type": "Updated",
+     "verification_status": "verified_official",
+     "note": "Official FAQ 2626. Published: 2019-09-27. Search is by date + Filter by detection type / Activity Center; page does not describe keyword search. Different camera models support different detection types."
+    },
+    {
+     "brand": "Arlo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "在 Feed 用 Devices / Quick Filters / Motion / Audio 筛选",
+      "用日历跳到指定日期",
+      "Video Search 可用自然语言搜索（需 Event Captions + Premium）"
+     ],
+     "original_text": [
+      "[Feed filter] 1. Launch the Arlo Secure App.",
+      "[Feed filter] 2. Tap Feed.",
+      "[Feed filter] 3. Tap Filter.",
+      "[Feed filter] 4. Select or deselect the filter types under Devices, Quick Filters, Motion, Audio, etc.",
+      "[Feed filter] 5. Tap the check mark icon to save your selections.",
+      "[Jump to date] 1. Launch the Arlo Secure App.",
+      "[Jump to date] 2. Tap Feed.",
+      "[Jump to date] 3. Tap the calendar date at the top left of the screen.",
+      "[Jump to date] 4. Select the specific date you want to view.",
+      "[Video Search] 1. Launch the Arlo Secure App.",
+      "[Video Search] 2. Tap Feed at the bottom of the screen.",
+      "[Video Search] 3. Tap [search icon] at the top of the screen.",
+      "[Video Search] 4. Type a search query into the search field or click on a suggested search as you type to launch a search."
+     ],
+     "screenshots": [
+      {
+       "url": "https://downloads.arlo.com/files/answer_media/EXTERNAL_KB/62807/Save_Filter_Selection.jpg",
+       "alt": "Tap the Check mark to save your selections",
+       "source_url": "https://kb.arlo.com/000062807/How-do-I-filter-events-and-video-recordings-in-my-Arlo-Feed"
+      },
+      {
+       "url": "https://downloads.arlo.com/files/answer_media/EXTERNAL_KB/62807/Filter_By_Date.jpg",
+       "alt": "Tap the date to filter by a specific day",
+       "source_url": "https://kb.arlo.com/000062807/How-do-I-filter-events-and-video-recordings-in-my-Arlo-Feed"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://kb.arlo.com/000062807/How-do-I-filter-events-and-video-recordings-in-my-Arlo-Feed",
+      "https://kb.arlo.com/000063676/What-is-Arlo-Video-Search-and-how-do-I-use-it"
+     ],
+     "applicable_models": [
+      "Arlo Secure App (Feed)",
+      "Arlo devices with Event Captions enabled (Video Search only)"
+     ],
+     "date": "2026-10-08",
+     "date_type": "last_updated",
+     "verification_status": "verified_official",
+     "note": "主源 Feed 筛选页 Last Updated 10/08/2026；Video Search 页 Last Updated 12/08/2025。Video Search 为自然语言查询（如 'package delivery this week'），要求 Event Captions 已启用且 Premium subscription，非所有地区可用；无 Event Captions 的 snapshots/manual recordings/custom detections/audio triggered recordings 不可搜。Feed 依所选 Location，筛选选项因地区与订阅而异。"
+    }
+   ]
+  },
+  {
+   "id": "offline",
+   "topic_zh": "离线与恢复",
+   "comparison_notes_zh": "各品牌均为分层排查：供电→信号/路由器→重连→重启→重置。Arlo 明确工厂重置代价；aosu 给出 Reconnect Wi-Fi 入口；eufy 离线页为 S100 专属型号页，非全品牌通用。",
+   "brands": [
+    {
+     "brand": "eufy",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "确认摄像机供电与网络状态",
+      "检查 Wi-Fi 是否变更，必要时在 App 中更改 Wi-Fi",
+      "重启摄像机后查看是否恢复在线"
+     ],
+     "original_text": [
+      "1. Please check if there is a power outage. The LED indicator light on your S100 Wall Light Cam will be turned off if the camera does not have power.",
+      "2. Please make sure your router has Internet connection. If your router is having Internet connection issues, the LED indicator light on your S100 Wall Light Cam will have a red flashing light.",
+      "3. If you have recently either changed the WiFi credentials or got a new router, please update the WiFi connection for your S100 Wall Light Cam by going to the Anker eufy app > Wall Light Cam Settings > General > WiFi Connection.",
+      "4. Please check if you have recently moved the location of your router, and whether your S100 Wall Light Cam may be out of the 2.4GHz WiFi range.",
+      "5. Try manually powering off your S100 Wall Light Cam and then powering it back on to restart the camera.",
+      "6. For users in the United States, please verify your WiFi channel is set between 1 to 11."
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://support.eufy.com/s/article/S100-Wall-Light-Cam-shows-Device-Offline-in-the-eufy-app"
+     ],
+     "applicable_models": "S100 Wall Light Cam",
+     "date": "",
+     "date_type": "",
+     "verification_status": "verified_official",
+     "note": "Model-specific offline page; fetch showed only download icons, no article screenshots. Page shows no date."
+    },
+    {
+     "brand": "aosu",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "确认摄像机是否断电",
+      "把摄像机尽量靠近路由器",
+      "在 Settings - Reconnect Wi-Fi 重新连接",
+      "确认路由器可正常上网",
+      "仍异常时检查摄像机是否故障"
+     ],
+     "original_text": [
+      "1. Confirm if the camera is powered off",
+      "2. place the camera as close to the router as possible",
+      "3. reconnect at Settings - Reconnect Wi-Fi",
+      "4. ensure that the router can access the Internet normally",
+      "5. check whether the camera is faulty"
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://community.aosulife.com/t/network-guidline-connect-network/30"
+     ],
+     "applicable_models": [
+      "IndoorCam P1 (same guide context)"
+     ],
+     "date": null,
+     "date_type": "unknown_not_shown_on_fetched_page",
+     "verification_status": "verified_official",
+     "note": "官方 Quick Tips & Guides 同页离线排查；改 Wi-Fi 名/密码后经 Camera Settings - Reconnect Wi-Fi 重连。"
+    },
+    {
+     "brand": "Reolink",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "路由器恢复后检查摄像机是否自动重连",
+      "排查频繁断连：信号、供电与网络环境",
+      "按官方步骤逐项确认后重新连接"
+     ],
+     "original_text": [
+      "Reolink Camera Offline after the Router Resumes to Work — 1. After the router restarts, wait for 5 minutes to see if the camera can reconnect to the network. If not, try connecting your mobile phone to the same Wi-Fi at the camera's location and see if this works.",
+      "2. Reboot the camera and the router for a try. If possible, it's recommended to reset the router (rather than just rebooting it) for a try.",
+      "3. Update to the latest firmware version when you can access the camera again.",
+      "4. Try to reset and reconfigure the camera for a test.",
+      "Troubleshooting Guide: Reolink Cameras Frequently Disconnect and Reconnect / Plug-in Wi-Fi Camera — Step 1. Check the power supply and connection: Make sure the Plug-in Wi-Fi camera is powered by a compatible power source and that all connections meet the device requirements.",
+      "Step 2. Check the antenna: For cameras with external antennas, ensure they are installed correctly and securely tightened.",
+      "Step 3. Check Your Wi-Fi Network Settings: Make sure your Wi-Fi network settings meet the compatibility requirements of your camera.",
+      "Step 4. Improve the Wi-Fi Signal: Move the camera closer to its Wi-Fi source, or temporarily swap its location with another device to check whether the connection improves.",
+      "Step 5. Restart the router and Reolink Plug-in Wi-Fi camera: Restart the router and the Reolink Plug-in Wi-Fi camera that cannot be accessed frequently. After restarting, wait for the router and the Reolink Plug-in Wi-Fi camera to reconnect to the network and monitor whether access becomes stable.",
+      "Step 6. Update the firmware: Make sure your Reolink camera is running the latest available firmware.",
+      "Step 7. Test with another Wi-Fi network: Connect the camera to a mobile hotspot or another router's Wi-Fi network to see whether the connection becomes stable.",
+      "Step 8. Change the Wi-Fi band or channel: If your router and camera support both 2.4 GHz and 5 GHz Wi-Fi, try connecting the camera to the other supported band to see whether the connection improves.",
+      "Step 9. Check whether the disconnections follow a pattern: Check whether the camera disconnects at specific times or intervals."
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://support.reolink.com/articles/35521052617113-Reolink-Camera-Offline-after-the-Router-Resumes-to-Work/",
+      "https://support.reolink.com/articles/900002354686-Troubleshooting-Guide-Reolink-Cameras-Frequently-Disconnect-and-Reconnect/"
+     ],
+     "applicable_models": [
+      "All Reolink cameras (except for Reolink battery-powered 4G cameras)（主源 Applies to 原文）",
+      "All Reolink cameras（辅源 Applies to 原文）"
+     ],
+     "date": "2026-12-29",
+     "date_type": "crawl_date（页面抓取日，非发布/更新日期；官方页未显示日期，搜索索引 Last Updated: UNKNOWN）",
+     "verification_status": "verified_official",
+     "note": "主源页无截图；辅源页仅 1 张图且托管域名非 reolink.com（zendesk token 链接），按同源/可复核原则未收录，screenshots 留空。辅源另含 PoE / 电池 Wi-Fi / 4G 分型排查，本次摘录 Plug-in Wi-Fi 全流程 + 路由恢复后离线恢复流程。"
+    },
+    {
+     "brand": "Tapo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "确认摄像机供电与 Wi-Fi 状态",
+      "按官方排查顺序检查路由器、信号与设置",
+      "必要时调整画质或重新连接"
+     ],
+     "original_text": [
+      "[Scenario 1: Camera Offline or Not Viewable on Local Network] Step 1. Reboot the router and the camera, then check whether the camera reconnects to the Wi-Fi network.",
+      "[Scenario 1] Step 2. Close the Tapo/Kasa app and relaunch it. Turn off any active VPN connection (AdGuard, DuckDuckGo, NordVPN, etc.) and disable Cellular Data on the phone while attempting this.",
+      "[Scenario 1] Step 3. Check the camera's system LED status to confirm whether it has reconnected to Wi-Fi. If it is not connected, reset the camera to factory settings and set it up again.",
+      "[Scenario 1] Step 4. Check the camera’s signal strength and delay. Optimize camera placement when signal strength is low or network connectivity is slow.",
+      "[Scenario 1] Step 5. Keep the smart device away from potential sources of interference, such as microwave ovens, Bluetooth devices, USB 3.0 devices, or baby monitors.",
+      "[Scenario 1] Step 6. Contact your router's support to optimize network stability based on your network topology.",
+      "[Scenario 2: Camera Offline or Not Viewable Remotely] Step 1. Ensure that the Wi-Fi or cellular network your phone is currently connected to has an internet connection.",
+      "[Scenario 2] Step 2. Using a public DNS server may improve the connection. Try changing your router's DNS server settings to 8.8.8.8.",
+      "[Scenario 2] Step 3. Verify if any firewall or security settings are blocking the connection to the Cloud Server. Temporarily disable any antivirus, firewall, or security software to see if it resolves the issue.",
+      "[Scenario 2] Step 4. To eliminate potential issues with the router's Wi-Fi network, it is recommended to use a mobile hotspot and configure the Camera to test its functionality."
+     ],
+     "screenshots": [
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260511134639-46_20260511054634b.png",
+       "alt": "Adjust the video Quality via Tapo or Kasa app.",
+       "source_url": "https://www.tp-link.com/ae/support/faq/2746/?app=t"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://www.tp-link.com/ae/support/faq/2746/?app=t"
+     ],
+     "applicable_models": [
+      "Tapo or Kasa camera"
+     ],
+     "date": "2026-11-27",
+     "date_type": "Updated",
+     "verification_status": "verified_official",
+     "note": "Official FAQ 2746. Published: 2019-12-31. Only 1 image on page (in Scenario 4 video-quality step). LED: Solid amber = Connected to Wi-Fi or wired network; Solid green = Connected to the cloud (Most Tapo Cameras table)."
+    },
+    {
+     "brand": "Arlo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "先查相机电源（电池建议 >25%）",
+      "做 Connection Test，必要时重启",
+      "确认路由器/SmartHub 在线，查距离与干扰",
+      "SmartHub 查 Internet 灯、网线、电源与 VPN/扩展器",
+      "最后手段才是工厂重置（会移除已连相机）"
+     ],
+     "original_text": [
+      "[Camera] Is your Arlo camera receiving power? If your Arlo device uses a battery, keep the battery charge above 25%.",
+      "[Camera] Connection strength and Wi-Fi Troubleshooting: Check your camera's connection using a Connection Test.",
+      "[Camera] Turn your Arlo camera off and on: remove the battery for ten seconds, then reinsert the battery; wired camera: unplug the power cable for ten seconds, then plug the camera back in.",
+      "[Camera] Is your router, Arlo SmartHub, or Arlo Base Station connected to the Internet? Launch the Arlo Secure App, tap Devices, select your SmartHub/Base Station, and check for any offline messages or notifications.",
+      "[Camera] Is your Arlo camera in range of your Wi-Fi router, Arlo SmartHub, or Arlo Base Station? Move the camera closer.",
+      "[Camera] Is there Wi-Fi signal interference? Make sure your camera is at least 10 feet (3 meters) away from your Wi-Fi router, SmartHub, or Base Station, and at least 6.5 feet (2 meters) away from other Arlo devices.",
+      "[Camera] Perform a factory reset on your Arlo camera if still offline: remove your device from the Arlo Secure App, factory reset the Arlo device, and reinstall it to your account.",
+      "[SmartHub/Base Station] 1. Check the Internet LED on your Arlo SmartHub or Arlo Base Station.",
+      "[SmartHub/Base Station] 2. Check the Ethernet (LAN) cable connection.",
+      "[SmartHub/Base Station] 3. Check the power adapter.",
+      "[SmartHub/Base Station] 4. Turn the Arlo SmartHub or Arlo Base Station power off and back on.",
+      "[SmartHub/Base Station] 5. Remove Wi-Fi extender or mesh node connections.",
+      "[SmartHub/Base Station] 6. Check VPN settings.",
+      "[SmartHub/Base Station] 7. Test your Ethernet cable on another device.",
+      "[SmartHub/Base Station] 8. Perform a factory reset on the Arlo SmartHub or Arlo Base Station. WARNING: A factory reset removes all cameras connected to your Arlo SmartHub/Base Station from your Arlo account."
+     ],
+     "screenshots": [
+      {
+       "url": "https://downloads.arlo.com/files/answer_media/BaseStations/Gen5_SmartHub_ethernet_in_r1.png",
+       "alt": "SmartHub Ethernet connection illustration on the same official page (no alt text provided)",
+       "source_url": "https://kb.arlo.com/996/My-Arlo-SmartHub-or-Base-Station-is-offline-how-can-I-troubleshoot-it"
+      },
+      {
+       "url": "https://downloads.arlo.com/files/answer_media/BaseStations/Gen5_SmartHub_connect_power_r1.png",
+       "alt": "SmartHub power connection illustration on the same official page (no alt text provided)",
+       "source_url": "https://kb.arlo.com/996/My-Arlo-SmartHub-or-Base-Station-is-offline-how-can-I-troubleshoot-it"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://kb.arlo.com/es/000062923/Arlo-Camera-Offline-Troubleshooting",
+      "https://kb.arlo.com/996/My-Arlo-SmartHub-or-Base-Station-is-offline-how-can-I-troubleshoot-it"
+     ],
+     "applicable_models": [
+      "FLW2001",
+      "VMB5000",
+      "VMB4540",
+      "VMB4500",
+      "VMB4000",
+      "VMB3500",
+      "VMB3000",
+      "VMB3010",
+      "VMC5040",
+      "VMC5050",
+      "VMC5052",
+      "VMC4030P",
+      "VMC4040P",
+      "FB1001",
+      "VMC4041P",
+      "VMC4050P",
+      "VMC4060P",
+      "VMC4070",
+      "VMC4030",
+      "VMC2020",
+      "VMC2040",
+      "VMC2030",
+      "VMC3060",
+      "VMC2060",
+      "VMC2050",
+      "VMC3030",
+      "ABC1000"
+     ],
+     "date": "2026-12-03",
+     "date_type": "last_updated",
+     "verification_status": "verified_official",
+     "note": "相机离线页 Last Updated 12/03/2026（models 为该页 'This article applies to' 节选，未全录 40+ 型号）；SmartHub/Base Station 离线页 Last Updated 04/03/2026。相机页本身无图片，截图仅取 SmartHub 页同页图。恢复路径为电源/连接测试/重启/移近/查基站在线状态，最后才工厂重置重装。"
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "topic_zh": "存储管理",
+   "comparison_notes_zh": "本地存储载体差异大：Arlo 多数需 SmartHub 插 USB/microSD；eufy/Reolink/Tapo 以机身 microSD 为主且须 App 内格式化；aosu 套装存 aosuCortex 时无格式化选项。覆盖策略各品牌均有说明，容量上限以官方页为准。",
+   "brands": [
+    {
+     "brand": "eufy",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "确认 microSD 卡规格（Class 10、最大 128GB，见官方图表）",
+      "插入存储卡后，在 Anker eufy App 内格式化"
+     ],
+     "original_text": [
+      "We recommend using a class 10 high-quality microSD card; the largest card our eufy video devices support is a 128 GB microSD card.",
+      "The microSD card must be inserted in the device and formatted in the Anker eufy app before using it to store encrypted video recordings.",
+      "Indoor Cam E30 Local Storage: The camera uses a microSD card (not included) to store video recordings and continuous recordings.",
+      "The microSD card must be formatted in the Anker eufy app before use.",
+      "Video recordings stored on the card are encrypted using AES-128-bit bank-level encryption.",
+      "Cloud Storage (Optional): To use eufy Cloud storage, it is required to have an active eufy Cloud subscription."
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://support.eufy.com/s/article/What-type-of-microSD-card-does-eufy-device-use",
+      "https://support.eufy.com/s/article/Indoor-Cam-E30-How-Do-I-Store-Video-Recordings-on-My-Camera"
+     ],
+     "applicable_models": "Chart: Video Doorbell 2C/1080p/Slim (Battery-Powered); Indoor Cam 2K/2K Pan & Tilt/1080p/1080p Pan & Tilt/Mini 2K, Outdoor Cam/Pro; HomeBase of eufyCam Original, HomeBase E of eufyCam E; plus Indoor Cam E30",
+     "date": "",
+     "date_type": "",
+     "verification_status": "verified_official",
+     "note": "No numbered storage-management steps on fetched pages (format-in-app requirement stated, path not given); fetch showed no article images (only download icons). Pages show no date."
+    },
+    {
+     "brand": "aosu",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "在 Settings - About device - Storage 查看存储",
+      "单条事件：进编辑模式选择事件后删除",
+      "独立相机在 About Device > Format SD card 格式化",
+      "存储满时旧视频会被新视频覆盖"
+     ],
+     "original_text": [
+      "1. check the storage on Settings- About device- Storage",
+      "2. For the single event: Click settings into edit mode-choose event-delete",
+      "3. click setting-about device-format the SD card",
+      "4. standalone cameras … “About Device” > “Format SD card”"
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://community.aosulife.com/t/video-guidline-events-recording/31",
+      "https://community.aosulife.com/t/how-to-format-the-sd-card/264"
+     ],
+     "applicable_models": [
+      "standalone cameras without aosuBase (format path)",
+      "SD card up to 128G (guide context)"
+     ],
+     "date": "2025-09-04",
+     "date_type": "aosu_Captain_reply_date; video guide date not shown",
+     "verification_status": "verified_official",
+     "note": "存储满时旧视频被新视频覆盖（指南原文要点）；套装相机存于 aosuCortex 时 Format SD card 选项不可用（aosu_Captain）。"
+    },
+    {
+     "brand": "Reolink",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "在 App 中查看 microSD 卡状态",
+      "需要时在 App 内格式化存储卡",
+      "设置是否开启覆盖录制（Overwrite）"
+     ],
+     "original_text": [
+      "How to Check/Format the microSD Card / Via Reolink App — Step 1: Access the Storage Settings: For Reolink Standalone Cameras: Tap the [gear] icon > More Features > Storage. For Reolink Home Hub: Tap [enter button] to enter the Home Hub main page, and then tap Storage to access the microSD card.",
+      "Step 2: Check and Format the SD Card. On this page, you can check the information about the SD card, such as the used space and total capacity. Tap Format > Confirm to format it. Note: Formatting will erase all data on the card. Make sure to back up any important recordings before proceeding.",
+      "Step 3: Wait for Reboot and Check SD Card. After formatting, wait a few minutes for the camera or Hub to reboot. Once the device has restarted, check the SD card information to ensure that the storage has been cleared and is ready for use.",
+      "How to Enable or Disable microSD Card/HDD Overwrite / For Reolink Cameras Via Reolink App — Step 1. Tap the [gear] icon > More Features.",
+      "Step 2. Tap Storage > Overwrite Recordings > set the Overwrite Interval. Configure it according to your needs.",
+      "For Reolink Home Hubs Via Reolink App — Step 1. Tap Home Hub > Storage > Overwrite Recording and choose the overwrite interval."
+     ],
+     "screenshots": [
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/62300668308249",
+       "alt": "storage",
+       "source_url": "https://support.reolink.com/articles/360003513513-How-to-Check-Format-the-microSD-Card-in-Reolink-Device/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57747630867865",
+       "alt": "format",
+       "source_url": "https://support.reolink.com/articles/360003513513-How-to-Check-Format-the-microSD-Card-in-Reolink-Device/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57747614748313",
+       "alt": "confirm format",
+       "source_url": "https://support.reolink.com/articles/360003513513-How-to-Check-Format-the-microSD-Card-in-Reolink-Device/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57747630867097",
+       "alt": "click storage",
+       "source_url": "https://support.reolink.com/articles/360003513513-How-to-Check-Format-the-microSD-Card-in-Reolink-Device/"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.reolink.com/articles/360003513513-How-to-Check-Format-the-microSD-Card-in-Reolink-Device/",
+      "https://support.reolink.com/articles/900000639986-How-to-Enable-or-Disable-microSD-Card-HDD-Overwrite-on-Reolink-Devices/"
+     ],
+     "applicable_models": [
+      "Reolink Home Hub Series",
+      "RLN4E",
+      "NVS4E",
+      "all Reolink cameras except the add-on cameras like B400, B500, P321C, B500W, W320C, B800, P331C, B800W, W330C, B1200, P341C, D400, D500, P325C, D800, P335C, D1200, P345C, V500, V800, V800W, W337C, V1200（主源 Applies to 原文）"
+     ],
+     "date": "2026-12-29",
+     "date_type": "crawl_date（页面抓取日，非发布/更新日期；官方页未显示日期，搜索索引 Last Updated: UNKNOWN）",
+     "verification_status": "verified_official",
+     "note": "存储管理=查看已用/总容量、格式化、覆盖（Overwrite Interval/按天数/No Overwrite）。原文要点：卡满且 Auto Overwrite 开启时自动覆盖最旧录像；Hub/NVR 下不能经 Hub 界面访问摄像机 SD 卡。另有官方删除单条录像页备查：https://support.reolink.com/articles/360035930074-How-to-Delete-Specific-Recordings-from-a-microSD-Card-or-HDD/（本次未收录步骤）。"
+    },
+    {
+     "brand": "Tapo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "按机型类型安装 microSD 卡（标准/云台/室外/Hub 连接电池款路径不同）",
+      "在 Tapo App 中格式化存储卡"
+     ],
+     "original_text": [
+      "[Install Case 1: For Standard Security Camera] Step 1. Find the SD card slot on the side panel. Step 2. Holding the card in the correct orientation, carefully insert the SD card into the slot. Push in the SD card until you hear a clicking sound.",
+      "[Install Case 2: For Pan&Tilt Security Camera] Step 1. Tilt the camera lens up, then locate the SD card slot. Step 2. Holding the card in the correct orientation, carefully insert the SD card into the slot. Push in the SD card until you hear a clicking sound.",
+      "[Install Case 3: For Outdoor Security Camera] Step 1. Loosen the screws on the back panel, remove the cover, and you’ll find the SD card slot. Step 2. Holding the card in the correct orientation, carefully insert the SD card into the slot. Push in the SD card until you hear a clicking sound. Step 3. Reinstall the SD card cover and ensure it is positioned correctly.",
+      "[Install Case 4: For battery-powered cameras and doorbells that work with the hub] For cameras connected to a hub, the microSD card must be installed in the hub. The microSD card slot is on the back of the hub.",
+      "[Format Case 1. To format a microSD card inserted into the Tapo camera] Step 1. Open the Tapo app and tap your camera device card.",
+      "[Format Case 1] Step 2. Tap the gear icon in the top-right corner to open Device Settings.",
+      "[Format Case 1] Step 3. Go to Storage & Recordings > Local Storage.",
+      "[Format Case 1] Step 4. Tap Format microSD Card.",
+      "[Format Case 2. To format a microSD card inserted into the Tapo hub] Step 1. Open the Tapo app and tap your hub device card.",
+      "[Format Case 2] Step 2. Navigate to the microSD Card page, then tap Format microSD Card at the bottom of the page."
+     ],
+     "screenshots": [
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260506144231-6_20260506064220v.png",
+       "alt": "The location of Local storage button on Tapo APP.",
+       "source_url": "https://www.tp-link.com/gr/support/faq/3088/?app=tether"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260506144231-7_20260506064220v.png",
+       "alt": "The location of format microSD card button on Tapo APP.",
+       "source_url": "https://www.tp-link.com/gr/support/faq/3088/?app=tether"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260506144231-8_20260506064220g.png",
+       "alt": "The location of microSD card button.",
+       "source_url": "https://www.tp-link.com/gr/support/faq/3088/?app=tether"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260506144231-9_20260506064220m.png",
+       "alt": "The location of format microSD card button on Tapo APP.",
+       "source_url": "https://www.tp-link.com/gr/support/faq/3088/?app=tether"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://www.tp-link.com/gr/support/faq/3088/?app=tether"
+     ],
+     "applicable_models": [
+      "standard security cameras",
+      "Pan and Tilt cameras",
+      "outdoor cameras",
+      "hub-connected battery-powered devices"
+     ],
+     "date": "2026-05-06",
+     "date_type": "Updated",
+     "verification_status": "verified_official",
+     "note": "Official FAQ 3088. Published: 2021-06-16. Formatting erases all existing data, so back up any important files first. This page covers install+format; loop recording / recording schedule / delete are not on this page."
+    },
+    {
+     "brand": "Arlo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "多数相机本地存储需配 SmartHub/Base Station",
+      "VMB5000 用 microSD，其余用 USB 2.0（≥16GB、FAT32、上限 2TB）",
+      "本地与云端同时录，断网续录本地",
+      "低于 20% 自动覆盖；手动录像仅云端",
+      "Direct Storage Access 可在 App 看近 30 天本地录像"
+     ],
+     "original_text": [
+      "1. Plug the USB device into one of the USB ports on the back of the Arlo SmartHub or Base Station.",
+      "2. Launch the Arlo Secure App or log in to your Arlo account at my.arlo.com.",
+      "3. Tap or click Devices.",
+      "4. Select the Arlo SmartHub or Base Station.",
+      "5. Tap or click Storage Settings.",
+      "6. Tap or click the Record Locally switch to enable local recording through local storage.",
+      "7. Tap or click Local Storage Settings to view the storage status, available storage, overwrite settings, and more.",
+      "[Direct Storage Access] 1. Launch the Arlo Secure App.",
+      "[Direct Storage Access] 2. Tap Devices.",
+      "[Direct Storage Access] 3. Select your Arlo SmartHub.",
+      "[Direct Storage Access] 4. Tap Storage Settings.",
+      "[Direct Storage Access] 5. Tap the Record Locally switch to the on position.",
+      "[Direct Storage Access] 6. Tap Local Storage Settings.",
+      "[Direct Storage Access] 7. Tap the View Recordings switch to the on position."
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://kb.arlo.com/1146857",
+      "https://kb.arlo.com/000062997"
+     ],
+     "applicable_models": [
+      "Arlo SmartHub VMB5000 (microSD card slot, no USB port)",
+      "Arlo SmartHub VMB4540",
+      "Arlo Base Station (with USB port)",
+      "Arlo Go 2 / Arlo Go / Arlo Q Plus (MicroSD card)"
+     ],
+     "date": "2026-09-15",
+     "date_type": "last_updated",
+     "verification_status": "verified_official",
+     "note": "两页均 Last Updated 09/15/2026 且页内无图片，故 screenshots 为空（不外找）。要点原文：Most Arlo cameras need to be paired to an Arlo SmartHub or Base Station for local storage；USB 需 USB 2.0 Type-A、至少 16GB，FAT32 上限 2TB；接 USB 时同时录云端与 USB，断网仍录本地；仅自动触发录像存本地，Manual recordings are only saved to the cloud；Overwrite Automatically 默认开启，可用空间低于 20% 自动删最旧；可 Format 与 Safely Eject Local Storage。Direct Storage Access 仅 VMB5000/VMB4540，在 App 内看近 30 天本地录像、不过云，远程需 VPN 或 Port Forwarding。"
+    }
+   ]
+  },
+  {
+   "id": "sharing",
+   "topic_zh": "共享与权限",
+   "comparison_notes_zh": "权限粒度：Arlo 按设备+独立开关最细；Reolink 可细调回放/对讲/PTZ/推送与授权时长；Tapo 三档权限+人数上限；eufy Guest/Admin 两档、最多 5 人；aosu Guest/Admin 两档，权限变更适用于该用户全部被分享设备。",
+   "brands": [
+    {
+     "brand": "eufy",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "打开 Menu > Share Device",
+      "选择要分享的设备并邀请对方（最多 5 人）",
+      "按 Guest / Admin 区分权限：Guest 只能查看，Admin 可管理设置"
+     ],
+     "original_text": [
+      "You can share devices through the Anker eufy app, allowing up to five people to access and control the same device.",
+      "1. Open the Anker eufy app on your smartphone.",
+      "2. Tap the Menu button (three horizontal lines).",
+      "3. Select Share Device.",
+      "4. Follow the prompts to add the users you wish to share the device with.",
+      "Once shared, each user will be able to view and control the device through their own Anker eufy app account.",
+      "Guest vs Admin: Be shared with HomeBase No/Yes; Push Notification Yes/Yes; Device Settings Option No/Yes; Set Security Mode No/Yes; Delete recordings No/Yes; Event Filter Yes/Yes."
+     ],
+     "screenshots": [
+      {
+       "url": "https://support.eufy.com/servlet/rtaImage?eid=ka0e2000000FQn0&feoid=00N5g000006VvPN&refid=0EMe2000008FqMg",
+       "alt": "",
+       "source_url": "https://support.eufy.com/s/article/Can-I-share-my-device-with-others-through-the-app"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.eufy.com/s/article/Can-I-share-my-device-with-others-through-the-app",
+      "http://support.eufy.com/s/article/The-Differences-Between-Guest-and-Admin-Access-in-eufy-App"
+     ],
+     "applicable_models": "未找到",
+     "date": "",
+     "date_type": "",
+     "verification_status": "verified_official",
+     "note": "Pages show no date; Guest/Admin page fetch showed no article images."
+    },
+    {
+     "brand": "aosu",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "在 Share Device 页选择 Family Nearby 或 Share via Email",
+      "对方在首页或“+”菜单选 Add Family Member’s Device",
+      "用对方账号邮箱按提示完成分享",
+      "Guest 可看直播、回放和设备信息，不能改设置；Admin 可改设置"
+     ],
+     "original_text": [
+      "1. Share Device screen offers Family Nearby and Share via Email",
+      "2. selects Add Family Member’s Device on the home page or under the + menu",
+      "3. select Share via Email and follow the prompts using the other person’s account email",
+      "4. Guest users can view live video, play back recordings, and view device information, but cannot modify device settings",
+      "5. Admin users can view live video, play back recordings, and modify device settings",
+      "6. owners can review existing shared access and remove people"
+     ],
+     "screenshots": [
+      {
+       "url": "https://cdn.shopify.com/s/files/1/0610/8830/1292/files/aosu-share-device-permissions-screens.png?v=1796625619",
+       "alt": "Actual aosu app screenshots showing Family Nearby and Share via Email alongside Guest and Admin permission descriptions",
+       "source_url": "https://www.aosulife.com/blogs/help-and-troubleshooting/family-security-camera-sharing"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://www.aosulife.com/blogs/help-and-troubleshooting/family-security-camera-sharing"
+     ],
+     "applicable_models": "未找到",
+     "date": "2026-12-07",
+     "date_type": "published_blog_date",
+     "verification_status": "verified_official",
+     "note": "官网博客；权限变更适用于分享给该用户的全部设备。型号/上限未指定，页面称因型号与 App 版本而异。"
+    },
+    {
+     "brand": "Reolink",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "通过 Share Device 分享设备",
+      "在 User Management 添加 Admin/User 账号",
+      "设置 Allow management 或 View only，并可细调回放、对讲、PTZ、推送与授权时长"
+     ],
+     "original_text": [
+      "Part 1: Using Share Device / Via Reolink App — Step 1. Go to Device Settings > Share Device. Then tap Share Device.",
+      "Step 2. On the Share Device page, configure User Alias (set a name for the intended user account), select the Access Level, set the Authorization date, and tap Next. Allow management: Allow the intended user to view device info and control all the features on the device. View only: Authorize the user to Live View by default. And customize whether the user can use Playback, Talk, PTZ, and receive Push Notifications, which vary by model. Authorization date: Select the duration of sharing. Available options are 1/7/30/180 day(s) or 1/2/3 year(s).",
+      "Step 3. Set an authorization key to allow a user account to access your device after entering the key you provide. Tap Generate Authorization Code, and choose to share the authorization code or authorization with the intended user. The authorization code/link will be valid for 30 minutes.",
+      "Step 4. Send the generated QR code/link and authorization key to the intended user so they can add the device. On the intended user’s phone, open the Reolink App and tap the [add] icon or + Add New Device.",
+      "Step 5. Scan the generated QR code, or tap Manual Input > Link > Paste the authorization link > Next > Enter authorization key > Next.",
+      "Step 6. After another user successfully adds your device, their account will appear on the Share Device page. Tap a shared user to view or modify their permissions, including user alias, access level, authorization date, and stop sharing. After customizing the configuration, tap Save.",
+      "Part 2: Using User Management / Via Reolink App — Step 1. Navigate to Device Settings > Administration > User Management.",
+      "Step 2. Tap Add Admin or Add User. Set a unique username and password for the account. Tap Save. Administrator (Admin): Access the device, change device settings and manage their own and subordinate user accounts. User: Access the device, change their own login passwords, but are not allowed to alter device settings.",
+      "Step 2: Share the Account — Provide the device’s UID/QR code or IP address, along with the created username and password, to the person you want to share access with.",
+      "Step 3: Other Users Login — Scan the QR code (App only) or enter the device’s UID/IP address, then input the provided username and password. Users can now access the camera according to their permission level."
+     ],
+     "screenshots": [
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/64739591800857",
+       "alt": "Share Device",
+       "source_url": "https://support.reolink.com/articles/360011355734-How-to-Add-Admin-User-Accounts-to-Reolink-Cameras/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/64739591804185",
+       "alt": "View only",
+       "source_url": "https://support.reolink.com/articles/360011355734-How-to-Add-Admin-User-Accounts-to-Reolink-Cameras/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/57851155115289",
+       "alt": "set key",
+       "source_url": "https://support.reolink.com/articles/360011355734-How-to-Add-Admin-User-Accounts-to-Reolink-Cameras/"
+      },
+      {
+       "url": "https://support-d.reolink.com/hc/article_attachments/65861189440281",
+       "alt": "Manage Shared Users app",
+       "source_url": "https://support.reolink.com/articles/360011355734-How-to-Add-Admin-User-Accounts-to-Reolink-Cameras/"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://support.reolink.com/articles/360011355734-How-to-Add-Admin-User-Accounts-to-Reolink-Cameras/",
+      "https://support.reolink.com/articles/54927480973593-How-to-Share-Devices-Using-Your-Reolink-Account/"
+     ],
+     "applicable_models": [
+      "Devices that do not support Advanced Share, and battery cameras are excluded（Part 2 Applies to 原文）",
+      "Reolink Go PT S Lite, Argus MagiCam, Argus Series B210, Elite Floodlight WiFi, Floodlight Series F751W, Argus Solar, Argus Series B340S, Battery Video Doorbell (2nd Gen), Argus Eco Ultra (Hw. BIPC_560MIX16M35B238MP)（辅源账号共享 Applies to 原文）"
+     ],
+     "date": "2026-12-29",
+     "date_type": "crawl_date（页面抓取日，非发布/更新日期；官方页未显示日期，搜索索引 Last Updated: UNKNOWN）",
+     "verification_status": "verified_official",
+     "note": "两条官方路径：Share Device（QR/链接+授权码，Allow management/View only+授权时长；Hub/NVR 可按设备/通道授权，仅 View Only）与 User Management（Admin/User 账号）。辅源为账号绑定型设备经 Reolink 账号邮箱共享（Advanced/Standard/Basic，最多 5 人），本次未摘录其步骤，仅列 source_url 备查。前提（原文）：Use the original Admin account to create new accounts."
+    },
+    {
+     "brand": "Tapo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "对方先创建 TP-Link ID",
+      "长按设备卡点 Share，或在 Me > Device Sharing 选择",
+      "输入对方 TP-Link ID（邮箱/手机号）",
+      "设置权限档位：Live View Only / Basic / Advanced",
+      "对方在 24 小时内在 App 接受邀请",
+      "可在 Device Sharing 中改权限或停止共享"
+     ],
+     "original_text": [
+      "Step 1: Recipient Creates a TP-Link/Tapo Account — The person you want to share with must have their own TP-Link ID. Ask them to open the Tapo app and tap Sign Up to create an account before you send the invitation.",
+      "Step 2: Owner Chooses What to Share — Method 1. On the Tapo app Home page, long-press the device card you want to share, then tap Share. Method 2. Open the Tapo app Me page, go to Device Sharing, select a Home, tap the plus icon, and choose Entire Home or Specific Devices.",
+      "Step 3: Enter the Recipient's TP-Link ID — Enter the recipient's TP-Link ID (email address) or Phone Number (If supported).",
+      "Step 4: Set Permissions — After entering the TP-Link ID, tap Next to set permissions. Case 2 Specific Devices: Advanced (Admin): Can access all settings and features. Can't share or remove the device. Basic: Can use core features including live view, playback, video, volume, calls, and pan/tilt. Live View Only: Members can only access live view, its controls, Camera Capture, and Record.",
+      "Step 5: Recipient Accepts the Invitation — The recipient has 24 hours to accept the invitation in the Tapo app. Method 1. On the Tapo app Home page, tap the Bell icon in the top right to open Notifications, then tap Accept. Method 2. Go to the Tapo app Me page, open Device Sharing, find the pending invitation, and tap Accept.",
+      "[Change Permission or Stop Sharing] Method 1. From Tapo App Me Page — Go to the Tapo app Me page, then open Device Sharing. Under My Homes, select a Home and tap a recipient to view or change their permissions, or tap Remove From Home to stop sharing the entire Home. You can also tap a Specific Device card to modify permissions or tap Stop Sharing.",
+      "[Change Permission or Stop Sharing] Method 2. From the Control Panel or the Device Settings Page — For cameras, doorbells, robot vacuums, and IR remotes: On the Tapo app Home page > tap a shared device > tap the gear icon in the top right to enter Device Settings > select Share Device/Device Sharing > select a recipient > change permissions or stop sharing."
+     ],
+     "screenshots": [
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260608144813-2_20260608064810o.png",
+       "alt": "Long-press the device card in the Tapo app Home page.",
+       "source_url": "https://www.tp-link.com/us/support/faq/5121/"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260608144813-7_20260608064813v.png",
+       "alt": "Input the recipient’s TP-Link ID.",
+       "source_url": "https://www.tp-link.com/us/support/faq/5121/"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260608144813-10_20260608064815t.png",
+       "alt": "Set permissions for device-level sharing.",
+       "source_url": "https://www.tp-link.com/us/support/faq/5121/"
+      },
+      {
+       "url": "https://static.tp-link.com/upload/faq/image-20260608144813-18_20260608064815n.png",
+       "alt": "Change permission or stop sharing for a specific device.",
+       "source_url": "https://www.tp-link.com/us/support/faq/5121/"
+      }
+     ],
+     "screenshot_note": "官方界面截图（取自来源页）",
+     "source_urls": [
+      "https://www.tp-link.com/us/support/faq/5121/"
+     ],
+     "applicable_models": [
+      "Tapo cameras, doorbells, robot vacuums, and other smart home devices"
+     ],
+     "date": "2026-07-02",
+     "date_type": "Updated",
+     "verification_status": "verified_official",
+     "note": "Official FAQ 5121 Device Sharing 2.0. Published: 2026-06-08. Note: Device Sharing 2.0 is being rolled out gradually, and feature availability may vary by account. Tapo cameras, doorbells, and robot vacuums can be shared with up to five (5) TP-Link accounts; Home sharing up to (10) accounts. Three permission tiers: Live View Only, Basic, and Advanced."
+    },
+    {
+     "brand": "Arlo",
+     "path": null,
+     "path_zh": null,
+     "found": true,
+     "steps_zh": [
+      "添加好友并按设备选择可见范围",
+      "独立开关 Allow Access Rights（手动录像/改模式/下载删除/麦克风/开关）",
+      "门铃通话权限单独开关",
+      "共享用户只能看云端录像，接受邀请前看不到设备"
+     ],
+     "original_text": [
+      "1. Launch the Arlo Secure App or log in to my.arlo.com.",
+      "2. Tap [profile icon] in the Arlo Secure App or click Settings on my.arlo.com.",
+      "3. Tap or click Shared Access.",
+      "4. Tap or click [add icon] to add a person.",
+      "5. Enter the First Name, Last Name, and Email address of the person that you would like to add.",
+      "6. Select the devices that you want your friend to be able to access.",
+      "7. Tap or click the Allow Access Rights and Audio and Video Doorbell Calls switch to share the user additional privileges.",
+      "8. Tap or click Send Invite.",
+      "[Friend accepts] 1. Open the email invitation.",
+      "[Friend accepts] 2. Click Get Started in the body of the email to launch the my.arlo.com website.",
+      "[Friend accepts] 3. On the website, click Create Account if they are a new Arlo user or click Sign In and use their existing email address and password if they have an existing Arlo account."
+     ],
+     "screenshots": [],
+     "screenshot_note": "未找到",
+     "source_urls": [
+      "https://kb.arlo.com/en_US/000062933",
+      "https://kb.arlo.com/000062945/What-privileges-do-my-friends-have-when-I-grant-them-access-rights-in-my-Arlo-account-Arlo-Secure-4-0"
+     ],
+     "applicable_models": [
+      "Arlo Secure App",
+      "my.arlo.com"
+     ],
+     "date": "2026-12-01",
+     "date_type": "last_updated",
+     "verification_status": "verified_official",
+     "note": "添加好友页 Last Updated 12/01/2026；权限页 Last Updated 09/11/2026。页内只有图标图（profile/add icon），非界面截图，故 screenshots 为空。细粒度权限原文：You can select which Arlo devices your friends can see；所有 Shared Access 用户可看直播、Feed/cloud（仅云端录像）、播放缩放；Allow Access Rights 后另可手动录像、改 modes、截图、favorite/share/download/delete、用麦克风、开关设备、Emergency Response；Audio and Video Doorbell Calls 为独立开关；邀请接受前看不到设备。"
+    }
+   ]
+  }
+ ],
+ "completeness": {
+  "添加摄像机": {
+   "eufy(直接添加)": {
+    "found": true,
+    "screenshots": 3
+   },
+   "eufy(添加到基站)": {
+    "found": true,
+    "screenshots": 4
+   },
+   "aosu(直接添加)": {
+    "found": true,
+    "screenshots": 0
+   },
+   "aosu(添加到基站)": {
+    "found": true,
+    "screenshots": 0
+   },
+   "Reolink(直接添加)": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Reolink(添加到基站)": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Tapo(直接添加)": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Tapo(添加到基站)": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Arlo(直接添加)": {
+    "found": true,
+    "screenshots": 1
+   },
+   "Arlo(添加到基站)": {
+    "found": true,
+    "screenshots": 1
+   }
+  },
+  "事件列表与搜索": {
+   "eufy": {
+    "found": true,
+    "screenshots": 2
+   },
+   "aosu": {
+    "found": true,
+    "screenshots": 0
+   },
+   "Reolink": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Tapo": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Arlo": {
+    "found": true,
+    "screenshots": 2
+   }
+  },
+  "离线与恢复": {
+   "eufy": {
+    "found": true,
+    "screenshots": 0
+   },
+   "aosu": {
+    "found": true,
+    "screenshots": 0
+   },
+   "Reolink": {
+    "found": true,
+    "screenshots": 0
+   },
+   "Tapo": {
+    "found": true,
+    "screenshots": 1
+   },
+   "Arlo": {
+    "found": true,
+    "screenshots": 2
+   }
+  },
+  "存储管理": {
+   "eufy": {
+    "found": true,
+    "screenshots": 0
+   },
+   "aosu": {
+    "found": true,
+    "screenshots": 0
+   },
+   "Reolink": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Tapo": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Arlo": {
+    "found": true,
+    "screenshots": 0
+   }
+  },
+  "共享与权限": {
+   "eufy": {
+    "found": true,
+    "screenshots": 1
+   },
+   "aosu": {
+    "found": true,
+    "screenshots": 1
+   },
+   "Reolink": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Tapo": {
+    "found": true,
+    "screenshots": 4
+   },
+   "Arlo": {
+    "found": true,
+    "screenshots": 0
+   }
+  }
+ }
+}
