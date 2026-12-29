@@ -5,8 +5,10 @@ Order of preference (real, item-specific first):
   1. image already captured by collector.py (article body, forum topic,
      sitemap image:loc, App Store screenshot, RSS thumbnail)
   2. og:image / twitter:image fetched from the item's own source page
-  3. brand fallback: the brand's App Store app icon (image_type=brand-fallback)
-  4. category fallback: a generic camera product image (image_type=category-fallback)
+  3. brand fallback: the brand's App Store app icon (image_type=brand-fallback),
+     rendered as a text card with a small header icon only.
+禁止从记录链接外找图 (2026-12-29): no product illustrations matched from
+other pages, no generic category images, no image-search results.
 
 Fallbacks are always labeled as fallback in image_type/image_source and must
 never be presented as a screenshot/photo of the item itself. Image URLs are
@@ -119,9 +121,6 @@ def main():
                       else "fallback" if it["image_url"] else "none") for it in items)
 
     app_images = brand_app_images(cfg)
-    # category fallback: a real camera product image already in the dataset
-    category_img = next((it["image_url"] for it in items
-                         if it.get("image_type") == "product" and it["image_url"]), "")
 
     # --- og:image for items without a real image (target brands first) ---
     todo = [it for it in items if not it["image_url"]]
@@ -172,28 +171,15 @@ def main():
             if it["image_url"] and not results.get(it["image_url"], True):
                 it["image_url"] = it["image_type"] = it["image_source"] = it["image_alt"] = ""
 
-    brand_product = {}
-    for it in items:
-        if it.get("image_type") == "product" and it["image_url"] and it["brand"] not in brand_product:
-            brand_product[it["brand"]] = it["image_url"]
-    # --- labeled fallbacks for everything still imageless ---
+    # --- text-card fallback: brand app icon only (small header mark) ---
     for it in items:
         if it["image_url"]:
             continue
         icon = (app_images.get(it["brand"]) or {}).get("icon", "")
-        prod = brand_product.get(it["brand"], "")
-        if prod:
-            it["image_url"] = prod
-            it["image_type"] = "brand-fallback"
-            it["image_source"] = "brand product image (brand fallback, not item-specific)"
-        elif icon:
+        if icon:
             it["image_url"] = icon
             it["image_type"] = "brand-fallback"
             it["image_source"] = "App Store app icon (brand fallback, not item-specific)"
-        elif category_img:
-            it["image_url"] = category_img
-            it["image_type"] = "category-fallback"
-            it["image_source"] = "generic camera product image (category fallback, not item-specific)"
         it["image_alt"] = it["title"][:120] if it["image_url"] else ""
 
     items.sort(key=lambda x: x["date"], reverse=True)
@@ -223,7 +209,8 @@ def main():
                      for b in sorted({i["brand"] for i in items})},
         "by_image_type": dict(Counter(i["image_type"] or "none" for i in items).most_common()),
         "validation": validation,
-        "note": "Fallback images are labeled brand-fallback/category-fallback and are NOT "
+        "note": "Fallback is brand-fallback app icon only (text card); external "
+                "illustrations are prohibited. Fallbacks are NOT "
                 "screenshots/photos of the item. Image URLs are hotlinked with source attribution.",
     }
     (WORK / "image-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")

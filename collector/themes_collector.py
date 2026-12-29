@@ -26,7 +26,7 @@ DELAY = 0.35
 THEMES = {
     "cross_camera_tracking": {
         "label": "跨镜追踪",
-        "pattern": r"cross[- ]?(camera|cam)|multi[- ]?camera (track|event)|camera[- ]to[- ]camera|跨镜|跨摄像头|接力追踪|多机.*(追踪|拼接|合并事件)|cross[- ]trigger",
+        "pattern": r"\bcross[- ]?(camera|cam|trigger)|multi[- ]?camera (track|event)|camera[- ]to[- ]camera|跨镜|跨摄像头|接力追踪|多机.*(追踪|拼接|合并事件)|cross[- ]trigger",
         "queries": ["cross-camera tracking", "cross camera tracking", "cross tracking HomeBase", "multi camera tracking"],
     },
     "ai_enhancement": {

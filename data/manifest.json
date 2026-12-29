@@ -1,20 +1,20 @@
 {
-  "schema_version": "1.4.0",
-  "source_package_version": "round3-2026-12-28+detail-enrichment",
-  "generated_at": "2026-12-29T00:29:19Z",
-  "reference_date": "2026-12-28",
-  "total": 3662,
-  "archive_count": 2213,
-  "grand_total_including_archive": 5875,
+  "schema_version": "1.5.0",
+  "source_package_version": "daily-pipeline",
+  "generated_at": "2026-12-29T01:07:49Z",
+  "reference_date": "2026-12-29",
+  "total": 3127,
+  "archive_count": 2011,
+  "grand_total_including_archive": 5138,
   "counts": {
-    "official": 3092,
-    "voice": 570,
-    "themes": 398
+    "official": 2559,
+    "voice": 568,
+    "themes": 461
   },
   "archive_counts": {
-    "official": 1273,
-    "voice": 940,
-    "themes": 672
+    "official": 1072,
+    "voice": 939,
+    "themes": 627
   },
   "freshness_policy": {
     "counted_max_age_days": 180,
@@ -23,60 +23,60 @@
     "bulk_update_rule": "help-center updated_at / sitemap lastmod only count as a fresh update when content_hash changed vs previous snapshot or item is new"
   },
   "by_freshness": {
-    "fresh": 1971,
-    "recent": 1073,
-    "aging": 618,
-    "stale": 1693,
-    "undated": 520
+    "fresh": 1677,
+    "recent": 921,
+    "aging": 529,
+    "stale": 1529,
+    "undated": 482
   },
   "by_freshness_counted": {
-    "fresh": 1971,
-    "recent": 1073,
-    "aging": 618
+    "fresh": 1677,
+    "recent": 921,
+    "aging": 529
   },
   "by_archive_reason": {
-    "stale_over_180_days": 1693,
-    "undated_unverified": 520
+    "stale_over_180_days": 1529,
+    "undated_unverified": 482
   },
   "by_brand_canonical": {
-    "Wyze": 454,
-    "ANNKE": 450,
+    "ANNKE": 444,
     "Reolink": 444,
+    "Wyze": 442,
     "Swann": 405,
-    "Amcrest": 400,
-    "SwitchBot": 331,
-    "Tapo": 272,
+    "SwitchBot": 252,
     "eufy": 188,
+    "Amcrest": 179,
     "Lorex": 159,
-    "乐橙 Imou": 155,
-    "aosu": 139,
+    "aosu": 138,
+    "Tapo": 129,
     "Arlo": 128,
-    "Aqara": 77,
-    "Ring": 49,
+    "乐橙 Imou": 86,
+    "Aqara": 76,
+    "Ring": 47,
     "综合论坛": 3,
-    "米家": 2,
     "萤石（EZVIZ）": 2,
     "Google Home": 2,
+    "米家": 1,
     "Blink": 1,
     "Foscam": 1
   },
   "by_brand": {
-    "Wyze": 454,
-    "ANNKE": 450,
+    "ANNKE": 444,
     "Reolink": 444,
+    "Wyze": 442,
     "Swann": 405,
-    "Amcrest": 400,
-    "SwitchBot": 331,
-    "Tapo": 272,
+    "SwitchBot": 252,
     "eufy": 188,
+    "Amcrest": 179,
     "Lorex": 159,
-    "乐橙 Imou": 155,
-    "aosu": 139,
+    "aosu": 138,
+    "Tapo": 129,
     "Arlo": 128,
-    "Aqara": 77,
-    "Ring": 49,
+    "乐橙 Imou": 86,
+    "Aqara": 76,
+    "Ring": 47,
     "综合论坛": 3,
-    "米家": 2,
+    "米家": 1,
     "萤石": 1,
     "Google Home": 1,
     "Blink": 1,
@@ -85,70 +85,70 @@
     "Foscam": 1
   },
   "by_theme": {
-    "cross_camera_tracking": 2,
-    "ai_enhancement": 175,
-    "security_daily_report": 15,
-    "local_storage": 208,
-    "hub_binding": 20,
-    "add_camera_via_hub": 17
+    "cross_camera_tracking": 3,
+    "ai_enhancement": 217,
+    "security_daily_report": 14,
+    "local_storage": 240,
+    "hub_binding": 15,
+    "add_camera_via_hub": 12
   },
   "by_priority": {
-    "P2": 1516,
-    "P1": 67,
-    "P3": 2078,
+    "P2": 1271,
+    "P1": 106,
+    "P3": 1749,
     "P0": 1
   },
   "by_category": {
-    "产品更新": 2298,
+    "产品更新": 1931,
     "用户吐槽": 395,
-    "官方博客": 269,
-    "功能更新": 175,
-    "基站专题": 154,
-    "体验痛点": 152,
-    "订阅与价格": 94,
-    "行业动态": 92,
-    "隐私安全": 21,
+    "功能更新": 167,
+    "基站专题": 163,
+    "官方博客": 150,
+    "体验痛点": 150,
+    "订阅与价格": 79,
+    "行业动态": 66,
+    "隐私安全": 14,
     "产品发布": 9,
     "发布会/展会": 3
   },
   "by_category_key": {
-    "product_update": 2298,
+    "product_update": 1931,
     "user_complaint": 395,
-    "official_blog": 269,
-    "feature_update": 175,
-    "hub_theme": 154,
-    "experience_pain": 152,
-    "subscription_pricing": 94,
-    "industry": 92,
-    "privacy_security": 21,
+    "feature_update": 167,
+    "hub_theme": 163,
+    "official_blog": 150,
+    "experience_pain": 150,
+    "subscription_pricing": 79,
+    "industry": 66,
+    "privacy_security": 14,
     "product_launch": 9,
     "event_expo": 3
   },
   "by_source": {
     "Swann 帮助中心": 400,
-    "Amcrest 帮助中心": 400,
-    "ANNKE 帮助中心": 396,
-    "Wyze 帮助中心": 351,
-    "SwitchBot 帮助中心": 252,
-    "Tapo 官网 US FAQ/博客/产品": 240,
+    "ANNKE 帮助中心": 391,
+    "Wyze 帮助中心": 339,
+    "SwitchBot 帮助中心": 217,
     "eufy 论坛": 183,
+    "Amcrest 帮助中心": 179,
     "Reolink 支持文章 sitemap 2": 160,
     "Lorex 官网/帮助": 150,
-    "Imou 官网": 150,
     "Reolink 支持文章 sitemap": 141,
-    "aosu 论坛": 135,
+    "aosu 论坛": 134,
+    "Tapo 官网 US FAQ/博客/产品": 97,
     "Reolink 产品页": 90,
-    "SwitchBot 帮助中心（专题搜索）": 78,
+    "Imou 官网": 81,
     "Wyze 论坛": 75,
     "Arlo 产品页": 61,
     "Aqara 论坛": 60,
     "Arlo 支持/产品页": 54,
     "Reolink 博客": 52,
-    "ANNKE 社区": 52,
-    "Ring 博客": 32,
+    "ANNKE 社区": 51,
+    "SwitchBot 帮助中心（专题搜索）": 34,
     "Tapo 官网 US FAQ/博客/产品（专题）": 30,
+    "Ring 博客": 30,
     "Wyze 论坛（专题搜索）": 20,
-    "App Store US": 18,
+    "App Store US": 17,
     "Ring 社区 (en_GB)": 16,
     "Aqara 论坛（专题搜索）": 15,
     "Lorex 官网/帮助（专题）": 8,
@@ -157,90 +157,346 @@
     "IPCamTalk": 7,
     "Swann 帮助中心（专题搜索）": 4,
     "eufy 论坛（专题搜索）": 4,
-    "App Store CN": 3,
     "Arlo 知识库": 3,
     "aosu 论坛（专题搜索）": 3,
+    "App Store CN": 2,
     "Arlo 博客": 2,
     "ANNKE 帮助中心（专题搜索）": 2,
     "TP-Link 支持": 1
   },
   "enrichment": {
-    "thin_counted": 365,
-    "thin_rate_counted": 0.0997,
+    "thin_counted": 346,
+    "thin_rate_counted": 0.1106,
     "thin_themes": 22,
     "by_status": {
-      "not_needed": 1173,
-      "ok": 1700,
-      "failed": 71,
+      "not_needed": 940,
+      "ok": 1417,
+      "failed": 69,
       "robots_disallowed": 49,
-      "skipped_budget": 668,
+      "skipped_budget": 651,
       "ok_verified_cache": 1
     },
-    "with_gallery_images": 2104,
+    "with_gallery_images": 1655,
     "note": "thin = sitemap/list-only record without a real body excerpt; detail enrichment fetches the original page (robots honoured, cached in collector/enrichment_cache.json). Fallback images remain labelled and are never item screenshots."
   },
   "analysis_zh": {
     "all_counted": {
-      "total": 3662,
-      "summary_zh": 3662,
+      "total": 3127,
+      "summary_zh": 3127,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 3662,
-      "cause_zh_voice": 570,
-      "voice_total": 570,
+      "suggestion_zh": 3127,
+      "cause_zh_voice": 568,
+      "voice_total": 568,
       "cause_zh_voice_pct": 100.0
     },
     "p0_p1": {
-      "total": 68,
-      "summary_zh": 68,
+      "total": 107,
+      "summary_zh": 107,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 68,
-      "cause_zh_voice": 39,
-      "voice_total": 39,
+      "suggestion_zh": 107,
+      "cause_zh_voice": 44,
+      "voice_total": 44,
       "cause_zh_voice_pct": 100.0
     },
     "themes": {
-      "total": 398,
-      "summary_zh": 398,
+      "total": 461,
+      "summary_zh": 461,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 398,
-      "cause_zh_voice": 70,
-      "voice_total": 70,
+      "suggestion_zh": 461,
+      "cause_zh_voice": 72,
+      "voice_total": 72,
       "cause_zh_voice_pct": 100.0
     },
     "voice": {
-      "total": 570,
-      "summary_zh": 570,
+      "total": 568,
+      "summary_zh": 568,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 570,
-      "cause_zh_voice": 570,
-      "voice_total": 570,
+      "suggestion_zh": 568,
+      "cause_zh_voice": 568,
+      "voice_total": 568,
       "cause_zh_voice_pct": 100.0
     },
     "by_analysis_source": {
-      "glossary_rule": 2418,
-      "template": 1242,
+      "glossary_rule": 1318,
+      "template": 1807,
       "curated": 2
     },
     "by_analysis_confidence": {
-      "medium": 1774,
-      "high": 646,
-      "low": 1242
+      "medium": 825,
+      "high": 495,
+      "low": 1807
     },
-    "title_zh": 3662,
+    "title_zh": 3127,
     "title_zh_pct": 100.0,
     "by_image_status": {
-      "real": 2022,
-      "none_text_card": 1558,
+      "real": 1571,
+      "none_text_card": 1476,
       "product": 61,
-      "app_screenshot": 21
+      "app_screenshot": 19
     },
-    "text_card_count": 1558,
-    "gallery_coverage": 2104,
+    "text_card_count": 1476,
+    "gallery_coverage": 1655,
     "note": "summary_zh/cause_zh/suggestion_zh are Muse's data-layer analysis; curated = hand-written (collector/analysis_curated.json), glossary_rule = domain glossary + rules, template = thin-record topic summary. Rule output is not human translation. cause_zh is inference labelled 可能原因； official items have empty cause_zh."
   },
+  "data_quality": {
+    "dedupe": {
+      "removed": 737,
+      "removed_counted": 532,
+      "removed_archive": 205,
+      "by_brand": {
+        "Amcrest": 233,
+        "Tapo": 187,
+        "萤石（EZVIZ）": 109,
+        "SwitchBot": 81,
+        "乐橙 Imou": 69,
+        "Blink": 34,
+        "Wyze": 12,
+        "ANNKE": 5,
+        "Aqara": 2,
+        "eufy": 2,
+        "米家": 1,
+        "aosu": 1,
+        "Arlo": 1
+      },
+      "by_rule_hits": {
+        "url_slug": 595,
+        "title_excerpt": 700,
+        "appstore_region": 2,
+        "title_excerpt_prefix": 449
+      },
+      "rules": "same brand + (URL slug ignoring article id/version/pack/locale | exact title+excerpt | App Store app id+version); keeper = richest record, variants kept in duplicate_urls"
+    },
+    "provenance": {
+      "counted_total": 3127,
+      "missing_by_field": {
+        "url": 0,
+        "source": 0,
+        "date": 0,
+        "date_type": 0,
+        "brand_canonical": 0,
+        "collected_at": 0,
+        "content_hash": 0
+      },
+      "url_public_http": 3127,
+      "by_date_type": {
+        "updated": 1731,
+        "published": 1095,
+        "lastmod": 301
+      },
+      "policy": "public sources only; every counted record traceable to a public original URL + source name + date/date_type; no login/CAPTCHA/paywall bypass; usernames minimized; inference labelled （可能原因/设计建议/规则生成/低置信）"
+    },
+    "search_expected_counts": {
+      "跨镜追踪": {
+        "topic": 3,
+        "search": 3,
+        "topic_subset_of_search": true
+      },
+      "AI增强": {
+        "topic": 217,
+        "search": 217,
+        "topic_subset_of_search": true
+      },
+      "安全日报": {
+        "topic": 14,
+        "search": 14,
+        "topic_subset_of_search": true
+      },
+      "本地存储": {
+        "topic": 240,
+        "search": 637,
+        "topic_subset_of_search": true
+      },
+      "绑定基站": {
+        "topic": 15,
+        "search": 16,
+        "topic_subset_of_search": true
+      },
+      "从基站添加摄像机": {
+        "topic": 12,
+        "search": 14,
+        "topic_subset_of_search": true
+      },
+      "误报": {
+        "topic": 0,
+        "search": 2,
+        "topic_subset_of_search": true
+      }
+    },
+    "image_validation": {
+      "checked_records": 1655,
+      "checked_urls": 1417,
+      "by_http_status": {
+        "0": 86,
+        "200": 412,
+        "206": 1149,
+        "403": 4,
+        "404": 4
+      },
+      "dead": 94,
+      "fixed_from_gallery": 90,
+      "moved_to_text_card": 4,
+      "appstore_listing_screenshots": 19,
+      "appstore_by_brand": {
+        "eufy": 1,
+        "aosu": 1,
+        "米家": 1,
+        "Tapo": 1,
+        "萤石（EZVIZ）": 2,
+        "乐橙 Imou": 1,
+        "Ring": 1,
+        "Aqara": 1,
+        "Google Home": 2,
+        "Wyze": 1,
+        "Lorex": 1,
+        "Blink": 1,
+        "SwitchBot": 1,
+        "Arlo": 1,
+        "Reolink": 1,
+        "Foscam": 1,
+        "Swann": 1
+      },
+      "hero_eligible": 1571
+    },
+    "image_provenance": {
+      "before": {
+        "same_page_verified": 1632,
+        "brand_fallback": 1476,
+        "same_listing_app_store": 19
+      },
+      "after": {
+        "same_page_verified": 1632,
+        "brand_fallback": 1476,
+        "same_listing_app_store": 19
+      },
+      "external_removed": 6,
+      "gallery_removed": 0,
+      "rule": "禁止从记录链接外找图： images only from the record's own page/listing; external illustrations removed to text card"
+    },
+    "page_verification_p0p1_themes": {
+      "checked": 207,
+      "reachable": 151,
+      "title_overlap_ok": 134,
+      "image_in_page_ok": 147,
+      "mismatch_count": 77,
+      "mismatches_sample": [
+        {
+          "id": "off-fd76e9be526b",
+          "issue": "page_http_403",
+          "title": "NVR-EliteX™ series"
+        },
+        {
+          "id": "off-a5834736b044",
+          "issue": "page_http_403",
+          "title": "Updates to our Home Guard Plan / AI Guard Plan"
+        },
+        {
+          "id": "off-4d7d9cb88935",
+          "issue": "page_http_403",
+          "title": "Can I Export the Videos Stored in the SwitchBot Pan/Tilt Cam 2K?"
+        },
+        {
+          "id": "off-5f328fc86e69",
+          "issue": "page_http_403",
+          "title": "Can I Export the Videos Stored in the SwitchBot Pan/Tilt Cam?"
+        },
+        {
+          "id": "off-e52860d3c094",
+          "issue": "page_http_403",
+          "title": "What is AI+ service?"
+        },
+        {
+          "id": "off-bfa16cc75e70",
+          "issue": "page_http_403",
+          "title": "Annke Vision -- How to Setup the 24 Hours Recording? (AI Detection DVR)"
+        },
+        {
+          "id": "off-8b10e05d59c1",
+          "issue": "image_not_in_page_html",
+          "title": "Anker eufy · 6.1.60",
+          "image_source": "App Store US listing"
+        },
+        {
+          "id": "off-956536e5ab1f",
+          "issue": "image_not_in_page_html",
+          "title": "Aosu · 5.12.40",
+          "image_source": "App Store US listing"
+        },
+        {
+          "id": "off-3e859c95aaca",
+          "issue": "title_no_overlap",
+          "title": "米家 · 11.11.202",
+          "page_title": "‎米家 App - App Store"
+        },
+        {
+          "id": "off-3e859c95aaca",
+          "issue": "image_not_in_page_html",
+          "title": "米家 · 11.11.202",
+          "image_source": "App Store CN listing"
+        },
+        {
+          "id": "off-6b9cbac46844",
+          "issue": "page_http_403",
+          "title": "What Should I Do If I Can't Add a Non-SwitchBot Camera to AI Hub?"
+        },
+        {
+          "id": "off-1606b95968da",
+          "issue": "page_http_403",
+          "title": "What Should I Do If I Can't View Camera Footage on the Paired AI Hub's Page in t"
+        },
+        {
+          "id": "off-fcd5b8ace073",
+          "issue": "page_http_403",
+          "title": "Can SwitchBot AI Hub Recognize Both a USB HDD and the Included Microsd Card Simu"
+        },
+        {
+          "id": "off-e26ac566cf35",
+          "issue": "page_http_403",
+          "title": "If I Don't Subscribe to the AI+ Service, Will SwitchBot AI Hub Store Events Cate"
+        },
+        {
+          "id": "off-967bd99c0a85",
+          "issue": "title_no_overlap",
+          "title": "Aov pt 5mp",
+          "page_title": "IMOU life"
+        },
+        {
+          "id": "off-2e6fb5a77a68",
+          "issue": "title_no_overlap",
+          "title": "Aov cruiser 5mp 8mp",
+          "page_title": "Imou Life"
+        },
+        {
+          "id": "off-1d278196652d",
+          "issue": "title_no_overlap",
+          "title": "Cruiser dual 24g",
+          "page_title": "Imou Life"
+        },
+        {
+          "id": "off-b35abfbd1a21",
+          "issue": "title_no_overlap",
+          "title": "Cruiser sc",
+          "page_title": "Imou Life"
+        },
+        {
+          "id": "off-76214e4c353a",
+          "issue": "title_no_overlap",
+          "title": "Cruiser sc4g 3mp 5mp",
+          "page_title": "Imou Life"
+        },
+        {
+          "id": "off-13a1c04e54fd",
+          "issue": "title_no_overlap",
+          "title": "Ranger dual pro",
+          "page_title": "Imou Life"
+        }
+      ]
+    },
+    "brand_translation_guard": "brand names placeholder-protected in analyze_zh; Ring never renders as 响铃",
+    "corrections": "2026-12-29 acceptance: dedupe variants, brand-name translation, version titles, cause/suggestion evidence matching, search/topic alignment, dead images; see PR body for before/after"
+  },
   "digest": {
-    "date": "2026-12-28",
-    "must_read_p0_p1": 68,
+    "date": "2026-12-29",
+    "must_read_p0_p1": 107,
     "files": [
       "data/daily-digest.json",
       "docs/daily-digest.md"
@@ -248,47 +504,46 @@
   },
   "image_coverage": {
     "all": {
-      "total": 3662,
-      "real": 2104,
-      "fallback": 1558,
+      "total": 3127,
+      "real": 1651,
+      "fallback": 1476,
       "none": 0,
-      "real_pct": 57.5
+      "real_pct": 52.8
     },
     "archive": {
-      "total": 2213,
-      "real": 560,
-      "fallback": 1653,
+      "total": 2011,
+      "real": 539,
+      "fallback": 1472,
       "none": 0,
-      "real_pct": 25.3
+      "real_pct": 26.8
     },
     "official": {
-      "total": 3092,
-      "real": 2037,
-      "fallback": 1055,
+      "total": 2559,
+      "real": 1584,
+      "fallback": 975,
       "none": 0,
-      "real_pct": 65.9
+      "real_pct": 61.9
     },
     "voice": {
-      "total": 570,
+      "total": 568,
       "real": 67,
-      "fallback": 503,
+      "fallback": 501,
       "none": 0,
       "real_pct": 11.8
     },
     "themes": {
-      "total": 398,
-      "real": 184,
-      "fallback": 214,
+      "total": 461,
+      "real": 290,
+      "fallback": 171,
       "none": 0,
-      "real_pct": 46.2
+      "real_pct": 62.9
     },
     "by_image_type": {
-      "article": 1978,
-      "brand-fallback": 1555,
+      "article": 1527,
+      "brand-fallback": 1476,
       "product": 61,
       "community": 44,
-      "app-screenshot": 21,
-      "category-fallback": 3
+      "app-screenshot": 19
     }
   },
   "files": [

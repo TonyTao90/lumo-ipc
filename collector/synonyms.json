@@ -1,5 +1,5 @@
 {
- "description": "中文概念词 -> 英文/同义检索词。站内搜索应先查此表扩展查询，再做子串匹配；AI 等短词须整词匹配，避免 fails/available 误命中。",
+ "description": "中文概念词 -> 英文/同义检索词。搜索扩展只作用于 title/excerpt/title_zh + concept_tags，不得索引 summary_zh/cause_zh/suggestion_zh；AI/NAS/NVR 等短词整词匹配（NAS 不匹配 100nas）；专题 theme_labels 是严格子集，预期计数见 manifest.data_quality.search_expected_counts。",
  "synonyms": {
   "误报": [
    "false alert",
