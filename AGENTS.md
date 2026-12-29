@@ -230,6 +230,30 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
 - manual=true 内容不覆盖、不删除；pains.json 为用户提供原版，计数口径见文件内 count_basis。
 - Codex 界面：筛选入口用「基站」「跨镜追踪」「安全报告」，安全日报改名为安全报告。
 
-## pains 字数规则（2026-12-29）
-- pains 每组 issue_zh 不超过 16 个字，check_zh 不超过 20 个字，且只写一个问题；collector/picks.py validate_pains 校验拦截。
-- 用户所指 11 组 pains.json 在工作区、Word 全文、仓库历史中未找到（现有为 Word 第六部分 6 组）；收到用户上传 11 组版后整文件替换并标 manual。
+
+## 怎么做专题（topics.json）
+- 「怎么做」页读 `data/topics.json`：5 专题 × 5 品牌同任务对比，添加摄像机分直接添加/添加到基站两条路径并排展示。
+- 截图只用数据内 screenshots（官方来源页图）；screenshot_note=未找到 时不放图、不找外图。found=false 显示「未找到」，不编造步骤。
+
+## 专题维护（2026-12-29 用户定）
+- 只改 `data/topics.json`，不改 `studies.js`、`catalog.js`。要改网站自带的 8 个旧专题，就在 `topics.json` 里用同一个 id 写一份完整的，网站会优先用 Muse 的。旧专题 id：`live`、`playback`、`settings`、`notifications`、`privacy`、`tracking`、`report`、`setup`。
+- 每周检查一次来源页。步骤变了才改，并更新 `checked_at`；没变就不动。
+- `manual: true` 的专题，不自动重写结论、“值得借鉴”和“需要避免”。发现来源变了，先开 Issue 说明。
+- 步骤只写官方页面上能看到的操作。查不到就不写这一行，不推测。
+- `image` 只放来源页里的真实截图地址，不下载。没有就留空字符串。一张图里并排放了几个界面时，`wide` 写 `true`。
+- 每个专题至少 3 个品牌，其中至少 2 个有真实截图。不够就先不放。
+- 每一步的中文尽量不超过 20 个字，直接写用户点哪里、看到什么。
+- 每日流水线结束前运行 `collector/check_topics.py`；没通过时只把 `data/topics.json` 退回上一版，其他数据照常提交。流水线不得清空或重写 `data/topics.json`。
+
+## 专题数据与文件归属（2026-12-29）
+
+本节与前文冲突时，以本节为准。
+
+- Muse 只改：`data/`、`collector/`、`docs/`、`AGENTS.md`。
+- Codex 只改：`index.html`、`404.html`、所有 `.js` 和 `.css`、`assets/`、`tests/`、`.github/`。
+- 需要对方改时，开 Issue：数据问题标 `muse-data`，界面问题标 `codex-ui`。不直接改对方的文件。
+- “竞品做法”的专题内容以 `data/topics.json` 为准。`studies.js` 里的 8 个旧专题只作备用，不再往里加内容。id 相同时，用 `topics.json` 的。
+- 改 `topics.json` 的字段或含义时，先开 Issue 约定，等 Codex 的读取代码上线后再改数据。只加专题、改文字、换图片，不用通知 Codex。
+- 开工前先拉取最新的 main，从 main 开新分支：Muse 用 `muse/…`，Codex 用 `codex/…`。提交 PR 前再同步一次 main。
+- 一个 PR 只改自己负责的文件。PR 里出现对方的文件时，先移出去再合并。
+- 数据检查没通过就不提交，网站继续用上一版。

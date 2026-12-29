@@ -20,6 +20,7 @@ from dedupe import dedupe_items
 from backfill_quality import provenance_audit
 from image_provenance import enforce_image_provenance
 from picks import write_curated
+from topics_validate import validate_topics
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -40,6 +41,11 @@ def coverage(sub):
 
 def main():
     WORK.mkdir(exist_ok=True); DATA.mkdir(exist_ok=True)
+    # Topics are manual/curated: pipeline never clears or rewrites
+    # data/topics.json. Snapshot it so a failed check_topics run can
+    # restore the previous version while other data commits normally.
+    topics_path = DATA / "topics.json"
+    topics_snapshot = topics_path.read_bytes() if topics_path.exists() else None
     run("collector.py")
     run("themes_collector.py")
     run("round3_merge.py")
@@ -166,6 +172,24 @@ def main():
     if curated_errors:
         print("CURATED VALIDATION FAILED:", "; ".join(curated_errors), file=sys.stderr)
         sys.exit(1)
+    # Before finishing, run collector/check_topics.py. On failure restore
+    # only data/topics.json to the previous version; other data still
+    # commits normally (user rule 2026-12-29).
+    topics_check = subprocess.run(
+        [sys.executable, str(HERE / "check_topics.py")],
+        cwd=ROOT, capture_output=True, text=True)
+    print(topics_check.stdout.strip())
+    if topics_check.returncode != 0:
+        print("check_topics FAILED, restoring previous topics.json:",
+              topics_check.stdout.strip(), topics_check.stderr.strip(),
+              file=sys.stderr)
+        if topics_snapshot is not None:
+            topics_path.write_bytes(topics_snapshot)
+    topics_report, topics_errors = validate_topics()
+    print("topics:", json.dumps(topics_report, ensure_ascii=False))
+    if topics_errors:
+        print("TOPICS VALIDATION FAILED (previous version kept):",
+              "; ".join(topics_errors), file=sys.stderr)
     def dump(name, subset):
         dump_dataset(DATA, name, subset, now)
     dump("official.json", official); dump("voice.json", voice); dump("themes.json", themes)

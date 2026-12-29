@@ -1,0 +1,960 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-29T13:30:00+08:00",
+  "count": 5,
+  "items": [
+    {
+      "id": "add-camera",
+      "icon": "Plus",
+      "title_zh": "添加摄像机",
+      "title_en": "Add a camera",
+      "keywords": [
+        "添加设备",
+        "添加摄像机到基站",
+        "从基站添加",
+        "直连",
+        "配对",
+        "add camera",
+        "pair"
+      ],
+      "summary_zh": "Reolink 扫码后再问要不要接基站；Tapo 从基站页把已有设备接进来；eufy 先选型号，再选基站。",
+      "summary_en": "Reolink asks about the hub after scanning. Tapo connects existing cameras from the hub page. eufy picks the model first, then the hub.",
+      "example": "Reolink",
+      "take_zh": "Reolink 新摄像机只有一个入口：扫码后再选“配合基站”或“单独使用”，用户不用先想清楚该从哪里进。",
+      "take_en": "Reolink keeps one entry point for new cameras and asks “Use with Home Hub” or “Standalone Use” only after the scan.",
+      "caution_zh": "别让用户走到一半才发现缺条件。SwitchBot 要先给摄像机建账号，没建会跳去创建，建好后还得回来重新添加。",
+      "caution_en": "Don’t reveal prerequisites midway. SwitchBot needs a camera account first. Without one, users are sent to create it and must start adding again.",
+      "rows": [
+        {
+          "brand": "Reolink",
+          "scene_zh": "新摄像机，从首页添加",
+          "scene_en": "New camera, from Home",
+          "urls": [
+            "https://support.reolink.com/articles/30121826721817-How-to-Add-Reolink-Camera-to-Home-Hub-Series/"
+          ],
+          "steps": [
+            {
+              "zh": "首页点加号",
+              "en": "Tap plus on Home",
+              "image": "https://support-d.reolink.com/hc/article_attachments/56842380241305",
+              "wide": false
+            },
+            {
+              "zh": "扫机身二维码",
+              "en": "Scan the code on the camera",
+              "image": "https://support-d.reolink.com/hc/article_attachments/56842380309529",
+              "wide": false
+            },
+            {
+              "zh": "选配合基站，或单独使用",
+              "en": "Choose hub or standalone use",
+              "image": "https://support-d.reolink.com/hc/article_attachments/56842380312473",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Reolink",
+          "scene_zh": "已有摄像机，从基站添加",
+          "scene_en": "Existing camera, from the hub",
+          "urls": [
+            "https://support.reolink.com/articles/30121826721817-How-to-Add-Reolink-Camera-to-Home-Hub-Series/"
+          ],
+          "steps": [
+            {
+              "zh": "在基站页点加号，选添加设备",
+              "en": "On the hub page, tap plus, then Add Device",
+              "image": "https://support-d.reolink.com/hc/article_attachments/56842380259353",
+              "wide": false
+            },
+            {
+              "zh": "选“从设备列表连接”",
+              "en": "Choose Connect from Device List",
+              "image": "https://support-d.reolink.com/hc/article_attachments/57920107097753",
+              "wide": false
+            },
+            {
+              "zh": "点 Connect",
+              "en": "Tap Connect",
+              "image": "https://support-d.reolink.com/hc/article_attachments/57920107098137",
+              "wide": false
+            },
+            {
+              "zh": "确认连接成功",
+              "en": "Check that it connected",
+              "image": "https://support-d.reolink.com/hc/article_attachments/31653757263257",
+              "wide": false
+            },
+            {
+              "zh": "给摄像机命名",
+              "en": "Name the camera",
+              "image": "https://support-d.reolink.com/hc/article_attachments/57920066168473",
+              "wide": false
+            },
+            {
+              "zh": "看到已加入基站",
+              "en": "See it added to the hub",
+              "image": "https://support-d.reolink.com/hc/article_attachments/56842380278809",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Tapo",
+          "scene_zh": "已有摄像机，从基站添加",
+          "scene_en": "Existing camera, from the hub",
+          "urls": [
+            "https://www.tp-link.com/us/support/faq/4337/"
+          ],
+          "steps": [
+            {
+              "zh": "基站页点 Manage，再点加号，选“连接已有设备”",
+              "en": "On the hub page tap Manage, plus, then Connect Existing Devices",
+              "image": "https://static.tp-link.com/upload/faq/image-20260624160529-12_20260624080530s.png",
+              "wide": true
+            },
+            {
+              "zh": "点开设备，设置录像存储和备用网络",
+              "en": "Open the device to set storage and Wi-Fi Backup",
+              "image": "https://static.tp-link.com/upload/faq/image-20260624160529-13_20260624080530u.png",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "brand": "eufy",
+          "scene_zh": "新摄像机，加到基站",
+          "scene_en": "New camera, onto the hub",
+          "urls": [
+            "https://service.eufy.com/article-description/Setting-Up-S330-S300-eufyCam-eufyCam-3-3C-in-the-eufy-App"
+          ],
+          "steps": [
+            {
+              "zh": "设备页点加号，选摄像机型号",
+              "en": "Tap plus on Devices and pick the model",
+              "image": "https://lh6.googleusercontent.com/OjR0rdjG5-R9fKmQTQcGIAnxwnZwqo9hQYsTQt4t3ereFUUxnmNTKne8zKyGT_FVSNN6b9kDNg7XW94Urh8tnajRcxSm30AQ6tYd06SKjxxDwwvNgq4-VEURJz9tNXXQAH4yJcY_a0Lzs8QvcEpTZk-1WHjN09qhWK0yK34QQRsz51l5vFiNkZeicbkqbA",
+              "wide": false
+            },
+            {
+              "zh": "选 HomeBase 3 作为基站",
+              "en": "Choose HomeBase 3 as the base station",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "按住机身 SYNC 键 2 秒，听到提示音",
+              "en": "Hold SYNC for two seconds until it beeps",
+              "image": "https://support.eufy.com/servlet/rtaImage?eid=ka0e2000000Fa1Z&feoid=00N5g000006VvPN&refid=0EM5g000002KTUw",
+              "wide": false
+            },
+            {
+              "zh": "点下一步，基站发出声音找摄像机",
+              "en": "Tap Next. The hub plays a sound to find the camera",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "添加成功后命名",
+              "en": "Name the camera",
+              "image": "",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Wyze",
+          "scene_zh": "新摄像机，直连 Wi-Fi",
+          "scene_en": "New camera, straight to Wi-Fi",
+          "urls": [
+            "https://support.wyze.com/hc/en-us/articles/23746352335771-Wyze-Cam-v4-Setup-Guide"
+          ],
+          "steps": [
+            {
+              "zh": "首页点加号，选设备",
+              "en": "Tap plus on Home, then Device",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "选型号；开着蓝牙时可能自动发现",
+              "en": "Pick the model. With Bluetooth on, it may be found automatically",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "按机身 SETUP 键，听到“准备连接”",
+              "en": "Press SETUP and listen for “ready to connect”",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "选 2.4 GHz Wi-Fi，输入密码",
+              "en": "Choose a 2.4 GHz network and enter the password",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "命名，可直接选推荐名称",
+              "en": "Name it, or pick a suggestion",
+              "image": "",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "SwitchBot",
+          "scene_zh": "已有摄像机，从基站添加",
+          "scene_en": "Existing camera, from the hub",
+          "urls": [
+            "https://support.switch-bot.com/hc/en-us/articles/45597780951191-How-to-Link-SwitchBot-Cameras-to-SwitchBot-AI-Hub"
+          ],
+          "steps": [
+            {
+              "zh": "在摄像机设置里创建 Camera Account",
+              "en": "Create a Camera Account in camera settings",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "打开 AI Hub，点底部的添加摄像机图标",
+              "en": "Open AI Hub and tap the add-camera icon",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "点摄像机左侧的加号并保存",
+              "en": "Tap plus beside the camera and save",
+              "image": "",
+              "wide": false
+            }
+          ]
+        }
+      ],
+      "cover": "https://support-d.reolink.com/hc/article_attachments/56842380312473",
+      "checked_at": "2026-12-29",
+      "manual": true
+    },
+    {
+      "id": "events",
+      "icon": "ListFilter",
+      "title_zh": "事件列表与搜索",
+      "title_en": "Events & search",
+      "keywords": [
+        "事件",
+        "筛选",
+        "搜索录像",
+        "AI 搜索",
+        "event history",
+        "filter",
+        "video search"
+      ],
+      "summary_zh": "Wyze 和 Reolink 都能用一句话搜录像；eufy 先看每天有多少事件，再展开某一天；Lorex 按时段和类型筛选。",
+      "summary_en": "Wyze and Reolink let users describe a clip to find it. eufy shows daily counts first. Lorex filters by time of day and event type.",
+      "example": "Wyze",
+      "take_zh": "Wyze 把日期、常用筛选和搜索都放在事件页顶部，点漏斗还能同时选类型和摄像机。",
+      "take_en": "Wyze keeps dates, quick filters and search at the top of Events. The funnel combines detection types and cameras.",
+      "caution_zh": "别让用户忘了自己开着筛选。Wyze 在帮助页提醒：找不到事件时，先清除筛选试试。",
+      "caution_en": "Don’t let active filters go unnoticed. Wyze’s help page tells users to clear filters when events seem to be missing.",
+      "rows": [
+        {
+          "brand": "Wyze",
+          "scene_zh": "筛选事件",
+          "scene_en": "Filter events",
+          "urls": [
+            "https://support.wyze.com/hc/en-us/articles/20368674603803-Navigating-the-Events-tab"
+          ],
+          "steps": [
+            {
+              "zh": "进入事件页，点开一条录像",
+              "en": "Open Events and play a clip",
+              "image": "https://support.wyze.com/hc/article_attachments/42100813355803",
+              "wide": true
+            },
+            {
+              "zh": "点漏斗，选类型和摄像机，再看结果",
+              "en": "Tap the funnel, pick types and cameras, then Show Results",
+              "image": "https://support.wyze.com/hc/article_attachments/42100813357467",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "brand": "Wyze",
+          "scene_zh": "用一句话搜索（需订阅）",
+          "scene_en": "Search by description (subscription)",
+          "urls": [
+            "https://support.wyze.com/hc/en-us/articles/32577759051547-What-is-AI-Video-Search"
+          ],
+          "steps": [
+            {
+              "zh": "点事件页顶部的搜索图标",
+              "en": "Tap the search icon on Events",
+              "image": "https://support.wyze.com/hc/article_attachments/32776262264859",
+              "wide": false
+            },
+            {
+              "zh": "输入一句描述，查看结果",
+              "en": "Type a description and review results",
+              "image": "https://support.wyze.com/hc/article_attachments/32776248668059",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Lorex",
+          "scene_zh": "Lorex Classic App",
+          "scene_en": "Lorex Classic App",
+          "urls": [
+            "https://www.lorex.com/blogs/help/lorex-app-events-tab"
+          ],
+          "steps": [
+            {
+              "zh": "进入事件页",
+              "en": "Open Events",
+              "image": "https://www.lorextechnology.com/images/supportimages/supportarticles/Lorex%20App/Events%20Overview.png",
+              "wide": false
+            },
+            {
+              "zh": "点一条事件，进入这台摄像机的列表",
+              "en": "Tap an event to open that camera’s list",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "选日期，再按时段和类型筛选",
+              "en": "Pick a date, then filter by time of day and type",
+              "image": "",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "eufy",
+          "scene_zh": "按日期查看",
+          "scene_en": "Browse by date",
+          "urls": [
+            "https://service.eufy.com/article-description/How-to-View-Event-History-In-eufy-App"
+          ],
+          "steps": [
+            {
+              "zh": "点底部的事件页",
+              "en": "Tap Events in the bottom bar",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "看当天事件和每天的数量",
+              "en": "See today’s events and daily counts",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "选一天，按时间展开所有设备的事件",
+              "en": "Pick a day to list events from every device",
+              "image": "",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Reolink",
+          "scene_zh": "用一句话搜索（部分机型）",
+          "scene_en": "Search by description (select models)",
+          "urls": [
+            "https://support.reolink.com/articles/44949969778713-Introduction-to-Reolink-AI-Video-Search/"
+          ],
+          "steps": [
+            {
+              "zh": "直播页点回放，再点放大镜",
+              "en": "Tap Playback in live view, then the magnifier",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "选人或车等类型，再选起止日期",
+              "en": "Pick a type such as person or vehicle, then a date range",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "输入一句描述并搜索",
+              "en": "Type a description and search",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "按相关度或时间排序",
+              "en": "Sort by relevance or time",
+              "image": "",
+              "wide": false
+            }
+          ]
+        }
+      ],
+      "cover": "https://support.wyze.com/hc/article_attachments/32776262264859",
+      "checked_at": "2026-12-29",
+      "manual": true
+    },
+    {
+      "id": "offline",
+      "icon": "RefreshCw",
+      "title_zh": "离线与恢复",
+      "title_en": "Offline & recovery",
+      "keywords": [
+        "离线",
+        "断网",
+        "换 Wi-Fi",
+        "重连",
+        "offline",
+        "change wifi",
+        "reconnect"
+      ],
+      "summary_zh": "Wyze 在设备离线和恢复时都会通知；Tapo 不用重置就能换 Wi-Fi；eufy 和 Reolink 主要靠用户逐项排查。",
+      "summary_en": "Wyze alerts users when a camera drops and returns. Tapo switches Wi-Fi without a reset. eufy and Reolink rely on step-by-step checks.",
+      "example": "Tapo",
+      "take_zh": "Tapo 换 Wi-Fi 不用重置。切换失败时，摄像机会留在原来的网络，不会直接失联。",
+      "take_en": "Tapo switches Wi-Fi without a reset. If it fails, the camera stays on the old network instead of dropping off.",
+      "caution_zh": "别等断网后才让用户发现换不了网络。Wyze 离线后，“更换”按钮会变灰，只能按机身按键重新配网。",
+      "caution_en": "Don’t let users find out only after an outage. Wyze grays out Change when a camera is offline, leaving only the SETUP button.",
+      "rows": [
+        {
+          "brand": "Tapo",
+          "scene_zh": "在线时换 Wi-Fi",
+          "scene_en": "Switch Wi-Fi while online",
+          "urls": [
+            "https://www.tp-link.com/us/support/faq/5247/"
+          ],
+          "steps": [
+            {
+              "zh": "直播页点齿轮",
+              "en": "Tap the gear in live view",
+              "image": "https://static.tp-link.com/upload/faq/image-20260817162800-2_20260817082755h.png",
+              "wide": false
+            },
+            {
+              "zh": "进入网络连接",
+              "en": "Open Network Connection",
+              "image": "https://static.tp-link.com/upload/faq/image-20260817162800-3_20260817082756i.png",
+              "wide": false
+            },
+            {
+              "zh": "点切换 Wi-Fi",
+              "en": "Tap Switch Wi-Fi",
+              "image": "https://static.tp-link.com/upload/faq/image-20260817162800-4_20260817082755b.png",
+              "wide": false
+            },
+            {
+              "zh": "选择新网络",
+              "en": "Choose the new network",
+              "image": "https://static.tp-link.com/upload/faq/image-20260817162800-5_20260817082756l.png",
+              "wide": false
+            },
+            {
+              "zh": "核对名称和密码",
+              "en": "Check the name and password",
+              "image": "https://static.tp-link.com/upload/faq/image-20260817162800-7_20260817082756w.png",
+              "wide": false
+            },
+            {
+              "zh": "看到已连接",
+              "en": "See that it connected",
+              "image": "https://static.tp-link.com/upload/faq/image-20260817162800-9_20260817082756l.png",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Wyze",
+          "scene_zh": "离线提醒",
+          "scene_en": "Offline alerts",
+          "urls": [
+            "https://support.wyze.com/hc/en-us/articles/57375743996699-Can-I-be-notified-if-my-Wyze-Cam-goes-offline"
+          ],
+          "steps": [
+            {
+              "zh": "在账户里打开推送通知，选择设备",
+              "en": "Turn on push in Account and choose devices",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "开启设备连接通知",
+              "en": "Turn on Device Connectivity Notifications",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "30 分钟仍未恢复才通知，恢复后再通知一次",
+              "en": "Get an alert after 30 minutes offline, and another on return",
+              "image": "https://support.wyze.com/hc/article_attachments/57375736081819",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "brand": "Wyze",
+          "scene_zh": "在线时换 Wi-Fi（部分机型）",
+          "scene_en": "Switch Wi-Fi while online (select models)",
+          "urls": [
+            "https://support.wyze.com/hc/en-us/articles/51504791809435-What-does-the-Change-button-do-in-my-Device-Settings"
+          ],
+          "steps": [
+            {
+              "zh": "在设备信息点“更换”，输入新 Wi-Fi",
+              "en": "Tap Change in Device Info and enter the new Wi-Fi",
+              "image": "https://support.wyze.com/hc/article_attachments/51540431314331",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "brand": "eufy",
+          "scene_zh": "离线后排查",
+          "scene_en": "Fix an offline camera",
+          "urls": [
+            "https://service.eufy.com/article-description/eufy-Indoor-Cam-Offline",
+            "https://service.eufy.com/article-description/How-to-Change-the-Wi-Fi-Details-for-eufy-Devices"
+          ],
+          "steps": [
+            {
+              "zh": "直播画面显示已离线，可点刷新",
+              "en": "Live view shows it’s offline, with Refresh",
+              "image": "https://lh4.googleusercontent.com/OAof_v079Iedy_ZTzog2ZnDrdmP3lWCok0bMoS0e8Lc5OcdG6neGyBFkT7IQb2cPqnftyb7t8BOMENrQ63vWjySWIXERKyA7kRtYVKeAExCsw7RxvGxr1IllB8_T1z1UB0dWSv1q3GZM8a1YXM_gW1YIwM5q2-chTM6-5ge_6CuHZjbin63fsYmBl8pQOA",
+              "wide": true,
+              "image_note_zh": "官方帮助页的旧版截图，画面日期为 2021 年"
+            },
+            {
+              "zh": "看指示灯是否蓝灯常亮，再换插座",
+              "en": "Check for solid blue, then try another outlet",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "连手机热点，判断是不是路由器的问题",
+              "en": "Try a phone hotspot to rule out the router",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "在通用里进入 Wi-Fi 连接，重设网络",
+              "en": "Reset Wi-Fi under General",
+              "image": "https://support.eufy.com/servlet/rtaImage?eid=ka0e2000000FMRd&feoid=00N5g000006VvPN&refid=0EM5g000002JJca",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "brand": "Reolink",
+          "scene_zh": "基站离线后排查",
+          "scene_en": "Fix an offline hub",
+          "urls": [
+            "https://support.reolink.com/articles/26326599823513-Reolink-Home-Hub-Offline-Help/"
+          ],
+          "steps": [
+            {
+              "zh": "检查电源和指示灯",
+              "en": "Check power and the indicator",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "检查网口灯；Pro 要接 WAN 口",
+              "en": "Check the port light. Use WAN on the Pro",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "重启基站和路由器",
+              "en": "Restart the hub and router",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "换网线或路由器接口",
+              "en": "Try another cable or router port",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "都不行，最后再重置",
+              "en": "Reset only as a last step",
+              "image": "",
+              "wide": false
+            }
+          ]
+        }
+      ],
+      "cover": "https://static.tp-link.com/upload/faq/image-20260817162800-5_20260817082756l.png",
+      "checked_at": "2026-12-29",
+      "manual": true
+    },
+    {
+      "id": "storage",
+      "icon": "HardDrive",
+      "title_zh": "存储管理",
+      "title_en": "Storage",
+      "keywords": [
+        "存储卡",
+        "格式化",
+        "硬盘",
+        "本地存储",
+        "覆盖",
+        "microSD",
+        "format",
+        "hard drive"
+      ],
+      "summary_zh": "Reolink 和 eufy 把用量放在基站页；Tapo 可以选录像存在摄像机还是基站；SwitchBot 在本地存储页格式化。",
+      "summary_en": "Reolink and eufy show usage on the hub page. Tapo lets users choose camera or hub storage. SwitchBot formats cards in Local Storage.",
+      "example": "Tapo",
+      "take_zh": "Tapo 在切换位置的页面写明：旧录像不会删除，新录像只会存到新位置。",
+      "take_en": "When users switch storage, Tapo says old recordings stay put and new ones go only to the chosen place.",
+      "caution_zh": "别让摄像机接上基站后，存储卡就管不了。Reolink 要先把摄像机移出基站，或取卡用电脑格式化。",
+      "caution_en": "Don’t cut off card controls after joining a hub. Reolink users must remove the camera from the hub, or format the card on a computer.",
+      "rows": [
+        {
+          "brand": "Tapo",
+          "scene_zh": "选择录像存在哪里",
+          "scene_en": "Choose where to save",
+          "urls": [
+            "https://www.tp-link.com/us/support/faq/4337/"
+          ],
+          "steps": [
+            {
+              "zh": "进入本地存储，选摄像机或基站，再保存",
+              "en": "Open Local Storage, choose camera or hub, then save",
+              "image": "https://static.tp-link.com/upload/faq/image-20260624160529-11_20260624080530i.png",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "brand": "Reolink",
+          "scene_zh": "摄像机的存储卡",
+          "scene_en": "Card in the camera",
+          "urls": [
+            "https://support.reolink.com/articles/360003513513-How-to-Check-Format-the-microSD-Card-in-Reolink-Device/"
+          ],
+          "steps": [
+            {
+              "zh": "点设备齿轮",
+              "en": "Tap the device gear",
+              "image": "https://support-d.reolink.com/hc/article_attachments/62300668306713",
+              "wide": false
+            },
+            {
+              "zh": "进入更多功能",
+              "en": "Open More Features",
+              "image": "https://support-d.reolink.com/hc/article_attachments/62300668307225",
+              "wide": false
+            },
+            {
+              "zh": "点存储",
+              "en": "Tap Storage",
+              "image": "https://support-d.reolink.com/hc/article_attachments/62300668308249",
+              "wide": false
+            },
+            {
+              "zh": "查看空间，点格式化",
+              "en": "Check space and tap Format",
+              "image": "https://support-d.reolink.com/hc/article_attachments/57747630867865",
+              "wide": false
+            },
+            {
+              "zh": "确认会删除全部录像",
+              "en": "Confirm that all recordings will go",
+              "image": "https://support-d.reolink.com/hc/article_attachments/57747614748313",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Reolink",
+          "scene_zh": "基站的存储",
+          "scene_en": "Hub storage",
+          "urls": [
+            "https://support.reolink.com/articles/360003513513-How-to-Check-Format-the-microSD-Card-in-Reolink-Device/"
+          ],
+          "steps": [
+            {
+              "zh": "点基站右侧箭头",
+              "en": "Tap the arrow beside the hub",
+              "image": "https://support-d.reolink.com/hc/article_attachments/57747614747161",
+              "wide": false
+            },
+            {
+              "zh": "在基站页点存储",
+              "en": "Tap Storage on the hub page",
+              "image": "https://support-d.reolink.com/hc/article_attachments/57747630867097",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "eufy",
+          "scene_zh": "基站的硬盘",
+          "scene_en": "Hard drive in the hub",
+          "urls": [
+            "https://service.eufy.com/article-description/How-to-expand-the-Local-Storage-of-the-S380-HomeBase-HomeBase-3",
+            "https://service.eufy.com/article-description/About-S380-HomeBase-Storage"
+          ],
+          "steps": [
+            {
+              "zh": "在基站页点存储管理",
+              "en": "Tap Storage Management on the hub page",
+              "image": "https://support.eufy.com/servlet/rtaImage?eid=ka0e2000000C1LJ&feoid=00N5g000006VvPN&refid=0EM5g000002LiHG",
+              "wide": false
+            },
+            {
+              "zh": "进入存储，查看硬盘；没装就不显示",
+              "en": "Open Storage to see the drive. It’s hidden if none is installed",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "首次使用先格式化",
+              "en": "Format it before first use",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "收藏重要录像，避免写满后被覆盖",
+              "en": "Favorite key clips so they aren’t overwritten",
+              "image": "",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "SwitchBot",
+          "scene_zh": "摄像机的存储卡",
+          "scene_en": "Card in the camera",
+          "urls": [
+            "https://support.switch-bot.com/hc/en-us/articles/46065438018455-How-to-format-a-microSD-card"
+          ],
+          "steps": [
+            {
+              "zh": "进入本地存储，查看用量后点格式化",
+              "en": "Open Local Storage, check usage and tap Format",
+              "image": "https://support.switch-bot.com/hc/article_attachments/46065394701079",
+              "wide": true
+            }
+          ]
+        }
+      ],
+      "cover": "https://support-d.reolink.com/hc/article_attachments/57747630867097",
+      "checked_at": "2026-12-29",
+      "manual": true
+    },
+    {
+      "id": "sharing",
+      "icon": "Share2",
+      "title_zh": "共享与权限",
+      "title_en": "Sharing & permissions",
+      "keywords": [
+        "分享",
+        "家人",
+        "访客",
+        "成员",
+        "授权",
+        "share",
+        "family",
+        "guest"
+      ],
+      "summary_zh": "Reolink 逐项勾选权限，还能设到期日；Tapo 分三档；eufy 分管理员和访客；Wyze 按台共享，权限固定。",
+      "summary_en": "Reolink lets owners tick each permission and set an end date. Tapo has three levels, eufy two. Wyze shares per camera with fixed rights.",
+      "example": "Reolink",
+      "take_zh": "Reolink 的“仅查看”默认只给直播。回放、云台、对讲和推送都要主人主动勾选，还能设到期日。",
+      "take_en": "Reolink’s View only starts with live view alone. Playback, PTZ, talk and alerts are opt-in, and access can expire.",
+      "caution_zh": "别让共享成员自己猜少了什么。Wyze 共享成员看不到存储卡录像，eufy 访客进不了设备设置。",
+      "caution_en": "Don’t make members guess what’s missing. Wyze members can’t view card footage, and eufy guests can’t open device settings.",
+      "rows": [
+        {
+          "brand": "Reolink",
+          "scene_zh": "按项授权",
+          "scene_en": "Per-permission access",
+          "urls": [
+            "https://support.reolink.com/articles/360006916814-How-to-Share-Your-Device-with-Others/"
+          ],
+          "steps": [
+            {
+              "zh": "点设备齿轮",
+              "en": "Tap the device gear",
+              "image": "https://support-d.reolink.com/hc/article_attachments/65536188583961",
+              "wide": false
+            },
+            {
+              "zh": "进入共享设备",
+              "en": "Open Share Device",
+              "image": "https://support-d.reolink.com/hc/article_attachments/65536173946905",
+              "wide": false
+            },
+            {
+              "zh": "点共享设备按钮",
+              "en": "Tap the Share Device button",
+              "image": "https://support-d.reolink.com/hc/article_attachments/58438162670105",
+              "wide": false
+            },
+            {
+              "zh": "选仅查看，再勾选权限",
+              "en": "Choose View only and tick permissions",
+              "image": "https://support-d.reolink.com/hc/article_attachments/65536173951385",
+              "wide": false
+            },
+            {
+              "zh": "设置授权密码",
+              "en": "Set an authorization key",
+              "image": "https://support-d.reolink.com/hc/article_attachments/58438162672921",
+              "wide": false
+            },
+            {
+              "zh": "发送二维码或链接，30 分钟内有效",
+              "en": "Send the code or link, valid for 30 minutes",
+              "image": "https://support-d.reolink.com/hc/article_attachments/58438168090137",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Tapo",
+          "scene_zh": "三档权限",
+          "scene_en": "Three access levels",
+          "urls": [
+            "https://www.tp-link.com/us/support/faq/5121/"
+          ],
+          "steps": [
+            {
+              "zh": "在“我”里进入设备共享",
+              "en": "Open Device Sharing in Me",
+              "image": "https://static.tp-link.com/upload/faq/image-20260608144813-4_20260608064814n.png",
+              "wide": false
+            },
+            {
+              "zh": "选整个家庭或指定设备",
+              "en": "Choose entire home or specific devices",
+              "image": "https://static.tp-link.com/upload/faq/image-20260608144813-6_20260608064813r.png",
+              "wide": false
+            },
+            {
+              "zh": "输入对方账号",
+              "en": "Enter the other person’s account",
+              "image": "https://static.tp-link.com/upload/faq/image-20260608144813-7_20260608064813v.png",
+              "wide": false
+            },
+            {
+              "zh": "选择设备",
+              "en": "Select devices",
+              "image": "https://static.tp-link.com/upload/faq/image-20260608144813-9_20260608064812k.png",
+              "wide": false
+            },
+            {
+              "zh": "选管理员、基础或仅直播",
+              "en": "Pick Advanced, Basic or Live View Only",
+              "image": "https://static.tp-link.com/upload/faq/image-20260608144813-10_20260608064815t.png",
+              "wide": false
+            },
+            {
+              "zh": "对方在 24 小时内接受",
+              "en": "The other person accepts within 24 hours",
+              "image": "https://static.tp-link.com/upload/faq/image-20260608144813-12_20260608064814y.png",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "eufy",
+          "scene_zh": "管理员或访客",
+          "scene_en": "Admin or guest",
+          "urls": [
+            "https://service.eufy.com/article-description/Share-Your-eufy-Devices-With-Your-Family",
+            "https://service.eufy.com/article-description/The-Differences-Between-Guest-and-Admin-Access-in-eufy-App"
+          ],
+          "steps": [
+            {
+              "zh": "首页点头像，进入共享设备",
+              "en": "Tap the avatar on Home, then Share Devices",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "选共享家庭或单台设备",
+              "en": "Share a home or one device",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "选管理员或访客",
+              "en": "Choose Admin or Guest",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "输入对方邮箱",
+              "en": "Enter their email",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "对方在 App 里接受",
+              "en": "They accept in the app",
+              "image": "",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "Wyze",
+          "scene_zh": "按台共享",
+          "scene_en": "Per-camera sharing",
+          "urls": [
+            "https://support.wyze.com/hc/en-us/articles/23746510054683-How-do-I-share-my-Wyze-Cam-v4"
+          ],
+          "steps": [
+            {
+              "zh": "在摄像机设置里进入共享",
+              "en": "Open Sharing in camera settings",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "点加号，搜索对方邮箱",
+              "en": "Tap plus and search their email",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "点共享，等对方接受",
+              "en": "Tap Share and wait for them to accept",
+              "image": "",
+              "wide": false
+            }
+          ]
+        },
+        {
+          "brand": "aosu",
+          "scene_zh": "两个入口",
+          "scene_en": "Two entry points",
+          "urls": [
+            "https://community.aosulife.com/t/how-to-share-the-device-with-my-family/108"
+          ],
+          "steps": [
+            {
+              "zh": "打开左上角菜单，或进入设备设置",
+              "en": "Open the top-left menu, or device settings",
+              "image": "",
+              "wide": false
+            },
+            {
+              "zh": "点共享设备",
+              "en": "Tap Share Devices",
+              "image": "",
+              "wide": false
+            }
+          ]
+        }
+      ],
+      "cover": "https://support-d.reolink.com/hc/article_attachments/65536173951385",
+      "checked_at": "2026-12-29",
+      "manual": true
+    }
+  ]
+}

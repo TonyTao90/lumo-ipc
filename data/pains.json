@@ -1,160 +1,444 @@
 {
- "generated_at": "2026-12-29T12:50:00+08:00",
- "count": 6,
- "manual": true,
- "seed_source": "word_part6",
- "reference_date": "2026-12-29",
- "items": [
-  {
-   "issue": "detection",
-   "issue_zh": "有移动提醒却没有录像",
-   "check_zh": "没有录像时，能说明原因吗",
-   "manual": true,
-   "seed": "word_part6",
-   "count_30d": 18,
-   "count_prev_30d": 9,
-   "brands": {
-    "Aqara": 8,
-    "Wyze": 7,
-    "eufy": 2,
-    "aosu": 1
-   },
-   "items": [
+  "generated_at": "2026-12-29T11:00:00+08:00",
+  "reference_date": "2026-12-28",
+  "count": 11,
+  "manual": true,
+  "items": [
     {
-     "title_zh": "收到移动提醒，却没有录像，也看不出原因",
-     "brand": "绿米 Aqara",
-     "date": "2026-12-27",
-     "original_text": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera could not write to the card, or that the app could not determine the cause. This would help narrow down which setting or storage destination to check before changing anything.",
-     "source_url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750"
-    }
-   ],
-   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
-  },
-  {
-   "issue": "alerts",
-   "issue_zh": "警报响了却不知道触发来源",
-   "check_zh": "警报记录写明触发来源了吗",
-   "manual": true,
-   "seed": "word_part6",
-   "count_30d": 9,
-   "count_prev_30d": 1,
-   "brands": {
-    "Aqara": 3,
-    "Wyze": 2,
-    "aosu": 2,
-    "Ring": 1,
-    "eufy": 1
-   },
-   "items": [
+      "issue": "offline",
+      "issue_zh": "设备离线，却不知道原因",
+      "check_zh": "能否说清是断电、断网，还是没有响应",
+      "manual": true,
+      "count_30d": 6,
+      "count_prev_30d": null,
+      "brands": {
+        "Aqara": 3,
+        "eufy": 1,
+        "Wyze": 2
+      },
+      "items": [
+        {
+          "title_zh": "想知道离线是网线断了，还是设备没有响应",
+          "brand": "Aqara",
+          "date": "2026-12-15",
+          "original_text": "When a PoE camera shows as offline, it would help to know whether the Ethernet link dropped or the camera stayed on the network but stopped responding in Aqara Home. Could the G5 Pro show the last Ethernet link-down and reconnect times next to the app’s offline and online times?",
+          "source_url": "https://forum.aqara.com/t/could-the-g5-pro-show-when-its-ethernet-link-dropped/370133"
+        },
+        {
+          "title_zh": "所有摄像机突然离线，录像却还能看",
+          "brand": "eufy",
+          "date": "2026-12-17",
+          "original_text": "Has someone had did situation before ? All my cameras shows like this .But i can have an access of the even videos .they all suddenly got offline .we reset everything too work on internet and all .any advice ?",
+          "source_url": "https://community.eufy.com/t/has-someone-had/5834694"
+        },
+        {
+          "title_zh": "信号很强，摄像机仍会断开，只能断电重启",
+          "brand": "Wyze",
+          "date": "2026-12-16",
+          "original_text": "One of my four v4 disconnects occasionally from the WiFi and does not reconnect until power cycled. The Eero hub it connects to is only 15 feet away, while connected the signal strength is strong. When it is disconnected the blue light flashes slowly. All software is up to date.",
+          "source_url": "https://forums.wyze.com/t/camera-disconnects-and-needs-to-be-power-cycled/348628"
+        },
+        {
+          "title_zh": "换了手机后，摄像机不断显示离线",
+          "brand": "Wyze",
+          "date": "2026-12-11",
+          "original_text": "I have 4 Wyze cameras, and they have always been very reliable. After a recent iPhone upgrade, after reconnecting my account, I’ve noticed the cameras keep going offline.",
+          "source_url": "https://forums.wyze.com/t/cameras-keep-going-offline/348525"
+        },
+        {
+          "title_zh": "固件更新后，摄像机反复离线",
+          "brand": "Aqara",
+          "date": "2026-12-10",
+          "original_text": "Is anyone else having issues with their G5 Pros constantly going offline since the latest firmware update?",
+          "source_url": "https://forum.aqara.com/t/g5-pro-poe-cameras-repeatedly-going-offline-after-latest-firmware-update/368544"
+        },
+        {
+          "title_zh": "更新后每隔几小时就离线，重置也只管用一会儿",
+          "brand": "Aqara",
+          "date": "2026-12-09",
+          "original_text": "My two G5 Pro Cameras are offline after a few hours with online status. They connect itself again after some hours offline mode. Since today they are still offline since yesterday evening… a reset helps just for a few hours.",
+          "source_url": "https://forum.aqara.com/t/g5-pro-offline-since-latest-update/368194"
+        }
+      ]
+    },
     {
-     "title_zh": "警报响了，想知道是哪台设备触发的",
-     "brand": "绿米 Aqara",
-     "date": "2026-12-24",
-     "original_text": "If a door sensor triggers an automation that plays a sound on several cameras, I’d like the alarm history to show what set it off. An entry like “Back door opened at 02:14 → Night alarm → Hall camera and porch camera” would tell me where to look first. Could each alarm entry show the triggering device or manual action, the automation that ran, and which devices were asked to sound?",
-     "source_url": "https://forum.aqara.com/t/could-aqara-home-show-which-device-started-an-alarm/372835"
-    }
-   ],
-   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
-  },
-  {
-   "issue": "pair",
-   "issue_zh": "找不到添加摄像机的入口",
-   "check_zh": "已有基站时，入口明显吗",
-   "manual": true,
-   "seed": "word_part6",
-   "count_30d": 16,
-   "count_prev_30d": 7,
-   "brands": {
-    "Aqara": 6,
-    "Wyze": 5,
-    "aosu": 3,
-    "eufy": 1,
-    "Ring": 1
-   },
-   "items": [
+      "issue": "wrong_label",
+      "issue_zh": "只想看人，动物和房子也被认成人",
+      "check_zh": "识别错了，用户能否当场纠正并看到效果",
+      "manual": true,
+      "count_30d": 5,
+      "count_prev_30d": null,
+      "brands": {
+        "eufy": 4,
+        "Wyze": 1
+      },
+      "items": [
+        {
+          "title_zh": "设成只检测人，还是录了别的内容",
+          "brand": "eufy",
+          "date": "2026-12-23",
+          "original_text": "Camera recording due to motion detection when set to human only. anyone know why?",
+          "source_url": "https://community.eufy.com/t/camera-recordin/5835443"
+        },
+        {
+          "title_zh": "设成检测人，拍到的却是自家的狗",
+          "brand": "eufy",
+          "date": "2026-12-23",
+          "original_text": "Set for human motion . It’s my dog for crying out loud not working properly and reset everything",
+          "source_url": "https://community.eufy.com/t/set-for-human-m/5835435"
+        },
+        {
+          "title_zh": "狗被认成人，不知道怎么让它分清",
+          "brand": "eufy",
+          "date": "2026-12-22",
+          "original_text": "This is a dog, not a human. how do I make the camera recognize the difference?",
+          "source_url": "https://community.eufy.com/t/this-is-a-dog/5835329"
+        },
+        {
+          "title_zh": "邻居的房子总被认成人",
+          "brand": "eufy",
+          "date": "2026-12-17",
+          "original_text": "Camera keeps thinking my neighbor’s house is a person with Settings for person alert only",
+          "source_url": "https://community.eufy.com/t/camera-keeps-th/5834691"
+        },
+        {
+          "title_zh": "人走过，录像却标成远处停着的车",
+          "brand": "Wyze",
+          "date": "2026-12-22",
+          "original_text": "When is Wyze ever going to make the motion tagging box be the thing that the AI uses to label a video? So tired of a person or pet walking by yet the video was tagged as the event being a vehicle because way off in the distance it saw a parked car",
+          "source_url": "https://forums.wyze.com/t/motion-labeling/348766"
+        }
+      ]
+    },
     {
-     "title_zh": "App 里只有录像机，找不到添加摄像机的入口",
-     "brand": "eufy",
-     "date": "2026-12-21",
-     "original_text": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
-     "source_url": "https://community.eufy.com/t/need-help-on-ho/5835163"
-    }
-   ],
-   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
-  },
-  {
-   "issue": "storage",
-   "issue_zh": "存储卡反复提示要格式化",
-   "check_zh": "反复提醒时，能说明原因吗",
-   "manual": true,
-   "seed": "word_part6",
-   "count_30d": 16,
-   "count_prev_30d": 6,
-   "brands": {
-    "eufy": 5,
-    "Aqara": 5,
-    "aosu": 3,
-    "ANNKE": 2,
-    "综合论坛": 1
-   },
-   "items": [
+      "issue": "false_alert",
+      "issue_zh": "不该提醒的也在提醒",
+      "check_zh": "区域设好后，能否马上测试是否生效",
+      "manual": true,
+      "count_30d": 4,
+      "count_prev_30d": null,
+      "brands": {
+        "Wyze": 2,
+        "eufy": 1,
+        "Aqara": 1
+      },
+      "items": [
+        {
+          "title_zh": "只框了门前台阶，路过的车也会触发",
+          "brand": "Wyze",
+          "date": "2026-12-20",
+          "original_text": "I am getting about 15 false motion alerts/day. My detection zone only includes the front steps and my sensitivity is at medium. Whenever a vehicle goes by the house, way outside the detection zone, I get the green square alert appearing at my door on in the front entrance.",
+          "source_url": "https://forums.wyze.com/t/false-motion-alerts/348732"
+        },
+        {
+          "title_zh": "设成不检测的区域，仍收到人和车的提醒",
+          "brand": "Wyze",
+          "date": "2026-12-09",
+          "original_text": "I’m having issues with at least two of my cameras still sending notifications of person or vehicle detected even though the person or vehicle is definitely in the shaded zone set not to detect.",
+          "source_url": "https://forums.wyze.com/t/detection-area-not-working-correctly/348478"
+        },
+        {
+          "title_zh": "停着没动的车，一直提醒有车",
+          "brand": "eufy",
+          "date": "2026-12-23",
+          "original_text": "Why does my E340 floodlight camera? Keep telling me car detected in driveway, but it is my parked car that has not moved?",
+          "source_url": "https://community.eufy.com/t/why-does-my-e34/5835450"
+        },
+        {
+          "title_zh": "每次切到夜视都会误报",
+          "brand": "Aqara",
+          "date": "2026-12-23",
+          "original_text": "Why does my Aqara Camera Hub G2H Pro trigger a motion alert whenever the infrared (IR) night vision activates?",
+          "source_url": "https://forum.aqara.com/t/camera-hub-g2h-pro/372665"
+        }
+      ]
+    },
     {
-     "title_zh": "存储卡格式化后，仍反复提示要格式化",
-     "brand": "eufy",
-     "date": "2026-12-21",
-     "original_text": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format the SD card immediately\". I then go to the app, General, Storage, and format the SD card, and it erases recorded events. Why does it keep saying format SD card again and again, and is there any way to fix this? Thanks",
-     "source_url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194"
-    }
-   ],
-   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
-  },
-  {
-   "issue": "multi_device",
-   "issue_zh": "设备很多时手机上难查看",
-   "check_zh": "设备多时，怎么快速切换画面",
-   "manual": true,
-   "seed": "word_part6",
-   "count_30d": 4,
-   "count_prev_30d": 1,
-   "brands": {
-    "aosu": 2,
-    "Wyze": 1,
-    "Aqara": 1
-   },
-   "items": [
+      "issue": "tablet",
+      "issue_zh": "平板上的摄像机画面太小",
+      "check_zh": "平板上能否选择大图，横屏时画面能否铺满",
+      "manual": true,
+      "count_30d": 4,
+      "count_prev_30d": null,
+      "brands": {
+        "Wyze": 4
+      },
+      "items": [
+        {
+          "title_zh": "更新后收藏页变成小图，还不能放大",
+          "brand": "Wyze",
+          "date": "2026-12-17",
+          "original_text": "The recent iOS update allowing more camera views under “favorites” has reduced the size of the view to a tiny thumbnail. I am unable to enlarge it. Also, unable to move it or rearrange the thumbnails.",
+          "source_url": "https://forums.wyze.com/t/ipad-camera-view-for-favorites/348647"
+        },
+        {
+          "title_zh": "手机适合紧凑，平板适合宽松，却不能分开设",
+          "brand": "Wyze",
+          "date": "2026-12-17",
+          "original_text": "The camera card style setting (comfortable vs condensed) change is nice, however there’s one flaw that I see. On my tablet (12\" ios) comfortable is a good setting, but condensed is too small for a screen that siz…",
+          "source_url": "https://forums.wyze.com/t/wyze-app-camera-card-style/348645"
+        },
+        {
+          "title_zh": "希望恢复一行一台的大画面",
+          "brand": "Wyze",
+          "date": "2026-12-19",
+          "original_text": "Please add a **Large Stacked View** option to the Wyze app’s **Home** tab on iPad. This option should display one large camera preview per row and let users scroll vertically through their cameras.",
+          "source_url": "https://forums.wyze.com/t/wyze-forum-restore-large-stacked-camera-previews/348681"
+        },
+        {
+          "title_zh": "横屏看多画面，填不满整个屏幕",
+          "brand": "Wyze",
+          "date": "2026-12-11",
+          "original_text": "Please improve landscape mode in the Wyze iPad app. When I open my camera group in landscape, I can’t make the feeds fill the screen, and the layout is frustrating to use when mirroring to my Samsung Frame TV.",
+          "source_url": "https://forums.wyze.com/t/ipad-customizable-full-screen-camera-grid-in-landscape-for-tv-mirroring/348526"
+        }
+      ]
+    },
     {
-     "title_zh": "30 台摄像机只能在手机上看",
-     "brand": "aosu",
-     "date": "2026-12-27",
-     "original_text": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone would los signal. A laptop or PC the signal will be more strong b cause you can connect to eithernet",
-     "source_url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314"
-    }
-   ],
-   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
-  },
-  {
-   "issue": "battery",
-   "issue_zh": "电池一天就没电",
-   "check_zh": "能告诉用户什么在耗电吗",
-   "manual": true,
-   "seed": "word_part6",
-   "count_30d": 6,
-   "count_prev_30d": 3,
-   "brands": {
-    "Wyze": 3,
-    "Aqara": 2,
-    "Ring": 1
-   },
-   "items": [
+      "issue": "short_clip",
+      "issue_zh": "录像太短，关键画面没拍到",
+      "check_zh": "录像时长在哪里设置，能否保留触发前的画面",
+      "manual": true,
+      "count_30d": 4,
+      "count_prev_30d": null,
+      "brands": {
+        "aosu": 3,
+        "Aqara": 1
+      },
+      "items": [
+        {
+          "title_zh": "等看到录像，车已经开走了",
+          "brand": "aosu",
+          "date": "2026-12-09",
+          "original_text": "Can you make it to where it records or saves 20 seconds of video before the video triggers for an intrusion or vehicle or parking area? Because far too many times by the time I get the notification and watch the video, the car person has already left",
+          "source_url": "https://community.aosulife.com/t/can-you-make-its-safe-video-20-seconds-before-it-targets-because-far-too-many-times-i-get-a-notification-and-the-vehicle-or-car-has-already-left/7287"
+        },
+        {
+          "title_zh": "录像太短，容易错过重要细节",
+          "brand": "aosu",
+          "date": "2026-12-09",
+          "original_text": "Too short to really catch any action, should be at least 25-40 seconds, i like camera but disappointed in record time, you can miss important details",
+          "source_url": "https://community.aosulife.com/t/not-enough-record-time/7288"
+        },
+        {
+          "title_zh": "录 23 秒就停，也没有跟住目标",
+          "brand": "aosu",
+          "date": "2026-12-12",
+          "original_text": "How can a security camera record for 23 seconds and then stop recording? And the movement tracking is also terrible",
+          "source_url": "https://community.aosulife.com/t/which-security-camera-records-for-20-seconds-and-then-stops-recording/7292"
+        },
+        {
+          "title_zh": "翻遍设置，也找不到录像时长",
+          "brand": "Aqara",
+          "date": "2026-12-22",
+          "original_text": "Is there a way to set the duration that the G100 camera will record video for, once it has been triggered? I have looked through the settings, but I cannot find anything that corresponds to a setting that would allow me to do this.",
+          "source_url": "https://forum.aqara.com/t/camera-recording-duration-g100/372337"
+        }
+      ]
+    },
     {
-     "title_zh": "缩小了检测范围，电池还是一天就没电",
-     "brand": "Wyze",
-     "date": "2026-12-27",
-     "original_text": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains. Missing a couple hours of activity a day because of the batteries.",
-     "source_url": "https://forums.wyze.com/t/son-upgraded-my-wyze-to-the-wyze-battery-cam-pro/348851"
+      "issue": "missing_clip",
+      "issue_zh": "收到提醒，却找不到录像",
+      "check_zh": "找不到录像时，能否说明是哪一种原因",
+      "manual": true,
+      "count_30d": 3,
+      "count_prev_30d": null,
+      "brands": {
+        "Aqara": 1,
+        "eufy": 1,
+        "Wyze": 1
+      },
+      "items": [
+        {
+          "title_zh": "有移动提醒却没有录像，不知先查什么",
+          "brand": "Aqara",
+          "date": "2026-12-27",
+          "original_text": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination?",
+          "source_url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750"
+        },
+        {
+          "title_zh": "每天收到很多提醒，打开却显示没有事件",
+          "brand": "eufy",
+          "date": "2026-12-22",
+          "original_text": "I will get multiple notifications a day on my phone, but when I look in the app, it says there are no events. Everything is updated and to allow all motion activity.",
+          "source_url": "https://community.eufy.com/t/i-will-get-mult/5835327"
+        },
+        {
+          "title_zh": "检测到移动，却提示视频上传失败",
+          "brand": "Wyze",
+          "date": "2026-12-15",
+          "original_text": "Since about December 7, 2026, my Wyze cameras haven’t been able to reach several Wyze cloud services. Motion is detected, but the app shows “Video failed to upload” and “Failed to load from Cloud server”, and no motion alerts arrive.",
+          "source_url": "https://forums.wyze.com/t/cameras-cant-upload-event-clips-or-send-alerts-dns-answers-for-wyze-cloud-names-are-too-large-for-udp/348605"
+        }
+      ]
+    },
+    {
+      "issue": "vague_alert",
+      "issue_zh": "通知没说清是谁触发的",
+      "check_zh": "通知里有没有写明设备名、位置和触发原因",
+      "manual": true,
+      "count_30d": 3,
+      "count_prev_30d": null,
+      "brands": {
+        "Wyze": 1,
+        "Aqara": 1,
+        "eufy": 1
+      },
+      "items": [
+        {
+          "title_zh": "装了两个门铃，通知没说响的是哪一个",
+          "brand": "Wyze",
+          "date": "2026-12-21",
+          "original_text": "when someone rings my doorbell, i get a push notification that says “someone is calling you”. unfortunately, I have two doorbells and this notification does not indicate which doorbell is being rung.",
+          "source_url": "https://forums.wyze.com/t/doorbell-push-notifications-do-not-identify-which-doorbell/348751"
+        },
+        {
+          "title_zh": "警报响了，想知道是哪台设备触发的",
+          "brand": "Aqara",
+          "date": "2026-12-24",
+          "original_text": "If a door sensor triggers an automation that plays a sound on several cameras, I’d like the alarm history to show what set it off.",
+          "source_url": "https://forum.aqara.com/t/could-aqara-home-show-which-device-started-an-alarm/372835"
+        },
+        {
+          "title_zh": "觉得通知内容不如其他品牌详细",
+          "brand": "eufy",
+          "date": "2026-12-17",
+          "original_text": "I have 2 different types of floodlight cameras and I have noticed how strict Eufy is on their notifications while other brands have a better and more detail notification even for cheaper brands.",
+          "source_url": "https://community.eufy.com/t/i-have-2-differ/5834701"
+        }
+      ]
+    },
+    {
+      "issue": "blocked_view",
+      "issue_zh": "广告和标签挡住画面，还关不掉",
+      "check_zh": "直播画面上的每个元素，用户能否关闭或隐藏",
+      "manual": true,
+      "count_30d": 3,
+      "count_prev_30d": null,
+      "brands": {
+        "aosu": 1,
+        "Ring": 1,
+        "Wyze": 1
+      },
+      "items": [
+        {
+          "title_zh": "弹窗广告挡住摄像机画面，想永久关闭",
+          "brand": "aosu",
+          "date": "2026-12-18",
+          "original_text": "Anyone here have success in permanently turning off the pop-up ads that block your ability to view your camera(s)?",
+          "source_url": "https://community.aosulife.com/t/pop-up-ads/7301"
+        },
+        {
+          "title_zh": "网速标签一直压在视频上，点屏幕也不消失",
+          "brand": "Ring",
+          "date": "2026-12-04",
+          "original_text": "Please add a setting in the Ring iOS app to turn off or hide the Mbps streaming speed indicator on Live View and recorded event videos. On iOS, tapping the screen does not hide this badge, so it stays permanently on top of the video feed",
+          "source_url": "https://community.ring.com/en_GB/conversations/ringapp/add-an-option-to-disable-the-mbps-bitrate-indicator/6b131d32b90b66618dd72bf0"
+        },
+        {
+          "title_zh": "关了推广通知，每天还是收到促销",
+          "brand": "Wyze",
+          "date": "2026-11-29",
+          "original_text": "I have checked my Push Notifications page several times to confirm that the Promotional News & Updates toggle switch is turned off, but I am still getting daily sale promotions notifications.",
+          "source_url": "https://forums.wyze.com/t/promotional-news-updates-turned-off-but-still-getting-popup-sale-promotions/348223"
+        }
+      ]
+    },
+    {
+      "issue": "big_screen",
+      "issue_zh": "想在电脑或电视上看监控",
+      "check_zh": "长时间看监控，除了手机还能用什么",
+      "manual": true,
+      "count_30d": 3,
+      "count_prev_30d": null,
+      "brands": {
+        "aosu": 2,
+        "eufy": 1
+      },
+      "items": [
+        {
+          "title_zh": "30 台摄像机只能在手机上看",
+          "brand": "aosu",
+          "date": "2026-12-27",
+          "original_text": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone.",
+          "source_url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314"
+        },
+        {
+          "title_zh": "用安卓模拟器打开太慢，画面早就过去了",
+          "brand": "aosu",
+          "date": "2026-12-22",
+          "original_text": "native PC support would be great so I can watch and control cameras on a computer without using an Android emulator. The Android emulators take a long time to open and in most cases what you want to see has already come and gone.",
+          "source_url": "https://community.aosulife.com/t/aosu-make-your-cameras-more-pc-friendly/7308"
+        },
+        {
+          "title_zh": "想用电视常看监控，却搜不到 App",
+          "brand": "eufy",
+          "date": "2026-12-24",
+          "original_text": "I am trying to get camera footage on my smart tv I mounted for continuous security footage while I’m in my back office. When I go to download the eufy app it cannot be found on the app store",
+          "source_url": "https://community.eufy.com/t/i-am-trying-to/5835523"
+        }
+      ]
+    },
+    {
+      "issue": "battery",
+      "issue_zh": "电池很快没电，不知道耗在哪里",
+      "check_zh": "能否告诉用户是什么在耗电，怎么设置更省电",
+      "manual": true,
+      "count_30d": 3,
+      "count_prev_30d": null,
+      "brands": {
+        "Wyze": 3
+      },
+      "items": [
+        {
+          "title_zh": "缩小了检测范围，电池还是一天就没电",
+          "brand": "Wyze",
+          "date": "2026-12-27",
+          "original_text": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains.",
+          "source_url": "https://forums.wyze.com/t/son-upgraded-my-wyze-to-the-wyze-battery-cam-pro/348851"
+        },
+        {
+          "title_zh": "同样接太阳能板，只有一台总没电",
+          "brand": "Wyze",
+          "date": "2026-12-19",
+          "original_text": "I have 3 cameras operating on solar panels: battery cam pro, solar cam, and solar pan cam. All three are using a WYZE solar panel. The battery cam pro and solar cam stay at or near 100% even when it’s been cloudy for a day or two. The solar pan cam is dying every few days",
+          "source_url": "https://forums.wyze.com/t/solar-pan-cam-battery-dies-while-other-solar-cameras-at-100/348683"
+        },
+        {
+          "title_zh": "经常要换电池，希望能单独加装太阳能板",
+          "brand": "Wyze",
+          "date": "2026-12-26",
+          "original_text": "I have a few Battery Cam Pro’s and they work great but the battery draining and needing replace is getting old, it would be great if there was a Retrofit package",
+          "source_url": "https://forums.wyze.com/t/would-like-the-small-solar-panel-and-l-bracket-for-battery-cam-pro/348809"
+        }
+      ]
+    },
+    {
+      "issue": "format_card",
+      "issue_zh": "存储卡反复提示要格式化",
+      "check_zh": "反复提醒时，能否说明原因和下一步",
+      "manual": true,
+      "count_30d": 2,
+      "count_prev_30d": null,
+      "brands": {
+        "eufy": 2
+      },
+      "items": [
+        {
+          "title_zh": "新卡格式化过，每隔几天又提示格式化",
+          "brand": "eufy",
+          "date": "2026-12-21",
+          "original_text": "Installed 2 weeks ago, and every few days I receive an alert asking me to \"format the SD card immediately\". I then go to the app, General, Storage, and format the SD card, and it erases recorded events. Why does it keep saying format SD card again and again",
+          "source_url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194"
+        },
+        {
+          "title_zh": "录像正常，却一直要求格式化",
+          "brand": "eufy",
+          "date": "2026-12-22",
+          "original_text": "I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebase. I formatted the card in the app during installation, and it records fine.",
+          "source_url": "https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353"
+        }
+      ]
     }
-   ],
-   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
-  }
- ]
+  ]
 }
