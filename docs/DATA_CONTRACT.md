@@ -240,12 +240,29 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
   title/excerpt/title_zh）；不索引 summary_zh/cause_zh/suggestion_zh；
   短词整词匹配。预期计数 manifest.data_quality.search_expected_counts。
 
-## 精选文件 picks.json / pains.json（2026-12-29）
+## 精选文件 picks.json / pains.json（2026-12-29 11:10 更新规格）
 
-前端只读这两个文件，资料库保留。picks 最多 10 条，字段与规则见 AGENTS.md
-「精选阅读文件」；original_text 为完整原文（App Store 为完整 What's New，
-禁止商店描述冒充）。pains 按问题分组含近 30 天/前 30 天计数与品牌分布。
-生成器 collector/picks.py，人工精选源 collector/picks_curated.json，
-流水线每日生成且不覆盖人工内容，校验不过不发布。首批 seed_source=word_part6：
-来自用户 Word 第六部分，逐条核验 App Store 完整 What's New / 社区原帖后播种，
-manual 条目永不被流水线覆盖，pains 计数按清理后吐槽每日刷新。
+前端只读这两个文件，资料库保留。以用户提供的 picks/pains 为基础更新，
+`manual=true` 内容永不覆盖或删除；唯一例外是图片规则（见下）。
+
+- **picks.json**：不再限 10 条，保留近 6 个月，按日期倒序。只收与摄像头
+  App 有关的功能/交互/界面变化，只写“修复问题”的不收；排除扫地机/门锁/
+  纯传感器。字段 id/brand/version/date/feature（直播/回放/检测/通知/隐私/
+  配网/其他）/change_zh（≤20 字）/check_zh（针对本条）/image_url/
+  image_note/source_url/original_text（完整原文）。
+- **版本历史**：App Store 抓完整版本历史（产品页 Version History，
+  collector/app_history.py，缓存 collector/app_version_history.json 只增不减），
+  不只最新版本；Wyze 用官网 Release Notes 页（support.wyze.com 文章
+  360024852172 的 iOS App 段落），不用 App Store。产品页抓取日期/帮助文档
+  更新日期不得当发布日期。
+- **pains.json**：`count_30d` 必须等于 `items` 里的原帖数量（近 30 天
+  不同帖子，同一人重复发只算 1 条），不得用大类总数代替；
+  `count_prev_30d` 为前 30 天不同帖子数（不列出，口径写在 count_basis）。
+  同一问题至少 2 条不同帖子才单独成组；manual 种子组保留，
+  若仅剩 manual 原帖则标 manual_exception 说明。
+- **图片**：picks 的 `image_url` 只放这次改动的真实界面截图
+  （image_note=真实界面）；没有就留空，image_note=无，渲染文字卡。
+  应用商店示意图一律不进 picks（manual 条目亦清除并报告）。
+- 生成器 collector/picks.py，人工精选源 collector/picks_curated.json；
+  每日检查，有新内容才更新，校验（字段/中文/链接/重复/count==items/
+  分组≥2/图片规则/6 个月窗口）不过不发布、保留上一版。
