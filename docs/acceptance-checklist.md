@@ -86,9 +86,14 @@
 - [ ] 回报实测数字：计入总数/官方/吐槽/专题、去重移除数、搜索与专题计数、
       图片溯源分布、文字卡数、溯源字段缺失数（应为 0）。
 
-## 精选文件 picks/pains（2026-12-29）
-- [ ] 前端只读 data/picks.json + data/pains.json；picks ≤10 条，字段齐全，
-      change_zh ≤20 字，check_zh 针对本条，original_text 为完整原文。
-- [ ] 无扫地机/门锁/纯传感器/纯修复版本/闲聊条目；日期为真实发布日期。
-- [ ] pains 分组计数 30d/prev_30d 与品牌分布可复核，items 链接可达。
-- [ ] 商店示意图标注 image_note=应用商店示意图，不作 hero。
+## 精选文件 picks/pains（2026-12-29 11:10 更新规格）
+- [ ] 前端只读 data/picks.json + data/pains.json；picks 不限 10 条、
+      近 6 个月、日期倒序，字段齐全，change_zh ≤20 字，
+      check_zh 针对本条，original_text 为完整原文。
+- [ ] manual=true 条目未被覆盖/删除（图片按新规则清除的逐条报告）。
+- [ ] 无扫地机/门锁/纯传感器/纯修复版本/闲聊条目；日期为真实发布日期；
+      Wyze 条目来源为官网 Release Notes。
+- [ ] pains 每组 count_30d == len(items)，同作者重复只算 1 条，
+      分组 ≥2 条不同帖子（manual_exception 除外并说明），链接可达。
+- [ ] picks image_url 只含本次改动真实界面截图；无图 image_url 为空、
+      image_note=无，渲染文字卡，不出现应用商店示意图。
