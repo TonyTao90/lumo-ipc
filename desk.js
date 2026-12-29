@@ -10,20 +10,12 @@ const appIcon=b=>appIcons[canonical(b)]?`<img class="appIcon" src="${asset("icon
 const pages={home:L("新变化","Changes"),compare:L("怎么做","Compare"),voice:L("用户吐槽","Feedback")};
 const meta=r=>[r.brand,r.version,r.date?.replaceAll("-",".")].filter(nonempty).join(" · ");
 let section,brand,study,watch=[],timer;
-const savedItems=new Map();
 try{
   const saved=JSON.parse(localStorage.getItem("parallax.saved"));
   if(Array.isArray(saved))watch=saved.filter(id=>typeof id==="string"&&/^[\w-]+$/.test(id));
-  for(const id of watch){
-    const item=JSON.parse(localStorage.getItem("lumo.saved."+id));
-    if(item?.id===id&&nonempty(item.change_zh)){
-      validateBoard("picks",{count:1,items:[item]});
-      savedItems.set(id,item);
-    }
-  }
 }catch{}
-const findItem=id=>studies.find(s=>s.id===id)||boards.get("picks")?.items.find(r=>r.id===id)||
-  savedItems.get(id);
+// Bookmarks identify a record, never a second copy of its content.
+const findItem=id=>studies.find(s=>s.id===id)||boards.get("picks")?.items.find(r=>r.id===id);
 function toast(message){
   clearTimeout(timer);
   (dialog.open?dialog:document.body).append(notice);
@@ -36,14 +28,9 @@ function saveControl(id){
   return tool(saved?"BookmarkCheck":"Bookmark",saved?L("取消收藏","Unsave"):L("收藏","Save"),"save:"+id,saved?"saved":"");
 }
 function toggleSave(id){
-  const item=findItem(id);
   watch=watch.includes(id)?watch.filter(x=>x!==id):[id,...watch];
-  if(!watch.includes(id))savedItems.delete(id);
-  else if(item&&!item.rows)savedItems.set(id,item);
   try{
     localStorage.setItem("parallax.saved",JSON.stringify(watch));
-    if(savedItems.has(id))localStorage.setItem("lumo.saved."+id,JSON.stringify(item));
-    else localStorage.removeItem("lumo.saved."+id);
   }catch{toast(L("仅在本次浏览中保留","Saved for this session"))}
   document.querySelectorAll('[data-act^="save:"]').forEach(b=>{
     if(b.dataset.act.slice(5)!==id)return;
@@ -121,6 +108,7 @@ document.addEventListener("error",e=>{
 },true);
 
 const checkText=text=>nonempty(text)?`<p class="check"><strong>${L("可以检查","Check")}</strong>${esc(text)}</p>`:"";
+const originalText=text=>nonempty(text)?`<h3>${L("原文","Original text")}</h3><p class="summary" dir="auto">${esc(text)}</p>`:"";
 const byline=r=>meta(r)?`<div class="byline">${appIcon(r.brand)}<span>${esc(meta(r))}</span></div>`:"";
 const emptyBrand=()=>`<p class="emptyList">${brand?L("这个品牌暂无内容","Nothing for this brand yet"):L("暂无内容","Nothing here yet")}
   ${brand?`<br><a class="link" href="#${section}">${L("查看全部品牌","All brands")}${icon("ChevronRight")}</a>`:""}</p>`;
@@ -141,10 +129,24 @@ function changeCard(r,hero=false){
       ${checkText(r.check_zh)}
     </div>${image}</article>`;
 }
+const updateClock=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+function boardHeading(data,visible,isPicks){
+  const stamp=data.generated_at?updateClock.format(new Date(data.generated_at)):"";
+  const updated=stamp?`<time datetime="${esc(data.generated_at)}">${L("数据更新","Updated")} ${esc(stamp)}</time>`:"";
+  const n=visible===data.count?visible:`${visible} / ${data.count}`;
+  const until=data.reference_date&&!stamp.startsWith(data.reference_date)?
+    L(`截至 ${data.reference_date}，`,`As of ${data.reference_date}. `):"";
+  const note=isPicks?
+    L(`${n} 条变化 · 同一版本的不同改动分开计数`,`${n} changes · Each change in a release counts separately`):
+    L(`${n} 组问题 · ${until}按社区发帖数统计，详情仅展示精选原帖`,`${n} issues · ${until}Counts reflect community posts, not just the examples shown`);
+  return `<div class="deskHeading"><div class="line wrap">
+    <h1>${isPicks?L("最近值得看","Worth a look"):L("大家在反馈什么","Community feedback")}</h1>${updated}
+    </div><p>${esc(note)}</p></div>`;
+}
 function home(data){
   const list=data.items.filter(r=>nonempty(r.change_zh)&&matches(r.brand));
   const top=list.slice(0,3),rest=list.slice(3);
-  return `<h1 class="deskHeading">${L("最近值得看","Worth a look")}</h1>`+
+  return boardHeading(data,list.length,true)+
     (top.length?`<section class="spotlight ${top.length===3?"featured":"papers"}">${top.map((r,i)=>changeCard(r,top.length===3&&i===0)).join("")}</section>`:emptyBrand())+
     (rest.length?`<section class="papers morePicks">${rest.map(r=>changeCard(r)).join("")}</section>`:"");
 }
@@ -154,7 +156,7 @@ function pickDetail(r){
     ${external(r.source_url,label)}</div>
     ${nonempty(r.feature)?`<p class="feature">${esc(r.feature)}</p>`:""}
     ${checkText(r.check_zh)}
-    ${nonempty(r.original_text)?`<p class="summary" dir="auto">${esc(r.original_text)}</p>`:""}
+    ${originalText(r.original_text)}
     ${pickImage(r,true)}${copyText(r.id)}`,r.id,"resourceDetail");
 }
 
@@ -177,8 +179,7 @@ function issueStats(group,selected){
 }
 function feedback(data){
   const groups=data.items.filter(g=>nonempty(g.issue_zh)&&(!brand||issueBrands(g,brand).size));
-  return `<div class="deskHeading"><h1>${L("大家在反馈什么","Community feedback")}</h1>
-    <p>${data.reference_date?L(`截至 ${esc(data.reference_date)}，`,`As of ${esc(data.reference_date)}. `):""}${L("按社区发帖数统计，不代表设备故障率。","Community post counts, not device failure rates.")}</p></div>
+  return `${boardHeading(data,groups.length,false)}
     ${groups.length?`<section class="papers issues">${groups.map(g=>`<article class="paper issue">
       <h2><button class="stretch" data-act="issue:${esc(g.issue)}">${esc(g.issue_zh)}${icon("ChevronRight")}</button></h2>
       ${issueStats(g,brand)}${checkText(g.check_zh)}
@@ -190,7 +191,7 @@ function issueDetail(id,selected){
   const posts=(g.items||[]).filter(p=>!selected||canonical(p.brand)===selected);
   const examples=posts.map(p=>{
     const title=nonempty(p.title_zh)?`<p>${esc(p.title_zh)}</p>`:"";
-    const original=nonempty(p.original_text)?`<p class="summary" dir="auto">${esc(p.original_text)}</p>`:"";
+    const original=originalText(p.original_text);
     const link=external(p.source_url,L("查看原帖","View post"));
     if(!title&&!link&&!original)return "";
     return `<li>${title}<div class="line wrap">${byline(p)}${link}</div>${original}</li>`;
@@ -263,14 +264,24 @@ function hit(r,saved,selected=""){
   return `<div class="flex"><${tag} class="hit" ${target}><span>${esc(title)}
     ${subtitle?`<small>${esc(subtitle)}</small>`:""}</span>${icon("ChevronRight")}</${tag}>${saved?saveControl(r.id):""}</div>`;
 }
-function picker(saved=false){
+const lastCopy=L("暂时显示上次加载的内容。","Showing the last available copy. ");
+const unavailable=L("部分内容暂时不可用","Some data unavailable");
+async function picker(saved=false){
   const input=`<label class="flex qwrap">${icon("Search")}<input type="search" class="qinput" autocomplete="off"
     aria-label="${searchLabel}" placeholder="${L("搜索品牌、功能或问题","Brand, feature or issue")}"></label>`;
   modal(saved?L("我的收藏","Saved"):searchLabel,`${saved?"":input}<div class="results ${saved?"savedList":""}" aria-live="polite"></div>`,"","picker");
   const results=$(".results");
   if(saved){
+    let status="";
+    if(watch.some(id=>!studies.some(s=>s.id===id))){
+      results.textContent=L("正在加载…","Loading…");
+      try{if((await boardForPicker("picks")).stale)status=lastCopy}catch{status=unavailable}
+      if(!results.isConnected)return;
+    }
     const savedRows=watch.map(findItem).filter(Boolean);
-    results.innerHTML=savedRows.map(r=>hit(r,true)).join("")||`<p class="emptyList">${L("还没有收藏","No saved items")}</p>`;
+    if(!status&&savedRows.length<watch.length)status=L("部分收藏已不在本期精选中","Some bookmarks are no longer in the current selection");
+    results.innerHTML=(status?`<p class="resultCount">${status}</p>`:"")+savedRows.map(r=>hit(r,true)).join("")||
+      `<p class="emptyList">${L("还没有收藏","No saved items")}</p>`;
     return;
   }
   const field=$(".qinput");
@@ -278,13 +289,13 @@ function picker(saved=false){
   field.oninput=async()=>{
     const query=field.value.trim();
     if(!query){results.replaceChildren();return}
-    const requests=await Promise.allSettled(["picks","pains"].map(k=>boards.get(k)||loadBoard(k)));
+    const requests=await Promise.allSettled(["picks","pains"].map(boardForPicker));
     if(!field.isConnected||field.value.trim()!==query)return;
     const partial=requests.some(r=>r.status==="rejected");
     const rows=searchResults(query);
     const selected=words(query).find(t=>t.brand)?.brand;
     results.innerHTML=`<span class="resultCount">${L(`${rows.length} 条结果`,`${rows.length} results`)}
-      ${partial?L("部分内容暂时不可用","Some data unavailable"):""}</span>`+rows.map(r=>hit(r,false,selected)).join("");
+      ${partial?unavailable:requests.some(r=>r.value.stale)?lastCopy:""}</span>`+rows.map(r=>hit(r,false,selected)).join("");
     results.scrollTop=0;
   };
   field.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)results.querySelector(".hit")?.click()};
@@ -424,7 +435,11 @@ async function navigate(){
     return;
   }
   content.innerHTML=`<p class="emptyList" role="status">${L("正在加载…","Loading…")}</p>`;
+  await renderBoard(content,seq);
+}
+async function renderBoard(content,seq,refresh=false){
   const name=section==="home"?"picks":"pains";
+  const previous=boards.get(name);
   const retry=`<button class="link" data-act="retry">${L("重新加载","Retry")}${icon("RefreshCw",15)}</button>`;
   let result;
   try{result=await loadBoard(name)}catch{
@@ -433,9 +448,25 @@ async function navigate(){
   }
   if(seq!==navigation)return;
   const {data,stale}=result;
-  const status=stale?`<p role="status" class="stale">${L("暂时显示上次加载的内容。","Showing the last available copy. ")}${retry}</p>`:"";
+  if(refresh&&!stale&&content.querySelector(".deskHeading")&&!content.querySelector(".stale")&&JSON.stringify(previous)===JSON.stringify(data))return;
+  const status=stale?`<p role="status" class="stale">${lastCopy}${retry}</p>`:"";
   content.innerHTML=status+(section==="home"?home(data):feedback(data));
 }
+// A restored tab can contain yesterday's DOM even if HTTP caching is disabled.
+let hiddenAt,refreshAfterClose=false;
+function refreshBoards(){
+  if(dialog.open){refreshAfterClose=true;return}
+  for(const name of boards.keys())recheck.add(name);
+  if(section!=="compare")renderBoard($(".content"),++navigation,true);
+}
+window.addEventListener("pageshow",e=>{if(e.persisted)refreshBoards()});
+window.addEventListener("online",()=>{
+  if(staleBoards.size||$(".content [role=alert]"))refreshBoards();
+});
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)hiddenAt=Date.now();
+  else if(hiddenAt&&Date.now()-hiddenAt>=60000)refreshBoards();
+});
 document.addEventListener("click",e=>{
   const menu=$(".moreBrands");
   if(menu&&!menu.contains(e.target))menu.open=false;
@@ -467,6 +498,7 @@ dialog.addEventListener("close",()=>{
   if(dialog.open)return;
   if(dialog.contains(notice))document.body.append(notice);
   dialog.replaceChildren();
+  if(refreshAfterClose){refreshAfterClose=false;refreshBoards()}
 });
 dialog.addEventListener("click",e=>{
   const rect=dialog.getBoundingClientRect();
