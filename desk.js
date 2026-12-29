@@ -320,7 +320,7 @@ function directory(){
     return `<article class="paper topicCard ${s.id}">
       ${cover?`<div class="guideArt">${cover}</div>`:""}
       ${saveControl(s.id)}
-      <h2><a class="stretch" href="${studyUrl(s,brand)}">${esc(s.title)}${icon("ArrowRight",20)}</a></h2>
+      <h2><a class="stretch" href="${studyUrl(s,brand)}">${esc(s.title)}</a></h2>
       <div class="checkLine"><p class="${s.topic_zh||s.cover?"brief":""}">${esc(s.summary)}</p>${copyText(s.id)}</div>
     </article>`;
   }).join("")}</section>`;
