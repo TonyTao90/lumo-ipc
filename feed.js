@@ -2,11 +2,7 @@ const fold=s=>String(s).toLowerCase().replace(/[\s.·-]/g,"");
 const brandIndex=new Map();
 const canonical=b=>brandIndex.get(fold(b||""))||b;
 const imageURL=value=>/^https?:\/\/[^\s/]+/i.test(value)?value.replace(/^http:/i,"https:"):"";
-async function readJSON(path){
-  const res=await fetch(`${path}?v=${Date.now()}`,{cache:"no-store",signal:AbortSignal.timeout(8000)});
-  if(!res.ok)throw Error(`${path}: ${res.status}`);
-  return res.json();
-}
+const boardPaths={picks:"data/picks.json",pains:"data/pains.json"};
 function verify(condition,part){
   if(!condition)throw Error(`Incomplete Lumo snapshot: ${part}`);
 }
@@ -19,6 +15,7 @@ function validateBoard(name,data){
   const keys=new Set(),picks=name==="picks";
   verify((picks||name==="pains")&&Array.isArray(data?.items)&&data.count===data.items.length&&
     (!picks||data.count<=10)&&
+    optionalText(data,["generated_at","reference_date"])&&
     (!data.generated_at||Number.isFinite(Date.parse(data.generated_at)))&&
     (!data.reference_date||Number.isFinite(Date.parse(data.reference_date))),name);
   for(const r of data.items){
@@ -40,15 +37,20 @@ function validateBoard(name,data){
 }
 
 // Keep independent last-known-good boards, including across a reload during deployment.
-const boards=new Map(),inflight=new Map();
+const boards=new Map(),inflight=new Map(),staleBoards=new Set(),recheck=new Set();
 async function loadBoard(name){
-  verify(name==="picks"||name==="pains",name);
+  verify(Object.hasOwn(boardPaths,name),name);
   if(inflight.has(name))return inflight.get(name);
   const key=`lumo:${location.pathname}:${name}`;
   const request=async()=>{
     try{
-      const data=validateBoard(name,await readJSON(`data/${name}.json`));
+      const path=boardPaths[name];
+      const res=await fetch(`${path}?v=${Date.now()}`,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+      if(!res.ok)throw Error(`${path}: ${res.status}`);
+      const data=validateBoard(name,await res.json());
       boards.set(name,data);
+      recheck.delete(name);
+      staleBoards.delete(name);
       try{localStorage.setItem(key,JSON.stringify(data))}catch{}
       return {data,stale:false};
     }catch(error){
@@ -56,10 +58,16 @@ async function loadBoard(name){
       if(!data)try{data=validateBoard(name,JSON.parse(localStorage.getItem(key)))}catch{}
       if(!data)throw error;
       boards.set(name,data);
+      recheck.delete(name);
+      staleBoards.add(name);
       return {data,stale:true};
     }
   };
   const promise=request().finally(()=>inflight.delete(name));
   inflight.set(name,promise);
   return promise;
+}
+function boardForPicker(name){
+  if(inflight.has(name)||!boards.has(name)||recheck.has(name))return loadBoard(name);
+  return {data:boards.get(name),stale:staleBoards.has(name)};
 }

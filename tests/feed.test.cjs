@@ -61,6 +61,29 @@ test("a bad deployment preserves both last good snapshots independently across r
   }
 });
 
+test("the network wins over a valid but obsolete board, including search and bookmarks",async()=>{
+  for(const name of ["picks","pains"]){
+    const title=name==="picks"?"change_zh":"issue_zh";
+    const old=browser((_,d)=>{d.items[0][title]="obsolete title"});
+    await old.run(`loadBoard("${name}")`);
+    let offline=true;
+    const page=browser((_,d)=>{
+      if(offline)throw Error("offline");
+      d.items[0][title]="replacement title";
+    },old.storage);
+    const current=()=>page.run(`boardForPicker("${name}")`);
+    assert.equal((await current()).stale,true);
+    assert.equal((await current()).data.items[0][title],"obsolete title");
+    offline=false;
+    await page.run(`loadBoard("${name}")`);
+    assert.equal((await current()).stale,false);
+    assert.equal((await current()).data.items[0][title],"replacement title");
+    assert.equal(page.run(`searchResults("obsolete").length`),0);
+    assert.equal(page.run(`searchResults("replacement").length`),1);
+    assert.deepEqual(page.requests,[`data/${name}.json`,`data/${name}.json`]);
+  }
+});
+
 test("invalid first load can be retried and empty optional fields are not invented",async()=>{
   let offline=true;
   const {run}=browser((_,d)=>{
