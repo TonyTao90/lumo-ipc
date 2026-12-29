@@ -182,30 +182,37 @@ Codex 读取数据分析、打标签，呈现为用户可直接阅读的每日�
 - 搜索结果数与专题数展示口径一致并可解释（见上 search_expected_counts）。
 - Hero 只用 hero_eligible=true 的图；商店示意图带标注且不做 hero。
 
-## 精选阅读文件 picks/pains（2026-12-29 用户定版规格）
+## 精选阅读文件 picks/pains（2026-12-29 11:10 更新规格）
 
 Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师。资料库
-（official/voice/themes/archive）保留，**前端只读两个精选文件**：
+（official/voice/themes/archive）保留，**前端只读两个精选文件**。
+以用户提供的 picks.json/pains.json 为基础继续更新，
+**manual=true 的内容不要覆盖或删除**（图片规则为唯一例外，见下）。
 
-- `data/picks.json`：竞品 App 新变化，最多 10 条。字段 id/brand/version/date/
-  feature（直播/回放/检测/通知/隐私/配网/其他）/change_zh（≤20 字）/
-  check_zh（一句针对本条的设计核查点）/image_url/image_note
-  （真实界面/应用商店示意图/无）/source_url/original_text（完整原文）。
+- `data/picks.json`：竞品 App 新变化，**不再限 10 条，保留近 6 个月**，
+  日期倒序。只收与摄像头 App 有关的功能/交互/界面变化，
+  只写“修复问题”的不收；排除扫地机/门锁/纯传感器/社区视频分享与闲聊。
+  字段 id/brand/version/date/feature（直播/回放/检测/通知/隐私/配网/其他）/
+  change_zh（≤20 字）/check_zh（一句针对本条）/image_url/image_note/
+  source_url/original_text（完整原文）。
+- **版本历史**：App Store 抓完整版本历史（产品页 Version History，
+  collector/app_history.py，缓存 app_version_history.json 只增不减），
+  不只抓最新版本；**Wyze 用官网 Release Notes 页面**
+  （support.wyze.com 文章 360024852172 iOS App 段落）。
+  产品页抓取日期、帮助文档更新日期不得当发布日期。
 - `data/pains.json`：用户吐槽按问题分组 issue_zh/check_zh/count_30d/
-  count_prev_30d/brands/items[]（title_zh/brand/date/original_text/source_url）。
-
-采集与撰写规则：
-
-- App Store 必须抓完整 What's New（iTunes Lookup releaseNotes 全文存
-  original_text），禁止用商店描述冒充更新日志；产品页抓取日期、帮助文档
-  更新日期不得当发布日期，picks 只用真实发布日期。
-- 排除：扫地机器人、门锁、纯传感器、只写“修复已知问题”的版本、
-  社区视频分享与闲聊。读完整原文后流畅中文改写，禁止术语表逐词替换，
-  型号/产品名不翻译；一版多变化拆多条；check_zh 必须针对本条；
-  不推测原文外内容，不确定条目不进 picks。
-- 每日检查，有新内容才更新、无则保持不变不凑数；人工编辑内容
-  （collector/picks_curated.json / manual_edited）永不被流水线覆盖；
-  推送前自检（字段完整、中文通顺、链接可达、无重复），不过不推、保留上一版。
-- 首批 picks/pains 来自用户 Word《Lumo 第二轮打磨说明》第六部分（2026-12-29 上传），
-  逐条与 App Store 完整 What's New / 社区原帖核验后播种，seed_source=word_part6，
-  manual 内容流水线不得覆盖；pains 计数每日按清理后吐槽（排除视频分享/闲聊）刷新。
+  count_prev_30d/brands/items[]（title_zh/brand/date/original_text/
+  source_url）。**count_30d 必须等于 items 里的原帖数量**，不能用大类
+  总数代替；同一问题至少 2 条不同帖子才单独成组，同一人重复发只算 1 条；
+  count_prev_30d 为前 30 天不同帖子数（口径见 count_basis）。
+  manual 种子组保留，仅剩 manual 原帖时标 manual_exception。
+- **图片**：picks 的 image_url 只放这次改动的真实界面截图
+  （image_note=真实界面），没有就留空、image_note=无，Codex 渲染文字卡；
+  应用商店示意图不进 picks，manual 条目亦清除并在 PR 逐条报告。
+- 改写：读完整原文后流畅中文重写，禁止术语表逐词替换，型号/产品名
+  不翻译；一版多变化拆多条；check_zh 必须针对本条；不推测，
+  不确定条目不进 picks。每日检查，有新内容才更新、无则保持不变不凑数；
+  人工内容（collector/picks_curated.json）永不被流水线覆盖；
+  推送前自检（字段/中文/链接/重复/count==items/分组≥2/图片/6 个月），
+  不过不推、保留上一版。
+- 首批 seed_source=word_part6（用户 Word 第六部分，manual）。

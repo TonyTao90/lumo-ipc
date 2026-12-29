@@ -1,0 +1,3455 @@
+{
+ "apps": {
+  "Blink|1013961111|us": {
+   "brand": "Blink",
+   "app_id": 1013961111,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1013961111",
+   "versions": [
+    {
+     "version": "64.0",
+     "date": "2026-12-10",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "63.5",
+     "date": "2026-11-30",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "63.1",
+     "date": "2026-11-23",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "63.0",
+     "date": "2026-11-16",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "62.0",
+     "date": "2026-11-02",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "61.0",
+     "date": "2026-10-15",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "60.1",
+     "date": "2026-09-30",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "60.0",
+     "date": "2026-09-23",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "59.0",
+     "date": "2026-08-18",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "58.3",
+     "date": "2026-08-11",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "58.2",
+     "date": "2026-08-03",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "58.1",
+     "date": "2026-07-23",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "58.0",
+     "date": "2026-07-21",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "57.1",
+     "date": "2026-07-02",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "57.0",
+     "date": "2026-06-23",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "56.2",
+     "date": "2026-06-12",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "56.1",
+     "date": "2026-06-01",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "56.0",
+     "date": "2026-05-27",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "55.2",
+     "date": "2026-05-08",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "55.1",
+     "date": "2026-05-01",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "55.0",
+     "date": "2026-04-29",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "54.1",
+     "date": "2026-03-30",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "54.0",
+     "date": "2026-03-09",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "53.1",
+     "date": "2026-02-25",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    },
+    {
+     "version": "53.0",
+     "date": "2026-02-16",
+     "notes": "We update our app every few weeks to provide new features, bug fixes and general optimization."
+    }
+   ]
+  },
+  "乐橙 Imou|1071165451|us": {
+   "brand": "乐橙 Imou",
+   "app_id": 1071165451,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1071165451",
+   "versions": [
+    {
+     "version": "10.10.2",
+     "date": "2026-12-21",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.10.0",
+     "date": "2026-12-15",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.9.0",
+     "date": "2026-11-30",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.8.0",
+     "date": "2026-11-13",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.7.0",
+     "date": "2026-10-30",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.6.0",
+     "date": "2026-10-17",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.5.0",
+     "date": "2026-09-19",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.3.0",
+     "date": "2026-09-09",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.2.2",
+     "date": "2026-09-01",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.2.0",
+     "date": "2026-08-24",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.1.6",
+     "date": "2026-07-14",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.1.0",
+     "date": "2026-07-02",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.0.6",
+     "date": "2026-06-05",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "10.0.2",
+     "date": "2026-05-28",
+     "notes": "1. Do Not Disturb mode is back.\nYou can toggle it quickly on the home screen or manage it in bulk on the Settings page in the Messages Center. Mimo supports this too."
+    },
+    {
+     "version": "10.0.0",
+     "date": "2026-05-18",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.6.2",
+     "date": "2026-04-24",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.6.1",
+     "date": "2026-04-13",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.6.0",
+     "date": "2026-04-07",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.5.2",
+     "date": "2026-02-28",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.5.0",
+     "date": "2026-01-30",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.3.0",
+     "date": "2026-01-06",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.2.6",
+     "date": "2025-12-16",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.2.2",
+     "date": "2025-12-13",
+     "notes": "Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.2.0",
+     "date": "2025-11-28",
+     "notes": "Bug fixes and performance improvements"
+    },
+    {
+     "version": "9.1.0",
+     "date": "2025-10-16",
+     "notes": "Bug fixes and performance improvements"
+    }
+   ]
+  },
+  "EZVIZ|886947564|us": {
+   "brand": "EZVIZ",
+   "app_id": 886947564,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id886947564",
+   "versions": [
+    {
+     "version": "7.6.12",
+     "date": "2026-12-10",
+     "notes": "Regular app updates. Bug fixes and user experience improvements. \n\n* Fixed: Shared users can now control alarm and light functions (after the owner grants control permission)\n* New: Tamo device support\n* New: AISHC for dual-channel battery devices"
+    },
+    {
+     "version": "7.6.11",
+     "date": "2026-11-30",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.   \n\n* Improved the layout of device cards on the home page\n* Enhanced the AI assistant chat experience\n* Added Image Fusion for the CB30"
+    },
+    {
+     "version": "7.6.10",
+     "date": "2026-11-23",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.   \n\n* Improved the layout of device cards on the home page\n* Enhanced the AI assistant chat experience\n* Added Image Fusion for the CB30"
+    },
+    {
+     "version": "7.6.9",
+     "date": "2026-11-06",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.6.7",
+     "date": "2026-10-22",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n\n* New feature: AI message summaries, which can be enabled anytime on the Message Settings page."
+    },
+    {
+     "version": "7.6.4",
+     "date": "2026-09-24",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n* AI Feature Upgrade: Optimize conversation experience; add a toggle in Message Settings page — you can now turn off the daily AI summary anytime."
+    },
+    {
+     "version": "7.6.3",
+     "date": "2026-09-09",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.6.2",
+     "date": "2026-09-09",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.6.0",
+     "date": "2026-08-24",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n\n1. Live view just got smarter: we restructured the interface to put controls where you need them, making monitoring smoother and more effortless.\n2. Device management just got smoother: we've refined the unbinding process for some devices, making it more intuitive and hassle‑free."
+    },
+    {
+     "version": "7.5.9",
+     "date": "2026-08-08",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.5.8",
+     "date": "2026-07-27",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.5.7",
+     "date": "2026-07-10",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.5.6",
+     "date": "2026-07-01",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.5.5",
+     "date": "2026-06-17",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n1. New AI feature: get notified based on your own conditions\n2. Add support for multiple new devices with refined experience"
+    },
+    {
+     "version": "7.5.4",
+     "date": "2026-06-12",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n1. New AI feature: get notified based on your own conditions\n2. Add support for multiple new devices with refined experience"
+    },
+    {
+     "version": "7.5.3",
+     "date": "2026-05-27",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.4.4",
+     "date": "2026-05-12",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.4.2",
+     "date": "2026-04-30",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.4.1",
+     "date": "2026-04-22",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.4.0",
+     "date": "2026-04-01",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n1. AI Service Feedback Feature: For AI-triggered notifications, we add a feedback function. Thanks for helping us continuously improve the service based on your input.\n2. WhatsApp Verification Support: We now support receiving verification codes via WhatsApp for account authentication which is faster and more convenient."
+    },
+    {
+     "version": "7.3.1",
+     "date": "2026-03-10",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n1. Improve the homepage layout\n2. Enhance preview experience for H90f device\n3. Quick replies for doorbell calls are now available"
+    },
+    {
+     "version": "7.3.0",
+     "date": "2026-03-02",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\n1. Improve the homepage layout\n2. Enhance preview experience for H90f device\n3. Quick replies for doorbell calls are now available"
+    },
+    {
+     "version": "7.2.1",
+     "date": "2026-01-19",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.2.0",
+     "date": "2026-01-07",
+     "notes": "Regular app updates. Bug fixes and user experience improvements."
+    },
+    {
+     "version": "7.1.0",
+     "date": "2025-12-03",
+     "notes": "Regular app updates. Bug fixes and user experience improvements.\nAI feature enhancements for AI Cloud subscribers\n1. Improve the AI search on the playback page\n2. New feature: add AI-generated summaries for your video clips"
+    }
+   ]
+  },
+  "萤石|571195405|cn": {
+   "brand": "萤石",
+   "app_id": 571195405,
+   "region": "cn",
+   "source_url": "https://apps.apple.com/cn/app/id571195405",
+   "versions": [
+    {
+     "version": "7.9.11",
+     "date": "2026-12-22",
+     "notes": "1.首页封面优化时间戳显示\n2.添加支持自动检索蓝牙设备"
+    },
+    {
+     "version": "7.9.10",
+     "date": "2026-12-17",
+     "notes": "1.优化首页布局，支持多场景快速切换\n2.优化预览工具，支持同组设备快捷控制"
+    },
+    {
+     "version": "7.9.9",
+     "date": "2026-12-14",
+     "notes": "修复了一些已知问题"
+    },
+    {
+     "version": "7.9.6",
+     "date": "2026-11-02",
+     "notes": "实时视频支持画质增强，画面更清晰；优化分辨率入口，支持查看当前分辨率"
+    },
+    {
+     "version": "7.9.5",
+     "date": "2026-10-22",
+     "notes": "1. 优化CB30播放，支持融合开关与状态显示"
+    },
+    {
+     "version": "7.9.1",
+     "date": "2026-10-10",
+     "notes": "1. 首页优化，支持组件收起与服务卡片隐藏\n2. 预览页优化，优化播放卡顿与对讲啸叫检测"
+    },
+    {
+     "version": "7.9.0",
+     "date": "2026-10-08",
+     "notes": "1、首页优化，支持组件收起与服务卡片隐藏\n2、预览页优化，优化播放卡顿与对讲啸叫检测"
+    },
+    {
+     "version": "7.8.9",
+     "date": "2026-09-09",
+     "notes": "1、优化左右双摄产品的播放与消息\n2、优化首页，支持婴儿看护服务"
+    },
+    {
+     "version": "7.8.8",
+     "date": "2026-08-31",
+     "notes": "1、首页优化部分设备的跳转逻辑\n2、预览优化各类服务引导规则"
+    },
+    {
+     "version": "7.8.6",
+     "date": "2026-08-12",
+     "notes": "1、优化对话模块，支持对话管理\n2、优化智能客服，支持视频说明书"
+    },
+    {
+     "version": "7.8.2",
+     "date": "2026-07-29",
+     "notes": "1、优化视频通话，支持鱼眼产品\n2、优化实时预览，支持关闭画中画"
+    },
+    {
+     "version": "7.8.0",
+     "date": "2026-07-06",
+     "notes": "优化Pika相机分享，支持不同权限"
+    },
+    {
+     "version": "7.7.8",
+     "date": "2026-06-22",
+     "notes": "消息列表优化，解决跨时区问题"
+    },
+    {
+     "version": "7.7.5",
+     "date": "2026-06-04",
+     "notes": "1、优化AI云存储服务\n2、优化家庭管理入口"
+    },
+    {
+     "version": "7.7.4",
+     "date": "2026-05-30",
+     "notes": "优化，提升用户体验"
+    },
+    {
+     "version": "7.7.3",
+     "date": "2026-05-21",
+     "notes": "1）TAMO宠物相机优化，支持声音逗宠；\n2）优化预览，支持自动分辨率切换提示。"
+    },
+    {
+     "version": "7.7.2",
+     "date": "2026-05-18",
+     "notes": "1）TAMO宠物相机优化，支持声音逗宠；\n2）优化预览，支持自动分辨率切换提示。"
+    },
+    {
+     "version": "7.7.0",
+     "date": "2026-05-07",
+     "notes": "1）首页整合家庭与分组管理，支持AI信息岛；\n2）AI云存储服务升级，支持AI宠物看护服务。"
+    },
+    {
+     "version": "7.6.10",
+     "date": "2026-04-16",
+     "notes": "1、对话模块优化，支持显示未读消息数\n2、视频通话优化，支持按键自动隐藏"
+    },
+    {
+     "version": "7.6.9",
+     "date": "2026-04-07",
+     "notes": "视频截图与录制优化，支持水印功能"
+    },
+    {
+     "version": "7.6.8",
+     "date": "2026-03-26",
+     "notes": "对话模块优化，支持龙虾机器人"
+    },
+    {
+     "version": "7.6.6",
+     "date": "2026-03-18",
+     "notes": "修复了一些已知问题"
+    },
+    {
+     "version": "7.6.5",
+     "date": "2026-03-16",
+     "notes": "修复了一些已知问题"
+    },
+    {
+     "version": "7.6.0",
+     "date": "2026-01-30",
+     "notes": "1）AI云存储优化，支持过滤非重要录像；\n2）对话模块优化，支持设备消息AI助手。"
+    },
+    {
+     "version": "7.5.4",
+     "date": "2026-01-13",
+     "notes": "优化预览卡顿与播放异常提示；\n优化TAMO看护摄像机遥控操作。"
+    }
+   ]
+  },
+  "Aqara|1248669703|us": {
+   "brand": "Aqara",
+   "app_id": 1248669703,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1248669703",
+   "versions": [
+    {
+     "version": "6.4.8",
+     "date": "2026-12-18",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.7",
+     "date": "2026-12-08",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.6",
+     "date": "2026-11-16",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.5",
+     "date": "2026-11-05",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.4",
+     "date": "2026-10-16",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.3",
+     "date": "2026-10-12",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.2",
+     "date": "2026-09-20",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.1",
+     "date": "2026-09-07",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.4.0",
+     "date": "2026-08-31",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.3.9",
+     "date": "2026-08-06",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.3.8",
+     "date": "2026-07-28",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.3.7",
+     "date": "2026-07-23",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.3.6",
+     "date": "2026-07-08",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.3.3",
+     "date": "2026-06-22",
+     "notes": "[Fix]\nResolved known issues"
+    },
+    {
+     "version": "6.3.2",
+     "date": "2026-06-11",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.3.1",
+     "date": "2026-06-01",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.1.6",
+     "date": "2026-04-22",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.1.5",
+     "date": "2026-04-08",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.1.4",
+     "date": "2026-03-24",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.1.3",
+     "date": "2026-03-12",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.1.2",
+     "date": "2026-02-09",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.1.1",
+     "date": "2026-01-28",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.1.0",
+     "date": "2026-01-12",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.0.9",
+     "date": "2026-01-03",
+     "notes": "[Fix]\nResolved known issues."
+    },
+    {
+     "version": "6.0.8",
+     "date": "2025-12-29",
+     "notes": "[Fix]\nResolved known issues."
+    }
+   ]
+  },
+  "米家|957323480|us": {
+   "brand": "米家",
+   "app_id": 957323480,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id957323480",
+   "versions": [
+    {
+     "version": "11.11.202",
+     "date": "2026-12-24",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.11.201",
+     "date": "2026-12-21",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.10.201",
+     "date": "2026-11-16",
+     "notes": "Optimization:\n• Improved the device sharing experience"
+    },
+    {
+     "version": "11.10.200",
+     "date": "2026-11-11",
+     "notes": "Optimization:\n• Improved the device sharing experience"
+    },
+    {
+     "version": "11.9.202",
+     "date": "2026-10-22",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.9.201",
+     "date": "2026-10-19",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.9.200",
+     "date": "2026-10-15",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.8.204",
+     "date": "2026-10-08",
+     "notes": "What's New:\n• The scenario-based security module now supports multi-camera, split-screen editing, allowing you to customize the page layout and video feed positions."
+    },
+    {
+     "version": "11.8.203",
+     "date": "2026-09-20",
+     "notes": "What's New:\n• The scenario-based security module now supports multi-camera, split-screen editing, allowing you to customize the page layout and video feed positions."
+    },
+    {
+     "version": "11.8.202",
+     "date": "2026-09-14",
+     "notes": "What's New:\n• The scenario-based security module now supports multi-camera, split-screen editing, allowing you to customize the page layout and video feed positions."
+    },
+    {
+     "version": "11.8.201",
+     "date": "2026-09-04",
+     "notes": "What's New:\n• The scenario-based security module now supports multi-camera, split-screen editing, allowing you to customize the page layout and video feed positions."
+    },
+    {
+     "version": "11.8.200",
+     "date": "2026-08-30",
+     "notes": "What's New:\n• The scenario-based security module now supports multi-camera, split-screen editing, allowing you to customize the page layout and video feed positions."
+    },
+    {
+     "version": "11.7.203",
+     "date": "2026-08-16",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.7.202",
+     "date": "2026-08-06",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.7.201",
+     "date": "2026-08-01",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.7.200",
+     "date": "2026-07-28",
+     "notes": "Fixed:\n• Fixed some bugs"
+    },
+    {
+     "version": "11.6.203",
+     "date": "2026-07-17",
+     "notes": "What's New:\n • Upgraded the scenario-based control experience with four high-frequency usage scenarios: Security, Environment, Lighting, and Sunshade"
+    },
+    {
+     "version": "11.6.202",
+     "date": "2026-07-09",
+     "notes": "What's New:\n • Upgraded the scenario-based control experience with four high-frequency usage scenarios: Security, Environment, Lighting, and Sunshade"
+    },
+    {
+     "version": "11.6.201",
+     "date": "2026-07-03",
+     "notes": "What's New:\n • Upgraded the scenario-based control experience with four high-frequency usage scenarios: Security, Environment, Lighting, and Sunshade"
+    },
+    {
+     "version": "11.6.200",
+     "date": "2026-06-28",
+     "notes": "What's New:\n • Upgraded the scenario-based control experience with four high-frequency usage scenarios: Security, Environment, Lighting, and Sunshade"
+    },
+    {
+     "version": "11.5.204",
+     "date": "2026-06-13",
+     "notes": "What's New:\n • Automation supports periodic execution of device actions."
+    },
+    {
+     "version": "11.5.203",
+     "date": "2026-06-09",
+     "notes": "What's New:\n • Automation supports periodic execution of device actions."
+    },
+    {
+     "version": "11.5.202",
+     "date": "2026-06-03",
+     "notes": "What's New:\n • Automation supports periodic execution of device actions."
+    },
+    {
+     "version": "11.5.201",
+     "date": "2026-05-28",
+     "notes": "What's New:\n • Automation supports periodic execution of device actions"
+    },
+    {
+     "version": "11.5.200",
+     "date": "2026-05-24",
+     "notes": "What's New:\n • Automation supports periodic execution of device actions, e.g., automatically turning on the electric blanket every 20 minutes."
+    }
+   ]
+  },
+  "Google Home|680819774|us": {
+   "brand": "Google Home",
+   "app_id": 680819774,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id680819774",
+   "versions": [
+    {
+     "version": "4.43.26",
+     "date": "2026-12-16",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.42.27",
+     "date": "2026-12-09",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.41.28",
+     "date": "2026-12-02",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.39.23",
+     "date": "2026-11-20",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.38.29",
+     "date": "2026-11-11",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.37.27",
+     "date": "2026-11-04",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.36.23",
+     "date": "2026-10-28",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.35.26",
+     "date": "2026-10-21",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.34.25",
+     "date": "2026-10-14",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.33.16",
+     "date": "2026-10-09",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.32.23",
+     "date": "2026-10-01",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.31.28",
+     "date": "2026-09-23",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.30.25",
+     "date": "2026-09-16",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.29.25",
+     "date": "2026-09-09",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.28.28",
+     "date": "2026-09-03",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.27.25",
+     "date": "2026-08-26",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.26.28",
+     "date": "2026-08-19",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.25.29",
+     "date": "2026-08-12",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.24.25",
+     "date": "2026-08-05",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.23.27",
+     "date": "2026-07-29",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.22.23",
+     "date": "2026-07-22",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.20.63",
+     "date": "2026-07-10",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.19.57",
+     "date": "2026-06-22",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.18.47",
+     "date": "2026-06-15",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    },
+    {
+     "version": "4.18.46",
+     "date": "2026-06-10",
+     "notes": "New in this update:\n  We improve the app with new features, improvements and bug fixes each release."
+    }
+   ]
+  },
+  "Nest|464988855|us": {
+   "brand": "Nest",
+   "app_id": 464988855,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id464988855",
+   "versions": [
+    {
+     "version": "5.89.0",
+     "date": "2026-11-18",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.88.2",
+     "date": "2026-09-16",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.88.1",
+     "date": "2026-09-11",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.88.0",
+     "date": "2026-08-19",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.87.2",
+     "date": "2026-07-31",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.87.1",
+     "date": "2026-06-29",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.87.0",
+     "date": "2026-05-11",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.86.3",
+     "date": "2026-01-20",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.86.2",
+     "date": "2026-01-16",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.86.1",
+     "date": "2026-01-15",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.86.0",
+     "date": "2026-01-13",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.85.0",
+     "date": "2025-12-10",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.84.0",
+     "date": "2025-09-30",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.83.1",
+     "date": "2025-08-25",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.82.2",
+     "date": "2025-06-30",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.82.0",
+     "date": "2025-05-06",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.81.0",
+     "date": "2025-02-25",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.80.0",
+     "date": "2024-12-09",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.79.0",
+     "date": "2024-10-22",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.78.0",
+     "date": "2024-08-14",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.77.0",
+     "date": "2024-06-25",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.76.1",
+     "date": "2024-03-25",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.76.0",
+     "date": "2024-03-19",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.75.0",
+     "date": "2024-02-14",
+     "notes": "Bug fixes and enhancements"
+    },
+    {
+     "version": "5.74.0",
+     "date": "2024-01-23",
+     "notes": "Bug fixes and enhancements"
+    }
+   ]
+  },
+  "Lorex|6504659499|us": {
+   "brand": "Lorex",
+   "app_id": 6504659499,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id6504659499",
+   "versions": [
+    {
+     "version": "1.3.5",
+     "date": "2026-12-15",
+     "notes": "• AI Smart Search Beta: results filtered to the camera you're viewing, plus support for up to 3 devices\n• Playback now opens to your most recent event\n• Improvements to Motion Zones for some devices\n• Fixed a crash when tapping notifications\n• Stability and accessibility improvements\n• General bug fixes"
+    },
+    {
+     "version": "1.3.4",
+     "date": "2026-09-30",
+     "notes": "• Introducing AI Smart Search+ Beta: Lorex Connect Cloud+ subscribers can now beta test our new AI-powered search experience to quickly find relevant moments and events across their camera recordings.\n• Fixed issues with cloud thumbnails, event matching, and playback across supported cameras.\n• Resolves issues with detection schedules, notifications, and events.\n• Additional bug fixes and stability improvements"
+    },
+    {
+     "version": "1.3.3",
+     "date": "2026-09-23",
+     "notes": "• Introducing Lorex Connect Cloud+ secure cloud recording for compatible models: FL301 Floodlight camera, IC101 Indoor camera, IC501 Indoor dual-lens camera, SL301 Lightbulb camera\n• General usability improvements and bug fixes"
+    },
+    {
+     "version": "1.3.2",
+     "date": "2026-08-28",
+     "notes": "• Introducing Lorex Connect Cloud+ secure cloud recording for compatible models: FL301 Floodlight camera, IC101 Indoor camera, IC501 Indoor dual-lens camera\n• General usability improvements and bug fixes"
+    },
+    {
+     "version": "1.3.1",
+     "date": "2026-07-31",
+     "notes": "• Support for Cloud recording for compatible models: FL301 Floodlight camera, IC101 Indoor camera, IC501 Indoor dual-lens camera\n• General usability improvements and bug fixes"
+    },
+    {
+     "version": "1.3.0",
+     "date": "2026-07-21",
+     "notes": "• Improved onboarding and setup for supported cameras and recorders.\n• Fixed issues affecting notifications, playback, and recording downloads.\n• Improved detection settings, Motion Zones, and supported camera features.\n• Corrected various UI text, labels, and error messages.\n• General performance improvements and bug fixes."
+    },
+    {
+     "version": "1.2.7",
+     "date": "2026-04-27",
+     "notes": "• Bug fixes and performance improvements\n• Enhanced overall app stability\n• Various user experience improvements"
+    },
+    {
+     "version": "1.2.4",
+     "date": "2026-04-06",
+     "notes": "• Bug fixes and performance improvements\n• Enhanced overall app stability\n• Various user experience improvements"
+    },
+    {
+     "version": "1.2.3",
+     "date": "2026-02-01",
+     "notes": "Welcome to Lorex Connect — our smarter, faster, easier way to stay connected to what matters most. Built for today and ready for tomorrow, Lorex Connect brings your cameras, systems, and smart devices together in one powerful app.\n\nWith Lorex Connect, you can:\n• Set up devices quickly and get connected faster\n• View live video and playback recordings anytime, anywhere\n• Control cameras, deterrence lights, and other connected devices\n• Receive smart motion alerts in real time\n• Customize settings to match your security needs\n• Enjoy faster load times and a smoother viewing experience"
+    },
+    {
+     "version": "1.2.1",
+     "date": "2026-01-15",
+     "notes": "Welcome to Lorex Connect — our smarter, faster, easier way to stay connected to what matters most. Built for today and ready for tomorrow, Lorex Connect brings your cameras, systems, and smart devices together in one powerful app.\n\nWith Lorex Connect, you can:\n• Set up devices quickly and get connected faster\n• View live video and playback recordings anytime, anywhere\n• Control cameras, deterrence lights, and other connected devices\n• Receive smart motion alerts in real time\n• Customize settings to match your security needs\n• Enjoy faster load times and a smoother viewing experience"
+    },
+    {
+     "version": "1.1.6",
+     "date": "2025-11-10",
+     "notes": "Welcome to Lorex Connect — our smarter, faster, easier way to stay connected to what matters most. Built for today and ready for tomorrow, Lorex Connect brings your cameras, systems, and smart devices together in one powerful app.\n\nWith Lorex Connect, you can:\nSet up devices quickly and get connected faster\nView live video and playback recordings anytime, anywhere\nControl cameras, deterrence lights, and other connected devices\nReceive smart motion alerts in real time\nCustomize settings to match your security needs\nEnjoy faster load times and a smoother viewing experience"
+    },
+    {
+     "version": "1.1.5",
+     "date": "2025-10-29",
+     "notes": "Welcome to Lorex Connect — our smarter, faster, easier way to stay connected to what matters most. Built for today and ready for tomorrow, Lorex Connect brings your cameras, systems, and smart devices together in one powerful app.\n\nWith Lorex Connect, you can:\nSet up devices quickly and get connected faster\nView live video and playback recordings anytime, anywhere\nControl cameras, deterrence lights, and other connected devices\nReceive smart motion alerts in real time\nCustomize settings to match your security needs\nEnjoy faster load times and a smoother viewing experience"
+    },
+    {
+     "version": "1.1.4",
+     "date": "2025-10-21",
+     "notes": "Welcome to Lorex Connect — our smarter, faster, easier way to stay connected to what matters most. Built for today and ready for tomorrow, Lorex Connect brings your cameras, systems, and smart devices together in one powerful app.\n\nWith Lorex Connect, you can:\nSet up devices quickly and get connected faster\nView live video and playback recordings anytime, anywhere\nControl cameras, deterrence lights, and other connected devices\nReceive smart motion alerts in real time\nCustomize settings to match your security needs\nEnjoy faster load times and a smoother viewing experience"
+    },
+    {
+     "version": "1.0.0",
+     "date": "2025-10-18",
+     "notes": "Welcome to Lorex Connect — our smarter, faster, easier way to stay connected to what matters most. Built for today and ready for tomorrow, Lorex Connect brings your cameras, systems, and smart devices together in one powerful app.\n\nWith Lorex Connect, you can:\nSet up devices quickly and get connected faster\nView live video and playback recordings anytime, anywhere\nControl cameras, deterrence lights, and other connected devices\nReceive smart motion alerts in real time\nCustomize settings to match your security needs\nEnjoy faster load times and a smoother viewing experience"
+    },
+    {
+     "version": "1.0.0.0.1",
+     "date": "2025-10-16",
+     "notes": "What's New? \n \nWelcome to Lorex Connect — our smarter, faster, easier way to stay connected to what matters most. Built for today and ready for tomorrow, Lorex Connect brings your cameras, systems, and smart devices together in one powerful app.\n\nWith Lorex Connect, you can:\nSet up devices quickly and get connected faster\nView live video and playback recordings anytime, anywhere\nControl cameras, deterrence lights, and other connected devices\nReceive smart motion alerts in real time\nCustomize settings to match your security needs\nEnjoy faster load times and a smoother viewing experience"
+    },
+    {
+     "version": "1.0",
+     "date": "2025-05-12",
+     "notes": ""
+    }
+   ]
+  },
+  "Lorex|1346653498|us": {
+   "brand": "Lorex",
+   "app_id": 1346653498,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1346653498",
+   "versions": [
+    {
+     "version": "2.0.6",
+     "date": "2026-06-23",
+     "notes": "– Resolve Push Notification issue\n\n* If you are still experiencing issues receiving push notifications, please disable and re-enable the push notifications."
+    },
+    {
+     "version": "2.0.5",
+     "date": "2025-06-13",
+     "notes": "- Device compatibility improvements\n- General bug fixes\n- If you experience issues with receiving notifications after updating, please reboot your recorder to ensure all settings have been applied"
+    },
+    {
+     "version": "2.0.4",
+     "date": "2024-05-24",
+     "notes": "- Resolved issue where some users were not receiving notifications.\n- If you continue to experience issues with receiving notifications after updating to this version, please reboot your recorder to ensure all settings have been applied."
+    },
+    {
+     "version": "2.0.3",
+     "date": "2023-04-18",
+     "notes": "• Resolved an issue where some users were not receiving push notifications\r\n\r\n• After updating, navigate to Push Notification and disable and then re-enable the Push Notification toggle"
+    },
+    {
+     "version": "2.0.2",
+     "date": "2022-03-17",
+     "notes": "•\tResolved an issue where some users were not receiving push notifications\r\n•\tAfter updating, navigate to Push Notification and disable and then re-enable the Push Notification toggle"
+    },
+    {
+     "version": "2.0.1",
+     "date": "2021-05-12",
+     "notes": "Fixed crashing issue for iOS 12"
+    },
+    {
+     "version": "2.0.0",
+     "date": "2021-03-30",
+     "notes": "- Push notification improvements\n- Minor bug fixes"
+    },
+    {
+     "version": "1.5.0",
+     "date": "2021-02-12",
+     "notes": "- Compatibility for iOS 14 \r\n\r\n- Resolved an issue where some users were not receiving push notifications\r\n\r\n- After updating, navigate to Push Notifications and disable and then reenable the Push Notification toggle"
+    },
+    {
+     "version": "1.4.3",
+     "date": "2020-01-23",
+     "notes": "- Improvements to video playback\r\n- Fixed IPv6 connectivity issue\r\n- Various bug fixes"
+    },
+    {
+     "version": "1.4.2",
+     "date": "2019-08-08",
+     "notes": "- improves connection speed\r\n- various bug fixes"
+    },
+    {
+     "version": "1.4.1",
+     "date": "2019-07-25",
+     "notes": "- improves connection speed\n- various bug fixes"
+    },
+    {
+     "version": "1.4.0",
+     "date": "2019-07-18",
+     "notes": "Various bug fixes"
+    },
+    {
+     "version": "1.4",
+     "date": "2019-07-16",
+     "notes": "Various bug fixes"
+    },
+    {
+     "version": "1.3",
+     "date": "2019-07-05",
+     "notes": "various bug fixes and enhancements"
+    },
+    {
+     "version": "1.2",
+     "date": "2019-03-04",
+     "notes": "Minor enhancements and fixes."
+    },
+    {
+     "version": "1.1",
+     "date": "2018-09-11",
+     "notes": "• This version includes updates to the Privacy Policy and Terms of Use, and enables customers to contact Lorex Technology regarding the policy. \n• Improved two-way audio on compatible devices\n• New splash screen\n• Enhancements and bug fixes"
+    },
+    {
+     "version": "1.0",
+     "date": "2018-04-02",
+     "notes": ""
+    }
+   ]
+  },
+  "Amcrest|1603166166|us": {
+   "brand": "Amcrest",
+   "app_id": 1603166166,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1603166166",
+   "versions": [
+    {
+     "version": "1.04",
+     "date": "2026-03-24",
+     "notes": "Fixed an issue not allowing some users to add the Dual Lens Camera successfully"
+    },
+    {
+     "version": "1.03",
+     "date": "2026-01-07",
+     "notes": "Fixed an issue with Push Notifications not working as intended"
+    },
+    {
+     "version": "1.02",
+     "date": "2025-03-19",
+     "notes": "Fixed an issue causing some customers to fail to connect using WiFi"
+    },
+    {
+     "version": "1.01",
+     "date": "2024-03-10",
+     "notes": "Fixed an issue that was causing some customers not to receive Push Notifications correctly"
+    },
+    {
+     "version": "1.00.000",
+     "date": "2023-09-01",
+     "notes": ""
+    }
+   ]
+  },
+  "Amcrest|1458437712|us": {
+   "brand": "Amcrest",
+   "app_id": 1458437712,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1458437712",
+   "versions": [
+    {
+     "version": "3.13.2",
+     "date": "2024-12-29",
+     "notes": "Fixed an issue related to an AWS update that caused some customers to temporarily not see their devices."
+    },
+    {
+     "version": "3.13.1",
+     "date": "2024-01-30",
+     "notes": "Fixed an issue with AD110 not finding the right hotspot"
+    },
+    {
+     "version": "3.12.9",
+     "date": "2023-04-05",
+     "notes": "- Fixed the email notification issues for ASH22 & ASH43 (Make sure you are using the latest firmware for these models)\r\n\r\n- Fixed the limitation on maximum devices"
+    },
+    {
+     "version": "3.12.7",
+     "date": "2022-11-02",
+     "notes": "Fixed a connection issue related to certain WiFi products unable to complete setup"
+    },
+    {
+     "version": "3.12.6",
+     "date": "2022-10-21",
+     "notes": "Fixed a compatibility issue for iOS 16 related horizontal screen and lock screen\r\n\r\nFixed an uncommon issue where a device would receive 2 sources of sound from the app causing sound problems\n\r\nFixed various Bluetooth compatibility issues\r\n\r\nEnabled the ASH43 and ASH22 Email Alert Limit"
+    },
+    {
+     "version": "3.12.5",
+     "date": "2022-09-06",
+     "notes": "fixed an issue that caused the ASH47 exported videos unable to be played"
+    },
+    {
+     "version": "3.12.4",
+     "date": "2022-05-10",
+     "notes": "Fixed Playback issues related to AD110\nVarious Bug Fixes"
+    },
+    {
+     "version": "3.12.1",
+     "date": "2022-03-16",
+     "notes": "Fixed issue related to Motion Notifications toggle not disabling correctly\nRemoved the erroneous mode from ASH47 model"
+    },
+    {
+     "version": "3.10.1",
+     "date": "2021-12-11",
+     "notes": "Improved User Interface\nFixed various bugs"
+    },
+    {
+     "version": "3.9",
+     "date": "2021-05-12",
+     "notes": "Added support for the AD410 2K Doorbell Camera\r\nFixed various bugs"
+    },
+    {
+     "version": "3.7",
+     "date": "2020-12-31",
+     "notes": "Added support for the ASH22-W Bullet Camera\nAdded feature allowing users to Group cameras together\nAdded Doorbell Quick Response feature\nShared Users can now use the Baby Monitor feature for ASH21\nAdded Individual device Push Notifications (Rather than only account wide)\nGenerally improved User Experience\nFixed various bugs"
+    },
+    {
+     "version": "3.5",
+     "date": "2020-06-04",
+     "notes": "Added ability to download SD Card recordings"
+    },
+    {
+     "version": "3.3.6",
+     "date": "2020-03-27",
+     "notes": "Added \"Do not ask again\" option when using 3G/4G.\r\nAdded Local storage section for Battery camera. \r\nAdded red dot on settings icon when a firmware update is available."
+    },
+    {
+     "version": "3.3.2",
+     "date": "2020-01-08",
+     "notes": "Added support for new Floodlight Camera\r\nFixed Hotspot issues on iOS"
+    },
+    {
+     "version": "3.3.0",
+     "date": "2019-11-21",
+     "notes": "Doorbell: \r\n- Added new Motion Detection Zones feature which will allow you to select specific areas for motion to reduce false alarms.\r\n- Added Chime selection to Doorbell setup procedure."
+    },
+    {
+     "version": "1.0",
+     "date": "2019-07-23",
+     "notes": ""
+    }
+   ]
+  },
+  "Foscam|924381688|us": {
+   "brand": "Foscam",
+   "app_id": 924381688,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id924381688",
+   "versions": [
+    {
+     "version": "5.3.28",
+     "date": "2026-11-02",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.27",
+     "date": "2026-09-23",
+     "notes": "1. Updated Help and Feedback information for some regions.\n2. Added compatibility with new models: D8EP and VD4."
+    },
+    {
+     "version": "5.3.26",
+     "date": "2026-09-01",
+     "notes": "Fixed occasional device login issues to ensure a more stable authentication experience."
+    },
+    {
+     "version": "5.3.25",
+     "date": "2026-08-27",
+     "notes": "Security Updates:\n- Fixed a potential risk in the authentication mechanism to enhance device access security.\n- To ensure device security, please upgrade to the latest version immediately.\n\nOptimizations and Fixes:\n- Improved connection stability in some scenarios."
+    },
+    {
+     "version": "5.3.24",
+     "date": "2026-07-21",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.23",
+     "date": "2026-06-02",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.22",
+     "date": "2026-05-27",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.21",
+     "date": "2026-04-09",
+     "notes": "-Compatible with new devices\n-Optimized the user experience and fixed bugs"
+    },
+    {
+     "version": "5.3.20",
+     "date": "2026-03-03",
+     "notes": "-Optimized the user experience and fixed bugs"
+    },
+    {
+     "version": "5.3.19",
+     "date": "2026-02-25",
+     "notes": "-Compatible with new devices\n-Message list optimization\n-Optimized the user experience and fixed bugs"
+    },
+    {
+     "version": "5.3.18",
+     "date": "2025-11-18",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.17",
+     "date": "2025-10-30",
+     "notes": "-Optimized the user experience and fixed bugs"
+    },
+    {
+     "version": "5.3.16",
+     "date": "2025-10-28",
+     "notes": "-Optimized the user experience and fixed bugs"
+    },
+    {
+     "version": "5.3.15",
+     "date": "2025-10-14",
+     "notes": "-Compatible with PD8\n-Optimized the user experience and fixed bugs"
+    },
+    {
+     "version": "5.3.14",
+     "date": "2025-08-01",
+     "notes": "-Added time schedule setting for Human Tracking \n-Added time schedule setting for Siren Trigger\n-Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.13",
+     "date": "2025-07-29",
+     "notes": "-Added time schedule setting for Human Tracking \n-Added time schedule setting for Siren Trigger\n-Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.12",
+     "date": "2025-07-23",
+     "notes": "-Added time schedule setting for Human Tracking \n-Added time schedule setting for Siren Trigger\n-Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.11",
+     "date": "2025-06-25",
+     "notes": "-Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.10",
+     "date": "2025-06-05",
+     "notes": "-Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.9",
+     "date": "2025-04-24",
+     "notes": "-Compatible with W5EP；\n-Enhanced account protection mechanism；\n-Optimized the interactive experience and fixed bugs."
+    },
+    {
+     "version": "5.3.8",
+     "date": "2025-04-07",
+     "notes": "Optimize the registration login page\nOptimize the choose add method page\nOptimize the Wi-Fi configuration page of R8M\nOptimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.7",
+     "date": "2025-02-10",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.5",
+     "date": "2025-01-03",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.4",
+     "date": "2024-11-26",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    },
+    {
+     "version": "5.3.3",
+     "date": "2024-10-31",
+     "notes": "Optimized the interactive experience and fixed bugs"
+    }
+   ]
+  },
+  "ANNKE|1121463741|us": {
+   "brand": "ANNKE",
+   "app_id": 1121463741,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1121463741",
+   "versions": [
+    {
+     "version": "6.9.480",
+     "date": "2025-11-12",
+     "notes": "fix some bugs"
+    },
+    {
+     "version": "6.2.55",
+     "date": "2025-07-07",
+     "notes": "fix some bugs"
+    },
+    {
+     "version": "6.2.53",
+     "date": "2025-05-21",
+     "notes": "fix some bugs"
+    },
+    {
+     "version": "6.2.51",
+     "date": "2025-04-18",
+     "notes": "fix some bugs"
+    },
+    {
+     "version": "6.2.50",
+     "date": "2024-10-23",
+     "notes": "1. Upgraded UI of device list on the Home page to be more intuitive.\n2. Support one tap to switch between live view and playback.\n3. Support adjusting the lighting mode of the compensation light in the Live View.\n4. Updated icons on the toolbar on the Live View & Playback page, support customizing icon orders.\n5. Support checking events on the Live View page. If there are no event-related video, captured pictures shall be displayed.\n6. Support diisplay the number of alarm messages for each channel.\n7. Optimized some functional operations.\n8. Fix some bugs."
+    },
+    {
+     "version": "4.27.2",
+     "date": "2024-01-31",
+     "notes": "Fix some bugs"
+    },
+    {
+     "version": "4.27.1",
+     "date": "2024-01-12",
+     "notes": "Fix some bugs"
+    },
+    {
+     "version": "4.27.0",
+     "date": "2023-12-19",
+     "notes": "Fix some bugs"
+    },
+    {
+     "version": "4.26.0",
+     "date": "2023-07-19",
+     "notes": "Fix some bugs"
+    },
+    {
+     "version": "4.25.2",
+     "date": "2023-03-07",
+     "notes": "Fix bugs"
+    },
+    {
+     "version": "4.25.1",
+     "date": "2022-12-28",
+     "notes": "fix some known issue, optimize functions"
+    },
+    {
+     "version": "4.25.0",
+     "date": "2022-12-12",
+     "notes": "fix some known issue, optimize functions"
+    },
+    {
+     "version": "4.23.0",
+     "date": "2022-12-01",
+     "notes": "fix some known issue, optimize functions"
+    },
+    {
+     "version": "4.19.2",
+     "date": "2022-06-29",
+     "notes": "Fix some bugs"
+    },
+    {
+     "version": "4.19.1",
+     "date": "2022-03-11",
+     "notes": "Fix some bugs."
+    },
+    {
+     "version": "4.19.0",
+     "date": "2022-03-07",
+     "notes": "Fix some bugs."
+    },
+    {
+     "version": "4.14.0",
+     "date": "2021-09-15",
+     "notes": "Fix some bugs."
+    },
+    {
+     "version": "4.6.0",
+     "date": "2020-09-17",
+     "notes": "Bug fixes and enhancements."
+    },
+    {
+     "version": "4.5.0",
+     "date": "2020-07-31",
+     "notes": "Bug fixes and enhancements."
+    },
+    {
+     "version": "4.4.0",
+     "date": "2020-07-03",
+     "notes": "Bug fixes and enhancements."
+    },
+    {
+     "version": "3.10.1",
+     "date": "2019-11-12",
+     "notes": "Bug fixes and enhancements."
+    },
+    {
+     "version": "3.7.2",
+     "date": "2019-04-16",
+     "notes": "1.Support more PTZ operations under tablet mode (or landscape mode), such as preset settings, zoom control, focus control, and iris control, etc.\n2.Supports more alarm types of the thermal imaging devices, including temperature alarm, temperature pre-alarm, ship detection, and temperature difference alarm.\n3.Updated the picture for displaying the Reset button of the wireless device.\n4.Optimized the pop-up window of notifications on the Mobile Client.\n5.Bug fixes and enhancements."
+    },
+    {
+     "version": "3.6.0",
+     "date": "2019-01-09",
+     "notes": "1.Optimized UI of the Sharing Device module, and enhanced page-loading speed and fluency. Tap More->Manage Sharing Settings to view more details.\n2.Supports login by authenticating fingerprint, safeguarding your privacy.\n3.Supports deleting account.\n4.Supports sharing device on the Live View page in Visitor mode.\n5.Bug fixes and enhancements."
+    },
+    {
+     "version": "3.3.1",
+     "date": "2018-07-25",
+     "notes": "1.Upgrade online devices added by IP/Domain.\n2.Adapt to iPhone X.\n3.Add channel-zero enabling/disabling switch. By default, it is disabled.\n4.Support sharing saved photo and video.\n5.Bug fixed."
+    },
+    {
+     "version": "2.0.0",
+     "date": "2017-02-09",
+     "notes": "Added support for 9, 12 and 16 split-screen playback"
+    }
+   ]
+  },
+  "Tapo|1472718009|us": {
+   "brand": "Tapo",
+   "app_id": 1472718009,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1472718009",
+   "versions": [
+    {
+     "version": "3.23.502",
+     "date": "2026-12-23",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.23.105",
+     "date": "2026-12-01",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.23.104",
+     "date": "2026-11-25",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.22.801",
+     "date": "2026-11-15",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.22.501",
+     "date": "2026-11-02",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.22.301",
+     "date": "2026-10-30",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.22.102",
+     "date": "2026-10-11",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.21.106",
+     "date": "2026-09-29",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.21.105",
+     "date": "2026-09-19",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.21.103",
+     "date": "2026-09-18",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.20.751",
+     "date": "2026-08-27",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.20.505",
+     "date": "2026-08-14",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.20.504",
+     "date": "2026-08-07",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.20.154",
+     "date": "2026-07-25",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.19.605",
+     "date": "2026-06-27",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.19.504",
+     "date": "2026-06-16",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.19.105",
+     "date": "2026-06-15",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.19.104",
+     "date": "2026-06-01",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.18.505",
+     "date": "2026-05-25",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.18.503",
+     "date": "2026-05-13",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.18.502",
+     "date": "2026-04-29",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.18.1",
+     "date": "2026-04-13",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.17.506",
+     "date": "2026-03-26",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.17.504",
+     "date": "2026-03-17",
+     "notes": "- Fixed some bugs and improved stability."
+    },
+    {
+     "version": "3.17.5",
+     "date": "2026-03-06",
+     "notes": "- Fixed some bugs and improved stability."
+    }
+   ]
+  },
+  "Reolink|995927563|us": {
+   "brand": "Reolink",
+   "app_id": 995927563,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id995927563",
+   "versions": [
+    {
+     "version": "4.65",
+     "date": "2026-11-21",
+     "notes": "Added an option to include or exclude access to recorded videos when sharing a device.\nAdded fast-forward and rewind buttons for video playback.\nAdded a setting to automatically turn off the light (Elite Floodlight WiFi) after a specified time when switched on manually.\nFixed various bugs."
+    },
+    {
+     "version": "4.64.3",
+     "date": "2026-10-27",
+     "notes": "1. Added support for iPhone Duo, including basic features such as live view and playback.\n2. Optimized the landscape mode on iPad, with support for all four orientations and Picture-in-Picture display.\n3. Added a confirmation prompt when manually activating the Siren to prevent unexpected loud sounds."
+    },
+    {
+     "version": "4.64",
+     "date": "2026-10-25",
+     "notes": "1. Added support for iPhone Duo, including basic features such as live view and playback.\n2. Optimized the landscape mode on iPad, with support for all four orientations and Picture-in-Picture display.\n3. Added a confirmation prompt when manually activating the Siren to prevent unexpected loud sounds."
+    },
+    {
+     "version": "4.63.1",
+     "date": "2026-09-27",
+     "notes": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls."
+    },
+    {
+     "version": "4.63",
+     "date": "2026-09-23",
+     "notes": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls."
+    },
+    {
+     "version": "4.62.1",
+     "date": "2026-09-08",
+     "notes": "[0ther] Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.62.0",
+     "date": "2026-08-27",
+     "notes": "[0ther] Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.61.0",
+     "date": "2026-07-28",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.60.4",
+     "date": "2026-06-16",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.60.3",
+     "date": "2026-06-10",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.60.2",
+     "date": "2026-06-08",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.60.1",
+     "date": "2026-04-27",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.60.0",
+     "date": "2026-04-22",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.59.2",
+     "date": "2026-04-07",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.59.1",
+     "date": "2026-03-25",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.59.0",
+     "date": "2026-01-27",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.58.3",
+     "date": "2025-12-27",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.58.2",
+     "date": "2025-12-22",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.58.1",
+     "date": "2025-12-02",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.58.0",
+     "date": "2025-11-24",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.57.2",
+     "date": "2025-10-27",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.57.0",
+     "date": "2025-10-15",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.56.0",
+     "date": "2025-08-19",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.55.1",
+     "date": "2025-07-28",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    },
+    {
+     "version": "4.55.0",
+     "date": "2025-06-30",
+     "notes": "【Other】Bugs fixed and user experience improved"
+    }
+   ]
+  },
+  "Arlo|1459289784|us": {
+   "brand": "Arlo",
+   "app_id": 1459289784,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1459289784",
+   "versions": [
+    {
+     "version": "7.10.0",
+     "date": "2026-12-09",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.9.0",
+     "date": "2026-12-03",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.8.0",
+     "date": "2026-11-19",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.7.0",
+     "date": "2026-11-16",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.5.0",
+     "date": "2026-11-02",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.4.0",
+     "date": "2026-10-21",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.3.0",
+     "date": "2026-10-19",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.2.0",
+     "date": "2026-10-13",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.1.0",
+     "date": "2026-10-05",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "7.0.0",
+     "date": "2026-09-30",
+     "notes": "This app release supports new Arlo Early Warning System features (available in select regions with certain new Arlo Secure plans). This release also includes general stability, bug fixes and performance improvements"
+    },
+    {
+     "version": "6.46.0",
+     "date": "2026-09-21",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.45.0",
+     "date": "2026-09-14",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.44.0",
+     "date": "2026-09-08",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.43.0",
+     "date": "2026-08-31",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.42.0",
+     "date": "2026-08-27",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.41.0",
+     "date": "2026-08-21",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.40.0",
+     "date": "2026-08-10",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.39.0",
+     "date": "2026-08-04",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.38.0",
+     "date": "2026-07-30",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.36.0",
+     "date": "2026-07-14",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.35.0",
+     "date": "2026-07-06",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.34.0",
+     "date": "2026-06-29",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.33.0",
+     "date": "2026-06-23",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.31.1",
+     "date": "2026-06-10",
+     "notes": "General stability, bug fixes, and performance improvements."
+    },
+    {
+     "version": "6.31.0",
+     "date": "2026-06-08",
+     "notes": "General stability, bug fixes, and performance improvements."
+    }
+   ]
+  },
+  "Ring|926252661|us": {
+   "brand": "Ring",
+   "app_id": 926252661,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id926252661",
+   "versions": [
+    {
+     "version": "5.122.2",
+     "date": "2026-12-28",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.122.0",
+     "date": "2026-12-21",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.121.2",
+     "date": "2026-12-14",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.121.1",
+     "date": "2026-12-11",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.121.0",
+     "date": "2026-12-09",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.120.0",
+     "date": "2026-12-03",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.119.0",
+     "date": "2026-11-30",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.118.1",
+     "date": "2026-11-25",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.118.0",
+     "date": "2026-11-18",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.117.0",
+     "date": "2026-11-11",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.116.1",
+     "date": "2026-11-07",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.116.0",
+     "date": "2026-11-02",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.115.1",
+     "date": "2026-10-27",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.115.0",
+     "date": "2026-10-14",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.114.1",
+     "date": "2026-10-07",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.114.0",
+     "date": "2026-09-30",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.113.0",
+     "date": "2026-09-17",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.112.1",
+     "date": "2026-09-14",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.112.0",
+     "date": "2026-09-03",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.111.0",
+     "date": "2026-08-20",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.110.0",
+     "date": "2026-08-10",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.109.0",
+     "date": "2026-07-23",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.108.0",
+     "date": "2026-07-08",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.107.1",
+     "date": "2026-07-06",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    },
+    {
+     "version": "5.107.0",
+     "date": "2026-06-26",
+     "notes": "Enjoy a fresh new Ring app update, including bug fixes and improvements.\n\nBy using this app, you agree to Ring’s Terms of Service (ring.com/terms). You can find Ring’s privacy notice at ring.com/privacy-notice."
+    }
+   ]
+  },
+  "eufy|1424956516|us": {
+   "brand": "eufy",
+   "app_id": 1424956516,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1424956516",
+   "versions": [
+    {
+     "version": "6.1.60",
+     "date": "2026-12-26",
+     "notes": "· Refreshed AI assistant welcome page on select devices\n· Data usage reminder before video on mobile networks\n· Custom welcome light duration on some devices\n· Alerts when a doorbell SD card is added or removed\n· Better no-go zone and carpet editing on vacuum maps\n· Tasks no longer interrupt mop washing or dust collection\n· Clearer video backup progress\n· New breast pump widget for a quick view of your records\n· Various bug fixes and stability improvements"
+    },
+    {
+     "version": "6.1.51",
+     "date": "2026-12-08",
+     "notes": "Includes device optimization and interface refinements for a smoother experience."
+    },
+    {
+     "version": "6.1.50",
+     "date": "2026-12-03",
+     "notes": "What's new:\n· Smoother AI tracking on some cameras\n· More flexible light schedule timing on some devices\n· Custom video watermark formats with preview on some devices\n· Better face record display on some devices\n· Faster loading of home page modules\n· One Anker visual refinements for a more consistent look\n· Easier-to-tap close buttons on robot vacuum popups\n· Improved stability of event video playback\n· Various bug fixes and stability improvements"
+    },
+    {
+     "version": "6.1.41",
+     "date": "2026-11-24",
+     "notes": "Includes device optimization and interface refinements for a smoother experience."
+    },
+    {
+     "version": "6.1.40",
+     "date": "2026-11-22",
+     "notes": "What's new:\n· Better live video on mobile networks\n· Event list loads faster\n· Refreshed look for the security report page\n· New FAQ entry for advanced encryption\n· Playback quality adapts on some devices in weak networks\n· Custom watermark time formats on some devices\n· Better merging of two-sided pumping sessions\n· Accessory tracking on some baby devices\n· Shared members can view advanced-encrypted recordings after entering the password\n· Various bug fixes and stability improvements\n· Improved cleaning interaction for floors without a base station on select models"
+    },
+    {
+     "version": "6.1.31",
+     "date": "2026-11-11",
+     "notes": "Includes device optimization and interface refinements for a smoother experience."
+    },
+    {
+     "version": "6.1.30",
+     "date": "2026-11-08",
+     "notes": "What's new:\n· Redesigned Service page: your services, recommendations and free features in one place\n· Doorbells push an alert when power is lost, shown on the home card\n· Easier pairing: last 4 digits of the serial number to tell devices apart\n· Larger tap targets on device card buttons\n· Faster, more reliable live video\n· Various bug fixes and stability improvements\n· Clean: Select models can now mark threshold positions and heights on the map for more precise cleaning planning"
+    },
+    {
+     "version": "6.1.21",
+     "date": "2026-10-30",
+     "notes": "Includes device optimization and interface refinements for a smoother experience."
+    },
+    {
+     "version": "6.1.20",
+     "date": "2026-10-23",
+     "notes": "What's new:\n· New motion detection guidance when no activity zone is set\n· One Anker visual refinements\n· Eufy Baby adds Turkish\n· Push alerts before pumping accessories expire\n· NVR now supports RTSP streaming to third-party NAS\n· Various bug fixes and stability improvements\neufy Clean: clearer accessory maintenance alerts; erase saved maps on selected models"
+    },
+    {
+     "version": "6.1.11",
+     "date": "2026-10-06",
+     "notes": "Includes device optimization and interface refinements for a smoother experience."
+    },
+    {
+     "version": "6.1.10",
+     "date": "2026-09-21",
+     "notes": "· New navigation: Service and Shop merged into Discover, sidebar now Profile\n· Sharper live video with reduced jagged edges\n· Export pumping records to email; start time follows your 12/24-hour format\n· Accessory reminders always visible, with an expiry dot\n· Robot vacuum schedule toggles now respond instantly\n· New cloud storage entry during setup\n· Tightened guest permissions on video door locks\n· Various bug fixes and stability improvements"
+    },
+    {
+     "version": "6.1.00",
+     "date": "2026-09-10",
+     "notes": "What's new:\n\n· Fresh One Anker look across events, setup, login and message center\n\n· Added Thai and Hungarian\n\n· New edge-mopping toggle for robot vacuums to clean corners better\n\n· Streamlined expert rhythm browse, copy and use for breast pumps\n\n· Tap-to-focus on camera live view\n\n· Status capsule no longer blocks the video in landscape/portrait\n\n· Scan combined QR codes to set up select robot vacuums\n\n· Pairing page now shows progress hints\n\n· Upgraded night vision mode\n\n· Fixed 246 known issues"
+    },
+    {
+     "version": "6.0.91",
+     "date": "2026-09-02",
+     "notes": "· Robot vacuum map edits apply instantly\n· Added Swedish, Danish, Norwegian and Finnish\n· Customizable video timestamp format\n· Adjustable alarm duration (30 sec - 10 min)\n· Sensor alarms can trigger other devices\n· Privacy Mode shortcut on the home page\n· Glass break sensitivity setup and false alarm reporting\n· Share pumping records and earn milestone badges\n· Doorbell card taps open a filtered event list\n· Improved setup guides and playback\n· Fixed 188 known issues"
+    },
+    {
+     "version": "6.0.90",
+     "date": "2026-08-27",
+     "notes": "· Robot vacuum map edits apply instantly\n· Added Swedish, Danish, Norwegian and Finnish\n· Customizable video timestamp format\n· Adjustable alarm duration (30 sec - 10 min)\n· Sensor alarms can trigger other devices\n· Privacy Mode shortcut on the home page\n· Glass break sensitivity setup and false alarm reporting\n· Share pumping records and earn milestone badges\n· Doorbell card taps open a filtered event list\n· Improved setup guides and playback\n· Fixed 188 known issues"
+    },
+    {
+     "version": "6.0.80",
+     "date": "2026-08-13",
+     "notes": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements"
+    },
+    {
+     "version": "6.0.70",
+     "date": "2026-07-30",
+     "notes": "- Added Traditional Chinese language support — App follows your system language automatically\n- SOS Emergency Alert: When the Panic button is pressed on your device, your phone triggers a full-screen alert with sound and vibration, even in silent mode\n- Breast Pump Dashboard overhaul: records sync in real time, manual entry and editing supported, precision to 1ml, plus notes and capacity reminders\n- Added a Service tab on the device details page\n- Live video now shows current video quality at a glance\n- Device Settings page UI refreshed for a cleaner, more consistent look\n- Robot vacuum firmware update progress bar no longer gets stuck — clearly shows when the device is restarting\n- One-tap access to customer support when pairing fails, with automatic log upload\n- You can now delete unfamiliar face records to better protect your privacy\n- SD card quality check before formatting to prevent issues caused by low-quality cards\n- Expanded device support; added Spot Mowing guidance for robot lawn mower\n- Various bug fixes and stability improvements"
+    },
+    {
+     "version": "6.0.60",
+     "date": "2026-07-09",
+     "notes": "Video Playback: Faster first-frame loading, lower latency during smooth streaming, and better audio-video synchronization.\nNetwork Setup Upgrade: Optimized device auto-discovery and web-based network setup, with new PoE connection guidance added.\nMonitoring & Baby Care: Baby monitors now support video sharing between devices and two-way notifications; some models also support dual power modes, including battery power.\nSecurity & Stability: Two-step facial verification is enabled, multiple crashes have been fixed, and overall operation is now safer and more stable."
+    },
+    {
+     "version": "6.0.50",
+     "date": "2026-06-17",
+     "notes": "General device and app optimization, including interface refinements."
+    },
+    {
+     "version": "6.0.40",
+     "date": "2026-05-25",
+     "notes": "General device and app optimization, including interface refinements."
+    },
+    {
+     "version": "6.0.31",
+     "date": "2026-05-20",
+     "notes": "General device and app optimization, including interface refinements."
+    },
+    {
+     "version": "6.0.30",
+     "date": "2026-05-07",
+     "notes": "General device and app optimization, including interface refinements."
+    },
+    {
+     "version": "6.0.20",
+     "date": "2026-04-14",
+     "notes": "General device and app optimization, including interface refinements."
+    },
+    {
+     "version": "6.0.11",
+     "date": "2026-04-05",
+     "notes": "General device and app optimization, including interface refinements."
+    },
+    {
+     "version": "6.0.10",
+     "date": "2026-03-26",
+     "notes": "Includes device optimization and interface refinements for a smoother experience."
+    },
+    {
+     "version": "6.0.03",
+     "date": "2026-03-11",
+     "notes": "Includes device optimization and interface refinements for a smoother experience."
+    }
+   ]
+  },
+  "aosu|1577324124|us": {
+   "brand": "aosu",
+   "app_id": 1577324124,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1577324124",
+   "versions": [
+    {
+     "version": "5.12.40",
+     "date": "2026-12-25",
+     "notes": "1. Added support for 2× MicroSD playback on more devices.\n2. The app now remembers your mute setting across recording lists and playback, even after restarting the app.\n3. Improved zoom controls and transitions between wide-angle and telephoto views on dual-lens cameras.\n4. Fixed an issue where some MicroSD recordings appeared under the wrong date."
+    },
+    {
+     "version": "5.12.30",
+     "date": "2026-12-17",
+     "notes": "1. Added support for two-way audio on more devices.\n2. Improved the setup experience for camera kits and fixed an issue where successful connections could be incorrectly reported as timed out.\n3. Improved the reliability of MicroSD recording downloads."
+    },
+    {
+     "version": "5.12.20",
+     "date": "2026-12-10",
+     "notes": "Improvements in version 5.12.20 include:\n• Expanded support for 12- and 24-hour time formats to more devices.\n• Fixed an iOS issue that could leave live view stuck loading after pan-and-tilt calibration. Also fixed a brief white flash when opening or closing live view.\n• Fixed an issue where some microSD recordings that span midnight were missing from playback."
+    },
+    {
+     "version": "5.12.12",
+     "date": "2026-12-07",
+     "notes": "Improved Security Report with clearer event timestamps and camera names for easier review.\nThe time of Security Report now match your phone's 12/24-hour setting.\nEnhanced the cloud storage and SD card management experience."
+    },
+    {
+     "version": "5.12.10",
+     "date": "2026-12-03",
+     "notes": "Improved Security Report with clearer event timestamps and camera names for easier review.\nThe time of Security Report now match your phone's 12/24-hour setting.\nEnhanced the cloud storage and SD card management experience."
+    },
+    {
+     "version": "5.11.40",
+     "date": "2026-12-01",
+     "notes": "Improvements in version 5.11.40 include: \n•  Improved live view connection reliability.\n•  Bug fixes and usability improvements."
+    },
+    {
+     "version": "5.11.31",
+     "date": "2026-11-22",
+     "notes": "Improvements in version 5.11.31 include: \n· Enhance your experience with our latest refinements and enhancements. \n· Thank you for your ongoing support. We remain dedicated to delivering an even better product."
+    },
+    {
+     "version": "5.11.30",
+     "date": "2026-11-20",
+     "notes": "Improvements in version 5.11.30 include:\n•  Added a support button to the login and setup screens. Tap it whenever you need help.\n• Live view opens faster, and switching between cameras is more reliable.\n• Fixed playback issues when switching from memory card to cloud recordings."
+    },
+    {
+     "version": "5.11.21",
+     "date": "2026-11-14",
+     "notes": "Improvements in version 5.11.21 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails"
+    },
+    {
+     "version": "5.11.20",
+     "date": "2026-11-12",
+     "notes": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails"
+    },
+    {
+     "version": "5.11.12",
+     "date": "2026-11-09",
+     "notes": "• Fixed several issues related to Bluetooth-based network setup.\n• Fixed excluded events appearing in playback list\n• Fixed cloud playback stuck after dragging while paused"
+    },
+    {
+     "version": "5.11.11",
+     "date": "2026-11-05",
+     "notes": "• Fixed several issues related to Bluetooth-based network setup.\n• Fixed excluded events appearing in playback list\n• Fixed cloud playback stuck after dragging while paused"
+    },
+    {
+     "version": "5.11.10",
+     "date": "2026-11-04",
+     "notes": "• Fixed several issues related to Bluetooth-based network setup.\n• Fixed excluded events appearing in playback list\n• Fixed cloud playback stuck after dragging while paused"
+    },
+    {
+     "version": "5.10.30",
+     "date": "2026-10-29",
+     "notes": "Improvements in version 5.10.30 include: \n• Fixed occasional live view restarts after closing.\n• Fixed occasional playback issues after SD card formatting.\n• Now available in Hungarian."
+    },
+    {
+     "version": "5.10.21",
+     "date": "2026-10-26",
+     "notes": "Improvements in version 5.10.21 include: \n• Smoother setup updates.\n• Easier refreshing and browsing of recordings.\n• Automatic SD card playback reloading when returning to the app."
+    },
+    {
+     "version": "5.10.20",
+     "date": "2026-10-22",
+     "notes": "Improvements in version 5.10.20 include: \n• Smoother setup updates.\n• Easier refreshing and browsing of recordings.\n• Automatic SD card playback reloading when returning to the app."
+    },
+    {
+     "version": "5.10.12",
+     "date": "2026-10-18",
+     "notes": "Improvements in version 5.10.12 include:\n\nFor select devices:\n• Faster access to SD card recordings.\n• Clearer snapshots from SD card recordings.\n• More reliable continuous playback of SD card recordings.\n• Fixed missing Google Home connection status.\n\nAlso included:\n• Fewer crashes and freezes.\n• Easier setup for aosu T2 Camera."
+    },
+    {
+     "version": "5.10.11",
+     "date": "2026-10-16",
+     "notes": "Improvements in version 5.10.11 include:\n\nFor select devices:\n• Faster access to SD card recordings.\n• Clearer snapshots from SD card recordings.\n• More reliable continuous playback of SD card recordings.\n• Fixed missing Google Home connection status.\n\nAlso included:\n• Fewer crashes and freezes.\n• Easier setup for aosu T2 Camera."
+    },
+    {
+     "version": "5.10.10",
+     "date": "2026-10-14",
+     "notes": "Improvements in version 5.10.10 include:\n\nFor select devices:\n• Faster access to SD card recordings.\n• Clearer snapshots from SD card recordings.\n• More reliable continuous playback of SD card recordings.\n• Fixed missing Google Home connection status.\n\nAlso included:\n• Fewer crashes and freezes.\n• Easier setup for aosu T2 Camera."
+    },
+    {
+     "version": "5.5.21",
+     "date": "2026-10-12",
+     "notes": "Improvements in version 5.5.21 include: \n· Enhance your experience with our latest refinements and enhancements. \n· Thank you for your ongoing support. We remain dedicated to delivering an even better product."
+    },
+    {
+     "version": "5.5.20",
+     "date": "2026-09-25",
+     "notes": "Improvements in version 5.5.20 include: \n· Enhance your experience with our latest refinements and enhancements. \n· Thank you for your ongoing support. We remain dedicated to delivering an even better product."
+    },
+    {
+     "version": "5.5.11",
+     "date": "2026-09-21",
+     "notes": "Improvements in version 5.5.11 include: \n· Enhance your experience with our latest refinements and enhancements. \n· Thank you for your ongoing support. We remain dedicated to delivering an even better product."
+    },
+    {
+     "version": "5.5.10",
+     "date": "2026-09-21",
+     "notes": "Improvements in version 5.5.10 include: \n· Enhance your experience with our latest refinements and enhancements. \n· Thank you for your ongoing support. We remain dedicated to delivering an even better product."
+    },
+    {
+     "version": "5.5.0",
+     "date": "2026-09-09",
+     "notes": "Improvements in version 5.5.0 include: \n· Enhance your experience with our latest refinements and enhancements. \n· Thank you for your ongoing support. We remain dedicated to delivering an even better product."
+    },
+    {
+     "version": "5.4.0",
+     "date": "2026-09-07",
+     "notes": "Improvements in version 5.4.0 include: \n· Enhance your experience with our latest refinements and enhancements. \n· Thank you for your ongoing support. We remain dedicated to delivering an even better product."
+    }
+   ]
+  },
+  "SwitchBot|1087374760|us": {
+   "brand": "SwitchBot",
+   "app_id": 1087374760,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1087374760",
+   "versions": [
+    {
+     "version": "10.13.1",
+     "date": "2026-12-29",
+     "notes": "Bug fixes and performance improvements.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.13",
+     "date": "2026-12-10",
+     "notes": "1. Added a “Remember password” option to the sign-in screen.\n2. On iOS 17 or later, you can add widgets directly from the Home Screen without opening the app’s widget settings.\n3. You can now add and group new devices directly from the Blind Tilt group setup screen.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.12",
+     "date": "2026-11-25",
+     "notes": "1. New outfits added to the KATA Friends wardrobe. \n2. Improved some German, Spanish, and Italian text in the app. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.11",
+     "date": "2026-11-18",
+     "notes": "1. On iOS 26 or later, add SwitchBot actions in the Shortcuts app to control supported devices, get environmental readings, and run Scenes.\n2. New Home Screen quick actions: Touch and hold the SwitchBot app icon to run your most recent Scene or jump straight to your most recently used device.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.10",
+     "date": "2026-11-12",
+     "notes": "Bug fixes and performance improvements.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.9",
+     "date": "2026-11-03",
+     "notes": "1. Added support for iPhone Duo.\n \nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.8",
+     "date": "2026-10-29",
+     "notes": "1. AI Guard Plan Ultra now includes Story Summary and a new event list. \n2. Video Doorbell now supports call-style ring notifications. \n3. Add devices by taking a photo of the product packaging. \n4. KATA Friends: Set your birthday in \"Family & Friends\" > \"Your Profile\" to get a birthday greeting in the app. \n5. Pet Mode Air Purifier D1, Pet Hair Dryer Box Drybo, and Pet Feeder now work as Automation triggers and Scene/Automation actions. \n\nIf you encounter any problems, please visit the Support page of our app."
+    },
+    {
+     "version": "10.7",
+     "date": "2026-10-20",
+     "notes": "1. KATA Friends now supports merging multiple recognized faces into a single person.\n\nIf you encounter any problems, please visit the Support page of our app."
+    },
+    {
+     "version": "10.6",
+     "date": "2026-10-13",
+     "notes": "1. KATA Friends: Added support for mode switching, Chat on/off controls in Automations and Scenes.\n2. Hub 3: Added support for directly learning missing IR remote button commands and renaming Matter buttons.\n3. Improved controls for Blind Tilt, as well as settings and prompts for Keypad and Keypad Vision.\n4. Streamlined setup video playback for certain devices.\n5. Added product model information to Device Info.\n\nIf you encounter any problems, please visit the Support page of our app."
+    },
+    {
+     "version": "10.5",
+     "date": "2026-09-29",
+     "notes": "1. Added support for the new SwitchBot Solar Pan/Tilt Cam 2K.\n2. Improved Smart Report display for AI Guard Plan Plus subscribers. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.4",
+     "date": "2026-09-22",
+     "notes": "1. AI Guard Plan Plus and Ultra subscribers can now use facial recognition and package detection, and receive push notifications with image previews. \n2. A free trial of the AI Guard Plan Plus is now available to users who have never activated AI Guard Plan. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.3",
+     "date": "2026-09-16",
+     "notes": "1. KATA Friends can now include your conversations in its diary.\n2. Improved AI Art Frame photo editing and syncing, with filter previews.\n3. Improved Night Vision settings for Pan/Tilt Cam Plus 2K, Pan/Tilt Cam Plus 3K, and Video Doorbell for clearer modes and options.\n4. Lock Vision (Pro) now supports Scheduled Passcodes. Firmware V22.20.21 required.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.2",
+     "date": "2026-09-09",
+     "notes": "1. SwitchBot App now supports adding RGBICWW Light Bars, a new product.\n2. KATA AI Assistant now supports environmental data charts, custom Bot name recognition, and Nanoleaf light control. \n3. SwitchBot App now supports viewing feature update notes under Preferences > About > What's New. Besides, when a new version is available, you can now tap App Version on the About page to open the app store and update.\n4. Nanoleaf devices now support Automation, Scenes, and Siri Shortcuts controls.\n5. Outdoor Pan/Tilt Cam 3K now supports scheduled auto pan/tilt calibration (firmware version 1.0.0.009 required). \n6. Battery Circulator Fan, Circulator Fan, Standing Circulator Fan, and Battery Circulator Fan 2 Pro now support iOS VoiceOver . \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.1",
+     "date": "2026-08-17",
+     "notes": "1. Ask AI is now available from individual recording pages, so you can ask questions about a specific recording and follow up in context.\n2. Added an AI MindClip Web entry in Profile. You can use it to scan a QR code and sign in to AI MindClip Web.\n3. You can now long-press any word in a transcript and add it to Glossary.\n4. Added weekly summary history.\n5. Fixed other known issues.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "10.0",
+     "date": "2026-08-12",
+     "notes": "1. Added KATA AI Assistant (Beta): simply ask it to control devices across multiple rooms, check status and battery of different devices at once, configure device settings, get step-by-step installation guidance, or troubleshoot any product issues.\n2. In Automations condition settings, temperature/humidity now supports setting a duration.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.29",
+     "date": "2026-07-16",
+     "notes": "1. Added birthday celebration effects on KATA Friends' page during its birthday.\n2. KATA Friends now supports setting favorite waypoints on map.\n3. KATA Friends now supports setting custom rest time.\n4. Weather Station added 24-hour Forecast and supports displaying schedules on calendar view. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.28",
+     "date": "2026-06-11",
+     "notes": "1. KATA Friends now supports the Wardrobe feature.\n2. With the Chat feature enabled, KATA Friends can now remember meaningful details during conversations.\n3. You can now set unlock action of your Lock Ultra via Matter (Hub 2 / Hub Mini Matter Enabled required).\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.27",
+     "date": "2026-05-21",
+     "notes": "1. For European users: Added Unlock Action settings to Lock Ultra (Settings > Basic Settings). You can now set your default unlock behavior—Full Unlock or Unlock Deadbolt Only—when unlocking via the home screen, widgets, Google Home, Alexa, or SmartThings.\n2. You can now check the battery level of KATA Friends (SwitchBot app > KATA Friends).\n3. Weather Station now supports simplified weather forecast, daily overview, calendar, countdown, and custom pages.\n4. AI Guard Plan, a subscription plan for cloud storage and AI event analysis, is now available for Pan/Tilt Cam Plus 2K, Pan/Tilt Cam Plus 3K, and Video Doorbell.\n5. Changed the minimum no-go zone size to 0.3 m × 0.3 m for K10+ Pro Combo, K11+, and K20+ robot vacuums. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.26",
+     "date": "2026-04-24",
+     "notes": "1. AI Hub introduces the AI Agent Plan — a subscription plan for using OpenClaw services.\n2. AI Hub now supports remote OpenClaw restart.\n3. You can now chat with KATA Friends in Chinese, English, and Japanese.\n4. Weather Station now supports displaying temperature, humidity, and CO₂ data from other devices.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.25",
+     "date": "2026-04-10",
+     "notes": "1. Added a Snapshots toggle in KATA Friends. When off, photos can only be taken by gesture or voice command.\n2. Added Beta Test access in KATA Friends.\n3. Increased the CO2 concentration limit for Automation and alarm settings to 9999 ppm for Meter Pro (CO2 Monitor).\n4. Added Automation conditions (valve on/off) and actions (turn on/off) for Smart Radiator Thermostat.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.24.1",
+     "date": "2026-03-18",
+     "notes": "General bug fixes and performance improvements. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.24",
+     "date": "2026-03-13",
+     "notes": "1. Added automation actions for AI Art Frame.\n2. Hub 2, Hub 3, Hub Mini, Hub Mini Matter Enable, and Ceiling Light Pro now support more air conditioner models for use with the Virtual Remote Control. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.23",
+     "date": "2026-02-24",
+     "notes": "1. Added support for reporting false recognition in AI Hub.\n2. Improved text descriptions for AI+ Events and Smart Report in AI Hub.\n3. KATA Friends now supports Child Lock feature (requires a firmware upgrade; please upgrade once you receive firmware upgrade notification).\n4. Added Premium Features to Profile page. You can now view and manage all subscription-based features of SwitchBot devices there.\n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.22.3",
+     "date": "2026-02-08",
+     "notes": "General bug fixes and performance improvements. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    },
+    {
+     "version": "9.22.2",
+     "date": "2026-02-03",
+     "notes": "General bug fixes and performance improvements. \n\nIf you encounter problems or you have any feedback, please visit the Support page of our app."
+    }
+   ]
+  },
+  "Swann|1453620213|us": {
+   "brand": "Swann",
+   "app_id": 1453620213,
+   "region": "us",
+   "source_url": "https://apps.apple.com/us/app/id1453620213",
+   "versions": [
+    {
+     "version": "5.13.2",
+     "date": "2026-08-09",
+     "notes": "Fixed an issue that prevented the app from launching on older devices."
+    },
+    {
+     "version": "5.13.1 ",
+     "date": "2026-07-29",
+     "notes": "Fixed issue where cloud clips were not displaying for certain devices"
+    },
+    {
+     "version": "5.13.0",
+     "date": "2026-07-23",
+     "notes": "This update includes general improvements, bug fixes, and performance enhancements for a more reliable app experience."
+    },
+    {
+     "version": "5.12.3",
+     "date": "2026-06-22",
+     "notes": "This update includes stability improvements and bug fixes.\n\nFixed an issue that could cause the app to unexpectedly close during device pairing in some recorders."
+    },
+    {
+     "version": "iOS App Version 5.12.2",
+     "date": "2026-06-11",
+     "notes": "Fixed an issue where some active App Store subscriptions may not have displayed correctly, plus general stability and reliability improvements."
+    },
+    {
+     "version": "5.12.1",
+     "date": "2026-06-04",
+     "notes": "This update includes general improvements and bug fixes."
+    },
+    {
+     "version": "5.12",
+     "date": "2026-04-01",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.11.2",
+     "date": "2026-01-09",
+     "notes": "• Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.11.1",
+     "date": "2025-12-29",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.11",
+     "date": "2025-11-11",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.10.1",
+     "date": "2025-08-27",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.10",
+     "date": "2025-08-06",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.9.1",
+     "date": "2025-07-15",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.9",
+     "date": "2025-07-04",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.8.0",
+     "date": "2025-06-13",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.7.1",
+     "date": "2025-05-22",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.7.0",
+     "date": "2025-05-18",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.6.2",
+     "date": "2025-04-24",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.6.1",
+     "date": "2025-04-09",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.6.0",
+     "date": "2025-03-19",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.5.6",
+     "date": "2024-11-29",
+     "notes": "Bug fixes and UI improvements."
+    },
+    {
+     "version": "5.5.1",
+     "date": "2024-11-19",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.5.0",
+     "date": "2024-11-18",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.4.2",
+     "date": "2024-10-18",
+     "notes": "Bug fixes and UI improvements"
+    },
+    {
+     "version": "5.4.1",
+     "date": "2024-10-11",
+     "notes": "Bug fixes and UI improvements"
+    }
+   ]
+  }
+ },
+ "wyze": {
+  "source_url": "https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware",
+  "versions": [
+   {
+    "version": "3.27.0.23",
+    "date": "2026-12-15",
+    "notes": "Redesigned the Home and Events tabs for tablets to show more content at once.\nRedesigned Favorites lock cards and extended Comfortable/Condensed styles to lock and scale cards.\nAdded dark mode to more pages.\nMade the subscription offer close button easier to tap during setup.\nAdded automation actions to turn Smart Track on/off for Pan v4 and Indoor Cam Pan, and notifications on/off for Lock Bolt v2, Palm Lock and Lever Lock.\nBug fixes"
+   },
+   {
+    "version": "3.26.0.19",
+    "date": "2026-11-19",
+    "notes": "Updated Detection Zone settings to remain off when users exit without any detection area selected.\nUpdated the in-app subscription cancellation flow across iOS and Android with revised steps, clearer subscription benefits, and improved retention offers.\nBug fixes."
+   },
+   {
+    "version": "3.25.0.17",
+    "date": "2026-11-04",
+    "notes": "Updated Wyze Solar Cam/Wyze Battery Cam mounting guide navigation, setup illustrations, and installation tips.\nBug fixes."
+   },
+   {
+    "version": "3.24.1.1",
+    "date": "2026-10-26",
+    "notes": "Bug fixes."
+   },
+   {
+    "version": "3.24.0.26",
+    "date": "2026-10-21",
+    "notes": "Added In-App Purchase support for Video Storage.\nMigrated Fitbit integration to the Google Health API.\nBug fixes."
+   },
+   {
+    "version": "3.23.2.1",
+    "date": "2026-10-13",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.23.1.3",
+    "date": "2026-10-05",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.23.0.16",
+    "date": "2026-09-30",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.22.0.35",
+    "date": "2026-09-16",
+    "notes": "Improved in-app pop-up messages for low microSD card storage and microSD card errors.\nImproved Motion Tagging behavior when Pan Scan and Tracking are enabled at the same time.\nFixed an issue where the Wi-Fi signal strength was displayed incorrectly during setup.\nFixed an issue where microSD card recordings could not be played back.\nFixed an issue where enabling the IR lights while the device was turned off did not take effect after the device was turned back on."
+   },
+   {
+    "version": "3.21.1.2",
+    "date": "2026-09-04",
+    "notes": "Fixed the price display issue on the service home page.\nFixed display and rendering issues with the Wyze Stories pop-up."
+   },
+   {
+    "version": "3.21.0.16",
+    "date": "2026-08-31",
+    "notes": "Added support for category-based and fuzzy keyword searches during the \"Add Device\" process.\nBug fixes."
+   },
+   {
+    "version": "3.20.0.20",
+    "date": "2026-08-24",
+    "notes": "Updates to the 60-day cloud storage experience.\nBug fixes."
+   },
+   {
+    "version": "3.19.0.17",
+    "date": "2026-08-11",
+    "notes": "Bug fixes."
+   },
+   {
+    "version": "3.18.0.15",
+    "date": "2026-07-23",
+    "notes": "Bug fixes."
+   },
+   {
+    "version": "3.17.0.13",
+    "date": "2026-07-14",
+    "notes": "Introduced guest shopping to allow users to browse products, build a cart, and complete checkouts without requiring an upfront login or signup\nBug fixes."
+   },
+   {
+    "version": "3.16.0.20",
+    "date": "2026-06-25",
+    "notes": "Added ability to convert existing “I’m Home/I’m Away” shortcuts into new location-triggered automations.\nAdded a \"Camera in Privacy Mode\" status display on the Favorites Page for supported PTZ cameras.\nAdded dark mode support for some dialogs.\nBug fixes."
+   },
+   {
+    "version": "3.15.0.20",
+    "date": "2026-06-16",
+    "notes": "Shared users can now independently manage their notification settings and use the Snooze button. Rollout covers Wyze Cam v3/v3 Pro, Wyze Cam v4, Wyze Cam Pan v3, Wyze Video Doorbell v2, Wyze Battery Video Doorbell, Wyze Solar Cam Pan, Wyze Bulb Cam, and Wyze Floodlight v2.\nBug fixes"
+   },
+   {
+    "version": "3.14.0.56",
+    "date": "2026-05-27",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.13.0.18",
+    "date": "2026-05-04",
+    "notes": "Added support for iOS lock screen widget\nBug fixes"
+   },
+   {
+    "version": "3.12.0.6",
+    "date": "2026-04-23",
+    "notes": "Improved device setup and onboarding reliability\nMore helpful prompts for location-based Automations\nAdded support for Wyze Mesh Router deletion\nBug fixes"
+   },
+   {
+    "version": "3.11.6.1",
+    "date": "2026-04-06",
+    "notes": "Bug fixes."
+   },
+   {
+    "version": "3.11.5.4",
+    "date": "2026-03-31",
+    "notes": "Bug fixes."
+   },
+   {
+    "version": "3.11.0.6",
+    "date": "2026-03-23",
+    "notes": "Device widgets now support on/off controls.\nOptimized the user experience of snooze notifications.\nBug fixes."
+   },
+   {
+    "version": "3.10.5.2",
+    "date": "2026-02-02",
+    "notes": "Fixed an issue where shared users were unable to use the garage controller.\nBug fixes"
+   },
+   {
+    "version": "3.10.0.9",
+    "date": "2026-01-22",
+    "notes": "Wyze Cam Floodlight Pro and Wyze Cam Floodlight v2 now support \"Turn on floodlight for\" action in Automation\nWidgets support Clear and Tinted mode\nBug fixes\n2025"
+   },
+   {
+    "version": "3.9.1.1",
+    "date": "2025-12-23",
+    "notes": "Optimized Wyze Window Cam setup experience"
+   },
+   {
+    "version": "3.9.0.7",
+    "date": "2025-12-15",
+    "notes": "Improved the setup and management flow for adding Wyze Shortcuts to Siri on iOS.\nExpanded Friendly Faces triggered automation to all compatible cameras\nBug fixes."
+   },
+   {
+    "version": "3.8.7.3",
+    "date": "2025-11-19",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.8.5.11",
+    "date": "2025-11-03",
+    "notes": "Optimized the Event tab for Cam Unlimited Pro users\nBug fixes"
+   },
+   {
+    "version": "3.8.1.1",
+    "date": "2025-10-20",
+    "notes": "Bug fixes\n3.8.0(6) (October 16, 2025)\nAdded support for setting up Wyze Lamp Socket v2 using Wyze Cam Pan v4\nUpdated the doorbell camera settings page\nUse Friendly Faces to automate your home with Wyze Cam v4, Wyze Cam Floodlight v2, Wyze Cam v3 Pro, and more\nBug fixes"
+   },
+   {
+    "version": "3.7.6.2",
+    "date": "2025-09-08",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.7.5.4",
+    "date": "2025-09-02",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.7.0.8",
+    "date": "2025-08-27",
+    "notes": "Passkey login now pops up at launch.\nAbility to add Wyze Shortcuts directly to Siri.\nBug fixes."
+   },
+   {
+    "version": "3.6.5.5",
+    "date": "2025-07-17",
+    "notes": "Preview events instantly as you scrub through the timeline on the My Day page.\nBug fixes."
+   },
+   {
+    "version": "3.6.0.6",
+    "date": "2025-07-08",
+    "notes": "Optimizations and bug fixes"
+   },
+   {
+    "version": "3.5.5.8",
+    "date": "2025-05-29",
+    "notes": "Bird Detection for Battery Cam Pro: Now enabled — perfect for use with your Bird Feeder!\nShared Cameras on Monitoring Tab: View shared cameras directly on the Multi-Cam Timeline.\nFaster Event Navigation: Quickly jump to events with the new quick navigation button on the Multi-Cam Timeline."
+   },
+   {
+    "version": "3.5.1.4",
+    "date": "2025-05-25",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.5.0.8",
+    "date": "2025-05-15",
+    "notes": "Added support for subcategories when setting up the device\nAdded support for setting detection zone in landscape mode on Wyze Cam OG\nAdded support for sharing event videos to TikTok, Facebook & Instagram\nAdded support for Dark Mode on the Monitoring Tab\nAdded support for horizontal timeline view on selected cameras (Wyze Battery Cam Pro, Floodlight Pro, Wyze Cam v4, v3 Pro, Floodlight v2, and Doorbell v2)\nBug fixes"
+   },
+   {
+    "version": "3.4.5.9",
+    "date": "2025-04-16",
+    "notes": "MultiCam Timeline view will now stay awake\nResubscribe can now be directly accessed within the app\nEnhanced the Smart Modes information page"
+   },
+   {
+    "version": "3.4.0.11",
+    "date": "2025-03-26",
+    "notes": "Added support for Emergency Dispatch Button on the Home Page\nAdded up to 60-days of cloud storage for each of your cameras in the Event tab\nAdded support for new 'Curated' settings option in descriptive alerts page\nOptimized the Beta firmware testing experience in the Beta Program\nBug fixes"
+   },
+   {
+    "version": "3.3.6.61",
+    "date": "2025-02-25",
+    "notes": "Fixed an issue that caused a failure when submitting a log\nFixed an issue that prevented filtering of Unknown faces in the Events tab (iOS Only)"
+   },
+   {
+    "version": "3.3.5.5",
+    "date": "2025-02-20",
+    "notes": "Added support for biometric login\nMoved microSD card settings to parent setting page\nImproved usability for My Day page\nBug fixes"
+   },
+   {
+    "version": "3.3.0.6",
+    "date": "2025-01-13",
+    "notes": "Added support for Cam Unlimited Pro\nAdded support for Descriptive Alert\nAdded support for landscape view in the Monitoring tab\nBug fixes\n2024"
+   },
+   {
+    "version": "3.2.7.1",
+    "date": "2024-12-04",
+    "notes": "Fixed an issue that caused an error code -17 when viewing the live stream on Wyze Battery Cam Pro and Wyze Cam Floodlight Pro"
+   },
+   {
+    "version": "3.2.6.1",
+    "date": "2024-11-19",
+    "notes": "Fixed an issue that caused the app to crash\nFixed an issue that affected Advanced Settings on some camera models"
+   },
+   {
+    "version": "3.2.5.9",
+    "date": "2024-11-14",
+    "notes": "Introduced Multi-Page View for Monitoring Tab (up to 16 cameras with 4 pages).\nEnhanced event insights in the Events tab allow you to review events across multiple cameras within seconds, all in one view.\nEnabled automated modes based on a personalized schedule via Settings on Monitoring Tab.\nImproved in-app purchase experience during onboarding."
+   },
+   {
+    "version": "3.2.2.1",
+    "date": "2024-11-08",
+    "notes": "Fixed an issue that caused data to fail to sync with Apple Health when Bluetooth is disabled\nChanged the range color for some of the body metrics on scales"
+   },
+   {
+    "version": "3.2.1.3",
+    "date": "2024-10-30",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.2.0.9",
+    "date": "2024-10-22",
+    "notes": "Added the ability to toggle the Autoplay Video Live Stream for cameras on the Home tab via the App Settings on the Account tab.\nAdded support for two Camera Card Styles, Comfortable and Condensed, available in the App Settings on the Account tab.\nBug fixes"
+   },
+   {
+    "version": "3.1.6.1",
+    "date": "2024-09-24",
+    "notes": "Bug fixes"
+   },
+   {
+    "version": "3.1.5.6",
+    "date": "2024-09-23",
+    "notes": "Optimized Friendly Face feature\nBug fixes"
+   },
+   {
+    "version": "3.1.0.6",
+    "date": "2024-09-09",
+    "notes": "Added Smart Focus support for Wyze Cam v4 microSD card playback\nOptimized Smart Focus for Wyze Cam v3, Wyze Cam v3 Pro, Wyze Cam v4, and Wyze Cam Floodlight v2\nOptimized battery icon for battery powered cameras\nOptimized the camera connection performance of the favorite page\nBug fixes"
+   },
+   {
+    "version": "3.0.5.9",
+    "date": "2024-08-21",
+    "notes": "The new Event Filters design provides easier access to Premium Filters\nBug fixes"
+   },
+   {
+    "version": "3.0.0.16",
+    "date": "2024-07-24",
+    "notes": "Introducing the new Wyze app Home page\nSupport Split View in landscape mode for Wyze Cam V3 Pro, Wyze Battery Cam Pro, and Wyze Floodlight Pro\nOptimization of My Day filter\nBug fixes\nNote: This app is being gradually released. If you do not see it now, you should see it over the next few weeks."
+   },
+   {
+    "version": "2.50.9.1",
+    "date": "2024-07-16",
+    "notes": "Enhanced analytics with additional events\nIntroduced a reminder for subscription expiration in the monitoring tab\nImproved the value proposition of Cam Unlimited in-app purchases\nFixed bugs related to subscription upsell"
+   },
+   {
+    "version": "2.50.7.10",
+    "date": "2024-05-28",
+    "notes": "Fixed a bug caused by enabling the Friendly Face feature from a list\nImplemented an update reminder system within the Monitoring tab\nEnhanced the upgrade path by optimizing the service page"
+   },
+   {
+    "version": "2.50.6.1",
+    "date": "2024-04-29",
+    "notes": "Fixed the issue where each video in the event list is separated"
+   },
+   {
+    "version": "2.50.5.4",
+    "date": "2024-04-25",
+    "notes": "Enhancement of the Monitoring tab, featuring the activation of a multi-camera timeline for advanced monitoring users, coupled with an upgraded timeline scrubbing experience\nFixed an issue that prevented users from activating Wyze Sprinkler Plus service\nFixed an issue where the user clicking the siren button on Wyze Battery Cam Pro was not working (iOS ONLY)"
+   },
+   {
+    "version": "2.50.1.1",
+    "date": "2024-04-02",
+    "notes": "Improvements and bug fixes"
+   },
+   {
+    "version": "2.50.0.17",
+    "date": "2024-03-25",
+    "notes": "Added support for Wyze app login using Facebook and Amazon\nAdded support for using long press to snooze Event Video notifications\nUpdated the Friendly Faces feature with a better face management and notification experience\nBug fixes\n2.49.2 (2) (February 7, 2024)\nOptimized backend metrics"
+   },
+   {
+    "version": "2.49.1.1",
+    "date": "2024-02-01",
+    "notes": "Optimized dark theme (iOS-only)\nBug fixes"
+   },
+   {
+    "version": "2.49.0.4",
+    "date": "2024-01-25",
+    "notes": "Added support for Dark Theme for the Home, Event, and Event Filter pages in App Settings\nAdded support for Motion Warning Actions on multiple cameras in Rules\nAdded support for an interactive widget for Rule Shortcuts on iOS 17 and Android 14\nModified the validity period for Trusted Devices to 30 days\nOptimized Thumbnail Show\nBug fixes"
+   },
+   {
+    "version": "2.48.5.1",
+    "date": "2024-01-08",
+    "notes": "Fixed a backend issue that did not affect the customer experience\n2023"
+   },
+   {
+    "version": "2.48.0.6",
+    "date": "2023-12-19",
+    "notes": "Added support for Wyze Home Monitoring on Wyze Video Doorbell v2\nAdded support for Flash Light with Siren in Wyze Cam Floodlight Pro Settings\nOptimized the live stream connection of Battery Cam Pro\nOptimized the thumbnail show and timeline for Event Insight\nImproved the UI for the in-app purchase page\nSecurity improvements\nBug fixes"
+   },
+   {
+    "version": "2.47.0.6",
+    "date": "2023-11-15",
+    "notes": "Added support for Trust Device when using Two-factor Authentication (2FA)\nAdded support for a “Battery Usage“ reminder pop-up when clicking the microSD card button for Wyze Battery Cam Pro\nAdded the Cam Plus Unlimited Plan to in-app purchase for more options\nOptimized in-app purchase flow\nFixed the Event thumbnail download issue\nFixed the access error when changing Wyze Battery Cam Pro camera settings\nFixed a Wyze Bulb and Wyze Plug pairing issue"
+   },
+   {
+    "version": "2.46.1.4",
+    "date": "2023-10-31",
+    "notes": "Fixed a bug that caused the Event timeline to play when the app was in the background"
+   },
+   {
+    "version": "2.46.0.6",
+    "date": "2023-10-19",
+    "notes": "Added support for setting a motion detection zone in landscape mode on Wyze Battery Cam Pro\nImproved UI for schedules with inverse actions in Rules\nImproved UX when adding cameras to camera groups\nBug fixes"
+   },
+   {
+    "version": "2.45.5.4",
+    "date": "2023-09-25",
+    "notes": "Added a Help button in the Cam Protect Settings page linking to the FAQs"
+   },
+   {
+    "version": "2.45.1.1",
+    "date": "2023-09-14",
+    "notes": "Added support for OAuth login\nAdded support for Google and Apple ID login\nAdded support for Wyze Battery Cam Pro in Wyze Home Monitoring\nAdded steps when purchasing subscriptions to guide users through the process of linking their Cam Plus license to their device\nImproved combined recording and notification settings for Wyze Cam OG\nFixed a Wyze Battery Cam Pro livestream bug that prevented loading camera groups when Power Saving was turned off\nFixed a bug that caused Error Code -5 when viewing Wyze Battery Cam Pro from a camera group\nBug fixes"
+   },
+   {
+    "version": "2.44.5.3",
+    "date": "2023-08-17",
+    "notes": "Added a reminder to disarm Cam Protect to avoid receiving too many false alarms when Noonlight is contacted frequently in a short period of time\nFixed a bug that hid Events when returning to the Event tab\nFixed a bug that prevented some users from sharing devices\nBug fixes"
+   },
+   {
+    "version": "2.44.1.1",
+    "date": "2023-08-03",
+    "notes": "Fixed a livestream bug that prevented viewing individual cameras from a camera group\nFixed an app crash when entering the last Event to capture a photo in Smart Vision\nFixed a bug that prevented audio when holding the Speak button"
+   },
+   {
+    "version": "2.44.0.6",
+    "date": "2023-08-01",
+    "notes": "Added support for Wyze Battery Cam Pro\nAdded support for Dark Theme on Camera Livestream Pages and Event Detail Page\nAdded support for Picture-in-Picture for Wyze Cam Floodlight Pro and Wyze Battery Cam Pro\nAdded support for Wyze Video Doorbell and Wyze Video Doorbell Pro in camera groups\nUpdated the Cam Plus subscription performance\nFixed a bug that caused some Wyze Locks to show offline in the Home tab through they continued to function\nFixed an Event Recording push notification bug that led to an incorrect page\nFixed a bug that caused Playback to start at the most recent part of the timeline from an Event Video instead of the actual time of the recording\nBug fixes"
+   },
+   {
+    "version": "2.43.5.3",
+    "date": "2023-07-12",
+    "notes": "Optimized the Cam Plus in-app-purchase flow\nFixed a bug that caused the Event page to reset to the top after viewing Events\nBug fixes"
+   },
+   {
+    "version": "2.43.0.12",
+    "date": "2023-07-06",
+    "notes": "Added support for multiple options in push notification sounds\nAdded support for “Things to Try“ after device setup\nAdded support for sharing product information with friends and family in Shop\nUpdated the Snooze Notification option\nFixed a bug that prevented Wyze Cam v3 from using microSD card Playback\nFixed a bug that prevented Wyze Scale firmware updates for iOS\nBug fixes"
+   },
+   {
+    "version": "2.42.6.1",
+    "date": "2023-06-13",
+    "notes": "Fixed an issue that caused a crash in camera groups"
+   },
+   {
+    "version": "2.42.5.2",
+    "date": "2023-06-07",
+    "notes": "Improved the Sound AI experience\nOptimized the Cam Plus attachment flow on the Event viewing page\nFixed a bug that hid the latest date in the Event tab\nBug fixes"
+   },
+   {
+    "version": "2.42.0.24",
+    "date": "2023-05-26",
+    "notes": "Added support for landscape mode on iPad for the Home tab"
+   },
+   {
+    "version": "2.42.0.23",
+    "date": "2023-05-25",
+    "notes": "Experience improvements on iPad\nAdded support for Glass Breaking and Gun Shooting sound detection for Cam Protect customers\nAdded support for Smart Vision for Cam Protect customers\nAdded a reminder for Wyze Home Monitoring customers to check if a Permit Number is required by local authorities\nUpdated Security Camera logic in Home Monitoring so it displays the most recent footage of Motion, Person, or CO/Smoke Events of cameras used for Wyze Home Monitoring\nAdded support for auto-renew for Cam Plus customers who want to enable it in the app\nBug fixes"
+   },
+   {
+    "version": "2.41.5.5",
+    "date": "2023-04-26",
+    "notes": "Added a control for the Wyze app notification sound under Push Notification Settings\nAdded support for Cam Protect in Canada\nOptimized the services onboarding user experience\nOptimized Event thumbnail information for customers without subscriptions\nBug fixes"
+   },
+   {
+    "version": "2.41.0.28",
+    "date": "2023-04-18",
+    "notes": "Changed the notification sound for Wyze notifications so that they’re different than standard phone notification tones\nAdded support for an Event label for microSD card Playback for Wyze Cam OG\nAdded support for an enhanced global notification setting with a snooze function\nAdded support for showing the same SSID for combined 2.4 GHz and 5 GHz bands separately\nMoved app security settings to Account > My Account in the Wyze app\nImproved UI/UX for the Rule Action list\nImproved the stability and workflow for Cam Protect\nOptimized the Service page user experience and Cam Plus in-app purchase flow\nBug fixes"
+   },
+   {
+    "version": "2.40.0.15",
+    "date": "2023-03-08",
+    "notes": "Added Rules support for Wyze Home Monitoring to use Mode changes and critical events as triggers to control your Wyze devices\nAdded support for Additional PIN that allows 10 additional PIN for Wyze Home Monitoring (firmware update required)\nImproved Shortcut Rules UI/UX\nFixed a bug that prevented the removal of previous Wyze Thermostats\nFixed a landscape aspect ratio issue on iPad\nFixed a bug that caused Location Trigger names to display incorrectly in Rules\nFixed an aspect ratio issue in the tab bar\nBug fixes"
+   },
+   {
+    "version": "2.39.0.20",
+    "date": "2023-02-14",
+    "notes": "Added a Request Dispatch icon on the live stream for Wyze Cam v2, v3, Pan, and Pan v2 that Cam Protect subscribers can use\nUpdated the Rules description for inverse actions\nOptimized camera groups\nBug fixes"
+   },
+   {
+    "version": "2.38.4.3",
+    "date": "2023-01-11",
+    "notes": "Fixed a bug that frequently caused Error Code -1 when viewing camera groups"
+   },
+   {
+    "version": "2.38.3.3",
+    "date": "2023-01-05",
+    "notes": "Improved the camera group experience\nBug fixes\n2022"
+   },
+   {
+    "version": "2.38.2.1",
+    "date": "2022-12-22",
+    "notes": "Fixed the incorrect beta tag in the app name<></>\n2.38.1(28) (December 21, 2022)\nFixed a crash that happened on the Home tab for some users\nFixed a broken in-app purchase link on Event Video pages\nNote: This app version will say WyzeBeta though it is not a beta release. We apologize and will submit a new version with the updated name tomorrow."
+   },
+   {
+    "version": "2.38.0.27",
+    "date": "2022-12-15",
+    "notes": "Added support for email Two-Factor Authentication (2FA)\nAdded a new Wyze Cam onboarding with a Cam Plus free trial and opt-out option\nAdded Santa holiday AI detection to keep the magic alive\nAdded the ability to hold the Request Dispatch button in the Monitoring tab to immediately call for help\nRemoved the video verification process for Cam Protect armed systems in Test Mode\nImproved UI in Rule Settings\nAdded validation to check if the Wyze app has authorization for notifications and Critical Alerts for Wyze Home Monitoring\nBug fixes"
+   },
+   {
+    "version": "2.37.2.1",
+    "date": "2022-11-28",
+    "notes": "Fixed an issue that prevented Canadian users from setting up Wyze Home Monitoring"
+   },
+   {
+    "version": "2.37.1.1",
+    "date": "2022-11-21",
+    "notes": "Fixed a bug that caused the camera Live page to show a black screen in landscape mode\nFixed a bug that caused sound in motion Event Videos for Wyze Video Doorbell Pro if it’s muted for the first time\n2.37.0(12) (November 17, 2022)\nCam Plus Pro is now Cam Protect!\nAdded a new alarm flow to Cam Protect that allows Noonlight agents to verify the video to help determine if there is a real threat\nAdded Rule Explore Tab to help customers explore how Wyze devices can work together to make your home smarter\nOptimized the camera onboarding flow for Cam Plus users to improve the license binding experience\nFixed a bug that prevented sound when playing 12-second Cam Plus Lite videos\nFixed a bug that prevented Notification options from being selected correctly in Smart Support Tool\nFixed a bug that prevented users from adding devices to Smart Control on Wyze Switch\nFixed a bug that caused AI filters to stay in Events even if the app is closed\nUI improvements\nBug fixes"
+   },
+   {
+    "version": "2.36.0.14",
+    "date": "2022-11-01",
+    "notes": "Added support for Wyze Cam v3 Pro\nAdded support for Canadian addresses to enable Wyze Home Monitoring in Canada\nAdded AI Notifications for Wyze Cam v2, Wyze Cam v3, Wyze Cam Pan v1, and Wyze Cam Pan v2 with a firmware update to limit notifications to Events you care about\nAdded AI-only Events recording options for Wyze Cam v2, Wyze Cam v3, Wyze Cam Pan v1, and Wyze Cam Pan v2 on the latest firmware to allow control over what Events you want recording\nAI notification and recording minimum firmware versions:\nWyze Cam v2 → 4.9.9.1273 and above\nWyze Cam v3 → 4.36.10.2000 and above\nWyze Cam Pan v1 → 4.10.9.1273 and above\nWyze Cam Pan v2 → 4.49.3.2000 and above"
+   },
+   {
+    "version": "2.35.0.13",
+    "date": "2022-09-29",
+    "notes": "Cam Plus Pro is now supported on Wyze Cam Pan v2\nAdded support for Wyze Light Strip and Wyze Light Strip Pro effects outside of Music Mode\nAdded support for Wyze Bulb and Wyze Bulb Color effects outside of Music Mode when grouped with Wyze Light Strip or Wyze Light Strip Pro\nUpdated the Wyze Cam v3/Wyze Video Doorbell Pro Device Notification and Event Recording pages to remove inconsistencies\nFixed an inconsistency between the web and app versions of the Wyze Thermostat compatibility checker\nMinor UI improvements\nBug fixes"
+   },
+   {
+    "version": "2.34.1.1",
+    "date": "2022-09-01",
+    "notes": "Fixed a bug that prompted an app update when the app is on the most recent version"
+   },
+   {
+    "version": "2.34.0.15",
+    "date": "2022-08-24",
+    "notes": "Added support for a delay between a person being detected on an armed camera and an alarm being triggered\nAdded support for Home/Away in Preset Rules\nAdded support for product search in Shop\nAdded support for Wyze Home Monitoring to Wyze Widgets\nAdded support for manual recording for adults to Wyze Scale S and Wyze Scale X\nAdded Wyze Cam Outdoor v1 and v2 compatibility to Smart Support Tool\nUpdated the Monitoring tab setup flow for accounts with a Cam Plus Pro license\nFixed a bug that caused the Playback entrance in Events to not work for some people\nBug fixes"
+   },
+   {
+    "version": "2.33.0.17",
+    "date": "2022-07-21",
+    "notes": "Added support for arming and disarming Cam Plus Pro devices using day/time schedules\nAdded more diagnostics for some commonly reported issues in the Smart Support Tool\nImproved thumbnail image messaging\nFixed a bug that prevented the garage door status from refreshing automatically in the Home tab\nFixed a Cam Plus free trial bug\nBug fixes"
+   },
+   {
+    "version": "2.32.0.20",
+    "date": "2022-06-16",
+    "notes": "Added support for Wyze Home Monitoring Emergency Contacts. Trusted friends and family members can be added to the list for additional security.\nAdded support for turning on Power and Lighting devices for X minutes as an action in Rules\nAdded a new Preset Rule that turns on lights if a person is detected with Cam Plus\nAdded additional Scenes for lighting products\nAdded support for Muscle Mass Rate and Pet Mode in Wyze Scale S and Wyze Scale X\nOptimized the map display for Wyze Robot Vacuum\nFixed a bug that prevented Cam Plus Lite devices from using AI triggers in Rules\nFixed a typo in the Wyze Air Purifier installation instruction\nBug fixes\nNote: This app version and newer requires iOS 14."
+   },
+   {
+    "version": "2.31.1.0",
+    "date": "2022-05-23",
+    "notes": "Fixed a bug that prevented updating phone numbers for Cam Plus Pro"
+   },
+   {
+    "version": "2.31.0.7",
+    "date": "2022-05-18",
+    "notes": "Added support for Wyze account deletion\nAdded support for grouping all Wyze lighting family products\nAdded Monitoring Schedule control toggles to allow pausing schedules for Wyze Home Monitoring\nAdded support for Wyze Cam Outdoor v2 in Wyze Home Monitoring (the Security Camera feature fix will be released later)\nAdded support for a Smart Support tool under Wyze Support to self diagnose device configuration issues (works only for Wyze Cam v3 with a Cam Plus license for now)\nAdded links to the Wyze communities\nImproved the device sharing experience with people who don’t have Wyze accounts yet\nFixed a Wyze Cam Outdoor bug that prevented Settings from loading correctly"
+   },
+   {
+    "version": "2.30.1.10",
+    "date": "2022-05-11",
+    "notes": "Opened Cam Plus Pro to the public\nShop now uses the same platform as our website and the checkout experience has been adjusted\nFixed a grouping bug for Wyze Cam Outdoor that prevented the live stream from loading or mixed up camera names\nBug fixes"
+   },
+   {
+    "version": "2.30.0.14",
+    "date": "2022-04-20",
+    "notes": "Added support for Wyze Air Purifier (code merged in the 2.29 app)\nAdded support for Luggage Mode for Wyze Scale S\nAdded a 5-star rating in Cleaning History for Wyze Robot Vacuum\nAdded an FAQ page in Wyze Robot Vacuum Settings\nModified the date range for Export Data, Heart Rate measurement, and Set Goal for Wyze Scale S\nFixed a bug that showed incorrect cooldown options for Wyze Cam Outdoor with Cam Plus"
+   },
+   {
+    "version": "2.29.2",
+    "date": "2022-04-08",
+    "notes": "Fixed a bulk update bug that would cause firmware updates to be available without following update order logic\nFixed a bug that caused Wyze Cam Outdoor to report incorrect status for microSD cards in the Base Station"
+   },
+   {
+    "version": "2.29.1",
+    "date": "2022-03-28",
+    "notes": "Moved Cam Plus Lite’s position on the Services page to be easier to find\nRemoved the Cam Plus banner shown under snapshot Events and replaced it with a more contextually dynamic banner\nImproved the Cam Plus license activation experience\nFixed an AI sound detection toggle bug"
+   },
+   {
+    "version": "2.29.0",
+    "date": "2022-03-16",
+    "notes": "General App:\nAdded support for Wyze Gun Safe\nWyze Video Doorbell Pro:\nAdded an additional field of view option for Wyze Video Doorbell Pro\nWyze Robot Vacuum:\nImproved the Schedules page for Wyze Robot Vacuum\nAdded Smart Schedule recommendations based on cleaning activities for Wyze Robot Vacuum\nWyze Scale S:\nAdded a new real-time camera review to help locate the correct camera lens for heart rate measurement for Wyze Scale S\nAdded a custom date range option for data export for Wyze Scale S\nWyze Home Monitoring:\nAdded permit number support. If your local enforcement requires it, please apply for a monitoring permit and fill in the permit number in Home Monitoring Settings. Failing to do so may result in a refusal to dispatch from the police.\nAdded dispatch instructions support. If the entrance to your home is hard to navigate through, add dispatch instructions for quicker arrival.\nCam Plus:\nAdded Cam Plus auto-activation for bundle devices during device setup\nCam Plus Pro:\nUpdated the onboarding steps for new Cam Plus Pro users"
+   },
+   {
+    "version": "2.28.2",
+    "date": "2022-03-07",
+    "notes": "Added support for\nCam Plus Lite\nAdded support for thumbnail images for Wyze Cam Events for compatible cameras. Video clips are still available for devices using Cam Plus Lite."
+   },
+   {
+    "version": "2.28.0",
+    "date": "2022-01-26",
+    "notes": "Redesigned the Shop tab to be the single best place to shop for Wyze products\nNew limited-time Flash Sales let you score Wyze products at prices not possible before\nAdded support for Subscriber Discounts for those with Cam Plus and Cam Plus Pro\nAdded support for exclusive app shop coupons\nSorted products into categories to make browsing easier\nNew and popular products are now featured on the Shop tab’s main page\nAdded support for tracking shipped orders\nMoved My Orders out of the Account tab and into the Shop tab\nAdded 30-second rewind and skip forward buttons in microSD card Playback for a better scrubbing/searching experience\nAdded the ability to group Wyze Bulb White and Wyze Bulb Color with Wyze Light Strip\nAdded support for multiple contact numbers in Wyze Home Monitoring for Noonlight to confirm alarms with shared users\nAdded the ability to group Wyze Sense Climate Sensors\nAdded individual AI notification toggles for Events with people, vehicles, packages, and pets detected\nUpdated the Cam Plus Free Trial UI\nBug fixes"
+   },
+   {
+    "version": "2.27.37",
+    "date": "2022-01-18",
+    "notes": "Added support for Person Detection on more devices"
+   },
+   {
+    "version": "2.27.34",
+    "date": "2022-01-06",
+    "notes": "Added support for Person Detection on more devices"
+   },
+   {
+    "version": "2.27.33",
+    "date": "2022-01-03",
+    "notes": "Fixed a crash issue on iOS 12\n2021"
+   },
+   {
+    "version": "2.27.32",
+    "date": "2021-12-21",
+    "notes": "Added Voice Over IP support for Wyze Video Doorbell\nAdded support for Rule recommendations\nAdded support for sharing Wyze Home Monitoring with people you trust\nAdded Sunrise/Sunset support for Wyze Lamp Socket\nAdded ceiling mount instructions for Wyze Cam Floodlight\nAdded a non-living things option in Baby/Pet Mode for Wyze Scale S\nAdded Wyze Plug and Wyze Plug Outdoor to the bulk update page\nAdded 5 Christmas song tones for Wyze Video Doorbell Pro\nUpdated app Sync Time to be compatible with old and new camera firmware versions\nImproved instructions for measuring heart rate for Wyze Scale S\nFixed a firmware update bug for Wyze Plug Outdoor\nFixed a Schedule setting bug for Wyze Plug Outdoor\nFixed a bug that caused Shortcuts to disappear\nFixed a crash issue for Wyze Band when tapping on the heart in Activity\nNote: This app is being gradually released. If you do not see it now, you should see it later this week."
+   },
+   {
+    "version": "2.26.21",
+    "date": "2021-11-11",
+    "notes": "Added support for Wyze Video Doorbell Pro\nAdded support for Wyze Cam Lamp Socket\nAdded support for Wyze Cam Floodlight\nAdded support for heart rate measurement for Wyze Scale S\nAdded support for a beta tag for beta firmware in individual and bulk firmware update views\nMake Your Voice Heard in Home Monitoring Settings welcomes you to give us feedback and learn what we are developing for you\nBug fixes"
+   },
+   {
+    "version": "2.25.32",
+    "date": "2021-11-03",
+    "notes": "Added support for Wyze Watch 47mm C"
+   },
+   {
+    "version": "2.25.21",
+    "date": "2021-10-13",
+    "notes": "Added support for Wyze Scale S\nAdded default options for room names for Wyze Robot Vacuum\nAdded support for the current year when inputting birth year for Wyze Scale\nAdded Monitoring Schedule in Home Monitoring for routine arming and disarming convenience without using the Keypad or your phone\nFixed a siren countdown bug for Wyze Cam v3\nFixed a crashing bug in landscape mode for Wyze Cam v3\nFixed a bug that prevented adding Wyze Lock in Accessories for Wyze Video Doorbell\nFixed a bug that prevented non-Cam Plus videos from playing in Events\n(Wyze Cam Outdoor firmware 4.16.2.26 and Base Station firmware 4.17.1.287 required for the below 2)\nImproved Cam Plus performance for Wyze Cam Outdoor\nFixed the flashing blue light issue for Wyze Cam Outdoor Base Station"
+   },
+   {
+    "version": "2.24.52",
+    "date": "2021-09-16",
+    "notes": "Added support for Wyze Light Strip\nAdded support for Wyze Light Strip Pro\nAdded Trends for Wyze Home Monitoring to show how you use the service to protect the things you care about\nAdded support for Wyze Home Monitoring users to change names in Monitoring Settings after setup\nLifted the mandatory Keypad + one sensor limit for Wyze Home Monitoring Sense Hub setup\nAdded the ability to set up Wyze Home Monitoring from the Home tab Add Device page\nAdded a Mic Noise Reduction toggle for Wyze Buds\nChanged the \"Energy\" EQ mode to \"Sport\" for Wyze Buds\nBug fixes"
+   },
+   {
+    "version": "2.24.36",
+    "date": "2021-09-08",
+    "notes": "Fixed a bug that prevented connecting to the Wyze Cam Outdoor Base Station using Wi-Fi"
+   },
+   {
+    "version": "2.24.34",
+    "date": "2021-09-01",
+    "notes": "Added support for Wyze Buds\nAdded support for Sunrise/Sunset in Rules (This update is being sent to a limited number of users at first and will be more widely available later.)\nAdded support for Wyze Leak and Climate Sensors in Rules (This update is being sent to a limited number of users at first and will be more widely available later.)\nAdded support for Wyze Leak and Climate Sensors for Wyze Home Monitoring\nRedesigned Wyze Bulb UI\nAdded a Wyze Lock button to the Wyze Video Doorbell page\nAdded more detail options such as a tree or crop types and growth stages to Wyze Sprinkler Controller Smart Schedules\nOptimized the in-app purchase experience\nFixed a bug that prevented executing Wyze Bulb scenes created in older app versions\nFixed a bug that prevented Wyze Cam v3 videos stored in Album from being opened\nFixed a pairing bug for Wyze Leak Sensor\nFixed an AI settings bug for Wyze Cam Outdoor\nBug fixes"
+   },
+   {
+    "version": "2.23.23",
+    "date": "2021-08-12",
+    "notes": "Fixed a bug that prevented the full descriptions of Wyze Scale metrics from displaying\nFixed a bug that prevented Wyze Buds Pro from pairing\nFixed a bug that prevented users from purchasing an annual subscription in the app"
+   },
+   {
+    "version": "2.23.21",
+    "date": "2021-08-04",
+    "notes": "Added support for Wyze Buds Pro\nAdded support for Wyze Leak Sensor\nAdded support for Wyze Climate Sensor\nAdded support for location-based Rules triggers based on arrival or departure from a location\nAdded support for unlocking Wyze Lock from the Wyze Video Doorbell page\nAdded support for repeat schedules for Wyze Sprinkler Controller\nAdded animation playback and sharing for Wyze Robot Vacuum\nAdded weight comparison to the Wyze Scale page\nPrevented firmware updates when Wyze Cam Outdoor has low battery\nFixed an issue that prevented Wyze Cam Outdoor Base Station setup\nFixed a bug that displayed the 12s limit icon for Cam Plus users in Sound Events\nBug fixes\nNote: The location-based Rules triggers are being rolled out gradually. If you do not have it available today, you should get access in the next 3 weeks."
+   },
+   {
+    "version": "2.22.32",
+    "date": "2021-07-28",
+    "notes": "Changed minimum app operating system (OS) compatibility from iOS 9.0+ to 12.0+\nSecurity improvements\nBug fixes\nNote: The minimum OS change will not affect apps already downloaded onto your device. If your operating system is below the threshold, you will not be able to see future app updates in the app store. This change is being made to support upcoming security changes and features. We encourage you to update your OS at your earliest opportunity and apologize for any inconvenience."
+   },
+   {
+    "version": "2.22.21",
+    "date": "2021-07-12",
+    "notes": "Improved the Message Center\nAdded an SMS option for Wyze News and Promos\nOptimized Device List UI\nAdded Wyze Watch 44 and 47mm to the bulk firmware update page\nOptimized Wyze Floor Lamp setup logic and Device tab UI\nSecurity improvements\nBug fixes"
+   },
+   {
+    "version": "2.21.35",
+    "date": "2021-06-16",
+    "notes": "Updated the button design for non-subscribers in the Monitoring tab"
+   },
+   {
+    "version": "2.21.33",
+    "date": "2021-06-14",
+    "notes": "Added Siren support and a Battery Usage Summary for Wyze Cam Outdoor (requires Wyze Cam Outdoor firmware version 4.17.1.123 and Base Station: 4.16.2.7)\nAdded a low battery indicator for Wyze Sense v2\nAdded a Vacation Mode indicator for Wyze Bulb Color\nAdded support for Wyze Lock Google Home integration\nImproved Smart Schedule for Wyze Sprinkler Controller\nEnabled no-go zone rotation for Wyze Robot Vacuum\nEnabled app sorting for Wyze Watch 44mm\nEnabled bulk editing schedules for Wyze Floor Lamp\nFixed a bug that displayed the 12s limit icon for Cam Plus users\nFixed an audio loss bug for Wyze Cam v2 and Pan manually recorded videos\nBug fixes"
+   },
+   {
+    "version": "2.20.142",
+    "date": "2021-05-12",
+    "notes": "General App:\nAdded support for Wyze Floor Lamp\nAdded a red dot indicator for beta users when a new product enters Beta Program\nAdded support for phone numbers changes in Wyze Home Monitoring\nFixed a bug that prevented iOS users from going through the setup flow after resetting Wyze Home Monitoring\nUI improvements\nBug fixes\nWyze Thermostat (firmware update required):\nAdded support for Fan Activation Delay\nDuring Auto mode, when the user sets a heating and cooling temperature difference less than 5°F, the temperature will change automatically when either one is changed\nMoved Fan Cycle to Advanced Settings and added further in-app information\nThe Fan Cycle interval is now changed to 0-30 min/hour. The default value is 0 min/hour\nWyze Video Doorbell (firmware update required):\nAdded support for Quick Replies for Wyze Video Doorbell"
+   },
+   {
+    "version": "2.19.24",
+    "date": "2021-04-20",
+    "notes": "Improved the update instructions for Wyze Sense Keypad\nFixed a bug that caused the camera to trigger false alarms for Wyze Home Monitoring"
+   },
+   {
+    "version": "2.19.22",
+    "date": "2021-04-08",
+    "notes": "Added support for a custom motion detection zone for Wyze Cam v3 (future firmware update required)\nAdded support for Wyze Cam being used as a zone image for Wyze Sprinkler\nEnabled room selection when idle and disabled room selection when cleaning for Wyze Robot Vacuum\nImproved map creation and management for Wyze Robot Vacuum\nImproved the setup process for Wyze Video Doorbell\nFixed a time zone setting bug for Wyze Bulb Color schedules\nFixed a bug that caused the app to crash when bulk updating Wyze Plug Outdoor\nFixed a bug that caused inconsistency in the Beta Program product list\nFixed incorrect personal information for Wyze Watch 47mm\nFixed a bug that continued to prompt Wyze Home Monitoring firmware updates when fully updated\nFixed a bug that prevented Wyze Cam Outdoor’s Base Station from connecting to WiFi if the SSID has a special character\nFixed a bug that caused app crashes when viewing Wyze Video Doorbell in landscape mode (iOS 13 and below)"
+   },
+   {
+    "version": "2.18.44",
+    "date": "2021-03-31",
+    "notes": "Updated the Wyze Cam Outdoor location popup to only occur when using Travel Mode"
+   },
+   {
+    "version": "2.18.43",
+    "date": "2021-03-25",
+    "notes": "Added support for Home Monitoring Service\nAdded support for Wyze Entry Sensor v2\nAdded support for Wyze Motion Sensor v2\nAdded support for Wyze Sense Hub\nAdded support for Wyze Sense Keypad\nAdded support for Home hub\nReduced static sound when using iOS to view Wyze Cam v3 live streams"
+   },
+   {
+    "version": "2.18.23",
+    "date": "2021-03-12",
+    "notes": "Fixed a service purchase issue"
+   },
+   {
+    "version": "2.18.21",
+    "date": "2021-03-09",
+    "notes": "Added support for Wyze Bulb Color\nAdded support for a detection zone for Wyze Video Doorbell (firmware update required)\nModified the map drag range for Wyze Robot Vacuum\nAdded Wyze Support to the Wyze Robot Vacuum Settings page\nBug fixes"
+   },
+   {
+    "version": "2.17.42",
+    "date": "2021-02-24",
+    "notes": "Fixed a bug that prevented Wyze Robot Vacuum users from dragging the map\nFixed a bug that prevented Wyze Robot Vacuum users from dividing rooms\nBug fixes"
+   },
+   {
+    "version": "2.17.21",
+    "date": "2021-01-26",
+    "notes": "Added support for Wyze Sprinkler\nAdded support for the Wyze Cam v3 Spotlight\nAdded a motion detection zone record sound toggle for Wyze Cam Outdoor\nAdded support for Wyze Cam Outdoor motion-only scheduled local recordings\nAdded support for the Base Station to connect over Wi-Fi\nAdded support for changing the name of Wyze Headphones\nImproved Map Virtual Wall functions for Wyze Robot Vacuum\nMade vehicle package detection available to all Cam Plus users\nAdded product categories to help users find their device easily during setup\nAdded support for Device and Device List widgets\nOptimized Wyze Plug and Wyze Plug Outdoor setup UI\nFixed a bug that caused Wyze Band to connect instead of Wyze Watch devices\nUnified the device/platform feedback support experience\nBug fixes"
+   },
+   {
+    "version": "2.16.48",
+    "date": "2021-01-22",
+    "notes": "Fixed an issue that prevented Wyze Robot Vacuum setup"
+   },
+   {
+    "version": "2.16.46",
+    "date": "2021-01-16",
+    "notes": "Added compatibility with cloud-side changes\nFixed the bug causing a freeze in the landing page after extended time without using the Wyze app\nOptimized the Event video player\nMoved map editing to the Settings page for Wyze Robot Vacuum\nOptimized Map editing UI for Wyze Robot Vacuum\n2020"
+   },
+   {
+    "version": "2.16.25",
+    "date": "2020-12-22",
+    "notes": "Fixed a bug which set the wrong time for Device Trigger Rules\nNote: This app may take a day to become available depending on the length of the app store review process."
+   },
+   {
+    "version": "2.16.23",
+    "date": "2020-12-16",
+    "notes": "Added support for Wyze Video Doorbell\nAdded support for Wyze Thermostat\nAdded support for Wyze Robot Vacuum\nAdded support for Wyze Plug Outdoor\nAdded support for Beta Program\nAdded support for changing the Wyze account email\nAdded the Home Monitoring tab\nUpdated the Account tab UI\nAdded support for Wyze Cam v3 to record videos when triggered by Wyze Sense\nAdded the ability to control marketing messages in Wyze app\nBug fixes\nNote: This app may take a day to become available depending on the length of the app store review process."
+   },
+   {
+    "version": "2.15.51",
+    "date": "2020-12-02",
+    "notes": "Fixed a bug that caused Wyze Headphones updates to take longer than expected\nNote: This app may take a day to become available depending on the length of the app store review process."
+   },
+   {
+    "version": "2.15.41",
+    "date": "2020-11-18",
+    "notes": "Improved Wyze Cam v3 connectivity\nAdd support for Wyze Cam v3 to record videos when triggered by Wyze Sense\nBug fixes\nNote: This app may become available to you later depending on when the app store releases it to the public."
+   },
+   {
+    "version": "2.15.22",
+    "date": "2020-11-09",
+    "notes": "Added support for Wyze Cam v3\nAdded support for Wyze Headphones\nAdded support for fast forward for Cam Plus Event videos\nAdded Wyze Band, Lock, and Scale to the bulk firmware update page\nUpdated Wyze Support in the Account tab\nAdded a Wi-Fi/Bluetooth connection status to Wyze Lock\nAdded the ability to set up and edit weight goals to Wyze Scale\nBug fixes\nNote: This app may become available to you later depending on when the app store releases it to the public."
+   },
+   {
+    "version": "2.14.23",
+    "date": "2020-10-21",
+    "notes": "Added support for syncing time to cameras in Australia and New Zealand\nFixed a bug preventing Wyze Band from linking to Alexa"
+   },
+   {
+    "version": "2.14.22",
+    "date": "2020-10-13",
+    "notes": "General app:\nUI improvements for the bulk firmware update page\nAdded a pop-up notification when manually rotating Wyze Cam Pan with Detection Zone enabled\nClosed the Person Detection pilot\nFixed Wyze Bulb and Wyze Plug setup failure issues with iOS 14 devices\nBug fixes\nWyze Band:\nAdded a pop up reminder when a firmware upgrade is available\nAdded instructions for how to keep the Wyze app live in the background for Wyze Band data transmission\nUI improvements"
+   },
+   {
+    "version": "2.13.22",
+    "date": "2020-09-16",
+    "notes": "Fixed a bug that may cause a camera to show a solid, yellow light after an upgrade"
+   },
+   {
+    "version": "2.13.21",
+    "date": "2020-09-09",
+    "notes": "General App:\nImproved the Event page UI Event filter\nAdded support for backup 2FA phone number verification\nAdded the ability to change Wyze Bulb settings without turning the bulbs on with Rules\nWyze Sense:\nAdded support for low battery status notification\nWyze Scale:\nAdded support for pairing multiple scales to one account\nAdded support for data export\nWyze Band:\nAdded a Tool Box feature with Stopwatch and Flashlight\nImproved heart rate and sleep tracking accuracy"
+   },
+   {
+    "version": "2.12.51",
+    "date": "2020-08-20",
+    "notes": "Fixed a bug that prevented some users from logging in after logging out of the Wyze app"
+   },
+   {
+    "version": "2.12.50",
+    "date": "2020-08-17",
+    "notes": "General App：\nFixed a bug causing Cam Plus to not refresh after device setup\nChanged the default keyboard for login\nAdjusted the ratio for iPhone X\nMinor UI/UX improvements\nWyze Cam Outdoor:\nFixed a Wyze Cam Outdoor bug that caused the app to show false success when disabling Travel Mode\nFixed a bug that prevented some Wyze Cam Outdoor cameras from reading the microSD card\nRemoved the photo access permission request when viewing the Wyze Cam Outdoor live stream\nFixed a bug that prevented the Wyze Cam Outdoor thumbnail from updating\nWyze Cam v2 and Pan:\nFixed an Album bug that prevented updating the Album after deleting a time lapse video"
+   },
+   {
+    "version": "2.12.31",
+    "date": "2020-08-04",
+    "notes": "Fixed a Wyze Band connection bug"
+   },
+   {
+    "version": "2.12.30",
+    "date": "2020-07-29",
+    "notes": "General App：\nAdded the new service \"Cam Plus\". Now you can use Person Detection with Complete Motion Capture!\nAdded support for Wyze Cam Outdoor\nWyze Bulb:\nAdded support for Sleep Routines\nAdded a Reconnect button for if Wyze Bulb goes offline\nWyze Band:\nAdded Google Fit and Apple Health data integration\nWyze Band Features Available After An Upcoming Firmware Update:\nAdded a freestyle exercise mode\nAdded support for 12hr/24hr time format change\nAdded support for the red dot notification\nWyze Scale:\nAdded Fitbit data integration\nAdded trends for more body metrics\nImproved the algorithm\nWyze Lock:\nAdded “Submit feedback” for guest accounts\nAdded a warning for when there are over 50 passwords stored on the keypad\nAuto-unlock history now shows which user activated it"
+   },
+   {
+    "version": "2.11.41",
+    "date": "2020-06-10",
+    "notes": "Updated the Event page UI\nAdded a new opened/closed door state notification for Wyze Lock\nImproved auto-unlock\nBug fixes\nPlease note that app reviews are taking longer during this time. If you do not see the update now, you should receive it in the next week or so."
+   },
+   {
+    "version": "2.10.72",
+    "date": "2020-05-07",
+    "notes": "Added support for the\nEmergency Button (Pilot)\nImproved Wyze Lock geofencing\nImproved UI for Wyze Band and Scale\nBug fixes\nPlease note that app reviews are taking longer during this time. If you do not see the update now, you should receive it in the next week or so.\nAdded a\nTOTP option for 2FA\nUnified the log submission flow\nAdded person detection support for Wyze Cam v1\nAdded person detection support for RTSP firmware\nImproved the UI for the Home page\nAdded an in-app rating\nBug fixes\nWe are pleased to say that the Wyze Cloud Person Detection AI beta is now available for all Wyze users. This is still considered a beta version because we have some further improvements in development.\nPlease note that app reviews are taking longer during this time. If you do not see the update now, you should receive it in the next week or so."
+   },
+   {
+    "version": "2.9.58",
+    "date": "2020-04-07",
+    "notes": "Added support for Apple Health for Wyze Scale\nBug fixes\nPlease note that app reviews are taking longer during this time. If you do not see the update now, you should receive it in the next week or so."
+   },
+   {
+    "version": "2.9.56",
+    "date": "2020-03-31",
+    "notes": "Added support for Wyze Band\nAdded support for Wyze Scale\nBug fixes\nPlease note that app reviews are taking longer during this time. If you do not see the update now, you should receive it in the next week or so."
+   },
+   {
+    "version": "2.9.24",
+    "date": "2020-03-10",
+    "notes": "Fixed a Daylight Savings Time bug that removed March 8 from Event list"
+   },
+   {
+    "version": "2.9.23",
+    "date": "2020-03-09",
+    "notes": "Fixed auto-unlock accuracy bugs\nFixed a lock status accuracy bug on the Home tab\nOther bug fixes\nAdded support for our Cloud AI Person Detection beta. This will become available to a portion of customers and we will add people as we can while balancing the server load. If you would like to sign up for the waitlist, please fill out\nthis form\n."
+   },
+   {
+    "version": "2.8.20",
+    "date": "2020-01-27",
+    "notes": "Prepared for XNOR removal with the firmware upgrade\nImproved the device setup experience\nAdded suggested device names\nAdded \"eject microSD card\"\nAdded keypad support for Wyze Lock\nAdded power loss status recovery for Wyze Bulb\nAdded recommendations to update very old Wyze Cam firmware\nPre-2020"
+   }
+  ]
+ }
+}

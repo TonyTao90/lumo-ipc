@@ -148,35 +148,35 @@ class Collector:
                                 "error": f"{type(e).__name__}: {e}"[:220]})
         time.sleep(self.delay)
 
-    # --- App Store metadata / release notes (iTunes Lookup, public) ---
+    # --- App full version history (2026-12-29 spec) ---
+    # App Store: complete Version History from the public product page
+    # (collector/app_history.py, cache app_version_history.json).
+    # Wyze: official Release Notes page only. Each version = one library
+    # record with complete What's New in original_text and real date.
     def apps(self):
-        seen_versions = set()  # same brand+version across regions = one item (keep US, plus CN notes)
-        by_region = {}
-        for a in self.cfg["apps"]:
-            for region in a["regions"]:
-                by_region.setdefault(region, {})[str(a["id"])] = a["brand"]
-        for region, idmap in by_region.items():
-            ids = ",".join(idmap)
-            data = fetch_json(f"https://itunes.apple.com/lookup?id={ids}&country={region}")
-            for r in data.get("results", []):
-                brand = idmap.get(str(r["trackId"]), r.get("trackName", ""))
-                vkey = (brand, r.get("version", ""), region == "cn")
-                if vkey in seen_versions:
-                    continue
-                seen_versions.add(vkey)
-                # Complete What's New only; NEVER fall back to the store
-                # description (that polluted ~half the App Store records).
-                notes = (r.get("releaseNotes") or "").strip()
+        from app_history import refresh_history
+        cache, report = refresh_history(self.cfg["apps"], delay=max(self.delay, 2.0))
+        self.report.append({"source": "App version history", "ok": True,
+                            "items": 0, "error": "",
+                            "detail": {k: v for k, v in report.items()}})
+        for key, app in cache["apps"].items():
+            for v in app["versions"]:
+                notes = (v.get("notes") or "").strip()
                 self.items.append(item(
-                    "official", brand, f"App Store {region.upper()}",
-                    f"{r.get('trackName','')} · {r.get('version','')}",
-                    r.get("trackViewUrl", ""), r.get("currentVersionReleaseDate", ""),
-                    notes, version=r.get("version"), original_text=notes,
-                    rating=r.get("averageUserRating"),
-                    image_url=(r.get("screenshotUrls") or [r.get("artworkUrl512", "")])[0],
-                    image_type="app-screenshot",
-                    image_source=f"App Store {region.upper()} listing", date_type="published"))
-            time.sleep(self.delay)
+                    "official", app["brand"],
+                    f"App Store {app['region'].upper()} 版本历史",
+                    f"{app['brand']} · {v['version']}",
+                    f"{app['source_url']}#version-{v['version']}",
+                    v["date"], notes, version=v["version"],
+                    original_text=notes, date_type="published"))
+        for v in cache["wyze"].get("versions", []):
+            notes = (v.get("notes") or "").strip()
+            self.items.append(item(
+                "official", "Wyze", "Wyze 官网 Release Notes",
+                f"Wyze · {v['version']}",
+                f"{cache['wyze']['source_url']}#version-{v['version']}",
+                v["date"], notes, version=v["version"],
+                original_text=notes, date_type="published"))
 
     # --- Zendesk help centers (official articles) + community posts (voice) ---
     def zendesk(self, center, community=False):
