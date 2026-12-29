@@ -1,6 +1,6 @@
 {
  "manual": true,
- "note": "首批精选来自用户 Word《Lumo 第二轮打磨说明》第六部分（2026-12-29 上传），逐条与 App Store 完整 What's New / 社区原帖核验；manual 内容流水线不得覆盖，每日只在有新内容时更新。",
+ "note": "manual=true 内容永不覆盖或删除；picks_patch 为用户补丁（add/update）；pains_user 为用户提供的 pains.json 原版，流水线原样输出。",
  "seed_source": "word_part6",
  "picks": [
   {
@@ -256,7 +256,7 @@
   {
    "brand": "EZVIZ",
    "change_zh": "共享用户可控报警与灯光",
-   "check_zh": "用共享账号登录，确认获所有者授权后可控制报警与灯光功能。",
+   "check_zh": "共享成员能控制什么，所有者是否看得清边界",
    "date": "2026-12-10",
    "feature": "其他",
    "original_text": "Regular app updates. Bug fixes and user experience improvements. \n\n* Fixed: Shared users can now control alarm and light functions (after the owner grants control permission)\n* New: Tamo device support\n* New: AISHC for dual-channel battery devices",
@@ -271,7 +271,7 @@
   {
    "brand": "EZVIZ",
    "change_zh": "首页设备卡片布局优化",
-   "check_zh": "打开首页，查看设备卡片的布局排布是否有变化。",
+   "check_zh": "卡片布局变化后，常用设备是否更容易找到",
    "date": "2026-11-23",
    "feature": "其他",
    "original_text": "Regular app updates. Bug fixes and user experience improvements.   \n\n* Improved the layout of device cards on the home page\n* Enhanced the AI assistant chat experience\n* Added Image Fusion for the CB30",
@@ -286,7 +286,7 @@
   {
    "brand": "EZVIZ",
    "change_zh": "CB30新增图像融合",
-   "check_zh": "打开CB30直播页，确认可使用图像融合功能。",
+   "check_zh": "图像融合开启后，画面变化是否一眼可辨",
    "date": "2026-11-23",
    "feature": "直播",
    "original_text": "Regular app updates. Bug fixes and user experience improvements.   \n\n* Improved the layout of device cards on the home page\n* Enhanced the AI assistant chat experience\n* Added Image Fusion for the CB30",
@@ -301,22 +301,22 @@
   {
    "brand": "EZVIZ",
    "change_zh": "每日AI摘要可关闭",
-   "check_zh": "进入消息设置页，确认有开关可关闭每日AI摘要。",
+   "check_zh": "不想看摘要时，关闭入口好不好找",
    "date": "2026-09-24",
-   "feature": "通知",
+   "feature": "安全报告",
    "original_text": "Regular app updates. Bug fixes and user experience improvements.\n* AI Feature Upgrade: Optimize conversation experience; add a toggle in Message Settings page — you can now turn off the daily AI summary anytime.",
    "source_url": "https://apps.apple.com/us/app/id886947564",
    "version": "7.6.4",
    "id": "pick-9609580da855",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "EZVIZ",
    "change_zh": "直播页控件布局重构",
-   "check_zh": "打开直播页，查看监控控件的位置排布是否有变化。",
+   "check_zh": "直播控件重排后，常用操作是否更顺手",
    "date": "2026-08-24",
    "feature": "直播",
    "original_text": "Regular app updates. Bug fixes and user experience improvements.\n\n1. Live view just got smarter: we restructured the interface to put controls where you need them, making monitoring smoother and more effortless.\n2. Device management just got smoother: we've refined the unbinding process for some devices, making it more intuitive and hassle‑free.",
@@ -331,7 +331,7 @@
   {
    "brand": "萤石",
    "change_zh": "首页封面时间戳显示优化",
-   "check_zh": "打开首页，查看设备封面上的时间戳显示是否有变化。",
+   "check_zh": "封面时间戳，用户扫一眼能否判断画面新旧",
    "date": "2026-12-22",
    "feature": "其他",
    "original_text": "1.首页封面优化时间戳显示\n2.添加支持自动检索蓝牙设备",
@@ -346,7 +346,7 @@
   {
    "brand": "萤石",
    "change_zh": "支持自动检索蓝牙设备",
-   "check_zh": "进入添加设备流程，确认可自动检索到附近的蓝牙设备。",
+   "check_zh": "自动检索到的设备，用户能否分清哪台是自己的",
    "date": "2026-12-22",
    "feature": "配网",
    "original_text": "1.首页封面优化时间戳显示\n2.添加支持自动检索蓝牙设备",
@@ -361,7 +361,7 @@
   {
    "brand": "萤石",
    "change_zh": "首页支持多场景快速切换",
-   "check_zh": "在首页切换不同场景，确认可快速切换且设备列表随之变化。",
+   "check_zh": "场景切换后，用户能否立刻知道现在是哪种状态",
    "date": "2026-12-17",
    "feature": "其他",
    "original_text": "1.优化首页布局，支持多场景快速切换\n2.优化预览工具，支持同组设备快捷控制",
@@ -376,7 +376,7 @@
   {
    "brand": "萤石",
    "change_zh": "预览支持同组设备快捷控制",
-   "check_zh": "打开预览页，确认可通过预览工具快捷控制同组设备。",
+   "check_zh": "同组快捷控制，会不会让用户分不清在操作哪台",
    "date": "2026-12-17",
    "feature": "直播",
    "original_text": "1.优化首页布局，支持多场景快速切换\n2.优化预览工具，支持同组设备快捷控制",
@@ -391,7 +391,7 @@
   {
    "brand": "萤石",
    "change_zh": "实时视频支持画质增强",
-   "check_zh": "打开实时视频，确认可开启画质增强并对比画面清晰度。",
+   "check_zh": "画质增强开启后，差异是否值得多耗流量",
    "date": "2026-11-02",
    "feature": "直播",
    "original_text": "实时视频支持画质增强，画面更清晰；优化分辨率入口，支持查看当前分辨率",
@@ -406,7 +406,7 @@
   {
    "brand": "萤石",
    "change_zh": "分辨率入口可看当前档位",
-   "check_zh": "打开实时视频的分辨率入口，确认可查看当前分辨率。",
+   "check_zh": "当前画质档位，用户是否不用猜",
    "date": "2026-11-02",
    "feature": "直播",
    "original_text": "实时视频支持画质增强，画面更清晰；优化分辨率入口，支持查看当前分辨率",
@@ -421,7 +421,7 @@
   {
    "brand": "萤石",
    "change_zh": "CB30融合开关与状态显示",
-   "check_zh": "打开CB30播放页，确认有融合开关且能显示融合状态。",
+   "check_zh": "融合开关的状态，用户是否一眼能确认",
    "date": "2026-10-22",
    "feature": "直播",
    "original_text": "1. 优化CB30播放，支持融合开关与状态显示",
@@ -436,7 +436,7 @@
   {
    "brand": "萤石",
    "change_zh": "首页组件支持收起",
-   "check_zh": "在首页操作组件，确认可将其收起。",
+   "check_zh": "组件收起后，首页是否更清爽又不藏功能",
    "date": "2026-10-08",
    "feature": "其他",
    "original_text": "1、首页优化，支持组件收起与服务卡片隐藏\n2、预览页优化，优化播放卡顿与对讲啸叫检测",
@@ -451,7 +451,7 @@
   {
    "brand": "萤石",
    "change_zh": "首页服务卡片可隐藏",
-   "check_zh": "在首页操作服务卡片，确认可将其隐藏。",
+   "check_zh": "服务卡片隐藏后，用户还能不能找回来",
    "date": "2026-10-08",
    "feature": "其他",
    "original_text": "1、首页优化，支持组件收起与服务卡片隐藏\n2、预览页优化，优化播放卡顿与对讲啸叫检测",
@@ -466,7 +466,7 @@
   {
    "brand": "萤石",
    "change_zh": "预览优化对讲啸叫检测",
-   "check_zh": "在预览页使用对讲，确认啸叫检测的表现是否有变化。",
+   "check_zh": "对讲啸叫减少后，通话是否更自然",
    "date": "2026-10-08",
    "feature": "直播",
    "original_text": "1、首页优化，支持组件收起与服务卡片隐藏\n2、预览页优化，优化播放卡顿与对讲啸叫检测",
@@ -481,7 +481,7 @@
   {
    "brand": "萤石",
    "change_zh": "首页支持婴儿看护服务",
-   "check_zh": "打开首页，确认可找到并进入婴儿看护服务。",
+   "check_zh": "婴儿看护入口，是否符合家长的使用习惯",
    "date": "2026-09-09",
    "feature": "其他",
    "original_text": "1、优化左右双摄产品的播放与消息\n2、优化首页，支持婴儿看护服务",
@@ -496,7 +496,7 @@
   {
    "brand": "萤石",
    "change_zh": "对话模块支持对话管理",
-   "check_zh": "打开对话模块，确认可对已有对话进行管理操作。",
+   "check_zh": "对话管理，是否让历史记录更好找",
    "date": "2026-08-12",
    "feature": "其他",
    "original_text": "1、优化对话模块，支持对话管理\n2、优化智能客服，支持视频说明书",
@@ -511,7 +511,7 @@
   {
    "brand": "萤石",
    "change_zh": "视频通话支持鱼眼产品",
-   "check_zh": "用鱼眼产品发起视频通话，确认可正常通话。",
+   "check_zh": "鱼眼视频通话时，画面变形是否可接受",
    "date": "2026-07-29",
    "feature": "直播",
    "original_text": "1、优化视频通话，支持鱼眼产品\n2、优化实时预览，支持关闭画中画",
@@ -526,7 +526,7 @@
   {
    "brand": "萤石",
    "change_zh": "实时预览可关闭画中画",
-   "check_zh": "打开实时预览，确认可关闭画中画显示。",
+   "check_zh": "画中画可关闭后，预览是否更专注",
    "date": "2026-07-29",
    "feature": "直播",
    "original_text": "1、优化视频通话，支持鱼眼产品\n2、优化实时预览，支持关闭画中画",
@@ -541,7 +541,7 @@
   {
    "brand": "萤石",
    "change_zh": "Pika分享支持不同权限",
-   "check_zh": "分享Pika相机时，确认可选择不同的分享权限。",
+   "check_zh": "分享权限分级时，所有者是否看得懂差别",
    "date": "2026-07-06",
    "feature": "隐私",
    "original_text": "优化Pika相机分享，支持不同权限",
@@ -556,7 +556,7 @@
   {
    "brand": "米家",
    "change_zh": "安防多摄分屏可编辑布局",
-   "check_zh": "进入安防场景模块，确认可编辑多摄分屏的页面布局与画面位置。",
+   "check_zh": "多摄分屏布局，是否贴合用户看房子的习惯",
    "date": "2026-08-30",
    "feature": "直播",
    "original_text": "What's New:\n• The scenario-based security module now supports multi-camera, split-screen editing, allowing you to customize the page layout and video feed positions.",
@@ -571,7 +571,7 @@
   {
    "brand": "eufy",
    "change_zh": "迎宾灯亮起时长可自定义",
-   "check_zh": "进入支持设备的迎宾灯设置，修改亮起时长后触发迎宾灯确认生效。",
+   "check_zh": "迎宾灯时长，是否按用户回家动线来分档",
    "date": "2026-12-26",
    "feature": "其他",
    "original_text": "· Refreshed AI assistant welcome page on select devices\n· Data usage reminder before video on mobile networks\n· Custom welcome light duration on some devices\n· Alerts when a doorbell SD card is added or removed\n· Better no-go zone and carpet editing on vacuum maps\n· Tasks no longer interrupt mop washing or dust collection\n· Clearer video backup progress\n· New breast pump widget for a quick view of your records\n· Various bug fixes and stability improvements",
@@ -586,7 +586,7 @@
   {
    "brand": "eufy",
    "change_zh": "门铃SD卡插拔有提醒",
-   "check_zh": "插入或拔出门铃SD卡，确认App收到对应的提醒。",
+   "check_zh": "存储卡被拔出时，用户多久能知道",
    "date": "2026-12-26",
    "feature": "通知",
    "original_text": "· Refreshed AI assistant welcome page on select devices\n· Data usage reminder before video on mobile networks\n· Custom welcome light duration on some devices\n· Alerts when a doorbell SD card is added or removed\n· Better no-go zone and carpet editing on vacuum maps\n· Tasks no longer interrupt mop washing or dust collection\n· Clearer video backup progress\n· New breast pump widget for a quick view of your records\n· Various bug fixes and stability improvements",
@@ -601,7 +601,7 @@
   {
    "brand": "eufy",
    "change_zh": "视频水印可自定义并预览",
-   "check_zh": "在支持设备的视频水印设置中修改格式，确认修改时能看到预览效果。",
+   "check_zh": "水印样式改动时，用户能否预见录像里的效果",
    "date": "2026-12-03",
    "feature": "其他",
    "original_text": "What's new:\n· Smoother AI tracking on some cameras\n· More flexible light schedule timing on some devices\n· Custom video watermark formats with preview on some devices\n· Better face record display on some devices\n· Faster loading of home page modules\n· One Anker visual refinements for a more consistent look\n· Easier-to-tap close buttons on robot vacuum popups\n· Improved stability of event video playback\n· Various bug fixes and stability improvements",
@@ -615,23 +615,23 @@
   },
   {
    "brand": "eufy",
-   "change_zh": "安防报告页视觉焕新",
-   "check_zh": "打开安防报告页，查看页面视觉样式是否已更新。",
+   "change_zh": "安全报告页面改版",
+   "check_zh": "报告先给结论，还是先列数据",
    "date": "2026-11-22",
-   "feature": "其他",
+   "feature": "安全报告",
    "original_text": "What's new:\n· Better live video on mobile networks\n· Event list loads faster\n· Refreshed look for the security report page\n· New FAQ entry for advanced encryption\n· Playback quality adapts on some devices in weak networks\n· Custom watermark time formats on some devices\n· Better merging of two-sided pumping sessions\n· Accessory tracking on some baby devices\n· Shared members can view advanced-encrypted recordings after entering the password\n· Various bug fixes and stability improvements\n· Improved cleaning interaction for floors without a base station on select models",
    "source_url": "https://apps.apple.com/us/app/id1424956516",
    "version": "6.1.40",
    "id": "pick-2f8e3988e484",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "eufy",
    "change_zh": "弱网下回放画质自动适配",
-   "check_zh": "在弱网环境下播放支持设备的录像，观察播放画质是否随网络自动调整。",
+   "check_zh": "弱网降画质时，用户能否知道原因",
    "date": "2026-11-22",
    "feature": "回放",
    "original_text": "What's new:\n· Better live video on mobile networks\n· Event list loads faster\n· Refreshed look for the security report page\n· New FAQ entry for advanced encryption\n· Playback quality adapts on some devices in weak networks\n· Custom watermark time formats on some devices\n· Better merging of two-sided pumping sessions\n· Accessory tracking on some baby devices\n· Shared members can view advanced-encrypted recordings after entering the password\n· Various bug fixes and stability improvements\n· Improved cleaning interaction for floors without a base station on select models",
@@ -646,7 +646,7 @@
   {
    "brand": "eufy",
    "change_zh": "共享成员输密码看加密录像",
-   "check_zh": "用共享成员账号打开高级加密录像，输入密码后确认可以查看。",
+   "check_zh": "共享成员看加密录像时，密码环节是否打断体验",
    "date": "2026-11-22",
    "feature": "隐私",
    "original_text": "What's new:\n· Better live video on mobile networks\n· Event list loads faster\n· Refreshed look for the security report page\n· New FAQ entry for advanced encryption\n· Playback quality adapts on some devices in weak networks\n· Custom watermark time formats on some devices\n· Better merging of two-sided pumping sessions\n· Accessory tracking on some baby devices\n· Shared members can view advanced-encrypted recordings after entering the password\n· Various bug fixes and stability improvements\n· Improved cleaning interaction for floors without a base station on select models",
@@ -661,7 +661,7 @@
   {
    "brand": "eufy",
    "change_zh": "服务页改版整合服务与权益",
-   "check_zh": "打开服务页，确认已购服务、推荐内容和免费功能集中在同一页面。",
+   "check_zh": "服务和权益放一起后，用户能否分清已购与推荐",
    "date": "2026-11-08",
    "feature": "其他",
    "original_text": "What's new:\n· Redesigned Service page: your services, recommendations and free features in one place\n· Doorbells push an alert when power is lost, shown on the home card\n· Easier pairing: last 4 digits of the serial number to tell devices apart\n· Larger tap targets on device card buttons\n· Faster, more reliable live video\n· Various bug fixes and stability improvements\n· Clean: Select models can now mark threshold positions and heights on the map for more precise cleaning planning",
@@ -676,7 +676,7 @@
   {
    "brand": "eufy",
    "change_zh": "门铃断电推送并显示首页卡",
-   "check_zh": "断开门铃电源，确认收到推送且首页设备卡上显示断电提醒。",
+   "check_zh": "门铃断电后，用户多久能察觉",
    "date": "2026-11-08",
    "feature": "通知",
    "original_text": "What's new:\n· Redesigned Service page: your services, recommendations and free features in one place\n· Doorbells push an alert when power is lost, shown on the home card\n· Easier pairing: last 4 digits of the serial number to tell devices apart\n· Larger tap targets on device card buttons\n· Faster, more reliable live video\n· Various bug fixes and stability improvements\n· Clean: Select models can now mark threshold positions and heights on the map for more precise cleaning planning",
@@ -691,7 +691,7 @@
   {
    "brand": "eufy",
    "change_zh": "配网用序列号后四位区分设备",
-   "check_zh": "配网时查看待添加设备列表，确认可用序列号后四位区分不同设备。",
+   "check_zh": "多台待添加设备时，用户靠什么区分它们",
    "date": "2026-11-08",
    "feature": "配网",
    "original_text": "What's new:\n· Redesigned Service page: your services, recommendations and free features in one place\n· Doorbells push an alert when power is lost, shown on the home card\n· Easier pairing: last 4 digits of the serial number to tell devices apart\n· Larger tap targets on device card buttons\n· Faster, more reliable live video\n· Various bug fixes and stability improvements\n· Clean: Select models can now mark threshold positions and heights on the map for more precise cleaning planning",
@@ -706,7 +706,7 @@
   {
    "brand": "eufy",
    "change_zh": "设备卡按钮点击区域放大",
-   "check_zh": "在首页点击设备卡上的按钮，确认按钮的可点击区域比此前更大。",
+   "check_zh": "按钮变大后，误触是否随之减少",
    "date": "2026-11-08",
    "feature": "其他",
    "original_text": "What's new:\n· Redesigned Service page: your services, recommendations and free features in one place\n· Doorbells push an alert when power is lost, shown on the home card\n· Easier pairing: last 4 digits of the serial number to tell devices apart\n· Larger tap targets on device card buttons\n· Faster, more reliable live video\n· Various bug fixes and stability improvements\n· Clean: Select models can now mark threshold positions and heights on the map for more precise cleaning planning",
@@ -721,7 +721,7 @@
   {
    "brand": "eufy",
    "change_zh": "未设活动区域新增检测引导",
-   "check_zh": "在未设置活动区域的摄像机上打开移动检测设置，确认出现新的引导提示。",
+   "check_zh": "没设活动区域时，引导是否说明不设的后果",
    "date": "2026-10-23",
    "feature": "检测",
    "original_text": "What's new:\n· New motion detection guidance when no activity zone is set\n· One Anker visual refinements\n· Eufy Baby adds Turkish\n· Push alerts before pumping accessories expire\n· NVR now supports RTSP streaming to third-party NAS\n· Various bug fixes and stability improvements\neufy Clean: clearer accessory maintenance alerts; erase saved maps on selected models",
@@ -736,22 +736,22 @@
   {
    "brand": "eufy",
    "change_zh": "NVR支持RTSP推流到NAS",
-   "check_zh": "在NVR设置中开启RTSP推流，确认第三方NAS能接收到视频流。",
+   "check_zh": "外接存储时，用户能否确认录像已保存成功",
    "date": "2026-10-23",
-   "feature": "其他",
+   "feature": "基站",
    "original_text": "What's new:\n· New motion detection guidance when no activity zone is set\n· One Anker visual refinements\n· Eufy Baby adds Turkish\n· Push alerts before pumping accessories expire\n· NVR now supports RTSP streaming to third-party NAS\n· Various bug fixes and stability improvements\neufy Clean: clearer accessory maintenance alerts; erase saved maps on selected models",
    "source_url": "https://apps.apple.com/us/app/id1424956516",
    "version": "6.1.20",
    "id": "pick-cd7220b252e9",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "eufy",
    "change_zh": "导航合并服务与商店为发现",
-   "check_zh": "查看App底部导航，确认服务与商店已合并为发现且侧边栏变为个人中心。",
+   "check_zh": "导航合并后，老用户还能不能找到商店",
    "date": "2026-09-21",
    "feature": "其他",
    "original_text": "· New navigation: Service and Shop merged into Discover, sidebar now Profile\n· Sharper live video with reduced jagged edges\n· Export pumping records to email; start time follows your 12/24-hour format\n· Accessory reminders always visible, with an expiry dot\n· Robot vacuum schedule toggles now respond instantly\n· New cloud storage entry during setup\n· Tightened guest permissions on video door locks\n· Various bug fixes and stability improvements",
@@ -766,7 +766,7 @@
   {
    "brand": "eufy",
    "change_zh": "配网流程新增云存储入口",
-   "check_zh": "添加新设备走完配网流程，确认过程中出现云存储入口。",
+   "check_zh": "配网中推云存储，是否打断添加流程",
    "date": "2026-09-21",
    "feature": "配网",
    "original_text": "· New navigation: Service and Shop merged into Discover, sidebar now Profile\n· Sharper live video with reduced jagged edges\n· Export pumping records to email; start time follows your 12/24-hour format\n· Accessory reminders always visible, with an expiry dot\n· Robot vacuum schedule toggles now respond instantly\n· New cloud storage entry during setup\n· Tightened guest permissions on video door locks\n· Various bug fixes and stability improvements",
@@ -781,7 +781,7 @@
   {
    "brand": "eufy",
    "change_zh": "事件配网等页面视觉焕新",
-   "check_zh": "依次打开事件、配网、登录和消息中心页面，查看是否已采用新的视觉样式。",
+   "check_zh": "多页面视觉焕新后，操作习惯是否被打乱",
    "date": "2026-09-10",
    "feature": "其他",
    "original_text": "What's new:\n\n· Fresh One Anker look across events, setup, login and message center\n\n· Added Thai and Hungarian\n\n· New edge-mopping toggle for robot vacuums to clean corners better\n\n· Streamlined expert rhythm browse, copy and use for breast pumps\n\n· Tap-to-focus on camera live view\n\n· Status capsule no longer blocks the video in landscape/portrait\n\n· Scan combined QR codes to set up select robot vacuums\n\n· Pairing page now shows progress hints\n\n· Upgraded night vision mode\n\n· Fixed 246 known issues",
@@ -796,7 +796,7 @@
   {
    "brand": "eufy",
    "change_zh": "直播画面支持点击对焦",
-   "check_zh": "在摄像机直播画面上点击任意位置，确认画面对该位置进行对焦。",
+   "check_zh": "点击对焦后，用户能否知道对焦成功",
    "date": "2026-09-10",
    "feature": "直播",
    "original_text": "What's new:\n\n· Fresh One Anker look across events, setup, login and message center\n\n· Added Thai and Hungarian\n\n· New edge-mopping toggle for robot vacuums to clean corners better\n\n· Streamlined expert rhythm browse, copy and use for breast pumps\n\n· Tap-to-focus on camera live view\n\n· Status capsule no longer blocks the video in landscape/portrait\n\n· Scan combined QR codes to set up select robot vacuums\n\n· Pairing page now shows progress hints\n\n· Upgraded night vision mode\n\n· Fixed 246 known issues",
@@ -811,7 +811,7 @@
   {
    "brand": "eufy",
    "change_zh": "状态胶囊不再遮挡直播画面",
-   "check_zh": "横屏和竖屏观看直播时，确认状态胶囊不再遮挡视频画面。",
+   "check_zh": "状态胶囊不遮挡后，关键信息是否仍在",
    "date": "2026-09-10",
    "feature": "直播",
    "original_text": "What's new:\n\n· Fresh One Anker look across events, setup, login and message center\n\n· Added Thai and Hungarian\n\n· New edge-mopping toggle for robot vacuums to clean corners better\n\n· Streamlined expert rhythm browse, copy and use for breast pumps\n\n· Tap-to-focus on camera live view\n\n· Status capsule no longer blocks the video in landscape/portrait\n\n· Scan combined QR codes to set up select robot vacuums\n\n· Pairing page now shows progress hints\n\n· Upgraded night vision mode\n\n· Fixed 246 known issues",
@@ -826,7 +826,7 @@
   {
    "brand": "eufy",
    "change_zh": "配网页新增进度提示",
-   "check_zh": "添加设备进入配网页，确认页面显示配网进度提示。",
+   "check_zh": "配网进度提示，能否缓解等待焦虑",
    "date": "2026-09-10",
    "feature": "配网",
    "original_text": "What's new:\n\n· Fresh One Anker look across events, setup, login and message center\n\n· Added Thai and Hungarian\n\n· New edge-mopping toggle for robot vacuums to clean corners better\n\n· Streamlined expert rhythm browse, copy and use for breast pumps\n\n· Tap-to-focus on camera live view\n\n· Status capsule no longer blocks the video in landscape/portrait\n\n· Scan combined QR codes to set up select robot vacuums\n\n· Pairing page now shows progress hints\n\n· Upgraded night vision mode\n\n· Fixed 246 known issues",
@@ -841,7 +841,7 @@
   {
    "brand": "eufy",
    "change_zh": "视频时间戳格式可自定义",
-   "check_zh": "在视频时间戳设置中更换格式，确认画面上的时间戳随之变化。",
+   "check_zh": "时间戳格式，是否和用户阅读习惯一致",
    "date": "2026-08-27",
    "feature": "其他",
    "original_text": "· Robot vacuum map edits apply instantly\n· Added Swedish, Danish, Norwegian and Finnish\n· Customizable video timestamp format\n· Adjustable alarm duration (30 sec - 10 min)\n· Sensor alarms can trigger other devices\n· Privacy Mode shortcut on the home page\n· Glass break sensitivity setup and false alarm reporting\n· Share pumping records and earn milestone badges\n· Doorbell card taps open a filtered event list\n· Improved setup guides and playback\n· Fixed 188 known issues",
@@ -856,7 +856,7 @@
   {
    "brand": "eufy",
    "change_zh": "警报时长可在30秒至10分钟调",
-   "check_zh": "在警报设置中调整时长，确认可选范围为30秒到10分钟。",
+   "check_zh": "警报时长分档，是否覆盖真实场景",
    "date": "2026-08-27",
    "feature": "通知",
    "original_text": "· Robot vacuum map edits apply instantly\n· Added Swedish, Danish, Norwegian and Finnish\n· Customizable video timestamp format\n· Adjustable alarm duration (30 sec - 10 min)\n· Sensor alarms can trigger other devices\n· Privacy Mode shortcut on the home page\n· Glass break sensitivity setup and false alarm reporting\n· Share pumping records and earn milestone badges\n· Doorbell card taps open a filtered event list\n· Improved setup guides and playback\n· Fixed 188 known issues",
@@ -871,7 +871,7 @@
   {
    "brand": "eufy",
    "change_zh": "首页新增隐私模式快捷入口",
-   "check_zh": "在首页找到隐私模式快捷入口，点击确认可直接开启或关闭隐私模式。",
+   "check_zh": "隐私模式入口，是否既方便又防误开",
    "date": "2026-08-27",
    "feature": "隐私",
    "original_text": "· Robot vacuum map edits apply instantly\n· Added Swedish, Danish, Norwegian and Finnish\n· Customizable video timestamp format\n· Adjustable alarm duration (30 sec - 10 min)\n· Sensor alarms can trigger other devices\n· Privacy Mode shortcut on the home page\n· Glass break sensitivity setup and false alarm reporting\n· Share pumping records and earn milestone badges\n· Doorbell card taps open a filtered event list\n· Improved setup guides and playback\n· Fixed 188 known issues",
@@ -886,7 +886,7 @@
   {
    "brand": "eufy",
    "change_zh": "点门铃卡打开筛选后事件列表",
-   "check_zh": "点击首页门铃卡片，确认打开的是已按该门铃筛选的事件列表。",
+   "check_zh": "从门铃卡进事件，用户是否知道已筛选",
    "date": "2026-08-27",
    "feature": "回放",
    "original_text": "· Robot vacuum map edits apply instantly\n· Added Swedish, Danish, Norwegian and Finnish\n· Customizable video timestamp format\n· Adjustable alarm duration (30 sec - 10 min)\n· Sensor alarms can trigger other devices\n· Privacy Mode shortcut on the home page\n· Glass break sensitivity setup and false alarm reporting\n· Share pumping records and earn milestone badges\n· Doorbell card taps open a filtered event list\n· Improved setup guides and playback\n· Fixed 188 known issues",
@@ -901,22 +901,22 @@
   {
    "brand": "eufy",
    "change_zh": "HomeBase Pro支持WiFi中继",
-   "check_zh": "在HomeBase Pro设置中开启Wi-Fi中继模式，确认摄像机可通过它连接。",
+   "check_zh": "基站能否提示哪些摄像机信号弱、需要中继",
    "date": "2026-08-13",
-   "feature": "配网",
+   "feature": "基站",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
    "source_url": "https://apps.apple.com/us/app/id1424956516",
    "version": "6.0.80",
    "id": "pick-e9163125da76",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "eufy",
    "change_zh": "首页新增智能场景快捷卡",
-   "check_zh": "在首页查看智能场景快捷卡，点击确认可触发对应的本地自动化。",
+   "check_zh": "场景快捷卡，是否减少了日常操作步数",
    "date": "2026-08-13",
    "feature": "其他",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
@@ -930,23 +930,23 @@
   },
   {
    "brand": "eufy",
-   "change_zh": "HomeBase迁移新增硬盘保护引导",
-   "check_zh": "迁移HomeBase设备时，确认流程中出现硬盘保护引导。",
+   "change_zh": "更换 HomeBase 时提示保护硬盘",
+   "check_zh": "换基站前，能否说明录像会不会丢失",
    "date": "2026-08-13",
-   "feature": "其他",
+   "feature": "基站",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
    "source_url": "https://apps.apple.com/us/app/id1424956516",
    "version": "6.0.80",
    "id": "pick-2d9af3742c77",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "eufy",
    "change_zh": "安防延迟可按设备分别设置",
-   "check_zh": "在安防系统延迟设置中为不同设备设置不同延迟，确认可分别保存。",
+   "check_zh": "延迟按设备设置时，用户能否分清每台的规则",
    "date": "2026-08-13",
    "feature": "其他",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
@@ -961,7 +961,7 @@
   {
    "brand": "eufy",
    "change_zh": "录制分辨率随场景自动适配",
-   "check_zh": "开启自动录制分辨率后在不同场景录制，确认分辨率会随场景自动调整。",
+   "check_zh": "分辨率自动适配时，用户能否知道当前画质",
    "date": "2026-08-13",
    "feature": "其他",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
@@ -976,7 +976,7 @@
   {
    "brand": "eufy",
    "change_zh": "配网失败新增WiFi自诊断",
-   "check_zh": "故意用错误信息配网至失败，确认页面提供WiFi自诊断结果。",
+   "check_zh": "配网失败后，诊断结论是否说人话",
    "date": "2026-08-13",
    "feature": "配网",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
@@ -991,7 +991,7 @@
   {
    "brand": "eufy",
    "change_zh": "SOS触发手机全屏警报",
-   "check_zh": "按下设备SOS键，确认手机即使静音也全屏弹窗并伴随声音和震动。",
+   "check_zh": "SOS 全屏警报，是否足够醒目又不误报",
    "date": "2026-07-30",
    "feature": "通知",
    "original_text": "- Added Traditional Chinese language support — App follows your system language automatically\n- SOS Emergency Alert: When the Panic button is pressed on your device, your phone triggers a full-screen alert with sound and vibration, even in silent mode\n- Breast Pump Dashboard overhaul: records sync in real time, manual entry and editing supported, precision to 1ml, plus notes and capacity reminders\n- Added a Service tab on the device details page\n- Live video now shows current video quality at a glance\n- Device Settings page UI refreshed for a cleaner, more consistent look\n- Robot vacuum firmware update progress bar no longer gets stuck — clearly shows when the device is restarting\n- One-tap access to customer support when pairing fails, with automatic log upload\n- You can now delete unfamiliar face records to better protect your privacy\n- SD card quality check before formatting to prevent issues caused by low-quality cards\n- Expanded device support; added Spot Mowing guidance for robot lawn mower\n- Various bug fixes and stability improvements",
@@ -1006,7 +1006,7 @@
   {
    "brand": "eufy",
    "change_zh": "直播画面显示当前画质",
-   "check_zh": "打开直播，确认画面上可直接看到当前视频画质。",
+   "check_zh": "直播画质直接可见后，用户还需不需要猜",
    "date": "2026-07-30",
    "feature": "直播",
    "original_text": "- Added Traditional Chinese language support — App follows your system language automatically\n- SOS Emergency Alert: When the Panic button is pressed on your device, your phone triggers a full-screen alert with sound and vibration, even in silent mode\n- Breast Pump Dashboard overhaul: records sync in real time, manual entry and editing supported, precision to 1ml, plus notes and capacity reminders\n- Added a Service tab on the device details page\n- Live video now shows current video quality at a glance\n- Device Settings page UI refreshed for a cleaner, more consistent look\n- Robot vacuum firmware update progress bar no longer gets stuck — clearly shows when the device is restarting\n- One-tap access to customer support when pairing fails, with automatic log upload\n- You can now delete unfamiliar face records to better protect your privacy\n- SD card quality check before formatting to prevent issues caused by low-quality cards\n- Expanded device support; added Spot Mowing guidance for robot lawn mower\n- Various bug fixes and stability improvements",
@@ -1021,7 +1021,7 @@
   {
    "brand": "eufy",
    "change_zh": "设备设置页界面焕新",
-   "check_zh": "打开设备设置页，查看界面样式是否已更新。",
+   "check_zh": "设置页焕新后，常用项位置是否变了",
    "date": "2026-07-30",
    "feature": "其他",
    "original_text": "- Added Traditional Chinese language support — App follows your system language automatically\n- SOS Emergency Alert: When the Panic button is pressed on your device, your phone triggers a full-screen alert with sound and vibration, even in silent mode\n- Breast Pump Dashboard overhaul: records sync in real time, manual entry and editing supported, precision to 1ml, plus notes and capacity reminders\n- Added a Service tab on the device details page\n- Live video now shows current video quality at a glance\n- Device Settings page UI refreshed for a cleaner, more consistent look\n- Robot vacuum firmware update progress bar no longer gets stuck — clearly shows when the device is restarting\n- One-tap access to customer support when pairing fails, with automatic log upload\n- You can now delete unfamiliar face records to better protect your privacy\n- SD card quality check before formatting to prevent issues caused by low-quality cards\n- Expanded device support; added Spot Mowing guidance for robot lawn mower\n- Various bug fixes and stability improvements",
@@ -1036,7 +1036,7 @@
   {
    "brand": "eufy",
    "change_zh": "配网失败可一键联系客服传日志",
-   "check_zh": "配网失败后点击客服入口，确认可一键联系客服且日志自动上传。",
+   "check_zh": "配网失败找客服时，日志上传是否让用户安心",
    "date": "2026-07-30",
    "feature": "配网",
    "original_text": "- Added Traditional Chinese language support — App follows your system language automatically\n- SOS Emergency Alert: When the Panic button is pressed on your device, your phone triggers a full-screen alert with sound and vibration, even in silent mode\n- Breast Pump Dashboard overhaul: records sync in real time, manual entry and editing supported, precision to 1ml, plus notes and capacity reminders\n- Added a Service tab on the device details page\n- Live video now shows current video quality at a glance\n- Device Settings page UI refreshed for a cleaner, more consistent look\n- Robot vacuum firmware update progress bar no longer gets stuck — clearly shows when the device is restarting\n- One-tap access to customer support when pairing fails, with automatic log upload\n- You can now delete unfamiliar face records to better protect your privacy\n- SD card quality check before formatting to prevent issues caused by low-quality cards\n- Expanded device support; added Spot Mowing guidance for robot lawn mower\n- Various bug fixes and stability improvements",
@@ -1051,7 +1051,7 @@
   {
    "brand": "eufy",
    "change_zh": "可删除陌生人脸记录",
-   "check_zh": "在人脸记录中删除一条陌生人脸，确认删除后不再出现在列表中。",
+   "check_zh": "删除陌生人脸后，用户是否知道影响范围",
    "date": "2026-07-30",
    "feature": "隐私",
    "original_text": "- Added Traditional Chinese language support — App follows your system language automatically\n- SOS Emergency Alert: When the Panic button is pressed on your device, your phone triggers a full-screen alert with sound and vibration, even in silent mode\n- Breast Pump Dashboard overhaul: records sync in real time, manual entry and editing supported, precision to 1ml, plus notes and capacity reminders\n- Added a Service tab on the device details page\n- Live video now shows current video quality at a glance\n- Device Settings page UI refreshed for a cleaner, more consistent look\n- Robot vacuum firmware update progress bar no longer gets stuck — clearly shows when the device is restarting\n- One-tap access to customer support when pairing fails, with automatic log upload\n- You can now delete unfamiliar face records to better protect your privacy\n- SD card quality check before formatting to prevent issues caused by low-quality cards\n- Expanded device support; added Spot Mowing guidance for robot lawn mower\n- Various bug fixes and stability improvements",
@@ -1066,7 +1066,7 @@
   {
    "brand": "eufy",
    "change_zh": "格式化前先检测SD卡质量",
-   "check_zh": "对SD卡执行格式化，确认格式化前先进行卡质量检测。",
+   "check_zh": "格式化前检测卡质量，能否避免白格式化",
    "date": "2026-07-30",
    "feature": "其他",
    "original_text": "- Added Traditional Chinese language support — App follows your system language automatically\n- SOS Emergency Alert: When the Panic button is pressed on your device, your phone triggers a full-screen alert with sound and vibration, even in silent mode\n- Breast Pump Dashboard overhaul: records sync in real time, manual entry and editing supported, precision to 1ml, plus notes and capacity reminders\n- Added a Service tab on the device details page\n- Live video now shows current video quality at a glance\n- Device Settings page UI refreshed for a cleaner, more consistent look\n- Robot vacuum firmware update progress bar no longer gets stuck — clearly shows when the device is restarting\n- One-tap access to customer support when pairing fails, with automatic log upload\n- You can now delete unfamiliar face records to better protect your privacy\n- SD card quality check before formatting to prevent issues caused by low-quality cards\n- Expanded device support; added Spot Mowing guidance for robot lawn mower\n- Various bug fixes and stability improvements",
@@ -1081,7 +1081,7 @@
   {
    "brand": "eufy",
    "change_zh": "配网新增PoE连接引导",
-   "check_zh": "添加PoE设备进入配网流程，确认出现PoE连接引导步骤。",
+   "check_zh": "PoE 连接引导，是否说清线缆与供电关系",
    "date": "2026-07-09",
    "feature": "配网",
    "original_text": "Video Playback: Faster first-frame loading, lower latency during smooth streaming, and better audio-video synchronization.\nNetwork Setup Upgrade: Optimized device auto-discovery and web-based network setup, with new PoE connection guidance added.\nMonitoring & Baby Care: Baby monitors now support video sharing between devices and two-way notifications; some models also support dual power modes, including battery power.\nSecurity & Stability: Two-step facial verification is enabled, multiple crashes have been fixed, and overall operation is now safer and more stable.",
@@ -1096,7 +1096,7 @@
   {
    "brand": "eufy",
    "change_zh": "婴儿监视器支持设备间视频分享",
-   "check_zh": "在婴儿监视器上开启设备间视频分享，确认另一台设备能看到画面。",
+   "check_zh": "设备间分享画面时，隐私边界是否清楚",
    "date": "2026-07-09",
    "feature": "其他",
    "original_text": "Video Playback: Faster first-frame loading, lower latency during smooth streaming, and better audio-video synchronization.\nNetwork Setup Upgrade: Optimized device auto-discovery and web-based network setup, with new PoE connection guidance added.\nMonitoring & Baby Care: Baby monitors now support video sharing between devices and two-way notifications; some models also support dual power modes, including battery power.\nSecurity & Stability: Two-step facial verification is enabled, multiple crashes have been fixed, and overall operation is now safer and more stable.",
@@ -1111,7 +1111,7 @@
   {
    "brand": "eufy",
    "change_zh": "启用两步人脸验证",
-   "check_zh": "进行需要验证的操作，确认流程包含两步人脸验证。",
+   "check_zh": "两步人脸验证，是否增加不必要的等待",
    "date": "2026-07-09",
    "feature": "隐私",
    "original_text": "Video Playback: Faster first-frame loading, lower latency during smooth streaming, and better audio-video synchronization.\nNetwork Setup Upgrade: Optimized device auto-discovery and web-based network setup, with new PoE connection guidance added.\nMonitoring & Baby Care: Baby monitors now support video sharing between devices and two-way notifications; some models also support dual power modes, including battery power.\nSecurity & Stability: Two-step facial verification is enabled, multiple crashes have been fixed, and overall operation is now safer and more stable.",
@@ -1126,7 +1126,7 @@
   {
    "brand": "Reolink",
    "change_zh": "分享设备可选择是否开放录像",
-   "check_zh": "分享设备时关闭录像访问选项，确认被分享者无法查看录像。",
+   "check_zh": "分享时不开放录像，被分享者看到的是什么",
    "date": "2026-11-21",
    "feature": "隐私",
    "original_text": "Added an option to include or exclude access to recorded videos when sharing a device.\nAdded fast-forward and rewind buttons for video playback.\nAdded a setting to automatically turn off the light (Elite Floodlight WiFi) after a specified time when switched on manually.\nFixed various bugs.",
@@ -1141,7 +1141,7 @@
   {
    "brand": "Reolink",
    "change_zh": "手动开灯后可定时自动关灯",
-   "check_zh": "在Elite Floodlight WiFi上设置自动关灯时间，手动开灯后确认到时自动关闭。",
+   "check_zh": "手动开灯后自动关，用户能否预知关灯时间",
    "date": "2026-11-21",
    "feature": "其他",
    "original_text": "Added an option to include or exclude access to recorded videos when sharing a device.\nAdded fast-forward and rewind buttons for video playback.\nAdded a setting to automatically turn off the light (Elite Floodlight WiFi) after a specified time when switched on manually.\nFixed various bugs.",
@@ -1156,7 +1156,7 @@
   {
    "brand": "Reolink",
    "change_zh": "iPad横屏支持四方向与画中画",
-   "check_zh": "在iPad上横屏观看并旋转四个方向，确认画面适配且可开启画中画。",
+   "check_zh": "横屏旋转时，画面是否始终完整",
    "date": "2026-10-25",
    "feature": "直播",
    "original_text": "1. Added support for iPhone Duo, including basic features such as live view and playback.\n2. Optimized the landscape mode on iPad, with support for all four orientations and Picture-in-Picture display.\n3. Added a confirmation prompt when manually activating the Siren to prevent unexpected loud sounds.",
@@ -1171,7 +1171,7 @@
   {
    "brand": "Reolink",
    "change_zh": "手动开启警笛新增确认弹窗",
-   "check_zh": "手动开启警笛，确认先弹出确认提示再发声。",
+   "check_zh": "警笛确认弹窗，是否既防误触又不耽误事",
    "date": "2026-10-25",
    "feature": "其他",
    "original_text": "1. Added support for iPhone Duo, including basic features such as live view and playback.\n2. Optimized the landscape mode on iPad, with support for all four orientations and Picture-in-Picture display.\n3. Added a confirmation prompt when manually activating the Siren to prevent unexpected loud sounds.",
@@ -1186,7 +1186,7 @@
   {
    "brand": "Reolink",
    "change_zh": "昼夜模式设置界面改版",
-   "check_zh": "打开昼夜模式设置，查看界面是否已采用新版设计。",
+   "check_zh": "昼夜模式改版后，选项含义是否更直白",
    "date": "2026-09-23",
    "feature": "其他",
    "original_text": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls.",
@@ -1201,7 +1201,7 @@
   {
    "brand": "Reolink",
    "change_zh": "显示设置重新分组并改文案",
-   "check_zh": "打开显示设置，确认功能已重新分组且文案表述已更新。",
+   "check_zh": "设置重新分组后，常用项是否更容易找",
    "date": "2026-09-23",
    "feature": "其他",
    "original_text": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls.",
@@ -1216,7 +1216,7 @@
   {
    "brand": "Reolink",
    "change_zh": "事件类型筛选记住上次选择",
-   "check_zh": "在事件历史中选定事件类型后退出再进入，确认筛选保持上次选择。",
+   "check_zh": "筛选被记住后，用户会不会以为事件丢了",
    "date": "2026-09-23",
    "feature": "回放",
    "original_text": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls.",
@@ -1231,7 +1231,7 @@
   {
    "brand": "Reolink",
    "change_zh": "首页WiFi存储图标可点击跳转",
-   "check_zh": "在摄像机首页点击Wi-Fi和存储图标，确认分别跳转到对应设置页。",
+   "check_zh": "状态图标可点后，用户是否知道能点",
    "date": "2026-09-23",
    "feature": "其他",
    "original_text": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls.",
@@ -1246,7 +1246,7 @@
   {
    "brand": "Reolink",
    "change_zh": "自动取景提示开启全屏模式",
-   "check_zh": "在OMVI系列经典播放器中开启自动取景，确认弹出开启全屏模式的提示。",
+   "check_zh": "全屏提示出现时，是否打断正在看的画面",
    "date": "2026-09-23",
    "feature": "直播",
    "original_text": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls.",
@@ -1261,7 +1261,7 @@
   {
    "brand": "Reolink",
    "change_zh": "图像拼接改用滑杆调节",
-   "check_zh": "打开图像拼接设置，拖动滑杆确认可替代原加减按钮调节。",
+   "check_zh": "滑杆调节拼接时，效果是否实时可见",
    "date": "2026-09-23",
    "feature": "其他",
    "original_text": "1.Day & Night: Features have been redesigned with an updated UI.\n2.Display: Features have been regrouped, with updated wording for improved clarity.\n3.Event History: The Event Type filter now remembers your last selection, making it easier to quickly view the event types you care about.\n4.Quick Access on Home Page: Icons such as Wi-Fi and Storage on the camera home page are now clickable, providing quick access to the corresponding settings pages.\n5.Auto Framing: For OMVI series cameras, when Auto Framing is enabled in Classic Player mode, you'll be prompted to also enable Full-Screen mode.\n6.Image Stitching: Adjust stitching settings with a slider instead of the previous +/- controls.",
@@ -1276,7 +1276,7 @@
   {
    "brand": "aosu",
    "change_zh": "更多设备支持双向语音",
-   "check_zh": "在新增支持的设备直播页使用双向语音，确认可与设备端通话。",
+   "check_zh": "双向语音入口，在直播里是否一眼能找到",
    "date": "2026-12-17",
    "feature": "直播",
    "original_text": "1. Added support for two-way audio on more devices.\n2. Improved the setup experience for camera kits and fixed an issue where successful connections could be incorrectly reported as timed out.\n3. Improved the reliability of MicroSD recording downloads.",
@@ -1290,23 +1290,23 @@
   },
   {
    "brand": "aosu",
-   "change_zh": "安防报告时间跟随手机时制",
-   "check_zh": "切换手机的12/24小时制后打开安防报告，确认报告时间格式随之变化。",
+   "change_zh": "安全报告时间跟随手机时制",
+   "check_zh": "报告里的时间，是否和手机的时间格式一致",
    "date": "2026-12-03",
-   "feature": "其他",
+   "feature": "安全报告",
    "original_text": "Improved Security Report with clearer event timestamps and camera names for easier review.\nThe time of Security Report now match your phone's 12/24-hour setting.\nEnhanced the cloud storage and SD card management experience.",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.12.10",
    "id": "pick-a748bd3775d6",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "aosu",
    "change_zh": "登录配网页新增客服按钮",
-   "check_zh": "打开登录页和配网页，确认页面上有可点击的客服按钮。",
+   "check_zh": "配网卡住时，客服入口是否就在手边",
    "date": "2026-11-20",
    "feature": "配网",
    "original_text": "Improvements in version 5.11.30 include:\n•  Added a support button to the login and setup screens. Tap it whenever you need help.\n• Live view opens faster, and switching between cameras is more reliable.\n• Fixed playback issues when switching from memory card to cloud recordings.",
@@ -1320,53 +1320,53 @@
   },
   {
    "brand": "aosu",
-   "change_zh": "安防报告首页卡按优先级展示",
-   "check_zh": "打开首页查看安防报告卡片，确认卡片按事件优先级排序展示。",
+   "change_zh": "安全报告首页卡按优先级展示",
+   "check_zh": "首页最先看到的，是不是最重要的事件",
    "date": "2026-11-12",
-   "feature": "其他",
+   "feature": "安全报告",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.11.20",
    "id": "pick-72bc6fe0624f",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "aosu",
-   "change_zh": "安防报告新增每日摘要",
-   "check_zh": "打开安防报告，确认报告中包含按日汇总的摘要内容。",
+   "change_zh": "安全报告新增每日摘要",
+   "check_zh": "只看摘要，用户能否知道今天有没有异常",
    "date": "2026-11-12",
-   "feature": "其他",
+   "feature": "安全报告",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.11.20",
    "id": "pick-902d0f35a644",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "aosu",
-   "change_zh": "安防报告事件亮点可直接回放",
-   "check_zh": "在安防报告中点击事件亮点，确认可直接播放对应录像。",
+   "change_zh": "安全报告里的重点事件可直接回放",
+   "check_zh": "从报告到对应录像，需要点几次",
    "date": "2026-11-12",
-   "feature": "回放",
+   "feature": "安全报告",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.11.20",
    "id": "pick-c308c645919c",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "aosu",
    "change_zh": "更多型号配网时检查固件",
-   "check_zh": "添加新增支持型号走配网流程，确认过程中会检查固件。",
+   "check_zh": "配网中检查固件，会不会让用户以为卡住了",
    "date": "2026-11-12",
    "feature": "配网",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
@@ -1381,7 +1381,7 @@
   {
    "brand": "aosu",
    "change_zh": "回放列表加载失败可恢复",
-   "check_zh": "在回放列表加载失败后重试，确认列表能恢复正常加载。",
+   "check_zh": "回放加载失败时，用户是否知道下一步做什么",
    "date": "2026-11-12",
    "feature": "回放",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
@@ -1396,7 +1396,7 @@
   {
    "brand": "aosu",
    "change_zh": "返回App自动重载SD卡回放",
-   "check_zh": "播放SD卡录像时切出App再返回，确认回放自动重新加载。",
+   "check_zh": "切出再回来，回放位置是否还停在原处",
    "date": "2026-10-22",
    "feature": "回放",
    "original_text": "Improvements in version 5.10.20 include: \n• Smoother setup updates.\n• Easier refreshing and browsing of recordings.\n• Automatic SD card playback reloading when returning to the app.",
@@ -1411,22 +1411,22 @@
   {
    "brand": "SwitchBot",
    "change_zh": "AI Guard新增故事摘要",
-   "check_zh": "在AI Guard Plan Ultra中确认Story Summary的入口与呈现方式。",
+   "check_zh": "摘要能否说清时间、地点和人物",
    "date": "2026-10-29",
-   "feature": "回放",
+   "feature": "安全报告",
    "original_text": "1. AI Guard Plan Ultra now includes Story Summary and a new event list. \n2. Video Doorbell now supports call-style ring notifications. \n3. Add devices by taking a photo of the product packaging. \n4. KATA Friends: Set your birthday in \"Family & Friends\" > \"Your Profile\" to get a birthday greeting in the app. \n5. Pet Mode Air Purifier D1, Pet Hair Dryer Box Drybo, and Pet Feeder now work as Automation triggers and Scene/Automation actions. \n\nIf you encounter any problems, please visit the Support page of our app.",
    "source_url": "https://apps.apple.com/us/app/id1087374760",
    "version": "10.8",
    "id": "pick-feb19185e62c",
    "image_url": "",
    "image_note": "无",
-   "manual": false,
+   "manual": true,
    "seed": "version_history_6m"
   },
   {
    "brand": "SwitchBot",
    "change_zh": "AI Guard新增事件列表",
-   "check_zh": "在AI Guard Plan Ultra中确认新事件列表的入口与信息层级。",
+   "check_zh": "事件列表的信息层级，是否先给结论",
    "date": "2026-10-29",
    "feature": "回放",
    "original_text": "1. AI Guard Plan Ultra now includes Story Summary and a new event list. \n2. Video Doorbell now supports call-style ring notifications. \n3. Add devices by taking a photo of the product packaging. \n4. KATA Friends: Set your birthday in \"Family & Friends\" > \"Your Profile\" to get a birthday greeting in the app. \n5. Pet Mode Air Purifier D1, Pet Hair Dryer Box Drybo, and Pet Feeder now work as Automation triggers and Scene/Automation actions. \n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1441,7 +1441,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "门铃来电式响铃通知",
-   "check_zh": "按下Video Doorbell后，确认响铃通知是否以通话样式呈现。",
+   "check_zh": "门铃来电式通知，会不会和真来电混淆",
    "date": "2026-10-29",
    "feature": "通知",
    "original_text": "1. AI Guard Plan Ultra now includes Story Summary and a new event list. \n2. Video Doorbell now supports call-style ring notifications. \n3. Add devices by taking a photo of the product packaging. \n4. KATA Friends: Set your birthday in \"Family & Friends\" > \"Your Profile\" to get a birthday greeting in the app. \n5. Pet Mode Air Purifier D1, Pet Hair Dryer Box Drybo, and Pet Feeder now work as Automation triggers and Scene/Automation actions. \n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1456,7 +1456,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "拍产品包装添加设备",
-   "check_zh": "在添加设备流程中拍摄产品包装，确认识别后进入的配网步骤。",
+   "check_zh": "拍包装添加时，识别失败后用户往哪走",
    "date": "2026-10-29",
    "feature": "配网",
    "original_text": "1. AI Guard Plan Ultra now includes Story Summary and a new event list. \n2. Video Doorbell now supports call-style ring notifications. \n3. Add devices by taking a photo of the product packaging. \n4. KATA Friends: Set your birthday in \"Family & Friends\" > \"Your Profile\" to get a birthday greeting in the app. \n5. Pet Mode Air Purifier D1, Pet Hair Dryer Box Drybo, and Pet Feeder now work as Automation triggers and Scene/Automation actions. \n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1471,7 +1471,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "AI Guard支持人脸识别",
-   "check_zh": "在AI Guard Plan Plus或Ultra中确认人脸识别的开启入口与结果呈现。",
+   "check_zh": "人脸识别结果，用户能否纠正认错的人",
    "date": "2026-09-22",
    "feature": "检测",
    "original_text": "1. AI Guard Plan Plus and Ultra subscribers can now use facial recognition and package detection, and receive push notifications with image previews. \n2. A free trial of the AI Guard Plan Plus is now available to users who have never activated AI Guard Plan. \n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1486,7 +1486,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "AI Guard支持包裹检测",
-   "check_zh": "在AI Guard Plan Plus或Ultra中确认包裹检测的开启入口与事件呈现。",
+   "check_zh": "包裹检测提醒，是否和普通移动提醒分得开",
    "date": "2026-09-22",
    "feature": "检测",
    "original_text": "1. AI Guard Plan Plus and Ultra subscribers can now use facial recognition and package detection, and receive push notifications with image previews. \n2. A free trial of the AI Guard Plan Plus is now available to users who have never activated AI Guard Plan. \n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1501,7 +1501,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "推送通知带图片预览",
-   "check_zh": "触发AI Guard事件后，确认推送通知中图片预览的呈现方式。",
+   "check_zh": "通知带图片后，用户是否不用点开就懂",
    "date": "2026-09-22",
    "feature": "通知",
    "original_text": "1. AI Guard Plan Plus and Ultra subscribers can now use facial recognition and package detection, and receive push notifications with image previews. \n2. A free trial of the AI Guard Plan Plus is now available to users who have never activated AI Guard Plan. \n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1516,7 +1516,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "夜视模式选项更清晰",
-   "check_zh": "打开Pan/Tilt Cam Plus 2K、Pan/Tilt Cam Plus 3K或Video Doorbell的夜视设置，确认模式与选项文案。",
+   "check_zh": "夜视选项文案，用户能否分清差别",
    "date": "2026-09-16",
    "feature": "直播",
    "original_text": "1. KATA Friends can now include your conversations in its diary.\n2. Improved AI Art Frame photo editing and syncing, with filter previews.\n3. Improved Night Vision settings for Pan/Tilt Cam Plus 2K, Pan/Tilt Cam Plus 3K, and Video Doorbell for clearer modes and options.\n4. Lock Vision (Pro) now supports Scheduled Passcodes. Firmware V22.20.21 required.\n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1531,7 +1531,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "户外云台定时自动校准",
-   "check_zh": "在Outdoor Pan/Tilt Cam 3K设置中确认定时自动云台校准的计划方式。",
+   "check_zh": "云台自动校准时，会不会错过关键画面",
    "date": "2026-09-09",
    "feature": "其他",
    "original_text": "1. SwitchBot App now supports adding RGBICWW Light Bars, a new product.\n2. KATA AI Assistant now supports environmental data charts, custom Bot name recognition, and Nanoleaf light control. \n3. SwitchBot App now supports viewing feature update notes under Preferences > About > What's New. Besides, when a new version is available, you can now tap App Version on the About page to open the app store and update.\n4. Nanoleaf devices now support Automation, Scenes, and Siri Shortcuts controls.\n5. Outdoor Pan/Tilt Cam 3K now supports scheduled auto pan/tilt calibration (firmware version 1.0.0.009 required). \n6. Battery Circulator Fan, Circulator Fan, Standing Circulator Fan, and Battery Circulator Fan 2 Pro now support iOS VoiceOver . \n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1546,7 +1546,7 @@
   {
    "brand": "SwitchBot",
    "change_zh": "单条录像页可向AI提问",
-   "check_zh": "打开单条录像页使用Ask AI，确认可围绕该录像继续追问。",
+   "check_zh": "向录像提问时，回答能否落到具体片段",
    "date": "2026-08-17",
    "feature": "回放",
    "original_text": "1. Ask AI is now available from individual recording pages, so you can ask questions about a specific recording and follow up in context.\n2. Added an AI MindClip Web entry in Profile. You can use it to scan a QR code and sign in to AI MindClip Web.\n3. You can now long-press any word in a transcript and add it to Glossary.\n4. Added weekly summary history.\n5. Fixed other known issues.\n\nIf you encounter any problems, please visit the Support page of our app.",
@@ -1564,7 +1564,7 @@
    "date": "2026-11-19",
    "feature": "检测",
    "change_zh": "未选检测区域退出时保持关闭",
-   "check_zh": "进入检测区域设置不选区域直接退出，确认检测区域保持关闭而不是默认全开",
+   "check_zh": "没选区域就退出，用户是否知道检测没开启",
    "source_url": "https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware",
    "original_text": "Updated Detection Zone settings to remain off when users exit without any detection area selected.\nUpdated the in-app subscription cancellation flow across iOS and Android with revised steps, clearer subscription benefits, and improved retention offers.\nBug fixes.",
    "id": "pick-fe9cc5cb0d5a",
@@ -1579,7 +1579,7 @@
    "date": "2026-11-04",
    "feature": "配网",
    "change_zh": "太阳能摄像机安装引导更新",
-   "check_zh": "走 Solar Cam 安装流程，看导航、示意图和安装提示是否比旧版清楚",
+   "check_zh": "太阳能摄像机安装时，朝向引导是否说得清",
    "source_url": "https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware",
    "original_text": "Updated Wyze Solar Cam/Wyze Battery Cam mounting guide navigation, setup illustrations, and installation tips.\nBug fixes.",
    "id": "pick-e3036e6a4e5e",
@@ -1594,7 +1594,7 @@
    "date": "2026-09-16",
    "feature": "通知",
    "change_zh": "存储卡低空间与错误弹窗改进",
-   "check_zh": "让 microSD 接近写满或出错，看弹窗是否说明原因和下一步",
+   "check_zh": "存储卡快满时，用户提前多久收到提醒",
    "source_url": "https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware",
    "original_text": "Improved in-app pop-up messages for low microSD card storage and microSD card errors.\nImproved Motion Tagging behavior when Pan Scan and Tracking are enabled at the same time.\nFixed an issue where the Wi-Fi signal strength was displayed incorrectly during setup.\nFixed an issue where microSD card recordings could not be played back.\nFixed an issue where enabling the IR lights while the device was turned off did not take effect after the device was turned back on.",
    "id": "pick-99355ee39bfb",
@@ -1609,7 +1609,7 @@
    "date": "2026-09-16",
    "feature": "检测",
    "change_zh": "云台扫描与追踪同开时标记改进",
-   "check_zh": "同时开启 Pan Scan 与 Tracking，看移动标记是否还跟得上目标",
+   "check_zh": "扫描与追踪同开时，标记是否说得清状态",
    "source_url": "https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware",
    "original_text": "Improved in-app pop-up messages for low microSD card storage and microSD card errors.\nImproved Motion Tagging behavior when Pan Scan and Tracking are enabled at the same time.\nFixed an issue where the Wi-Fi signal strength was displayed incorrectly during setup.\nFixed an issue where microSD card recordings could not be played back.\nFixed an issue where enabling the IR lights while the device was turned off did not take effect after the device was turned back on.",
    "id": "pick-035b375921d2",
@@ -1624,7 +1624,7 @@
    "date": "2026-08-31",
    "feature": "配网",
    "change_zh": "添加设备支持分类与模糊搜索",
-   "check_zh": "在添加设备页用类目和模糊关键词搜索，看能否更快找到型号",
+   "check_zh": "设备很多时，搜索能否快速定位目标",
    "source_url": "https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware",
    "original_text": "Added support for category-based and fuzzy keyword searches during the \"Add Device\" process.\nBug fixes.",
    "id": "pick-f22e766cfea1",
@@ -1639,7 +1639,7 @@
    "date": "2026-08-24",
    "feature": "回放",
    "change_zh": "60天云存储体验更新",
-   "check_zh": "打开云存储录像列表，看 60 天保留范围和过期提示是否清楚",
+   "check_zh": "云存储体验变化，用户感知最明显的是什么",
    "source_url": "https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware",
    "original_text": "Updates to the 60-day cloud storage experience.\nBug fixes.",
    "id": "pick-9acd8f2b3449",
@@ -1654,7 +1654,7 @@
    "date": "2026-09-30",
    "feature": "回放",
    "change_zh": "AI搜索跨录像找片段",
-   "check_zh": "用一句话描述事件，看搜索能否跨摄像机录像找到相关片段",
+   "check_zh": "AI 搜索结果，用户能否判断片段是否找对",
    "source_url": "https://apps.apple.com/us/app/id6504659499",
    "original_text": "• Introducing AI Smart Search+ Beta: Lorex Connect Cloud+ subscribers can now beta test our new AI-powered search experience to quickly find relevant moments and events across their camera recordings.\n• Fixed issues with cloud thumbnails, event matching, and playback across supported cameras.\n• Resolves issues with detection schedules, notifications, and events.\n• Additional bug fixes and stability improvements",
    "id": "pick-41ebb3b2972b",
@@ -1669,7 +1669,7 @@
    "date": "2026-07-21",
    "feature": "配网",
    "change_zh": "摄像机与录像机配网引导改进",
-   "check_zh": "走一遍新机配网，看步骤提示和失败恢复是否比旧版顺",
+   "check_zh": "配网引导改进后，新手卡住的点是否减少",
    "source_url": "https://apps.apple.com/us/app/id6504659499",
    "original_text": "• Improved onboarding and setup for supported cameras and recorders.\n• Fixed issues affecting notifications, playback, and recording downloads.\n• Improved detection settings, Motion Zones, and supported camera features.\n• Corrected various UI text, labels, and error messages.\n• General performance improvements and bug fixes.",
    "id": "pick-2b71abe3d3d8",
@@ -1693,7 +1693,7 @@
     "从基站添加摄像机"
    ],
    "change_zh": "AI Hub可添加第三方RTSP摄像机",
-   "check_zh": "从AI Hub里添加第三方摄像机时，RTSP链接粘贴和命名步骤是否顺畅",
+   "check_zh": "第三方摄像机接进来后，和自家设备看起来是否一致",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://support.switch-bot.com/hc/en-us/articles/46064906022295-How-to-Add-Non-SwitchBot-Cameras-to-SwitchBot-AI-Hub",
@@ -1707,13 +1707,13 @@
    "version": "AI MindClip",
    "date": "2026-12-24",
    "date_type": "published",
-   "feature": "安全日报",
+   "feature": "安全报告",
    "tags": [
-    "安全日报",
+    "安全报告",
     "基站"
    ],
    "change_zh": "每日摘要需录像上传并完成AI分析",
-   "check_zh": "没有录像或未处理完时，日报空状态是否说明原因",
+   "check_zh": "没有报告的那天，用户能否知道是没事还是没生成",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://support.switch-bot.com/hc/en-us/articles/46065686895127-Why-Wasn-t-a-Daily-Summary-Generated-for-Some-Days",
@@ -1732,7 +1732,7 @@
     "跨镜追踪"
    ],
    "change_zh": "人脸追踪汇总同一人跨镜活动",
-   "check_zh": "同一人出现在多台摄像机时，追踪记录是否按时间串联",
+   "check_zh": "同一个人跨摄像机出现时，记录能否串成一条线",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://www.tapo.com/us/faqs/how-to-enable-and-use-aireal-features-in-the-tapo-app",
@@ -1746,12 +1746,12 @@
    "version": "Aireal",
    "date": "2026-12-17",
    "date_type": "published",
-   "feature": "安全日报",
+   "feature": "安全报告",
    "tags": [
-    "安全日报"
+    "安全报告"
    ],
    "change_zh": "每日摘要汇总当天关键事件",
-   "check_zh": "日报推送时间和通知页入口是否容易找到",
+   "check_zh": "日报在什么时候出现，用户会不会错过",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://www.tapo.com/us/faqs/how-to-enable-and-use-aireal-features-in-the-tapo-app",
@@ -1772,7 +1772,7 @@
     "从基站添加摄像机"
    ],
    "change_zh": "AI Hub最多关联8台摄像机",
-   "check_zh": "从基站添加摄像机时，兼容型号和上限是否提前说明",
+   "check_zh": "关联到上限时，用户是否提前知道还剩几个位置",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://support.switch-bot.com/hc/en-us/articles/45597780951191-How-to-Link-SwitchBot-Cameras-to-SwitchBot-AI-Hub",
@@ -1812,7 +1812,7 @@
     "基站"
    ],
    "change_zh": "HomeBase跨镜追踪同一人并过滤误报",
-   "check_zh": "跨镜事件是否合并呈现，误报过滤是否可感知",
+   "check_zh": "跨镜合并后，误报过滤的痕迹用户能否感知",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://us.eufy.com/blogs/security-camera/eufy-nvr-vs-homebase",
@@ -1832,7 +1832,7 @@
     "绑定基站"
    ],
    "change_zh": "Home Hub 2管最多8台摄像机",
-   "check_zh": "从基站看多路直播和回放时，入口是否集中",
+   "check_zh": "多台摄像机归一个基站后，入口是否更集中",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://ifa.vporoom.com/2026-10-15-Reolink-Launches-Home-Hub-2,-Now-Available-for-Purchase,-With-Local-AI-Video-Search-and-Subscription-Free-Local-Storage",
@@ -1852,7 +1852,7 @@
     "基站"
    ],
    "change_zh": "跨镜追踪把同一目标合并成一条视频",
-   "check_zh": "合并后的事件能否看清目标移动顺序",
+   "check_zh": "合并成一条视频后，移动顺序是否看得清",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://ifa.vporoom.com/2026-10-15-Reolink-Launches-Home-Hub-2,-Now-Available-for-Purchase,-With-Local-AI-Video-Search-and-Subscription-Free-Local-Storage",
@@ -1866,13 +1866,13 @@
    "version": "Home Hub 2",
    "date": "2026-10-15",
    "date_type": "published",
-   "feature": "安全日报",
+   "feature": "安全报告",
    "tags": [
-    "安全日报",
+    "安全报告",
     "基站"
    ],
    "change_zh": "安全摘要按日周月统计并直达回放",
-   "check_zh": "日报统计点进去是否能直接跳到对应回放",
+   "check_zh": "报告里的统计，能否一键落到对应录像",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://ifa.vporoom.com/2026-10-15-Reolink-Launches-Home-Hub-2,-Now-Available-for-Purchase,-With-Local-AI-Video-Search-and-Subscription-Free-Local-Storage",
@@ -1886,57 +1886,16 @@
    "version": "Secure 7",
    "date": "2026-09-15",
    "date_type": "published",
-   "feature": "安全日报",
+   "feature": "安全报告",
    "tags": [
-    "安全日报"
+    "安全报告"
    ],
    "change_zh": "汇总过去24小时重点事件",
-   "check_zh": "安静的一天是否给明确的无事状态",
+   "check_zh": "没什么事时，摘要是否直接说明一切正常",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://blog.arlo.com/arlo-innovations/arlo-secure-7/",
    "original_text": "Arlo Secure 7 arrives September 15, 2026, and includes Threat Assessment and Arlo Summary. Available on demand, Arlo Summary reviews the past 24 hours of video recordings, filters out routine activity, and uses AI to create a short, easy-to-read recap of what matters most. The recap appears as a new event in your Feed. On quieter days, you will get a simple all-clear. Arlo Summary is included in all Arlo Secure plans.",
-   "manual": false,
-   "seed": "official_theme_sources"
-  },
-  {
-   "id": "theme-reolink-cross-events",
-   "brand": "Reolink",
-   "version": "Home Hub 2",
-   "date": "2026-09-07",
-   "date_type": "lastmod",
-   "feature": "跨镜追踪",
-   "tags": [
-    "跨镜追踪",
-    "基站",
-    "安全日报"
-   ],
-   "change_zh": "跨镜事件按外貌特征归组同一人",
-   "check_zh": "不用人脸识别时，归组依据是否向用户说清",
-   "image_url": "",
-   "image_note": "无",
-   "source_url": "https://support.reolink.com/articles/57217747457305-Introduction-to-Reolink-Cross-Camera-Events/",
-   "original_text": "Reolink Cross-Camera Events is a new feature on Reolink Home Hub 2 that automatically groups recordings of similar or related individuals captured by different cameras into a single event. It does not use facial recognition. Instead, it identifies and groups targets based on visual attributes, such as hair length, clothing color, and the presence of glasses. View via Smart Security Summary > Daily Report, or Event History with the Cross-Camera Events filter.",
-   "manual": false,
-   "seed": "official_theme_sources"
-  },
-  {
-   "id": "theme-wyze-stories-grouping",
-   "brand": "Wyze",
-   "version": "Stories",
-   "date": "2026-09-01",
-   "date_type": "updated",
-   "feature": "跨镜追踪",
-   "tags": [
-    "跨镜追踪",
-    "安全日报"
-   ],
-   "change_zh": "Stories把多台摄像机片段串成一件事",
-   "check_zh": "同一事件跨摄像机时是否只发一条通知",
-   "image_url": "",
-   "image_note": "无",
-   "source_url": "https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories",
-   "original_text": "Wyze Stories uses AI to turn a long list of individual motion clips into a short, scannable feed of what actually happened. Related clips are collected into a single story with a title, a summary written in plain language, and all of the clips in one place. Wyze Stories understands that several clips belong to the same real-world activity and connects them, including clips from different cameras.",
    "manual": false,
    "seed": "official_theme_sources"
   },
@@ -1946,19 +1905,216 @@
    "version": "Stories",
    "date": "2026-09-01",
    "date_type": "updated",
-   "feature": "安全日报",
+   "feature": "安全报告",
    "tags": [
-    "安全日报",
+    "安全报告",
     "跨镜追踪"
    ],
    "change_zh": "Stories用标题和摘要讲清当天事件",
-   "check_zh": "日报标题和摘要能否让人不用点开就懂",
+   "check_zh": "只看标题和摘要，能否知道今天发生了什么",
    "image_url": "",
    "image_note": "无",
    "source_url": "https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories",
    "original_text": "Instead of scrolling through dozens of separate Person Detected alerts, related clips are collected into a single story with a title, a summary written in plain language, and all of the clips in one place. For example, five separate clips of someone walking up your driveway, taking a package from the porch, and leaving become one story: Package picked up at front door, 9:03 - 9:05 AM.",
    "manual": false,
    "seed": "official_theme_sources"
+  }
+ ],
+ "picks_patch": [
+  {
+   "id": "add-reolink-cross-camera",
+   "brand": "Reolink",
+   "version": "Home Hub 2",
+   "date": "2026-09-07",
+   "feature": "跨镜追踪",
+   "change_zh": "同一个人的多机录像归为一个事件",
+   "check_zh": "合并后，用户能否看出顺序，并切换到某台摄像机",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.reolink.com/articles/57217747457305-Introduction-to-Reolink-Cross-Camera-Events/",
+   "original_text": "Reolink Cross-Camera Events is a new feature on Reolink Home Hub 2 that automatically groups recordings of similar or related individuals captured by different cameras into a single event.",
+   "manual": true
+  },
+  {
+   "id": "add-wyze-stories",
+   "brand": "Wyze",
+   "version": "Stories",
+   "date": "2026-09-01",
+   "feature": "跨镜追踪",
+   "change_zh": "相关片段合成带摘要的故事",
+   "check_zh": "合并后，还能不能看到每一条原始事件",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories",
+   "original_text": "Wyze Stories uses AI to turn a long list of individual motion clips into a short, scannable feed of what actually happened.",
+   "manual": true
+  },
+  {
+   "id": "add-arlo-summary",
+   "brand": "Arlo",
+   "version": "Arlo Secure 7",
+   "date": "2026-09-15",
+   "feature": "安全报告",
+   "change_zh": "一键总结过去 24 小时",
+   "check_zh": "没什么事时，摘要会不会直接说明一切正常",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://blog.arlo.com/arlo-innovations/arlo-secure-7/",
+   "original_text": "Arlo Summary reviews the past 24 hours of security footage, highlights the moments that matter most, and creates a new event in your Feed with a short, AI-generated recap. On quieter days, you'll get a simple all-clear.",
+   "manual": true
+  }
+ ],
+ "pains_user": [
+  {
+   "issue": "detection",
+   "issue_zh": "有移动提醒却没有录像",
+   "check_zh": "没有录像时，能否说明是未开启、不在时段内还是保存失败",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 18,
+   "count_prev_30d": 9,
+   "brands": {
+    "Aqara": 8,
+    "Wyze": 7,
+    "eufy": 2,
+    "aosu": 1
+   },
+   "items": [
+    {
+     "title_zh": "收到移动提醒，却没有录像，也看不出原因",
+     "brand": "绿米 Aqara",
+     "date": "2026-12-27",
+     "original_text": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera could not write to the card, or that the app could not determine the cause. This would help narrow down which setting or storage destination to check before changing anything.",
+     "source_url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750"
+    }
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
+  },
+  {
+   "issue": "alerts",
+   "issue_zh": "警报响了却不知道触发来源",
+   "check_zh": "警报记录里有没有写明触发来源",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 9,
+   "count_prev_30d": 1,
+   "brands": {
+    "Aqara": 3,
+    "Wyze": 2,
+    "aosu": 2,
+    "Ring": 1,
+    "eufy": 1
+   },
+   "items": [
+    {
+     "title_zh": "警报响了，想知道是哪台设备触发的",
+     "brand": "绿米 Aqara",
+     "date": "2026-12-24",
+     "original_text": "If a door sensor triggers an automation that plays a sound on several cameras, I’d like the alarm history to show what set it off. An entry like “Back door opened at 02:14 → Night alarm → Hall camera and porch camera” would tell me where to look first. Could each alarm entry show the triggering device or manual action, the automation that ran, and which devices were asked to sound?",
+     "source_url": "https://forum.aqara.com/t/could-aqara-home-show-which-device-started-an-alarm/372835"
+    }
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
+  },
+  {
+   "issue": "pair",
+   "issue_zh": "找不到添加摄像机的入口",
+   "check_zh": "已有基站时，添加摄像机的入口是否明显",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 16,
+   "count_prev_30d": 7,
+   "brands": {
+    "Aqara": 6,
+    "Wyze": 5,
+    "aosu": 3,
+    "eufy": 1,
+    "Ring": 1
+   },
+   "items": [
+    {
+     "title_zh": "App 里只有录像机，找不到添加摄像机的入口",
+     "brand": "eufy",
+     "date": "2026-12-21",
+     "original_text": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
+     "source_url": "https://community.eufy.com/t/need-help-on-ho/5835163"
+    }
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
+  },
+  {
+   "issue": "storage",
+   "issue_zh": "存储卡反复提示要格式化",
+   "check_zh": "反复提醒时，能否说明原因和下一步",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 16,
+   "count_prev_30d": 6,
+   "brands": {
+    "eufy": 5,
+    "Aqara": 5,
+    "aosu": 3,
+    "ANNKE": 2,
+    "综合论坛": 1
+   },
+   "items": [
+    {
+     "title_zh": "存储卡格式化后，仍反复提示要格式化",
+     "brand": "eufy",
+     "date": "2026-12-21",
+     "original_text": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format the SD card immediately\". I then go to the app, General, Storage, and format the SD card, and it erases recorded events. Why does it keep saying format SD card again and again, and is there any way to fix this? Thanks",
+     "source_url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194"
+    }
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
+  },
+  {
+   "issue": "multi_device",
+   "issue_zh": "设备很多时手机上难查看",
+   "check_zh": "设备很多时，怎么快速找到和切换画面",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 4,
+   "count_prev_30d": 1,
+   "brands": {
+    "aosu": 2,
+    "Wyze": 1,
+    "Aqara": 1
+   },
+   "items": [
+    {
+     "title_zh": "30 台摄像机只能在手机上看",
+     "brand": "aosu",
+     "date": "2026-12-27",
+     "original_text": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone would los signal. A laptop or PC the signal will be more strong b cause you can connect to eithernet",
+     "source_url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314"
+    }
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
+  },
+  {
+   "issue": "battery",
+   "issue_zh": "电池一天就没电",
+   "check_zh": "能否告诉用户是什么在耗电",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 6,
+   "count_prev_30d": 3,
+   "brands": {
+    "Wyze": 3,
+    "Aqara": 2,
+    "Ring": 1
+   },
+   "items": [
+    {
+     "title_zh": "缩小了检测范围，电池还是一天就没电",
+     "brand": "Wyze",
+     "date": "2026-12-27",
+     "original_text": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains. Missing a couple hours of activity a day because of the batteries.",
+     "source_url": "https://forums.wyze.com/t/son-upgraded-my-wyze-to-the-wyze-battery-cam-pro/348851"
+    }
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
   }
  ]
 }

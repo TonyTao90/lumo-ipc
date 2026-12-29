@@ -31,8 +31,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / "data"
 FEATURES = {"直播", "回放", "检测", "通知", "隐私", "配网", "其他",
-            "跨镜追踪", "基站", "安全日报"}
-THEME_FEATURES = ("跨镜追踪", "基站", "安全日报")
+            "跨镜追踪", "基站", "安全报告"}
+THEME_FEATURES = ("基站", "跨镜追踪", "安全报告")  # 重点抓取三类
+FOCUS_BRANDS = ("eufy", "aosu", "Reolink", "Tapo", "Arlo", "Google Home", "Wyze")  # 品牌优先
 # Official blog/help sources for hub themes (App Store What's New rarely
 # announces cross-camera tracking / hub / daily-report features).
 THEME_SOURCES = [
@@ -82,13 +83,14 @@ def build_picks(curated, ref):
     cleared = []
     picks, seen = [], set()
     for raw in (curated.get("picks", []) + curated.get("picks_extra", [])
-                    + curated.get("picks_theme", [])):
+                    + curated.get("picks_theme", [])
+                    + curated.get("picks_patch", [])):
         p = _apply_image_rule(raw, cleared)
         if not p.get("manual") and p.get("seed") != "official_theme_sources":
             txt = p.get("change_zh") or ""  # change only: original_text is whole version notes
             if re.search(r"安防报告|每日摘要|AI摘要|故事摘要|daily summary|security report|home brief", txt, re.I):
-                p = dict(p); p["feature"] = "安全日报"
-                p["tags"] = sorted(set(p.get("tags") or []) | {"安全日报"})
+                p = dict(p); p["feature"] = "安全报告"
+                p["tags"] = sorted(set(p.get("tags") or []) | {"安全报告"})
             elif re.search(r"HomeBase|Home Hub|AI Hub|基站", txt, re.I):
                 p = dict(p); p["feature"] = "基站"
                 p["tags"] = sorted(set(p.get("tags") or []) | {"基站"})
@@ -129,6 +131,11 @@ def validate_picks(picks, ref):
             errors.append(f"image_note 无 but image_url present {p.get('id')}")
         if p.get("image_note") == "真实界面" and not p.get("image_url"):
             errors.append(f"真实界面 without image_url {p.get('id')}")
+        if re.search(r"确认App|确认可|确认能|插入或拔出|点击确认|打开.+确认|进入.+确认",
+                     p.get("check_zh") or ""):
+            errors.append(f"check_zh is test-step style {p.get('id')}: {p.get('check_zh')}")
+        if "安防报告" in (p.get("change_zh") or "") or p.get("feature") == "安全日报":
+            errors.append(f"terminology must be 安全报告 {p.get('id')}")
         if EXCLUDED_TOPICS.search(p.get("change_zh") or ""):
             errors.append(f"excluded topic {p.get('change_zh')}")
         try:
@@ -200,7 +207,11 @@ def _distinct_posts(posts, cache):
     return out
 
 
-def build_pains(counted, ref, seed):
+def build_pains(counted, ref, seed, user_pains=None):
+    if user_pains:
+        # User-provided pains.json restored verbatim (manual, never
+        # overwritten); counts are the user's, documented in count_basis.
+        return [dict(g) for g in user_pains]
     voice = _clean_voice(counted)
     cache = {}
 
@@ -270,10 +281,12 @@ def validate_pains(pains):
         for f in ("issue_zh", "check_zh", "brands", "items"):
             if p.get(f) in (None, "", []):
                 errors.append(f"pain missing {f}: {p.get('issue_zh')}")
-        if p.get("count_30d") != len(p.get("items", [])):
+        if p.get("manual") and p.get("count_basis"):
+            pass  # user version counts win, documented in count_basis
+        elif p.get("count_30d") != len(p.get("items", [])):
             errors.append(f"count_30d != len(items): {p.get('issue_zh')} "
                           f"{p.get('count_30d')} vs {len(p.get('items', []))}")
-        if len(p.get("items", [])) < 2 and not p.get("manual_exception"):
+        if len(p.get("items", [])) < 2 and not p.get("manual_exception") and not p.get("manual"):
             errors.append(f"pain group <2 posts: {p.get('issue_zh')}")
         urls = [(it.get("source_url") or "").rstrip("/").lower()
                 for it in p.get("items", [])]
@@ -295,7 +308,7 @@ def _hash(obj):
 def write_curated(counted, ref, now):
     curated = load_curated()
     picks, cleared = build_picks(curated, ref)
-    pains = build_pains(counted, ref, curated.get("pains_seed"))
+    pains = build_pains(counted, ref, curated.get("pains_seed"), curated.get("pains_user"))
     errors = validate_picks(picks, ref) + validate_pains(pains)
     report = {"picks": len(picks), "pains_issues": len(pains),
               "picks_manual": sum(1 for p in picks if p.get("manual")),
