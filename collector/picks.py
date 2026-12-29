@@ -30,7 +30,19 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / "data"
-FEATURES = {"直播", "回放", "检测", "通知", "隐私", "配网", "其他"}
+FEATURES = {"直播", "回放", "检测", "通知", "隐私", "配网", "其他",
+            "跨镜追踪", "基站", "安全日报"}
+THEME_FEATURES = ("跨镜追踪", "基站", "安全日报")
+# Official blog/help sources for hub themes (App Store What's New rarely
+# announces cross-camera tracking / hub / daily-report features).
+THEME_SOURCES = [
+ {"brand":"eufy","url":"https://us.eufy.com/blogs/security-camera/eufy-nvr-vs-homebase","kind":"official_blog"},
+ {"brand":"Reolink","url":"https://support.reolink.com/articles/57217747457305-Introduction-to-Reolink-Cross-Camera-Events/","kind":"official_help"},
+ {"brand":"Tapo","url":"https://www.tapo.com/us/faqs/how-to-enable-and-use-aireal-features-in-the-tapo-app","kind":"official_faq"},
+ {"brand":"SwitchBot","url":"https://support.switch-bot.com/hc/en-us/articles/46064906022295-How-to-Add-Non-SwitchBot-Cameras-to-SwitchBot-AI-Hub","kind":"official_help"},
+ {"brand":"Arlo","url":"https://blog.arlo.com/arlo-innovations/arlo-secure-7/","kind":"official_blog"},
+ {"brand":"Wyze","url":"https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories","kind":"official_help"},
+]
 EXCLUDED_TOPICS = re.compile(r"vacuum|mop|扫地|拖地|door lock|smart lock|门锁|"
                              r"breast pump|curtain|blind tilt", re.I)
 PICKS_WINDOW_DAYS = 183  # 近6个月
@@ -69,8 +81,20 @@ def _apply_image_rule(pick, cleared):
 def build_picks(curated, ref):
     cleared = []
     picks, seen = [], set()
-    for raw in curated.get("picks", []) + curated.get("picks_extra", []):
+    for raw in (curated.get("picks", []) + curated.get("picks_extra", [])
+                    + curated.get("picks_theme", [])):
         p = _apply_image_rule(raw, cleared)
+        if not p.get("manual") and p.get("seed") != "official_theme_sources":
+            txt = p.get("change_zh") or ""  # change only: original_text is whole version notes
+            if re.search(r"安防报告|每日摘要|AI摘要|故事摘要|daily summary|security report|home brief", txt, re.I):
+                p = dict(p); p["feature"] = "安全日报"
+                p["tags"] = sorted(set(p.get("tags") or []) | {"安全日报"})
+            elif re.search(r"HomeBase|Home Hub|AI Hub|基站", txt, re.I):
+                p = dict(p); p["feature"] = "基站"
+                p["tags"] = sorted(set(p.get("tags") or []) | {"基站"})
+            elif re.search(r"cross[- ]camera|跨镜", txt, re.I):
+                p = dict(p); p["feature"] = "跨镜追踪"
+                p["tags"] = sorted(set(p.get("tags") or []) | {"跨镜追踪"})
         try:
             d = date.fromisoformat((p.get("date") or "")[:10])
         except ValueError:
@@ -276,6 +300,8 @@ def write_curated(counted, ref, now):
     report = {"picks": len(picks), "pains_issues": len(pains),
               "picks_manual": sum(1 for p in picks if p.get("manual")),
               "image_cleared": cleared,
+              "picks_by_feature": dict(Counter(p.get("feature") for p in picks)),
+              "theme_latest": {t: max((p.get("date") or "" for p in picks if p.get("feature")==t), default=None) for t in THEME_FEATURES},
               "seed_source": curated.get("seed_source")}
     if errors:
         return report, errors

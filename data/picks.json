@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-29T11:20:00+08:00",
- "count": 105,
+ "generated_at": "2026-12-29T12:39:00+08:00",
+ "count": 119,
  "window": "近6个月",
  "manual": true,
- "seed_source": "word_part6",
+ "seed_source": "word_part6+official_theme_sources",
  "items": [
   {
    "id": "word-eufy-6-1-60-data",
@@ -96,6 +96,47 @@
    "seed": "word_part6"
   },
   {
+   "id": "theme-switchbot-rtsp-hub",
+   "brand": "SwitchBot",
+   "version": "App 9.23",
+   "date": "2026-12-24",
+   "date_type": "published",
+   "feature": "基站",
+   "tags": [
+    "基站",
+    "绑定基站",
+    "从基站添加摄像机"
+   ],
+   "change_zh": "AI Hub可添加第三方RTSP摄像机",
+   "check_zh": "从AI Hub里添加第三方摄像机时，RTSP链接粘贴和命名步骤是否顺畅",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.switch-bot.com/hc/en-us/articles/46064906022295-How-to-Add-Non-SwitchBot-Cameras-to-SwitchBot-AI-Hub",
+   "original_text": "Related Product: SwitchBot AI Hub. SwitchBot App Version: 9.23 or newer. Make sure your existing third-party camera supports RTSP. Obtain and copy the RTSP link. Go to SwitchBot app → AI Hub → tap the camera addition icon in the bottom menu bar → tap \"Add third-party camera\" → paste the RTSP links and name your device → save.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
+   "id": "theme-switchbot-daily-summary",
+   "brand": "SwitchBot",
+   "version": "AI MindClip",
+   "date": "2026-12-24",
+   "date_type": "published",
+   "feature": "安全日报",
+   "tags": [
+    "安全日报",
+    "基站"
+   ],
+   "change_zh": "每日摘要需录像上传并完成AI分析",
+   "check_zh": "没有录像或未处理完时，日报空状态是否说明原因",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.switch-bot.com/hc/en-us/articles/46065686895127-Why-Wasn-t-a-Daily-Summary-Generated-for-Some-Days",
+   "original_text": "Daily summaries are generated based on recordings that have been successfully uploaded and processed by AI. Please check: whether there were recordings on that day; whether the recordings were uploaded successfully; whether the recordings have completed transcription and AI analysis. If there were no recordings that day, or if the recordings have not finished uploading and processing, a daily summary will not be generated.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
    "brand": "萤石",
    "change_zh": "首页封面时间戳显示优化",
    "check_zh": "打开首页，查看设备封面上的时间戳显示是否有变化。",
@@ -169,6 +210,44 @@
    "image_note": "无",
    "manual": false,
    "seed": "version_history_6m"
+  },
+  {
+   "id": "theme-tapo-facial-tracking",
+   "brand": "Tapo",
+   "version": "Aireal",
+   "date": "2026-12-17",
+   "date_type": "published",
+   "feature": "跨镜追踪",
+   "tags": [
+    "跨镜追踪"
+   ],
+   "change_zh": "人脸追踪汇总同一人跨镜活动",
+   "check_zh": "同一人出现在多台摄像机时，追踪记录是否按时间串联",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://www.tapo.com/us/faqs/how-to-enable-and-use-aireal-features-in-the-tapo-app",
+   "original_text": "Facial Tracking: Using Facial Tracking to identify and track the repeated activities of the same person across cameras and automatically create a video of their actions. On the Facial Tracking page, tap the three dots in the top right to enable or disable Tracking and set Continuous Tracking Time.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
+   "id": "theme-tapo-daily-summary",
+   "brand": "Tapo",
+   "version": "Aireal",
+   "date": "2026-12-17",
+   "date_type": "published",
+   "feature": "安全日报",
+   "tags": [
+    "安全日报"
+   ],
+   "change_zh": "每日摘要汇总当天关键事件",
+   "check_zh": "日报推送时间和通知页入口是否容易找到",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://www.tapo.com/us/faqs/how-to-enable-and-use-aireal-features-in-the-tapo-app",
+   "original_text": "Daily Summary is a feature where Aireal generates a brief overview of everything that happened on your cameras. The summary describes the key events in plain language so you can stay informed without reviewing every clip. Go to the Tapo app Me page, select Aireal, tap Daily Summary to enable or disable the Daily Push Notification, and set the Notification Time. To view the Daily Summary, go to the Tapo app Home page, tap the Bell icon to enter Notifications.",
+   "manual": false,
+   "seed": "official_theme_sources"
   },
   {
    "id": "word-wyze-3-27-dark",
@@ -261,6 +340,27 @@
    "seed": "version_history_6m"
   },
   {
+   "id": "theme-switchbot-link-hub",
+   "brand": "SwitchBot",
+   "version": "App 9.20",
+   "date": "2026-12-07",
+   "date_type": "updated",
+   "feature": "基站",
+   "tags": [
+    "基站",
+    "绑定基站",
+    "从基站添加摄像机"
+   ],
+   "change_zh": "AI Hub最多关联8台摄像机",
+   "check_zh": "从基站添加摄像机时，兼容型号和上限是否提前说明",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.switch-bot.com/hc/en-us/articles/45597780951191-How-to-Link-SwitchBot-Cameras-to-SwitchBot-AI-Hub",
+   "original_text": "SwitchBot App Version: 9.20 or newer. The cameras that can be added to the AI Hub are the Pan Tilt Cam Plus 3K, Pan Tilt Cam Plus 2K, Outdoor Pan Tilt Cam 3K and the Smart Video Doorbell. Go to SwitchBot app → AI Hub → tap the camera addition icon in the bottom menu bar. RTSP-compatible cameras from other manufacturers can also be added to the AI Hub. You can add up to 8 cameras to the AI hub.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
    "brand": "eufy",
    "change_zh": "视频水印可自定义并预览",
    "check_zh": "在支持设备的视频水印设置中修改格式，确认修改时能看到预览效果。",
@@ -280,7 +380,7 @@
    "change_zh": "安防报告时间跟随手机时制",
    "check_zh": "切换手机的12/24小时制后打开安防报告，确认报告时间格式随之变化。",
    "date": "2026-12-03",
-   "feature": "其他",
+   "feature": "安全日报",
    "original_text": "Improved Security Report with clearer event timestamps and camera names for easier review.\nThe time of Security Report now match your phone's 12/24-hour setting.\nEnhanced the cloud storage and SD card management experience.",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.12.10",
@@ -288,7 +388,30 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "安全日报"
+   ]
+  },
+  {
+   "id": "theme-tapo-hub-compat",
+   "brand": "Tapo",
+   "version": "H200/H500",
+   "date": "2026-12-02",
+   "date_type": "published",
+   "feature": "基站",
+   "tags": [
+    "基站",
+    "绑定基站"
+   ],
+   "change_zh": "Tapo Hub兼容型号有完整对照表",
+   "check_zh": "绑定基站前能否查清摄像机和门铃是否兼容",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://www.tapo.com/us/faqs/which-tp-link-tapo-camerasdevices-are-compatible-with-tapo-hub",
+   "original_text": "Check which TP-Link Tapo cameras/doorbells work with the Tapo H200 and Tapo H500 hubs. See full compatibility charts for all cameras and doorbells categories.",
+   "manual": false,
+   "seed": "official_theme_sources"
   },
   {
    "brand": "EZVIZ",
@@ -325,7 +448,7 @@
    "change_zh": "安防报告页视觉焕新",
    "check_zh": "打开安防报告页，查看页面视觉样式是否已更新。",
    "date": "2026-11-22",
-   "feature": "其他",
+   "feature": "安全日报",
    "original_text": "What's new:\n· Better live video on mobile networks\n· Event list loads faster\n· Refreshed look for the security report page\n· New FAQ entry for advanced encryption\n· Playback quality adapts on some devices in weak networks\n· Custom watermark time formats on some devices\n· Better merging of two-sided pumping sessions\n· Accessory tracking on some baby devices\n· Shared members can view advanced-encrypted recordings after entering the password\n· Various bug fixes and stability improvements\n· Improved cleaning interaction for floors without a base station on select models",
    "source_url": "https://apps.apple.com/us/app/id1424956516",
    "version": "6.1.40",
@@ -333,7 +456,10 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "安全日报"
+   ]
   },
   {
    "brand": "eufy",
@@ -445,7 +571,7 @@
    "change_zh": "安防报告首页卡按优先级展示",
    "check_zh": "打开首页查看安防报告卡片，确认卡片按事件优先级排序展示。",
    "date": "2026-11-12",
-   "feature": "其他",
+   "feature": "安全日报",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.11.20",
@@ -453,14 +579,17 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "安全日报"
+   ]
   },
   {
    "brand": "aosu",
    "change_zh": "安防报告新增每日摘要",
    "check_zh": "打开安防报告，确认报告中包含按日汇总的摘要内容。",
    "date": "2026-11-12",
-   "feature": "其他",
+   "feature": "安全日报",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.11.20",
@@ -468,14 +597,17 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "安全日报"
+   ]
   },
   {
    "brand": "aosu",
    "change_zh": "安防报告事件亮点可直接回放",
    "check_zh": "在安防报告中点击事件亮点，确认可直接播放对应录像。",
    "date": "2026-11-12",
-   "feature": "回放",
+   "feature": "安全日报",
    "original_text": "Improvements in version 5.11.20 include:\n• Updated Security Report: priority-based home screen cards, daily summaries, device suggestions, and event highlights with playback\n• Shorter setup with firmware checks for more models\n• Event batch management page now supports loading data\n• Playback list now recovers smoothly when loading fails",
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "version": "5.11.20",
@@ -483,7 +615,10 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "安全日报"
+   ]
   },
   {
    "brand": "aosu",
@@ -621,11 +756,31 @@
    "seed": "version_history_6m"
   },
   {
+   "id": "theme-eufy-homebase-cross",
+   "brand": "eufy",
+   "version": "HomeBase 3 (S380)",
+   "date": "2026-11-02",
+   "date_type": "updated",
+   "feature": "跨镜追踪",
+   "tags": [
+    "跨镜追踪",
+    "基站"
+   ],
+   "change_zh": "HomeBase跨镜追踪同一人并过滤误报",
+   "check_zh": "跨镜事件是否合并呈现，误报过滤是否可感知",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://us.eufy.com/blogs/security-camera/eufy-nvr-vs-homebase",
+   "original_text": "Recent updates: November 2nd, 2026. HomeBase 3 is the smart hub that connects and manages many of eufy cameras, doorbells, and sensors, handling video storage, AI processing, cross-video tracking, and device communication. Smarter security with BionicMind AI: facial recognition, human, vehicle, and pet detection. Cross-camera tracking gives you reliable notifications while filtering out false alarms. BionicMind AI tells family members from strangers and can follow the same person across cameras.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
    "brand": "SwitchBot",
    "change_zh": "AI Guard新增故事摘要",
    "check_zh": "在AI Guard Plan Ultra中确认Story Summary的入口与呈现方式。",
    "date": "2026-10-29",
-   "feature": "回放",
+   "feature": "安全日报",
    "original_text": "1. AI Guard Plan Ultra now includes Story Summary and a new event list. \n2. Video Doorbell now supports call-style ring notifications. \n3. Add devices by taking a photo of the product packaging. \n4. KATA Friends: Set your birthday in \"Family & Friends\" > \"Your Profile\" to get a birthday greeting in the app. \n5. Pet Mode Air Purifier D1, Pet Hair Dryer Box Drybo, and Pet Feeder now work as Automation triggers and Scene/Automation actions. \n\nIf you encounter any problems, please visit the Support page of our app.",
    "source_url": "https://apps.apple.com/us/app/id1087374760",
    "version": "10.8",
@@ -633,7 +788,10 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "安全日报"
+   ]
   },
   {
    "brand": "SwitchBot",
@@ -771,6 +929,66 @@
    "seed": "version_history_6m"
   },
   {
+   "id": "theme-reolink-hub2-launch",
+   "brand": "Reolink",
+   "version": "Home Hub 2",
+   "date": "2026-10-15",
+   "date_type": "published",
+   "feature": "基站",
+   "tags": [
+    "基站",
+    "绑定基站"
+   ],
+   "change_zh": "Home Hub 2管最多8台摄像机",
+   "check_zh": "从基站看多路直播和回放时，入口是否集中",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://ifa.vporoom.com/2026-10-15-Reolink-Launches-Home-Hub-2,-Now-Available-for-Purchase,-With-Local-AI-Video-Search-and-Subscription-Free-Local-Storage",
+   "original_text": "Reolink has launched the Home Hub 2, the next-generation local storage and management hub for Reolink cameras. Unveiled at IFA 2026, the Home Hub 2 brings ReoNeura on-device AI, combining Local AI Video Search with expandable local storage and centralized control for up to eight Reolink cameras. The Home Hub 2 connects up to eight Reolink cameras at up to 16MP resolution, including battery Wi-Fi, plug-in Wi-Fi, and PoE models.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
+   "id": "theme-reolink-hub2-cross",
+   "brand": "Reolink",
+   "version": "Home Hub 2",
+   "date": "2026-10-15",
+   "date_type": "published",
+   "feature": "跨镜追踪",
+   "tags": [
+    "跨镜追踪",
+    "基站"
+   ],
+   "change_zh": "跨镜追踪把同一目标合并成一条视频",
+   "check_zh": "合并后的事件能否看清目标移动顺序",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://ifa.vporoom.com/2026-10-15-Reolink-Launches-Home-Hub-2,-Now-Available-for-Purchase,-With-Local-AI-Video-Search-and-Subscription-Free-Local-Storage",
+   "original_text": "Home Hub 2 features Cross-Camera Tracking, which follows a detected object across cameras and merges it into a single video.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
+   "id": "theme-reolink-security-summary",
+   "brand": "Reolink",
+   "version": "Home Hub 2",
+   "date": "2026-10-15",
+   "date_type": "published",
+   "feature": "安全日报",
+   "tags": [
+    "安全日报",
+    "基站"
+   ],
+   "change_zh": "安全摘要按日周月统计并直达回放",
+   "check_zh": "日报统计点进去是否能直接跳到对应回放",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://ifa.vporoom.com/2026-10-15-Reolink-Launches-Home-Hub-2,-Now-Available-for-Purchase,-With-Local-AI-Video-Search-and-Subscription-Free-Local-Storage",
+   "original_text": "A Regular Security Summary in the Reolink App shows daily, weekly, or monthly statistics of motion detection events, so users can quickly see what happened and jump straight to playback.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
    "brand": "萤石",
    "change_zh": "首页组件支持收起",
    "check_zh": "在首页操作组件，确认可将其收起。",
@@ -835,7 +1053,7 @@
    "change_zh": "每日AI摘要可关闭",
    "check_zh": "进入消息设置页，确认有开关可关闭每日AI摘要。",
    "date": "2026-09-24",
-   "feature": "通知",
+   "feature": "安全日报",
    "original_text": "Regular app updates. Bug fixes and user experience improvements.\n* AI Feature Upgrade: Optimize conversation experience; add a toggle in Message Settings page — you can now turn off the daily AI summary anytime.",
    "source_url": "https://apps.apple.com/us/app/id886947564",
    "version": "7.6.4",
@@ -843,7 +1061,10 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "安全日报"
+   ]
   },
   {
    "brand": "Reolink",
@@ -1056,6 +1277,25 @@
    "seed": "version_history_6m"
   },
   {
+   "id": "theme-arlo-summary",
+   "brand": "Arlo",
+   "version": "Secure 7",
+   "date": "2026-09-15",
+   "date_type": "published",
+   "feature": "安全日报",
+   "tags": [
+    "安全日报"
+   ],
+   "change_zh": "汇总过去24小时重点事件",
+   "check_zh": "安静的一天是否给明确的无事状态",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://blog.arlo.com/arlo-innovations/arlo-secure-7/",
+   "original_text": "Arlo Secure 7 arrives September 15, 2026, and includes Threat Assessment and Arlo Summary. Available on demand, Arlo Summary reviews the past 24 hours of video recordings, filters out routine activity, and uses AI to create a short, easy-to-read recap of what matters most. The recap appears as a new event in your Feed. On quieter days, you will get a simple all-clear. Arlo Summary is included in all Arlo Secure plans.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
    "brand": "eufy",
    "change_zh": "事件配网等页面视觉焕新",
    "check_zh": "依次打开事件、配网、登录和消息中心页面，查看是否已采用新的视觉样式。",
@@ -1144,6 +1384,67 @@
    "image_note": "无",
    "manual": false,
    "seed": "version_history_6m"
+  },
+  {
+   "id": "theme-reolink-cross-events",
+   "brand": "Reolink",
+   "version": "Home Hub 2",
+   "date": "2026-09-07",
+   "date_type": "lastmod",
+   "feature": "跨镜追踪",
+   "tags": [
+    "跨镜追踪",
+    "基站",
+    "安全日报"
+   ],
+   "change_zh": "跨镜事件按外貌特征归组同一人",
+   "check_zh": "不用人脸识别时，归组依据是否向用户说清",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.reolink.com/articles/57217747457305-Introduction-to-Reolink-Cross-Camera-Events/",
+   "original_text": "Reolink Cross-Camera Events is a new feature on Reolink Home Hub 2 that automatically groups recordings of similar or related individuals captured by different cameras into a single event. It does not use facial recognition. Instead, it identifies and groups targets based on visual attributes, such as hair length, clothing color, and the presence of glasses. View via Smart Security Summary > Daily Report, or Event History with the Cross-Camera Events filter.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
+   "id": "theme-wyze-stories-grouping",
+   "brand": "Wyze",
+   "version": "Stories",
+   "date": "2026-09-01",
+   "date_type": "updated",
+   "feature": "跨镜追踪",
+   "tags": [
+    "跨镜追踪",
+    "安全日报"
+   ],
+   "change_zh": "Stories把多台摄像机片段串成一件事",
+   "check_zh": "同一事件跨摄像机时是否只发一条通知",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories",
+   "original_text": "Wyze Stories uses AI to turn a long list of individual motion clips into a short, scannable feed of what actually happened. Related clips are collected into a single story with a title, a summary written in plain language, and all of the clips in one place. Wyze Stories understands that several clips belong to the same real-world activity and connects them, including clips from different cameras.",
+   "manual": false,
+   "seed": "official_theme_sources"
+  },
+  {
+   "id": "theme-wyze-stories-daily",
+   "brand": "Wyze",
+   "version": "Stories",
+   "date": "2026-09-01",
+   "date_type": "updated",
+   "feature": "安全日报",
+   "tags": [
+    "安全日报",
+    "跨镜追踪"
+   ],
+   "change_zh": "Stories用标题和摘要讲清当天事件",
+   "check_zh": "日报标题和摘要能否让人不用点开就懂",
+   "image_url": "",
+   "image_note": "无",
+   "source_url": "https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories",
+   "original_text": "Instead of scrolling through dozens of separate Person Detected alerts, related clips are collected into a single story with a title, a summary written in plain language, and all of the clips in one place. For example, five separate clips of someone walking up your driveway, taking a package from the porch, and leaving become one story: Package picked up at front door, 9:03 - 9:05 AM.",
+   "manual": false,
+   "seed": "official_theme_sources"
   },
   {
    "brand": "Wyze",
@@ -1285,7 +1586,7 @@
    "change_zh": "HomeBase Pro支持WiFi中继",
    "check_zh": "在HomeBase Pro设置中开启Wi-Fi中继模式，确认摄像机可通过它连接。",
    "date": "2026-08-13",
-   "feature": "配网",
+   "feature": "基站",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
    "source_url": "https://apps.apple.com/us/app/id1424956516",
    "version": "6.0.80",
@@ -1293,7 +1594,10 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "基站"
+   ]
   },
   {
    "brand": "eufy",
@@ -1315,7 +1619,7 @@
    "change_zh": "HomeBase迁移新增硬盘保护引导",
    "check_zh": "迁移HomeBase设备时，确认流程中出现硬盘保护引导。",
    "date": "2026-08-13",
-   "feature": "其他",
+   "feature": "基站",
    "original_text": "Added AI Assistant for conversational Clean device control and support\nHomeBase Pro now supports Wi-Fi Direct Extend (Repeater mode) for stronger, wider camera connections\nNew Smart Scene shortcut cards on the home page with local automation support\nImproved anti-theft experience for robot lawn mowers with clearer status notifications\nAdded hard drive protection guide during HomeBase device migration to prevent data loss\nEnhanced security system delay settings with flexible per-device configuration\nUpdated HomeBase Pro product images for the new Pewter color edition\nCameras now support automatic recording resolution that adapts to the scene\nAdded WiFi self-diagnosis when pairing fails, helping identify connection issues faster\nVarious bug fixes and stability improvements",
    "source_url": "https://apps.apple.com/us/app/id1424956516",
    "version": "6.0.80",
@@ -1323,7 +1627,10 @@
    "image_url": "",
    "image_note": "无",
    "manual": false,
-   "seed": "version_history_6m"
+   "seed": "version_history_6m",
+   "tags": [
+    "基站"
+   ]
   },
   {
    "brand": "eufy",
