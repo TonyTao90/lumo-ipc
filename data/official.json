@@ -4,7 +4,8 @@
   "chunked": true,
   "parts": [
     "data/official-1.json",
-    "data/official-2.json"
+    "data/official-2.json",
+    "data/official-3.json"
   ],
   "items": []
 }

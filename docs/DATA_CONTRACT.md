@@ -166,3 +166,58 @@ concept_tags 全部保留；category 是阅读层主分类，categories[] 是多
   themes 是计入条目的子集。归档条目的图片/链接/标签完整保留。
 
 > 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。
+
+## 详情富集（schema 1.3.0）
+
+sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
+（`collector/enrich_details.py`，流水线在配图前自动执行）抓取原文页补齐详情。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| is_thin | bool | 薄记录：只有标题/链接、无真实正文摘录（sitemap-only）；富集成功后为 false |
+| enrichment_status | string | ok / ok_cache / ok_verified_cache（人工核验缓存）/ not_needed / failed / robots_disallowed / skipped_budget |
+| enrichment_error | string | 失败原因，如 http_403、robots_unavailable_403_assume_disallowed、no_extractable_body |
+| enriched_at | string | 富集时间 ISO 8601 UTC |
+| detail_outline | string[] | 原文标题/步骤结构（≤12 条），详情页展示用 |
+| images | object[] | 原文图片画廊 {url, alt, type, source}（≤8）；type=article/community 为真实条目图 |
+| detail_published_at / detail_modified_at | string | 原文页核验到的发布/修改日期（YYYY-MM-DD，可空）；不覆盖既有 date 口径，无日期条目可用其补日期 |
+
+规则：
+
+- 只存短摘录（≤280 字）+ 结构大纲，不整篇转载；图片只存 URL 热链并标注来源。
+- 遵守 robots.txt（401/403 的 robots 视为禁止抓取，RFC 9309）；不绕登录/CAPTCHA/付费墙；
+  按域名限速，缓存于 `collector/enrichment_cache.json`，每日只抓新增/变更薄记录，
+  专题与 P0-P2 优先，每日预算 400 条，超出标 skipped_budget 次日继续。
+- 流水线校验：计入薄记录率 >45%、专题薄记录率 >50%、P0/P1 薄记录率 >20% 时不发布。
+- manifest.enrichment 报告薄记录数/占比、按状态分布与画廊覆盖；Codex 详情页须展示
+  摘要+detail_outline+images 画廊，is_thin 条目标注“详情待补全”，
+  兜底图（image_type 含 fallback）必须标注“示意图 · 非本条截图”。
+
+## 中文摘要与分析层（schema 1.4.0，用户 2026-12-29 定）
+
+分工：**Muse 做内容/分析（数据层），Codex 只渲染**。英文 `title`/`excerpt`
+保持原样作为事实来源，不得被中文摘要替代或隐藏；中文块显示在英文摘要下方。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| summary_zh | string | 中文翻译摘要：忠实概括标题/摘录，产品与型号名保留英文，不编造原文没有的事实 |
+| cause_zh | string | 仅用户吐槽/体验痛点：可能原因总结，以“可能原因：”开头，属推断；纯官方公告为空字符串 |
+| suggestion_zh | string | 设计建议/启示（1-2 句），与事实分开呈现，不得写成原文结论 |
+| analysis_source | string | curated 人工撰写（collector/analysis_curated.json）/ glossary_rule 领域术语表+规则生成 / template 薄记录主题级摘要 |
+| analysis_confidence | string | high / medium / low |
+
+规则（collector/analyze_zh.py，流水线 classify 阶段自动执行）：
+
+- 术语表覆盖六专题与 IPC 常用词（跨镜追踪/安全日报/本地存储/绑定基站/误报/漏报/离线/订阅等）；
+  规则生成**不是人工翻译**，analysis_source 必须如实标注，站内不得把 glossary_rule/template
+  呈现为人工翻译。
+- 吐槽 cause_zh 由问题类型+关键词规则归纳（续航/误报/离线/配网/订阅/存储/回放等），
+  统一以“可能原因：”标注推断性质；suggestion_zh 给设计师可行动的建议。
+- 覆盖目标：P0/P1、六专题、全部计入吐槽的 summary_zh 与吐槽 cause_zh 均为 100%，
+  流水线校验不达标不发布；manifest.analysis_zh 报告各分段覆盖率与 analysis_source 分布。
+- GitHub Actions 每日只跑术语表/规则版；Muse 在每日简报中复核并升级 P0/P1 中文分析，
+  人工版写入 collector/analysis_curated.json（按 id 覆盖，analysis_source=curated）。
+- `title_zh`：中文展示标题（完整概括标题/内容，碎片标题由摘录补全）；英文原标题完整保存在 `title`。
+- `image_status`：real 真实条目图 / product 产品图（含产品示意图）/ app_screenshot App 截图（含界面示意）/
+  none_text_card 无真实配图，站内渲染文字卡（品牌小图标仅卡头，无大占位、无示意图标注）。
+  数据侧仍优先富集原文真实图，但不为填卡硬凑示意图；品牌图标只作最后兜底且不进图片区。

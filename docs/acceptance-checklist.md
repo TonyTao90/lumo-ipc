@@ -45,3 +45,25 @@
 - [ ] 帮助中心批量更新、sitemap lastmod 未被当作新动态刷屏
       （change_status=unchanged 的条目不进今日必读头部）。
 - [ ] 回报含实测数字：计入总数、归档数、fresh/recent/aging 分布、P0/P1（仅计入）。
+
+## 详情富集（schema 1.3.0）
+- [ ] 详情弹窗展示 reading_summary_zh + detail_outline 结构 + images[] 画廊（多图可切换/网格），
+      不再出现只有品牌图标+“仅有标题与链接信息”的详情（is_thin 条目除外且须标注“详情待补全”）。
+- [ ] 抽查 Reolink Cross Camera Events 条目（off-d4b5852cc8f1）：有真实摘录、步骤结构与原文截图画廊，
+      主图不是品牌兜底图标。
+- [ ] 兜底图仍标注“示意图 · 非本条截图”；真图/兜底图计数与 manifest.image_coverage 对账。
+- [ ] 回报含实测数字：计入薄记录数/占比、专题薄记录数、富集失败按 enrichment_error 分布
+      （与 manifest.enrichment 一致）。
+
+## 中文摘要与分析层（schema 1.4.0）
+- [ ] 详情/卡片英文摘要为主，其下方小字弱化显示“中文摘要”（summary_zh），英文原文不被隐藏。
+- [ ] 用户吐槽分行显示“可能原因”（cause_zh，推断标注）与“设计建议”（suggestion_zh），
+      建议与事实视觉区分，不写成原文结论；移动端字号可读。
+- [ ] 抽查 eufy 6.1.60（off-8b10e05d59c1）：中文摘要含 AI 助手欢迎页、流量提醒、
+      迎宾灯时长、SD 卡插拔提醒、禁区/地毯区域优化。
+- [ ] 回报实测覆盖率：P0/P1、六专题、吐槽 summary_zh 覆盖率与吐槽 cause_zh 覆盖率
+      （与 manifest.analysis_zh 对账，目标 100%），及 analysis_source 分布。
+- [ ] 无真实配图记录渲染为文字卡（title_zh+中文摘要+品牌/日期/标签，品牌小图标仅在卡头），
+      无大面积图标占位、无多余“示意图”标注；有图卡按真实图>产品图>App截图优先级。
+- [ ] 详情 images[] 非空时展示图片画廊；卡片标题为 title_zh 完整中文标题，无截断碎片。
+- [ ] 回报文字卡数量、画廊覆盖数、title_zh 覆盖率（与 manifest.analysis_zh 对账）。

@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.2.0",
-  "source_package_version": "round3-2026-12-28",
-  "generated_at": "2026-12-28T00:00:00Z",
+  "schema_version": "1.4.0",
+  "source_package_version": "round3-2026-12-28+detail-enrichment",
+  "generated_at": "2026-12-29T00:29:19Z",
   "reference_date": "2026-12-28",
   "total": 3662,
   "archive_count": 2213,
@@ -93,34 +93,34 @@
     "add_camera_via_hub": 17
   },
   "by_priority": {
-    "P2": 1360,
-    "P1": 54,
-    "P3": 2247,
+    "P2": 1516,
+    "P1": 67,
+    "P3": 2078,
     "P0": 1
   },
   "by_category": {
-    "产品更新": 2318,
+    "产品更新": 2298,
     "用户吐槽": 395,
-    "官方博客": 331,
-    "基站专题": 155,
-    "体验痛点": 154,
-    "功能更新": 131,
-    "行业动态": 83,
-    "订阅与价格": 64,
-    "隐私安全": 19,
+    "官方博客": 269,
+    "功能更新": 175,
+    "基站专题": 154,
+    "体验痛点": 152,
+    "订阅与价格": 94,
+    "行业动态": 92,
+    "隐私安全": 21,
     "产品发布": 9,
     "发布会/展会": 3
   },
   "by_category_key": {
-    "product_update": 2318,
+    "product_update": 2298,
     "user_complaint": 395,
-    "official_blog": 331,
-    "hub_theme": 155,
-    "experience_pain": 154,
-    "feature_update": 131,
-    "industry": 83,
-    "subscription_pricing": 64,
-    "privacy_security": 19,
+    "official_blog": 269,
+    "feature_update": 175,
+    "hub_theme": 154,
+    "experience_pain": 152,
+    "subscription_pricing": 94,
+    "industry": 92,
+    "privacy_security": 21,
     "product_launch": 9,
     "event_expo": 3
   },
@@ -164,9 +164,83 @@
     "ANNKE 帮助中心（专题搜索）": 2,
     "TP-Link 支持": 1
   },
+  "enrichment": {
+    "thin_counted": 365,
+    "thin_rate_counted": 0.0997,
+    "thin_themes": 22,
+    "by_status": {
+      "not_needed": 1173,
+      "ok": 1700,
+      "failed": 71,
+      "robots_disallowed": 49,
+      "skipped_budget": 668,
+      "ok_verified_cache": 1
+    },
+    "with_gallery_images": 2104,
+    "note": "thin = sitemap/list-only record without a real body excerpt; detail enrichment fetches the original page (robots honoured, cached in collector/enrichment_cache.json). Fallback images remain labelled and are never item screenshots."
+  },
+  "analysis_zh": {
+    "all_counted": {
+      "total": 3662,
+      "summary_zh": 3662,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 3662,
+      "cause_zh_voice": 570,
+      "voice_total": 570,
+      "cause_zh_voice_pct": 100.0
+    },
+    "p0_p1": {
+      "total": 68,
+      "summary_zh": 68,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 68,
+      "cause_zh_voice": 39,
+      "voice_total": 39,
+      "cause_zh_voice_pct": 100.0
+    },
+    "themes": {
+      "total": 398,
+      "summary_zh": 398,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 398,
+      "cause_zh_voice": 70,
+      "voice_total": 70,
+      "cause_zh_voice_pct": 100.0
+    },
+    "voice": {
+      "total": 570,
+      "summary_zh": 570,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 570,
+      "cause_zh_voice": 570,
+      "voice_total": 570,
+      "cause_zh_voice_pct": 100.0
+    },
+    "by_analysis_source": {
+      "glossary_rule": 2418,
+      "template": 1242,
+      "curated": 2
+    },
+    "by_analysis_confidence": {
+      "medium": 1774,
+      "high": 646,
+      "low": 1242
+    },
+    "title_zh": 3662,
+    "title_zh_pct": 100.0,
+    "by_image_status": {
+      "real": 2022,
+      "none_text_card": 1558,
+      "product": 61,
+      "app_screenshot": 21
+    },
+    "text_card_count": 1558,
+    "gallery_coverage": 2104,
+    "note": "summary_zh/cause_zh/suggestion_zh are Muse's data-layer analysis; curated = hand-written (collector/analysis_curated.json), glossary_rule = domain glossary + rules, template = thin-record topic summary. Rule output is not human translation. cause_zh is inference labelled 可能原因； official items have empty cause_zh."
+  },
   "digest": {
     "date": "2026-12-28",
-    "must_read_p0_p1": 55,
+    "must_read_p0_p1": 68,
     "files": [
       "data/daily-digest.json",
       "docs/daily-digest.md"
@@ -175,10 +249,10 @@
   "image_coverage": {
     "all": {
       "total": 3662,
-      "real": 1684,
-      "fallback": 1978,
+      "real": 2104,
+      "fallback": 1558,
       "none": 0,
-      "real_pct": 46.0
+      "real_pct": 57.5
     },
     "archive": {
       "total": 2213,
@@ -189,28 +263,28 @@
     },
     "official": {
       "total": 3092,
-      "real": 1640,
-      "fallback": 1452,
+      "real": 2037,
+      "fallback": 1055,
       "none": 0,
-      "real_pct": 53.0
+      "real_pct": 65.9
     },
     "voice": {
       "total": 570,
-      "real": 44,
-      "fallback": 526,
+      "real": 67,
+      "fallback": 503,
       "none": 0,
-      "real_pct": 7.7
+      "real_pct": 11.8
     },
     "themes": {
       "total": 398,
-      "real": 150,
-      "fallback": 248,
+      "real": 184,
+      "fallback": 214,
       "none": 0,
-      "real_pct": 37.7
+      "real_pct": 46.2
     },
     "by_image_type": {
-      "brand-fallback": 1975,
-      "article": 1558,
+      "article": 1978,
+      "brand-fallback": 1555,
       "product": 61,
       "community": 44,
       "app-screenshot": 21,
@@ -229,8 +303,10 @@
     "data/events.json",
     "docs/daily-digest.md",
     "data/official-1.json",
-    "data/official-2.json"
+    "data/official-2.json",
+    "data/official-3.json",
+    "data/archive-1.json",
+    "data/archive-2.json"
   ],
-  "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. archive.json holds stale/undated reference items and is NOT part of total. themes.json is the counted subset of official+voice; do not add it to total. Fallback images are labelled and are not item screenshots.",
-  "chunking": "Datasets over 3.5MB are split into <stem>-N.json parts; <stem>.json is then an index with chunked=true and parts[] (items empty). Readers must load all parts. Currently official.json is chunked."
+  "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. archive.json holds stale/undated reference items and is NOT part of total. themes.json is the counted subset of official+voice; do not add it to total. Fallback images are labelled and are not item screenshots."
 }
