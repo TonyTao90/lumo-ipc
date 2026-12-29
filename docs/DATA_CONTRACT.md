@@ -192,3 +192,28 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
 - manifest.enrichment 报告薄记录数/占比、按状态分布与画廊覆盖；Codex 详情页须展示
   摘要+detail_outline+images 画廊，is_thin 条目标注“详情待补全”，
   兜底图（image_type 含 fallback）必须标注“示意图 · 非本条截图”。
+
+## 中文摘要与分析层（schema 1.4.0，用户 2026-12-29 定）
+
+分工：**Muse 做内容/分析（数据层），Codex 只渲染**。英文 `title`/`excerpt`
+保持原样作为事实来源，不得被中文摘要替代或隐藏；中文块显示在英文摘要下方。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| summary_zh | string | 中文翻译摘要：忠实概括标题/摘录，产品与型号名保留英文，不编造原文没有的事实 |
+| cause_zh | string | 仅用户吐槽/体验痛点：可能原因总结，以“可能原因：”开头，属推断；纯官方公告为空字符串 |
+| suggestion_zh | string | 设计建议/启示（1-2 句），与事实分开呈现，不得写成原文结论 |
+| analysis_source | string | curated 人工撰写（collector/analysis_curated.json）/ glossary_rule 领域术语表+规则生成 / template 薄记录主题级摘要 |
+| analysis_confidence | string | high / medium / low |
+
+规则（collector/analyze_zh.py，流水线 classify 阶段自动执行）：
+
+- 术语表覆盖六专题与 IPC 常用词（跨镜追踪/安全日报/本地存储/绑定基站/误报/漏报/离线/订阅等）；
+  规则生成**不是人工翻译**，analysis_source 必须如实标注，站内不得把 glossary_rule/template
+  呈现为人工翻译。
+- 吐槽 cause_zh 由问题类型+关键词规则归纳（续航/误报/离线/配网/订阅/存储/回放等），
+  统一以“可能原因：”标注推断性质；suggestion_zh 给设计师可行动的建议。
+- 覆盖目标：P0/P1、六专题、全部计入吐槽的 summary_zh 与吐槽 cause_zh 均为 100%，
+  流水线校验不达标不发布；manifest.analysis_zh 报告各分段覆盖率与 analysis_source 分布。
+- GitHub Actions 每日只跑术语表/规则版；Muse 在每日简报中复核并升级 P0/P1 中文分析，
+  人工版写入 collector/analysis_curated.json（按 id 覆盖，analysis_source=curated）。

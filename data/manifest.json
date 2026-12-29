@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.3.0",
+  "schema_version": "1.4.0",
   "source_package_version": "round3-2026-12-28+detail-enrichment",
-  "generated_at": "2026-12-28T23:43:01Z",
+  "generated_at": "2026-12-28T00:00:00Z",
   "reference_date": "2026-12-28",
   "total": 3662,
   "archive_count": 2213,
@@ -93,9 +93,9 @@
     "add_camera_via_hub": 17
   },
   "by_priority": {
-    "P2": 1518,
-    "P1": 65,
-    "P3": 2078,
+    "P2": 1530,
+    "P1": 75,
+    "P3": 2056,
     "P0": 1
   },
   "by_category": {
@@ -178,9 +178,58 @@
     "with_gallery_images": 2077,
     "note": "thin = sitemap/list-only record without a real body excerpt; detail enrichment fetches the original page (robots honoured, cached in collector/enrichment_cache.json). Fallback images remain labelled and are never item screenshots."
   },
+  "analysis_zh": {
+    "all_counted": {
+      "total": 3662,
+      "summary_zh": 3662,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 3662,
+      "cause_zh_voice": 570,
+      "voice_total": 570,
+      "cause_zh_voice_pct": 100.0
+    },
+    "p0_p1": {
+      "total": 76,
+      "summary_zh": 76,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 76,
+      "cause_zh_voice": 48,
+      "voice_total": 48,
+      "cause_zh_voice_pct": 100.0
+    },
+    "themes": {
+      "total": 398,
+      "summary_zh": 398,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 398,
+      "cause_zh_voice": 70,
+      "voice_total": 70,
+      "cause_zh_voice_pct": 100.0
+    },
+    "voice": {
+      "total": 570,
+      "summary_zh": 570,
+      "summary_zh_pct": 100.0,
+      "suggestion_zh": 570,
+      "cause_zh_voice": 570,
+      "voice_total": 570,
+      "cause_zh_voice_pct": 100.0
+    },
+    "by_analysis_source": {
+      "glossary_rule": 2387,
+      "template": 1273,
+      "curated": 2
+    },
+    "by_analysis_confidence": {
+      "medium": 1770,
+      "high": 619,
+      "low": 1273
+    },
+    "note": "summary_zh/cause_zh/suggestion_zh are Muse's data-layer analysis; curated = hand-written (collector/analysis_curated.json), glossary_rule = domain glossary + rules, template = thin-record topic summary. Rule output is not human translation. cause_zh is inference labelled 可能原因； official items have empty cause_zh."
+  },
   "digest": {
     "date": "2026-12-28",
-    "must_read_p0_p1": 66,
+    "must_read_p0_p1": 76,
     "files": [
       "data/daily-digest.json",
       "docs/daily-digest.md"
@@ -244,7 +293,9 @@
     "docs/daily-digest.md",
     "data/official-1.json",
     "data/official-2.json",
-    "data/official-3.json"
+    "data/official-3.json",
+    "data/archive-1.json",
+    "data/archive-2.json"
   ],
   "notes": "total counts ONLY fresh/recent/aging (<=180d) items plus verified future events. archive.json holds stale/undated reference items and is NOT part of total. themes.json is the counted subset of official+voice; do not add it to total. Fallback images are labelled and are not item screenshots."
 }

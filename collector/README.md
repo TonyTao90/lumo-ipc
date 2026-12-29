@@ -50,3 +50,11 @@ sitemap 来源只有标题+日期，详情靠第二遍富集 `enrich_details.py`
 存量回填：`python3 collector/enrich_details.py --backfill`。
 support.reolink.com 对脚本与 robots 均返回 403，按 RFC 9309 视为禁止抓取，
 不绕过；人工核验条目标 ok_verified_cache，其余标明失败原因。
+
+## 中文摘要与分析层（schema 1.4.0）
+
+`analyze_zh.py` 在 classify 阶段为每条生成 `summary_zh`（中文翻译摘要）、
+吐槽的 `cause_zh`（可能原因，推断）与 `suggestion_zh`（设计建议），并标
+`analysis_source`（curated/glossary_rule/template）与置信度。英文原文保持不变，
+中文块供站内在英文下方小字显示。Actions 每日跑术语表/规则版；Muse 复核升级
+P0/P1 人工版写入 `analysis_curated.json`。流水线校验 P0/P1、六专题、吐槽覆盖率 100%。
