@@ -1,0 +1,21 @@
+name: Refresh Pages after data collection
+
+on:
+  workflow_run:
+    workflows: ["Daily data collection"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  pages: write
+
+jobs:
+  refresh:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request a build of the current Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
