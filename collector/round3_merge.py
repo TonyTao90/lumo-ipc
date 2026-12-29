@@ -92,10 +92,8 @@ def main():
         it["theme_labels"] = [THEMES[t]["label"] for t in it["themes"] if t in THEMES]
         it.setdefault("hub_model", "")
         it["brand_canonical"] = CANON.get(it["brand"], it["brand"])
-        text = f"{it['title']} {it['excerpt']}".lower()
-        it["concept_tags"] = sorted({k for k, vs in syn.items()
-                                     if k.lower() in text or any(v.lower() in text for v in vs)}
-                                    | set(it["theme_labels"]))
+        from concept_tags import retag_item
+        retag_item(it, syn)  # word-boundary concept tags; topic subset of search
     items.sort(key=lambda x: x["date"], reverse=True)
     data["items"] = items; data["count"] = len(items)
     (WORK / "dataset.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

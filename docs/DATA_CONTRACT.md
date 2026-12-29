@@ -221,3 +221,31 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
 - `image_status`：real 真实条目图 / product 产品图（含产品示意图）/ app_screenshot App 截图（含界面示意）/
   none_text_card 无真实配图，站内渲染文字卡（品牌小图标仅卡头，无大占位、无示意图标注）。
   数据侧仍优先富集原文真实图，但不为填卡硬凑示意图；品牌图标只作最后兜底且不进图片区。
+
+## 数据质量、公开性与图片溯源（schema 1.5.0，2026-12-29）
+
+- 公开性：计入记录必须有公开原文 `url`、`source`、`date`+`date_type`、
+  `collected_at`、`content_hash`；只用公开来源，不绕登录/CAPTCHA/付费墙，
+  不收个人数据，用户名最小化。流水线溯源门禁失败即不发布。
+- 准确性：不编造条目/日期/计数/翻译；推断标注（可能原因/通用推断/设计建议/
+  规则生成/低置信）；品牌名永不翻译（Ring≠响铃）；去重、搜索预期计数、
+  图片校验与溯源审计写入 `manifest.data_quality`；修正记录见 PR/摘要。
+- 去重字段：`duplicate_urls` 保留被合并变体链接。规则见 collector/dedupe.py。
+- 图片字段：`image_provenance`（same_page_verified/same_listing_app_store/
+  brand_fallback）、`image_extracted_from`（提取页面 URL）、`image_label_zh`、
+  `image_is_version_specific`、`hero_eligible`。
+  **禁止从记录链接外找图**：图只能来自记录自身页面/商店页；外部示意图移除改文字卡；
+  商店截图标注“应用商店示意图 · 非本版本截图”且不得作 hero。
+- 搜索口径：专题 theme_labels ⊆ 搜索（concept_tags+同义词扩展
+  title/excerpt/title_zh）；不索引 summary_zh/cause_zh/suggestion_zh；
+  短词整词匹配。预期计数 manifest.data_quality.search_expected_counts。
+
+## 精选文件 picks.json / pains.json（2026-12-29）
+
+前端只读这两个文件，资料库保留。picks 最多 10 条，字段与规则见 AGENTS.md
+「精选阅读文件」；original_text 为完整原文（App Store 为完整 What's New，
+禁止商店描述冒充）。pains 按问题分组含近 30 天/前 30 天计数与品牌分布。
+生成器 collector/picks.py，人工精选源 collector/picks_curated.json，
+流水线每日生成且不覆盖人工内容，校验不过不发布。首批 seed_source=word_part6：
+来自用户 Word 第六部分，逐条核验 App Store 完整 What's New / 社区原帖后播种，
+manual 条目永不被流水线覆盖，pains 计数按清理后吐槽每日刷新。

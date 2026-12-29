@@ -136,3 +136,76 @@ Codex 读取数据分析、打标签，呈现为用户可直接阅读的每日�
   不得出现 "Yesterday my" 式截断碎片标题。
 - 验收回报须含：icon-only/文字卡数量（manifest.analysis_zh.text_card_count）、
   画廊覆盖数、title_zh 覆盖率。
+
+## 数据公开性与准确性（schema 1.5.0，用户 2026-12-29 定）
+
+- **公开来源**：只采集公开页面；每条计入数据可溯源到公开原文 `url` + `source` +
+  `date`/`date_type` + `collected_at`/`content_hash`。不绕登录/CAPTCHA/付费墙，
+  不收私人/个人数据，用户名最小化。缺溯源字段的计入记录流水线校验直接失败、不发布。
+- **准确性**：不编造条目、日期、计数、翻译。推断必须标注（可能原因/通用推断/
+  设计建议/规则生成/低置信）；兜底图与文字卡如实呈现；去重与计数对账写入
+  `manifest.data_quality`；修正了什么、为什么，写进 PR 与每日摘要。
+- **品牌名永不翻译**：Ring/eufy/Tapo 等品牌名在中文标题/摘要中保留原文
+  （Ring 不得译成“响铃”；Ring Chime 产品可称“Ring 响铃器”）。
+- **去重**：同品牌内 URL slug（忽略文章 id/版本/包装/地区段）、同标题+同摘录、
+  App Store 同 app 同版本跨区，合并为一条最完整记录，变体 URL 保留在
+  `duplicate_urls` 可追溯。每日流水线自动去重，不得再出现同题多卡。
+- **搜索与专题**：专题（theme_labels）是严格证据子集，搜索（concept_tags +
+  同义词扩展 title/excerpt/title_zh）更宽；专题必须 ⊆ 搜索。预期计数见
+  `manifest.data_quality.search_expected_counts`，界面展示搜索数与专题数时
+  不得混为一谈；搜索不得索引 summary_zh/cause_zh/suggestion_zh（分析文本会污染）；
+  NAS/NVR/AI 等短词整词匹配（NAS 不匹配 100nas，cross 不匹配 across）。
+
+## 图片溯源（严格规则，用户 2026-12-29 定：禁止从记录链接外找图）
+
+- 每张展示图必须从**该条记录自己的链接页面**提取：原文正文图、该页 og:image、
+  论坛附件、该页 sitemap image:loc；版本更新图只能来自该 App 的
+  App Store/Google Play 商店页或官方博客/发布页。
+- **禁止**从其他页面匹配产品示意图、通用类目图、图片搜索结果来填卡；
+  这类 external_unverified 图一律移除，记录改文字卡。无图就文字卡，不凑图。
+- 每条带 `image_provenance`（same_page_verified / same_listing_app_store /
+  brand_fallback）与 `image_extracted_from`（提取页面 URL）；流水线校验拒绝
+  external_unverified。
+- App Store/Google Play 商店截图是营销图、不是本版本截图：必须标注
+  `image_label_zh=应用商店示意图 · 非本版本截图`，
+  `image_is_version_specific=false`，**不得用作 hero 大图**。
+- **Hero 选图（Codex）**：hero 只用 `hero_eligible=true` 的本条真实图；
+  版本更新记录无本版本图时用文字卡/小示意图并带标注，不得把商店营销图
+  当最新版本界面大图展示（eufy 6.1.60 教训）。
+- P0/P1/专题记录定期与原文页交叉核验（标题/图片，collector/verify_pages.py）；
+  站点 403 的如实报告，不绕过。
+
+## 界面待办（Codex，2026-12-29 验收）
+
+- 官方页分类筛选去掉 0 条的分类选项（或置灰并标 0）。
+- 多图画廊逐条验证可切换/网格展示，坏图隐藏不留灰块。
+- 搜索结果数与专题数展示口径一致并可解释（见上 search_expected_counts）。
+- Hero 只用 hero_eligible=true 的图；商店示意图带标注且不做 hero。
+
+## 精选阅读文件 picks/pains（2026-12-29 用户定版规格）
+
+Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师。资料库
+（official/voice/themes/archive）保留，**前端只读两个精选文件**：
+
+- `data/picks.json`：竞品 App 新变化，最多 10 条。字段 id/brand/version/date/
+  feature（直播/回放/检测/通知/隐私/配网/其他）/change_zh（≤20 字）/
+  check_zh（一句针对本条的设计核查点）/image_url/image_note
+  （真实界面/应用商店示意图/无）/source_url/original_text（完整原文）。
+- `data/pains.json`：用户吐槽按问题分组 issue_zh/check_zh/count_30d/
+  count_prev_30d/brands/items[]（title_zh/brand/date/original_text/source_url）。
+
+采集与撰写规则：
+
+- App Store 必须抓完整 What's New（iTunes Lookup releaseNotes 全文存
+  original_text），禁止用商店描述冒充更新日志；产品页抓取日期、帮助文档
+  更新日期不得当发布日期，picks 只用真实发布日期。
+- 排除：扫地机器人、门锁、纯传感器、只写“修复已知问题”的版本、
+  社区视频分享与闲聊。读完整原文后流畅中文改写，禁止术语表逐词替换，
+  型号/产品名不翻译；一版多变化拆多条；check_zh 必须针对本条；
+  不推测原文外内容，不确定条目不进 picks。
+- 每日检查，有新内容才更新、无则保持不变不凑数；人工编辑内容
+  （collector/picks_curated.json / manual_edited）永不被流水线覆盖；
+  推送前自检（字段完整、中文通顺、链接可达、无重复），不过不推、保留上一版。
+- 首批 picks/pains 来自用户 Word《Lumo 第二轮打磨说明》第六部分（2026-12-29 上传），
+  逐条与 App Store 完整 What's New / 社区原帖核验后播种，seed_source=word_part6，
+  manual 内容流水线不得覆盖；pains 计数每日按清理后吐槽（排除视频分享/闲聊）刷新。

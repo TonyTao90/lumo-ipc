@@ -15,6 +15,11 @@ from classify import (classify_items, build_digest, render_digest_md,
                       apply_freshness, split_counted_archive, build_manifest, parse_date,
                       dump_dataset, load_dataset, COUNTED_MAX_AGE_DAYS)
 from analyze_zh import analysis_coverage
+from concept_tags import retag_item, search_counts, load_synonyms
+from dedupe import dedupe_items
+from backfill_quality import provenance_audit
+from image_provenance import enforce_image_provenance
+from picks import write_curated
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -43,6 +48,13 @@ def main():
 
     items = json.loads((WORK / "dataset.json").read_text(encoding="utf-8"))["items"]
     ref = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+    # Near-duplicate removal + strict retag before classification, so counts,
+    # priorities and search/topic numbers are computed on deduped records.
+    items, _removed, dedupe_report = dedupe_items(items)
+    print("dedupe:", json.dumps(dedupe_report, ensure_ascii=False))
+    _syn = load_synonyms()
+    for _it in items:
+        retag_item(_it, _syn)
     items = classify_items(items, ref)
     # Previous published snapshot (counted + archive) for hash-change detection:
     # help-center bulk updated_at / sitemap lastmod churn without a body change
@@ -111,6 +123,22 @@ def main():
             errors.append(f"cause_zh coverage {seg_name} {seg['cause_zh_voice_pct']}% < 100%")
     if counted and cov["all_counted"]["summary_zh_pct"] < 100:
         errors.append(f"summary_zh coverage all {cov['all_counted']['summary_zh_pct']}% < 100%")
+    # Provenance + accuracy gates (fail closed): counted records must be
+    # traceable to a public original; brand names must not be mistranslated;
+    # every topic record must be findable by its Chinese search term.
+    img_prov = enforce_image_provenance(counted)
+    prov = provenance_audit(counted)
+    if any(prov["missing_by_field"].values()):
+        errors.append(f"provenance missing fields: {prov['missing_by_field']}")
+    bad_brand = [i["id"] for i in counted
+                 if i.get("brand_canonical") == "Ring"
+                 and "响铃" in (i.get("title_zh") or "").replace("响铃器", "")]
+    if bad_brand:
+        errors.append(f"brand mistranslation Ring->响铃: {bad_brand[:5]}")
+    sc = search_counts(counted, _syn)
+    for term, v in sc.items():
+        if not v["topic_subset_of_search"]:
+            errors.append(f"topic not subset of search: {term} {v}")
     prio = Counter(i["priority"] for i in counted)
     if counted and prio["P0"] / len(counted) > 0.05: errors.append(f"P0 share too high: {prio}")
     if counted and (prio["P0"] + prio["P1"]) / len(counted) > 0.25: errors.append(f"P0+P1 share too high: {prio}")
@@ -131,6 +159,13 @@ def main():
         sys.exit(1)
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    # Curated reading files (picks/pains): front end reads only these;
+    # manual content is never overwritten; validation fails closed.
+    curated_report, curated_errors = write_curated(counted, ref, now)
+    print("curated:", json.dumps(curated_report, ensure_ascii=False))
+    if curated_errors:
+        print("CURATED VALIDATION FAILED:", "; ".join(curated_errors), file=sys.stderr)
+        sys.exit(1)
     def dump(name, subset):
         dump_dataset(DATA, name, subset, now)
     dump("official.json", official); dump("voice.json", voice); dump("themes.json", themes)
@@ -146,7 +181,11 @@ def main():
     (ROOT / "docs" / "daily-digest.md").write_text(render_digest_md(digest), encoding="utf-8")
     for name in ("synonyms.json", "brands.json"):
         (DATA / name).write_text((HERE / name).read_text(encoding="utf-8"), encoding="utf-8")
-    manifest = build_manifest(counted, archive, themes, digest, now, ref)
+    manifest = build_manifest(counted, archive, themes, digest, now, ref, quality={
+        "dedupe": dedupe_report, "provenance": prov,
+        "search_expected_counts": sc, "image_provenance": img_prov,
+        "brand_translation_guard": "brand names placeholder-protected; Ring never 响铃",
+    })
     (DATA / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"total": len(counted), "archive_count": len(archive), "counts": manifest["counts"],
                       "by_theme": manifest["by_theme"]}, ensure_ascii=False))

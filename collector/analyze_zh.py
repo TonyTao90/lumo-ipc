@@ -55,7 +55,7 @@ GLOSSARY = {
     "protect plan": "Protect 订阅套餐", "premium plan": "高级订阅套餐",
     "firmware update": "固件更新", "firmware": "固件", "app update": "App 更新",
     "release notes": "更新日志", "what's new": "更新内容",
-    "welcome light": "迎宾灯", "welcome page": "欢迎页", "ai assistant": "AI 助手",
+    "welcome light": "迎宾灯", "ring light": "光圈灯", "welcome page": "欢迎页", "ai assistant": "AI 助手",
     "data usage": "流量用量", "mobile networks": "移动网络", "mobile data": "移动数据",
     "doorbell": "门铃", "video doorbell": "可视门铃", "security camera": "安防摄像机",
     "security system": "安防系统", "surveillance": "监控", "camera": "摄像机",
@@ -186,7 +186,7 @@ GLOSSARY.update({
     "channel": "通道", "channels": "通道", "lens": "镜头", "dual": "双",
     "solar": "太阳能", "rechargeable": "可充电", "powered": "供电",
     "plug-in": "插电", "hardwired": "硬接线", "existing": "现有",
-    "chime": "门铃响铃器", "ring": "响铃", "call": "呼叫",
+    "chime": "响铃器", "ring": "响铃", "call": "呼叫",  # capital Ring is brand-protected before glossary
     "visitor": "访客", "guest": "访客", "stranger": "陌生人",
     "motion": "移动", "movement": "移动", "activity": "活动",
     "zone": "区域", "zones": "区域", "boundary": "边界",
@@ -242,7 +242,7 @@ CAUSE_RULES = [
     (r"pair|setup|add(ing)? (a )?(camera|device)|配网|添加.*失败|绑定.*失败",
      "配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关",
      "设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。"),
-    (r"subscription|paywall|paid|price|security plan|protect plan|cam plus|plan.*(expensive|cancel|unlimited)|订阅|收费|涨价",
+    (r"subscription|paywall|security plan|protect plan|cam plus|paid (plan|subscription|for)|price (increase|hike)|plan.*(expensive|cancel|unlimited|renew)|订阅|收费|涨价|付费墙",
      "订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配",
      "设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。"),
     (r"sd card|storage full|format|overwrite|存储|内存卡|格式化",
@@ -278,7 +278,7 @@ CAUSE_RULES = [
     (r"pc|laptop|desktop|web (app|view)|电脑|网页版",
      "多摄像机用户缺少大屏管理端，手机逐台查看效率低",
      "设计建议：提供 Web/桌面端多画面墙与批量操作，至少保证回放与导出在大屏可用。"),
-    (r"hub|base station|homebase|基站",
+    (r"homebase|base station|sync module|smart ?hub|ai hub|hub (pair|bind|connect|offline|limit|maximum|full)|how many cameras.{0,30}hub|基站|网关",
      "基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关",
      "设计建议：基站页明示已绑台数/上限与每台状态，基站离线时摄像机降级策略对用户可见。"),
 ]
@@ -327,7 +327,7 @@ SUGGESTION_RULES = [
      "设计启示：日报价值在信息密度与噪音控制，生成失败/无事件时要有体面的空状态，而不是空白或报错。"),
     (r"local storage|microsd|sd card|本地存储",
      "设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。"),
-    (r"hub|base station|homebase|基站",
+    (r"homebase|base station|sync module|smart ?hub|ai hub|hub (pair|bind|connect|offline|limit|maximum|full)|how many cameras.{0,30}hub|基站|网关",
      "设计启示：基站台数口径（可连接≠可连续录像）与绑定关系要在添加流程中明示，扩容预期提前管理。"),
     (r"subscription|plan|订阅|pricing|price",
      "设计启示：订阅变更要提前告知影响范围与生效时间，付费墙位置决定用户感知到的功能完整度。"),
@@ -372,11 +372,35 @@ _GLOSSARY_PATTERNS = [
     for en in sorted(GLOSSARY, key=len, reverse=True)]
 
 
-def translate_fragment(text):
-    """Glossary translation of a fragment; returns (zh_text, hits)."""
+BRAND_NAMES = ["Ring", "eufy", "Eufy", "Tapo", "TP-Link", "Reolink", "Arlo",
+               "Wyze", "SwitchBot", "Aqara", "Imou", "Lorex", "Swann", "ANNKE",
+               "Amcrest", "aosu", "Aosu", "Blink", "Nest", "EZVIZ", "Xiaomi",
+               "Anker", "Google Home", "HomeBase", "SmartHub", "Sync Module"]
+# Case-sensitive: lowercase "ring" is a verb/noun (ring light), "Ring" is the brand.
+_BRAND_RX = [(re.compile(r"(?<![A-Za-z])" + re.escape(b) + r"(?![A-Za-z])"), b)
+             for b in sorted(BRAND_NAMES, key=len, reverse=True)]
+
+
+def translate_fragment(text, brand=""):
+    """Glossary translation of a fragment; returns (zh_text, hits).
+    Brand names are placeholder-protected and never translated
+    (Ring must stay Ring, not 响铃); URLs/domains are stripped."""
     if not text:
         return "", 0
-    out = " " + re.sub(r"\s+", " ", str(text)).strip() + " "
+    raw = re.sub(r"https?://\S+|www\.[\w.-]+\.[a-z]{2,}(/\S*)?|\b[\w-]+\.(com|net|org|io|co|cn)(/\S*)?", " ", str(text))
+    raw = re.sub(r"\bring light\b", "光圈灯", raw, flags=re.I)
+    raw = re.sub(r"\bAlways Home\b", "\ue100", raw)
+    protected = {}
+    if brand == "Ring":
+        # Within Ring records, "ring" in any case is the brand/product line.
+        raw = re.sub(r"(?<![A-Za-z])ring(?![A-Za-z])", "\ue002", raw, flags=re.I)
+        protected["\ue002"] = "Ring"
+    for i, (rx, brand_name) in enumerate(_BRAND_RX):
+        token = f"\ue000{i}\ue001"
+        raw, n = rx.subn(token, raw)
+        if n:
+            protected[token] = brand_name
+    out = " " + re.sub(r"\s+", " ", raw).strip() + " "
     hits = 0
     for pat, zh in _GLOSSARY_PATTERNS:
         out, n = pat.subn(" " + zh + " ", out)
@@ -400,6 +424,10 @@ def translate_fragment(text):
     out = re.sub(r"\s+([，。；：、？！])", r"\1", out)
     out = re.sub(r"([，。；：])\1+", r"\1", out)
     out = re.sub(r"([一-鿿])\s+([一-鿿])", r"\1\2", out)
+    for token, brand in protected.items():
+        out = out.replace(token, brand)
+    out = out.replace("\ue100", "Always Home")
+    out = re.sub(r"\s+", " ", out)
     return out.strip(" ·-，。；："), hits
 
 
@@ -422,23 +450,71 @@ def _clip(text, limit=180):
     return cut.strip() + "…"
 
 
-def _title_zh(it):
+def _title_zh(it, brand=""):
     """Chinese display title; never a truncated fragment like 'Yesterday my'.
     Full original title stays in `title`."""
     brand = it.get("brand_canonical") or it.get("brand", "")
     title = (it.get("title") or "").strip()
-    zh, hits = translate_fragment(title)
+    # Version-only titles ("Aosu · 5.12.40") must say what changed.
+    vm = re.match(r"^(.+?)\s*·\s*(\d[\d.]*)$", title)
+    if vm:
+        excerpt = (it.get("excerpt") or "").strip()
+        clause = re.split(r"[·•\n。；;]", excerpt)[0].strip(" .-") if excerpt else ""
+        cz, _ = translate_fragment(clause[:110], brand)
+        cz = cz.strip(" 。，；：-")
+        app = vm.group(1).strip()
+        boilerplate = re.search(r"app store|download|下载|智能硬件管理平台|see screenshots|查看截屏",
+                                clause, re.I)
+        changeish = re.search(r"新增|优化|修复|支持|上线|改进|added|fixed|improved|support|new feature|bug",
+                              clause, re.I)
+        if cz and len(cz) >= 4 and changeish and not boilerplate:
+            return _clip(f"{app} {vm.group(2)} 更新：{cz}", 60).rstrip("…")
+        return f"{app} {vm.group(2)} 更新"
+    zh, hits = translate_fragment(title, brand)
     zh = zh.strip(" 。，；：-")
-    fragment = len(title.split()) <= 3 or title.endswith(("...", "…"))
+    excerpt0 = (it.get("excerpt") or "").strip()
+    truncated = bool(excerpt0) and len(excerpt0) > len(title) + 15 \
+        and excerpt0.lower().startswith(title.lower()[:max(8, len(title) - 4)])
+    fragment = len(title.split()) <= 3 or title.endswith(("...", "…")) or truncated
     if fragment or len(zh) < 4:
         excerpt = (it.get("excerpt") or "").strip()
         clause = re.split(r"[.!?。！？\n]", excerpt)[0][:90] if excerpt else ""
-        cz, _ = translate_fragment(clause)
+        cz, _ = translate_fragment(clause, brand)
         topic = "、".join(dict.fromkeys((it.get("theme_labels") or [])
                           + (it.get("concept_tags") or [])[:2]))
         base = cz.strip(" 。，；：-") if len(cz) >= 6 else (zh or title)
         zh = f"{brand}｜{base}" if base else f"{brand}｜{topic or it.get('category') or '竞品动态'}"
     return _clip(zh, 60).rstrip("…")
+
+
+def label_image(it):
+    """Honest image labelling. App Store listing screenshots are marketing
+    images, NOT screenshots of the version in the title; they must be
+    labelled and must not be used as hero images."""
+    t = it.get("image_type") or ""
+    src = it.get("image_source") or ""
+    is_appstore = "app store" in src.lower() or "mzstatic" in (it.get("image_url") or "")
+    if is_appstore and t in ("app-screenshot", "app-screenshot-illustration"):
+        it["image_label_zh"] = "应用商店示意图 · 非本版本截图"
+        it["image_is_version_specific"] = False
+        it["hero_eligible"] = False
+    elif "fallback" in t or it.get("image_status") == "none_text_card":
+        it["image_label_zh"] = ""
+        it["image_is_version_specific"] = False
+        it["hero_eligible"] = False
+    elif t in ("product", "product-illustration"):
+        it["image_label_zh"] = "产品示意图 · 非本条截图"
+        it["image_is_version_specific"] = False
+        it["hero_eligible"] = False
+    elif t in ("app-screenshot", "app-screenshot-illustration"):
+        it["image_label_zh"] = "App 界面示意 · 非本版本截图"
+        it["image_is_version_specific"] = False
+        it["hero_eligible"] = False
+    else:
+        it["image_label_zh"] = ""
+        it["image_is_version_specific"] = True
+        it["hero_eligible"] = bool(it.get("image_url"))
+    return it
 
 
 def _image_status(it):
@@ -453,6 +529,7 @@ def _image_status(it):
         it["image_status"] = "app_screenshot"
     else:
         it["image_status"] = "real"
+    label_image(it)
     return it["image_status"]
 
 
@@ -461,7 +538,7 @@ def analyze_one(it, curated=None):
     curated = curated if curated is not None else _load_curated()
     if it.get("id") in curated:
         c = curated[it["id"]]
-        it.update({"title_zh": c.get("title_zh") or _title_zh(it),
+        it.update({"title_zh": c.get("title_zh") or _title_zh(it, it.get("brand_canonical") or ""),
                    "summary_zh": c["summary_zh"], "cause_zh": c.get("cause_zh", ""),
                    "suggestion_zh": c.get("suggestion_zh", ""),
                    "analysis_source": "curated", "analysis_confidence": "high"})
@@ -472,7 +549,7 @@ def analyze_one(it, curated=None):
     excerpt = (it.get("excerpt") or "").strip()
     outline = [o for o in (it.get("detail_outline") or []) if o]
     meaningful = excerpt and excerpt.lower() != title.lower() and len(excerpt) >= 20
-    title_zh, h1 = translate_fragment(title)
+    title_zh, h1 = translate_fragment(title, brand)
     hits = h1
     if meaningful:
         # App Store release notes are bullet lists: translate clause by clause.
@@ -480,20 +557,20 @@ def analyze_one(it, curated=None):
         if len(clauses) >= 3:
             parts = []
             for c in clauses[:6]:
-                z, h = translate_fragment(c.rstrip("…"))
+                z, h = translate_fragment(c.rstrip("…"), brand)
                 hits += h
                 if z:
                     parts.append(z)
             body_zh = "；".join(parts)
         else:
-            body_zh, h = translate_fragment(excerpt)
+            body_zh, h = translate_fragment(excerpt, brand)
             hits += h
         summary = _clip(f"{brand}：{title_zh}。{body_zh}" if title_zh else f"{brand}：{body_zh}", 220)
         source = "glossary_rule"
     elif outline:
         parts = []
         for o in outline[:4]:
-            z, h = translate_fragment(o)
+            z, h = translate_fragment(o, brand)
             hits += h
             if z:
                 parts.append(z)
@@ -507,7 +584,7 @@ def analyze_one(it, curated=None):
                    + f"：{title_zh or title}。详情待补全，要点见英文原文。")
         source = "template"
     ratio = _zh_ratio(summary)
-    if source == "glossary_rule" and ratio < 0.25:
+    if source == "glossary_rule" and ratio < 0.35:
         # Mostly untranslated English: be honest, topic-level summary only.
         topics = "、".join(dict.fromkeys((it.get("theme_labels") or [])
                            + (it.get("concept_tags") or [])[:3]
@@ -523,7 +600,14 @@ def analyze_one(it, curated=None):
     cause, suggestion = "", ""
     if it.get("type") == "voice":
         causes, sugg = [], ""
+        wired = bool(re.search(r"wired|poe|hardwired|plug[- ]in", text, re.I))
         for pat, c, s in CAUSE_RULES:
+            if wired and "续航" in c and not re.search(
+                    r"battery.*(drain|dead|poor)|recharge", text, re.I):
+                continue
+            if "基站相关" in c and re.search(r"smart hub \d|router", text, re.I) \
+                    and not re.search(r"homebase|base station|sync module|基站", text, re.I):
+                continue  # router "smart hub" != camera base station
             if re.search(pat, text, re.I):
                 if c not in causes:
                     causes.append(c)
@@ -531,10 +615,12 @@ def analyze_one(it, curated=None):
                     sugg = s
                 if len(causes) >= 2:
                     break
+        generic = False
         if not causes:
             c, sugg = ISSUE_FALLBACK.get(it.get("issue") or "other", ISSUE_FALLBACK["other"])
             causes = [c]
-        cause = "可能原因：" + "；".join(causes) + "。"
+            generic = True
+        cause = ("可能原因（通用推断）：" if generic else "可能原因：") + "；".join(causes) + "。"
         suggestion = sugg
     else:
         for pat, s in SUGGESTION_RULES:
@@ -543,7 +629,7 @@ def analyze_one(it, curated=None):
                 break
         if not suggestion:
             suggestion = CATEGORY_SUGGESTION.get(it.get("category") or "", "")
-    it.update({"title_zh": _title_zh(it), "summary_zh": summary, "cause_zh": cause,
+    it.update({"title_zh": _title_zh(it, brand), "summary_zh": summary, "cause_zh": cause,
                "suggestion_zh": suggestion,
                "analysis_source": source, "analysis_confidence": confidence})
     _image_status(it)

@@ -106,7 +106,8 @@ def first_img(html_text, base=""):
     return ""
 
 def item(type_, brand, source, title, url, date, excerpt, version=None, rating=None,
-         image_url="", image_type="", image_source="", image_alt="", date_type="published"):
+         image_url="", image_type="", image_source="", image_alt="", date_type="published",
+         original_text=""):
     # date_type: published | updated (help-center updated_at, weak) |
     # lastmod (sitemap, weak) | seen | unknown (no date -> archive/quarantine).
     # Weak date types only count as a fresh update when content_hash changes
@@ -127,6 +128,7 @@ def item(type_, brand, source, title, url, date, excerpt, version=None, rating=N
         "image_source": image_source if image_url else "",
         "image_alt": clean_text(image_alt or title, 120) if image_url else "",
     }
+    if original_text: d["original_text"] = original_text
     if version: d["version"] = version
     if rating is not None: d["rating"] = rating
     return d
@@ -162,12 +164,14 @@ class Collector:
                 if vkey in seen_versions:
                     continue
                 seen_versions.add(vkey)
-                notes = r.get("releaseNotes") or r.get("description", "")
+                # Complete What's New only; NEVER fall back to the store
+                # description (that polluted ~half the App Store records).
+                notes = (r.get("releaseNotes") or "").strip()
                 self.items.append(item(
                     "official", brand, f"App Store {region.upper()}",
                     f"{r.get('trackName','')} · {r.get('version','')}",
                     r.get("trackViewUrl", ""), r.get("currentVersionReleaseDate", ""),
-                    notes, version=r.get("version"),
+                    notes, version=r.get("version"), original_text=notes,
                     rating=r.get("averageUserRating"),
                     image_url=(r.get("screenshotUrls") or [r.get("artworkUrl512", "")])[0],
                     image_type="app-screenshot",

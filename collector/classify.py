@@ -186,11 +186,11 @@ def coverage(sub):
     return {"total": len(sub), "real": real, "fallback": fb, "none": len(sub) - real - fb,
             "real_pct": round(100 * real / len(sub), 1) if sub else 0}
 
-def build_manifest(counted, archive, themes, digest, now, ref):
+def build_manifest(counted, archive, themes, digest, now, ref, quality=None):
     """Headline total = counted only. Archive is reported separately and
     never added into total/by_priority/by_category."""
     return {
-        "schema_version": "1.4.0", "source_package_version": "daily-pipeline",
+        "schema_version": "1.5.0", "source_package_version": "daily-pipeline",
         "generated_at": now, "reference_date": ref.isoformat(),
         "total": len(counted), "archive_count": len(archive),
         "grand_total_including_archive": len(counted) + len(archive),
@@ -230,6 +230,7 @@ def build_manifest(counted, archive, themes, digest, now, ref):
                     "remain labelled and are never item screenshots.",
         },
         "analysis_zh": analysis_coverage(counted),
+        "data_quality": quality or {},
         "digest": {"date": ref.isoformat(), "must_read_p0_p1": len(digest["must_read_all_ids"]),
                    "files": ["data/daily-digest.json", "docs/daily-digest.md"]},
         "image_coverage": {"all": coverage(counted), "archive": coverage(archive),
@@ -237,7 +238,8 @@ def build_manifest(counted, archive, themes, digest, now, ref):
                            "voice": coverage([i for i in counted if i["type"] == "voice"]),
                            "themes": coverage(themes),
                            "by_image_type": dict(Counter(i.get("image_type") or "none" for i in counted).most_common())},
-        "files": ["data/official.json", "data/voice.json", "data/themes.json", "data/archive.json",
+        "files": ["data/picks.json", "data/pains.json",
+                  "data/official.json", "data/voice.json", "data/themes.json", "data/archive.json",
                   "data/synonyms.json", "data/brands.json", "data/source-registry.json",
                   "data/daily-digest.json", "data/events.json", "docs/daily-digest.md"]
                  + [f"data/{q.name}" for q in sorted(DATA.glob("official-*.json"))]
@@ -363,6 +365,9 @@ def classify_one(it, ref, cluster_sizes):
         score -= 8
     if "帮助中心" in source or "帮助" in source:
         score -= 8  # help-center date is bulk updated_at, not a launch date
+    if it.get("date_type") == "lastmod" and it["type"] == "official":
+        score -= 10  # sitemap lastmod product/reference page, not a launch
+        reasons.append("sitemap参考页（lastmod非发布日期）")
     if "产品页" in source or "FAQ" in source:
         score -= 15  # evergreen product/FAQ reference page; lastmod != launch
         reasons.append("产品/FAQ参考页（非发布动态）")
