@@ -97,14 +97,18 @@ async function check(browser){
   for(const [i,g] of pains.entries()){
     const card=page.locator(".issue").nth(i);
     await open(card,"issue:"+g.issue,g.issue_zh,g.check_zh);
-    for(const scope of [card,dialog]){
-      const stats=[];
-      if(Number.isInteger(g.count_30d))stats.push(`近 30 天 ${g.count_30d} 帖`);
-      if(Number.isInteger(g.count_prev_30d))stats.push(`前 30 天 ${g.count_prev_30d} 帖`);
-      assert.deepEqual(await scope.locator(".issueStats span").allInnerTexts(),stats);
-      assert.deepEqual(await scope.locator(".issueBrands span").allInnerTexts(),
-        Object.entries(g.brands).map(([b,n])=>`${label(b)} ${n}`));
-    }
+    assert.equal(await card.locator(".issueStats,.issueBrands,h2 svg").count(),0);
+    const brands=Object.keys(g.brands).filter(b=>g.brands[b]&&b!=="综合论坛");
+    const names=brands.slice(0,3).map(b=>({Aqara:"绿米",EZVIZ:"萤石","乐橙 Imou":"乐橙"}[b]||b));
+    const suffix=brands.length>3?` 等 ${brands.length} 个品牌`:"";
+    const posts=Number.isInteger(g.count_30d)?`${g.count_30d} 帖`:"";
+    assert.equal(await card.locator(".issueSource").textContent(),[posts,names.join("、")].filter(Boolean).join(" · ")+suffix);
+    const stats=[];
+    if(Number.isInteger(g.count_30d))stats.push(`近 30 天 ${g.count_30d} 帖`);
+    if(Number.isInteger(g.count_prev_30d))stats.push(`前 30 天 ${g.count_prev_30d} 帖`);
+    assert.deepEqual(await dialog.locator(".issueStats span").allInnerTexts(),stats);
+    assert.deepEqual(await dialog.locator(".issueBrands span").allInnerTexts(),
+      Object.entries(g.brands).map(([b,n])=>`${label(b)} ${n}`));
     const examples=dialog.locator(".examples li");
     assert.equal(await examples.count(),g.items.length);
     for(const [j,p] of g.items.entries()){

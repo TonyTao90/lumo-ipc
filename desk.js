@@ -224,21 +224,32 @@ function issueBrands(group,selected){
   }
   return counts;
 }
-function issueStats(group,selected){
+function issueSource(group,selected){
   const brands=issueBrands(group,selected);
-  const now=selected?brands.get(selected):group.count_30d,prev=selected?null:group.count_prev_30d;
+  const n=selected?brands.get(selected):group.count_30d;
+  const posts=count(n)?L(`${n} 帖`,`${n} ${n===1?"post":"posts"}`):"";
+  const names=[...brands.keys()].filter(b=>b!=="综合论坛");
+  const shortNames={Aqara:"绿米","乐橙 Imou":"乐橙"};
+  const shown=names.slice(0,3).map(b=>L(shortNames[b]||b,brandName(b)));
+  const source=[posts,shown.join(L("、",", "))].filter(Boolean).join(" · ");
+  const more=names.length>3?L(` 等 ${names.length} 个品牌`,` (${names.length} brands)`):"";
+  return source?`<p class="issueSource"><span>${esc(source)}</span>${more}</p>`:"";
+}
+function issueStats(group){
+  const brands=issueBrands(group);
+  const now=group.count_30d,prev=group.count_prev_30d;
   return `${count(now)||count(prev)?`<div class="issueStats">
     ${count(now)?`<span>${L("近 30 天","Last 30 days")} <b>${now}</b> ${L("帖","posts")}</span>`:""}
     ${count(prev)?`<span>${L("前 30 天","Prior 30 days")} ${prev} ${L("帖","posts")}</span>`:""}
     </div>`:""}${brands.size?`<div class="issueBrands">${[...brands].map(([b,n])=>
-      `<span>${esc(brandName(b))}${selected?"":` ${n}`}</span>`).join("")}</div>`:""}`;
+      `<span>${esc(brandName(b))} ${n}</span>`).join("")}</div>`:""}`;
 }
 function feedback(data){
   const groups=data.items.filter(g=>nonempty(g.issue_zh)&&(!brand||issueBrands(g,brand).size));
   return `${boardHeading(data,groups.length,false)}
     ${groups.length?`<section class="papers issues">${groups.map(g=>`<article class="paper issue">
-      <h2><button class="stretch" data-act="issue:${esc(g.issue)}">${esc(g.issue_zh)}${icon("ChevronRight")}</button></h2>
-      ${issueStats(g,brand)}${checkText(g.check_zh)}
+      <h2><button class="stretch" data-act="issue:${esc(g.issue)}"><span>${esc(g.issue_zh)}</span></button></h2>
+      ${issueSource(g,brand)}${checkText(g.check_zh)}
     </article>`).join("")}</section>`:emptyBrand()}`;
 }
 function issueDetail(id){

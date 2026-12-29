@@ -12,7 +12,9 @@ const picks={count:25,items:Array.from({length:25},(_,i)=>({
   image_note:i<2?"真实界面":"应用商店示意图",hero_eligible:i===0
 }))};
 const pains={count:4,items:[undefined,null,"",0].map((prior,i)=>({
-  issue:`issue-${i}`,issue_zh:`Issue ${i}`,count_30d:3,count_prev_30d:prior,brands:{Tapo:2,eufy:1},
+  issue:`issue-${i}`,issue_zh:i?`Issue ${i}`:"有移动提醒却没有录像".repeat(6),
+  check_zh:i?"检查通知":"检查提醒、检测区域、录像时段及存储状态。".repeat(3),
+  count_30d:3,count_prev_30d:prior,brands:{Tapo:2,eufy:1},
   items:["Tapo","eufy","Tapo"].map((brand,j)=>({
     brand,title_zh:`Post ${j}`,original_text:`Text ${j}`,source_url:`https://example.test/${j}`
   }))
@@ -92,6 +94,7 @@ async function verify(browser,width,scale){
   assert.deepEqual(await cards(),playback.map(r=>r.change_zh));
   await click('nav [href^="#voice"]');
   await loc(".issue").first().waitFor();
+  assert.equal(await loc(".issueSource").first().textContent(),"2 帖 · Tapo");
   for(const g of pains.items){
     await click(`[data-act="issue:${g.issue}"]`);
     assert.deepEqual(await loc(".examples a").evaluateAll(links=>links.map(l=>l.href)),g.items.map(p=>p.source_url));
@@ -102,7 +105,23 @@ async function verify(browser,width,scale){
   await click('.brandStrip [href="#voice"]');
   await loc('.brandStrip [aria-current][href="#voice"]').waitFor();
   await settled();
-  assert.equal(await count(".issue .issueStats span:nth-child(2)"),1);
+  assert.equal(await count(".issue .issueStats,.issue .issueBrands,.issue h2 svg"),0);
+  assert.equal(await loc(".issueSource").first().textContent(),"3 帖 · Tapo、eufy");
+  const positions=await loc(".issue").evaluateAll(cards=>cards.map(card=>{
+    const box=s=>card.querySelector(s).getBoundingClientRect();
+    const title=box("h2"),source=box(".issueSource"),check=box(".check"),label=box(".check strong");
+    return {padding:getComputedStyle(card).padding,gaps:[source.top-title.bottom,check.top-source.bottom,label.top-check.top-1],
+      start:label.top-card.getBoundingClientRect().top,clamped:box("h2 span").height<=title.height+0.1};
+  }));
+  for(const p of positions){
+    assert.equal(p.padding,"24px");
+    assert.deepEqual(p.gaps,[8,20,16]);
+    assert.equal(p.start,positions[0].start);
+    assert.ok(p.clamped);
+  }
+  await loc(".issue").first().click({position:{x:10,y:80}});
+  assert.equal(await loc("dialog h2").innerText(),pains.items[0].issue_zh);
+  await click('[data-act="close"]');
   current=changed;
   release=hold();
   await click('nav [href="#home"]');
