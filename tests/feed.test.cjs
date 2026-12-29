@@ -1,4 +1,4 @@
-// node --test tests/feed.test.cjs — exercise the browser loader against the checked-in snapshot.
+// node --test tests/feed.test.cjs
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
@@ -7,17 +7,18 @@ const vm=require("node:vm");
 const read=file=>fs.readFileSync(path.resolve(__dirname,"..",file),"utf8");
 const data=file=>JSON.parse(read(file));
 
-function browser(mutate=()=>{}){
+function browser(mutate=()=>{},storage=new Map()){
   const requests=[];
   const context=vm.createContext({
-    URL,AbortSignal,L:zh=>zh,studies:[],esc:String,icon:()=>"",illustration:"示意图·非本条截图",
+    URL,AbortSignal,L:zh=>zh,studies:[],location:{pathname:"/lumo-ipc/"},
+    localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     async fetch(url,options){
       const u=new URL(url,"https://example.org/");
       const file=u.pathname.slice(1);
+      requests.push(file);
       assert.equal(options.cache,"no-store");
       assert.ok(u.searchParams.get("v"));
-      assert.doesNotMatch(file,/archive/);
-      requests.push(file);
+      assert.match(file,/^data\/(picks|pains)\.json$/);
       const result=data(file);
       mutate(file,result);
       return {ok:true,json:()=>result};
@@ -25,130 +26,142 @@ function browser(mutate=()=>{}){
   });
   const run=code=>vm.runInContext(code,context);
   for(const file of ["feed.js","library.js"])run(read(file));
-  return {run,requests};
+  return {run,requests,storage};
 }
 
-test("loads every counted shard once, with matching totals and priority groups",async()=>{
+test("only requests a selected board; concurrent requests share a single fetch",async()=>{
   const {run,requests}=browser();
-  await run("loadFeed()");
-  const m=data("data/manifest.json");
-  for(const stem of ["official","voice","themes"]){
-    const index=`data/${stem}.json`;
-    for(const file of [index,...data(index).parts||[]]){
-      assert.equal(requests.filter(r=>r===file).length,1,file);
+  for(const name of ["picks","pains"]){
+    const [a,b]=await Promise.all([run(`loadBoard("${name}")`),run(`loadBoard("${name}")`)]);
+    assert.equal(a,b);
+    assert.equal(a.stale,false);
+    assert.deepEqual(a.data,data(`data/${name}.json`));
+  }
+  for(const name of ["archive","manifest","official","voice","themes","../other"]){
+    await assert.rejects(run(`loadBoard("${name}")`),/Incomplete/);
+  }
+  assert.deepEqual(requests,["data/picks.json","data/pains.json"]);
+});
+
+test("a bad deployment preserves both last good snapshots independently across reloads",async()=>{
+  const {storage,run}=browser();
+  await run(`Promise.all([loadBoard("picks"),loadBoard("pains")])`);
+  for(const corrupt of [
+    ()=>{throw Error("offline")},(_,d)=>d.items.pop(),(_,d)=>d.items[1]=d.items[0],
+    (_,d)=>d.generated_at="not a date",
+    (f,d)=>f.endsWith("picks.json")?d.items[0].check_zh={}:d.items[0].count_30d=-1,
+    (f,d)=>f.endsWith("picks.json")?d.items[0].image_note="unknown":d.items[0].items="invalid",
+  ]){
+    const page=browser(corrupt,storage);
+    for(const name of ["picks","pains"]){
+      const result=await page.run(`loadBoard("${name}")`);
+      assert.equal(result.stale,true);
+      assert.deepEqual(structuredClone(result.data),data(`data/${name}.json`));
     }
   }
-  const rows=run("library");
-  assert.equal(rows.length,m.total);
-  assert.equal(run("changes.some(r=>weakDate(r)||r.change_status==='unchanged'||r.source.includes('帮助中心'))"),false);
-  for(const [field,counts] of Object.entries({priority:m.by_priority,category:m.by_category,freshness_status:m.by_freshness_counted})){
-    for(const [name,n] of Object.entries(counts))assert.equal(rows.filter(r=>r[field]===name).length,n,name);
-  }
-  for(const [topic,n] of Object.entries(m.by_theme))assert.equal(rows.filter(r=>r.themes.includes(topic)).length,n,topic);
-  assert.ok(rows.every(r=>r.url&&r.date&&r.source&&!/tapokasa|camerasdevices|video_url/i.test(r.title)));
-  assert.equal(run("library.every((r,i)=>!i||r.priority>=library[i-1].priority)"),true);
-  for(const brand of ["Tapo","Arlo","Ring","米家","乐橙"])assert.ok(run(`brandList.includes(canonical("${brand}"))`));
-  assert.equal(run("canonical('EZVIZ海外')"),run("canonical('萤石')"));
-  assert.equal(run("canonical('Eufy海外')"),run("canonical('eufy')"));
-  assert.ok(run("searchResults(words('Tapo')).every(r=>itemBrand(r)==='Tapo')"));
-  assert.equal(run("searchMatch({title:'available fails',themes:[]},words('AI'))"),false);
-  for(const group of [["误报","false alert"],["安全日报","日报","daily report","Home Brief"],
-    ["本地存储","microSD","local storage","NAS"],["绑定基站","hub setup","pair HomeBase"],["跨镜追踪"],["AI增强"]]){
-    const ids=term=>Array.from(run(`searchResults(words("${term}"))`),r=>r.id);
-    const first=ids(group[0]);
-    assert.ok(first.length,group[0]);
-    for(const alias of group.slice(1))assert.deepEqual(ids(alias),first);
-  }
 });
 
-test("ambiguous device names do not count as pairing or storage evidence",()=>{
-  const {run}=browser();
-  run(`initSynonyms(${JSON.stringify(data("data/synonyms.json").synonyms)})`);
-  const matches=(title,concept,theme=[])=>run(`searchMatch(${JSON.stringify({
-    title,concept_tags:[concept],themes:theme
-  })},words("${concept}"))`);
-  assert.equal(matches("EE smart hub 7 router connectivity","绑定基站",["hub_binding"]),false);
-  assert.equal(matches("How to pair the cameras with the Base Station","绑定基站"),true);
-  assert.equal(matches("Camera antennas for 100nas","本地存储"),false);
-  assert.equal(matches("Recording on NAS with 100nas","本地存储"),true);
-});
-
-test("data notes start collapsed and keep the breakdown out of the summary",async()=>{
-  const {run}=browser((file,d)=>{
-    if(file==="data/events.json")d.generated_at="2026-01-01T00:00:00Z";
+test("invalid first load can be retried and empty optional fields are not invented",async()=>{
+  let offline=true;
+  const {run}=browser((_,d)=>{
+    if(offline)throw Error("offline");
+    Object.assign(d.items[0],{check_zh:null,image_url:"",original_text:"",image_note:"无"});
   });
-  await run("loadFeed()");
-  const html=run("libraryFooter()"),m=run("manifest");
-  assert.match(html,/<details>\s*<summary>/);
-  const [summary,notes]=html.split("</summary>");
-  assert.ok(summary.includes(m.total.toLocaleString("en-US")));
-  assert.ok(summary.includes(run("updatedDay")));
-  assert.match(summary,/数据说明/);
-  assert.doesNotMatch(summary,/官方|吐槽|归档|去重|示意图/);
-  for(const n of [m.counts.official,m.counts.voice,m.counts.themes,m.archive_count]){
-    assert.ok(notes.includes(n.toLocaleString("en-US")));
-  }
-  for(const label of ["180 天","导入","归档","去重","分页","示意图·非本条截图"])assert.ok(notes.includes(label));
-});
-
-test("separates reported text from inference and marks incomplete sources",()=>{
-  const {run}=browser();
-  run(`const record={type:"voice",title:"Test",excerpt:"Test excerpt",summary_zh:"中文内容",
-    cause_zh:"可能原因：原因",suggestion_zh:"设计建议：建议",analysis_source:"curated"}`);
-  const summary=run("summaries(record,true)");
-  assert.match(summary,/Test excerpt[^]*中文内容/);
-  assert.doesNotMatch(summary,/可能原因|设计建议/);
-  assert.match(run("designNotes(record)"),/可能原因[^]*推断[^]*<\/p>\s*<p>[^]*设计建议/);
-  const official=run(`designNotes({...record,type:"official"})`);
-  assert.doesNotMatch(official,/可能原因/);
-  assert.match(official,/设计启示/);
-  assert.match(run(`summaries({is_thin:true,title:"Test",excerpt:"Test",enrichment_error:"http_403"},true)`),/详情待补全 · 来源限制访问/);
-  assert.equal(run(`imageURL("http://example.org/a.png")`),"https://example.org/a.png");
+  await assert.rejects(run(`loadBoard("picks")`),/offline/);
+  offline=false;
+  const {data:board,stale}=await run(`loadBoard("picks")`);
+  assert.equal(stale,false);
+  assert.equal(board.items[0].check_zh,null);
+  assert.equal(board.items[0].image_url,"");
   assert.equal(run(`imageURL("file:///tmp/image")`),"");
 });
 
-test("rejects an incomplete or mixed snapshot instead of displaying partial counts",async()=>{
-  const index=data("data/official.json");
-  const target=index.parts?.at(-1)||"data/official.json";
-  for(const change of [d=>d.items.pop(),d=>d.generated_at="wrong-version",d=>d.items[0].is_counted=false]){
-    const {run}=browser((file,d)=>{if(file===target)change(d)});
-    await assert.rejects(run("loadFeed()"),/Incomplete Lumo snapshot/);
-    assert.equal(run("library"),undefined);
+test("search uses evidence, canonical brands and whole terms; release notes are not repeated",()=>{
+  const {run}=browser();
+  run(`boards.set("picks",{items:[
+    {id:"one",brand:"Tapo",change_zh:"存储卡 2 倍速回放",original_text:"AI 2x",source_url:"https://test/1"},
+    {id:"two",brand:"Tapo",change_zh:"静音",original_text:"AI 2x",source_url:"https://test/1"},
+    {id:"three",brand:"Wyze",change_zh:"available fails 100nas",check_zh:"AI NAS",original_text:"Tapo"},
+    {id:"four",brand:"EZVIZ",change_zh:"暗黑模式"}
+  ]})`);
+  const ids=q=>Array.from(run(`searchResults(${JSON.stringify(q)})`),r=>r.id);
+  for(const q of ["倍速","回放倍速","2x","本地存储","microSD","NAS","AI","Tapo 回放"]){
+    assert.deepEqual(ids(q),["one"],q);
+  }
+  assert.deepEqual(ids("Tapo"),["one","two"]);
+  assert.deepEqual(ids("mute"),["two"]);
+  assert.deepEqual(ids("萤石 深色模式"),["four"]);
+  assert.deepEqual(ids("EZVIZ海外"),["four"]);
+  assert.equal(run(`canonical("Eufy海外")`),"eufy");
+  for(const brand of ["Tapo","Arlo","Ring","米家","乐橙"])assert.ok(run(`brandList.includes(canonical("${brand}"))`));
+});
+
+test("editorial cards contain short changes, specific checks and attributed full text",()=>{
+  const picks=data("data/picks.json");
+  assert.ok(picks.count<=10);
+  assert.equal(new Set(picks.items.map(r=>r.change_zh)).size,picks.count);
+  for(const r of picks.items){
+    for(const key of ["brand","version","date","feature","change_zh","check_zh","image_note","source_url","original_text"])
+      assert.ok(r[key]?.trim(),`${r.id} ${key}`);
+    assert.ok([...r.change_zh].length<=20,r.change_zh);
+    assert.match(r.source_url,/^https:\/\//);
+    if(r.image_note==="应用商店示意图")assert.notEqual(r.hero_eligible,true);
   }
 });
 
-test("allows an older empty directory but verifies its contents and every shard",async()=>{
-  const file="data/official.json";
-  if(!data(file).chunked)return;
-  for(const change of [d=>d.items.push({}),d=>d.parts.reverse(),d=>d.count++]){
-    const {run}=browser((path,d)=>{if(path===file)change(d)});
-    await assert.rejects(run("loadFeed()"),/Incomplete Lumo snapshot/);
+// The full library is checked offline only. Never load its shards in the browser.
+function rows(name){
+  const index=data(`data/${name}.json`);
+  const items=index.chunked?index.parts.flatMap(p=>data(p).items):index.items;
+  assert.equal(items.length,index.count,name);
+  return items;
+}
+test("both 30-day windows and brand counts reconcile with cleaned community posts",()=>{
+  const pains=data("data/pains.json");
+  const voice=rows("voice").filter(r=>[...(r.excerpt||"")].length>=40&&!/VIDEO_URL|video_id=/i.test(r.excerpt));
+  for(const group of pains.items){
+    let current=0,previous=0;
+    const brands={};
+    for(const r of voice){
+      if(group.issue==="multi_device"?
+        !/\b(?:[89]|\d{2,}) cameras\b|multiview|pc and laptop|app for pc/i.test(`${r.title} ${r.excerpt}`):
+        r.issue!==group.issue)continue;
+      const age=(Date.parse(pains.reference_date)-Date.parse(r.date.slice(0,10)))/86400000;
+      if(age>=0&&age<30){
+        current++;
+        brands[r.brand_canonical]=(brands[r.brand_canonical]||0)+1;
+      }else if(age>=30&&age<60)previous++;
+    }
+    assert.deepEqual([group.count_30d,group.count_prev_30d,group.brands],[current,previous,brands],group.issue);
+    for(const p of group.items)assert.ok(p.original_text&&p.title_zh&&/^https:\/\//.test(p.source_url));
   }
-  const {run}=browser((path,d)=>{if(path===file)d.generated_at="2025-01-01T00:00:00Z"});
-  await run("loadFeed()");
 });
 
-test("1.4 cards and galleries reconcile with the snapshot without promoting brand icons",async()=>{
-  const {run}=browser();
-  await run("loadFeed()");
-  const counts=run("manifest.analysis_zh");
-  assert.equal(run("library.filter(r=>r.image_status==='none_text_card').length"),counts.text_card_count);
-  assert.equal(run("library.filter(isTextCard).length"),counts.text_card_count+run("library.filter(r=>!r.image_url).length"));
-  assert.ok(run("library.filter(r=>r.images.length).length")<=counts.gallery_coverage);
-  assert.equal(run("library.filter(r=>r.title_zh).length"),counts.title_zh);
-  assert.equal(run(`gallery({images:[],image_url:"https://example.org/brand.png"})`),"");
-  assert.equal(run(`displayTitle({title:"Keeps marking false events",title_zh:"Keeps"})`),"Keeps marking false events");
-  assert.equal(run(`displayTitle({title:"Test",title_zh:"跨镜事件"})`),"跨镜事件");
-  assert.ok(run(`library.every(r=>!/tapokasa|camerasdevices|_URL/i.test(displayTitle(r)))`));
-});
-
-test("reused forum artwork is suppressed without losing the post's own photos",()=>{
-  const {run}=browser();
-  run(`const cover={url:"https://example.org/icon",source:"og:image"};
-    const card={image_url:cover.url,image_source:cover.source,image_type:"article",images:[cover]};
-    const posts=[card,{...card,images:[cover,{url:"https://example.org/screen",source:"body"}]}];
-    filterForumCovers(posts)`);
-  assert.ok(run("isTextCard(posts[0]) && !gallery(posts[0])"));
-  assert.equal(run("posts[1].image_url"),"https://example.org/screen");
-  assert.equal(run("posts[1].images.length"),1);
+test("offline library totals, provenance and topic/search sets match the manifest",()=>{
+  const m=data("data/manifest.json"),synonyms=data("data/synonyms.json").synonyms;
+  const official=rows("official"),voice=rows("voice"),themes=rows("themes");
+  const all=[...official,...voice],ids=new Set(all.map(r=>r.id));
+  assert.deepEqual([official.length,voice.length,themes.length],[m.counts.official,m.counts.voice,m.counts.themes]);
+  assert.equal(all.length,m.total);
+  assert.equal(ids.size,m.total);
+  assert.ok(themes.every(r=>ids.has(r.id)));
+  assert.equal(all.length+rows("archive").length,m.grand_total_including_archive);
+  assert.ok(all.every(r=>r.is_counted&&r.url&&r.source&&r.date&&r.date_type&&r.content_hash&&r.collected_at&&r.brand_canonical));
+  for(const [key,n] of Object.entries(m.data_quality.image_provenance.after))
+    assert.equal(all.filter(r=>r.image_provenance===key).length,n,key);
+  for(const [key,n] of Object.entries(m.by_priority))
+    assert.equal(all.filter(r=>r.priority===key).length,n,key);
+  assert.equal(all.filter(r=>r.title_zh).length,m.analysis_zh.title_zh);
+  assert.equal(all.filter(r=>r.images?.length).length,m.analysis_zh.gallery_coverage);
+  assert.equal(all.filter(r=>r.image_status==="none_text_card").length,m.analysis_zh.text_card_count);
+  for(const [name,expected] of Object.entries(m.data_quality.search_expected_counts)){
+    const patterns=[name,...synonyms[name]||[]].map(s=>{
+      const term=s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+      return new RegExp(/[\u4e00-\u9fff]/.test(term)?term:`(?<![a-z0-9])${term}(?![a-z0-9])`,"i");
+    });
+    const topic=all.filter(r=>r.theme_labels.includes(name));
+    const hits=new Set(all.filter(r=>r.concept_tags.includes(name)||
+      patterns.some(rx=>rx.test([r.title,r.excerpt,r.title_zh].join(" ")))));
+    assert.deepEqual({topic:topic.length,search:hits.size,topic_subset_of_search:topic.every(r=>hits.has(r))},expected,name);
+  }
 });

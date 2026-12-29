@@ -7,14 +7,23 @@ const external=(url,label)=>/^https:\/\//.test(url)?`<a class="link" target="_bl
 const asset=key=>`assets/${encodeURIComponent(key)}.webp`;
 const unique=list=>[...new Set(list)];
 const appIcon=b=>appIcons[canonical(b)]?`<img class="appIcon" src="${asset("icon-"+appIcons[canonical(b)])}" alt="">`:"";
-const cardIcon=r=>appIcon(itemBrand(r))||(r.image_type==="brand-fallback"?`<img class="appIcon" loading="lazy" src="${esc(r.image_url)}" alt="">`:"");
 const pages={home:L("新变化","Changes"),compare:L("怎么做","Compare"),voice:L("用户吐槽","Feedback")};
-const meta=r=>r.type?sourceMeta(r):[brandName(r.brand),r.version,r.date?.replaceAll("-",".")].filter(Boolean).join(" · ");
+const meta=r=>[r.brand,r.version,r.date?.replaceAll("-",".")].filter(nonempty).join(" · ");
 let section,brand,study,watch=[],timer;
+const savedItems=new Map();
 try{
   const saved=JSON.parse(localStorage.getItem("parallax.saved"));
-  if(Array.isArray(saved))watch=saved;
+  if(Array.isArray(saved))watch=saved.filter(id=>typeof id==="string"&&/^[\w-]+$/.test(id));
+  for(const id of watch){
+    const item=JSON.parse(localStorage.getItem("lumo.saved."+id));
+    if(item?.id===id&&nonempty(item.change_zh)){
+      validateBoard("picks",{count:1,items:[item]});
+      savedItems.set(id,item);
+    }
+  }
 }catch{}
+const findItem=id=>studies.find(s=>s.id===id)||boards.get("picks")?.items.find(r=>r.id===id)||
+  savedItems.get(id);
 function toast(message){
   clearTimeout(timer);
   (dialog.open?dialog:document.body).append(notice);
@@ -27,8 +36,15 @@ function saveControl(id){
   return tool(saved?"BookmarkCheck":"Bookmark",saved?L("取消收藏","Unsave"):L("收藏","Save"),"save:"+id,saved?"saved":"");
 }
 function toggleSave(id){
+  const item=findItem(id);
   watch=watch.includes(id)?watch.filter(x=>x!==id):[id,...watch];
-  try{localStorage.setItem("parallax.saved",JSON.stringify(watch))}catch{toast(L("仅在本次浏览中保留","Saved for this session"))}
+  if(!watch.includes(id))savedItems.delete(id);
+  else if(item&&!item.rows)savedItems.set(id,item);
+  try{
+    localStorage.setItem("parallax.saved",JSON.stringify(watch));
+    if(savedItems.has(id))localStorage.setItem("lumo.saved."+id,JSON.stringify(item));
+    else localStorage.removeItem("lumo.saved."+id);
+  }catch{toast(L("仅在本次浏览中保留","Saved for this session"))}
   document.querySelectorAll('[data-act^="save:"]').forEach(b=>{
     if(b.dataset.act.slice(5)!==id)return;
     const next=document.createElement("template");
@@ -41,17 +57,15 @@ function toggleSave(id){
   $('[data-act="saved"]').innerHTML=icon(hasSaved()?"BookmarkCheck":"Bookmark");
   if(dialog.open&&$(".savedList"))picker(true);
 }
-const hasSaved=()=>all.some(r=>watch.includes(r.id));
+const hasSaved=()=>watch.length>0;
 const copyImage=key=>tool("Copy",L("复制图片","Copy image"),"image:"+key,"picCopy");
 const copyText=(id,part="")=>tool("Copy",L("复制结论","Copy finding"),"text:"+id+":"+part,"textCopy");
 const matches=b=>!brand||brand===canonical(b);
 const sourceText=refs=>unique(refs.map(r=>`${meta(r)}\n${(r.urls||[r.url]).join("\n")}`)).join("\n");
 function citation(id,part){
-  const item=all.find(item=>item.id===id);
-  const r=item.rows?scopedStudy(item,brand):item;
-  if(r.type)return [r.title,summaryText(r),r.is_thin&&pendingLabel,
-    r.summary_zh&&`${L("中文摘要","Chinese summary")} (${analysisLabels[r.analysis_source]||"Muse"})：${cleanExcerpt(r.summary_zh)}`,
-    sourceText([r])].filter(Boolean).join("\n");
+  const item=findItem(id);
+  if("change_zh" in item)return [item.change_zh,item.check_zh,meta(item),item.source_url].filter(nonempty).join("\n");
+  const r=scopedStudy(item,brand);
   const refs=part==="take"?r.rows.filter(x=>x.brand===r.example):r.rows;
   return [r.title,part==="take"?say(r.take):part==="avoid"?say(r.caution):r.summary,sourceText(refs)].join("\n");
 }
@@ -94,92 +108,96 @@ async function copy(button,type,id,part){
   }
 }
 
-const illustration=L("示意图·非本条截图","Illustration · not a screenshot of this item");
-function imageLabel(type){
-  if(!type?.includes("illustration"))return "";
-  return type.includes("app")?L("App 界面示意，非本条截图","App illustration · not a screenshot of this item"):
-    L("产品示意图，非本条截图","Product illustration · not a screenshot of this item");
-}
-function itemPicture(r,image){
-  if(!image&&isTextCard(r))return "";
-  const label=imageLabel(image?.type||r.image_type);
-  return `<img loading="lazy" decoding="async" src="${esc(image?.url||r.image_url)}" data-feed
-    class="${label?"example":"original"}" alt="${esc(image?.alt||r.image_alt||r.title)}">${label?`<small class="illustration">${label}</small>`:""}`;
-}
-function picture(key,title,b="",eager=false){
-  const file=appIcons[canonical(b)];
-  const fallback=file?asset("icon-"+file):"assets/lumo.svg";
-  const src=key?asset(key):fallback;
-  return `<img ${eager?"":'loading="lazy"'} src="${src}" data-fallback="${fallback}" alt="${esc(title)}"${key?"":' class="substitute"'}><small class="illustration">${illustration}</small>`;
-}
 document.addEventListener("error",e=>{
   const img=e.target;
   if(!(img instanceof HTMLImageElement))return;
-  if(img.classList.contains("appIcon")){img.hidden=true;return}
-  const thumb=img.closest(".galleryStrip button");
-  if(thumb){
-    const strip=thumb.parentElement,active=thumb.getAttribute("aria-pressed")==="true";
-    thumb.remove();
-    if(active)strip.firstElementChild?.click();
-    if(strip.childElementCount<2)strip.remove();
-    return;
+  if(img.classList.contains("appIcon")){img.remove();return}
+  const picture=img.closest(".preview,.guideArt,.pickPhoto");
+  if(picture){picture.remove();return}
+  if(img.closest(".stepFrame")){
+    img.closest("li").querySelector(".picCopy")?.remove();
+    img.closest(".stepFrame").remove();
   }
-  if(img.hasAttribute("data-feed")){
-    const gallery=img.closest(".sourceGallery");
-    if(gallery){
-      const active=gallery.querySelector('[aria-pressed="true"] img');
-      if(active)active.dispatchEvent(new Event("error"));
-      else gallery.remove();
-    }else{
-      img.closest(".paper")?.classList.add("textCard");
-      img.closest(".preview,.guideArt,.hitImage")?.remove();
-    }
-    return;
-  }
-  if(!img.dataset.fallback)return;
-  const src=img.classList.contains("substitute")?"assets/lumo.svg":img.dataset.fallback;
-  if(img.getAttribute("src")===src)return;
-  img.classList.add("substitute");
-  img.src=src;
 },true);
-function thumbnail(r){
-  return `<div class="guideArt ${esc(r.image)}">${picture(r.image,r.title,r.brand)}</div>`;
+
+const checkText=text=>nonempty(text)?`<p class="check"><strong>${L("可以检查","Check")}</strong>${esc(text)}</p>`:"";
+const byline=r=>meta(r)?`<div class="byline">${appIcon(r.brand)}<span>${esc(meta(r))}</span></div>`:"";
+const emptyBrand=()=>`<p class="emptyList">${brand?L("这个品牌暂无内容","Nothing for this brand yet"):L("暂无内容","Nothing here yet")}
+  ${brand?`<br><a class="link" href="#${section}">${L("查看全部品牌","All brands")}${icon("ChevronRight")}</a>`:""}</p>`;
+function pickImage(r,detail=false){
+  if(!imageURL(r.image_url)||!["真实界面","应用商店示意图"].includes(r.image_note))return "";
+  const sample=r.image_note==="应用商店示意图";
+  return `<figure class="${detail?"pickPhoto":"preview"} ${sample?"sample":"actual"}">
+    <img loading="lazy" src="${esc(imageURL(r.image_url))}" alt="${esc(r.brand)}">
+    <figcaption>${esc(r.image_note)}${sample?" · 非本版本截图":""}</figcaption></figure>`;
 }
-function changeCard(r){
-  const b=itemBrand(r),image=itemPicture(r);
-  return `<article class="paper change ${image?"illustrated":"textCard"}">
-    ${image?`<div class="preview">${image}</div>`:""}
+function changeCard(r,hero=false){
+  const verified=r.hero_eligible===true&&r.image_note==="真实界面"&&r.image_is_version_specific!==false;
+  const image=hero&&!verified?"":pickImage(r);
+  return `<article class="paper change ${hero?"hero":""} ${image?"illustrated":"textCard"}">
     <div class="copyBlock">
-      <div class="byline">${cardIcon(r)}<span>${esc([brandName(b),r.category,r.date].join(" · "))}</span></div>
-      <h2><button class="stretch" data-act="open:${r.id}" dir="auto">${esc(displayTitle(r))}</button></h2>
-      ${summaries(r)}
-      <span class="readMore">${L("查看详情","View details")}${icon("ChevronRight",16)}</span>
-    </div>
-  </article>`;
+      ${byline(r)}
+      <h2><button class="stretch" data-act="open:${esc(r.id)}">${esc(r.change_zh)}</button></h2>
+      ${checkText(r.check_zh)}
+    </div>${image}</article>`;
 }
-function digestPanels(){
-  const pain=digest.pain_clusters.map(c=>`<a class="line" href="#voice?resources=1&amp;issue=${encodeURIComponent(c.issue)}">
-    ${esc(c.issue_zh)}<span>${esc(c.prior_30d)} → ${esc(c.last_30d)} ${icon("ChevronRight",15)}</span></a>`).join("");
-  const calendar=events.map(e=>`<div class="line wrap">${external(e.source_url,e.name)}
-    <span>${esc(e.start_date)} ~ ${esc(e.end_date)}</span></div>`).join("");
-  return `<div class="digest">
-    ${pain?`<details><summary>${L("痛点升温","Rising issues")}</summary>
-      <small>${L("前 30 天 → 近 30 天（条）","Previous 30 days → last 30 days")}</small>${pain}</details>`:""}
-    ${calendar?`<details><summary>${L("展会预告","Upcoming events")}</summary>${calendar}</details>`:""}
-  </div>`;
+function home(data){
+  const list=data.items.filter(r=>nonempty(r.change_zh)&&matches(r.brand));
+  const top=list.slice(0,3),rest=list.slice(3);
+  return `<h1 class="deskHeading">${L("最近值得看","Worth a look")}</h1>`+
+    (top.length?`<section class="spotlight ${top.length===3?"featured":"papers"}">${top.map((r,i)=>changeCard(r,top.length===3&&i===0)).join("")}</section>`:emptyBrand())+
+    (rest.length?`<section class="papers morePicks">${rest.map(r=>changeCard(r)).join("")}</section>`:"");
 }
-function home(){
-  const list=changes.filter(r=>matches(itemBrand(r)));
-  const top=list.slice(0,3);
-  const date=new Intl.DateTimeFormat(L("zh-CN","en-US"),{month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(updatedDay));
-  const updates=top.length?`<div class="line deskHeading">
-    <div class="picksTitle"><h2>${L("今日必读","Daily picks")}</h2>
-      <time datetime="${updatedDay}" title="${L("更新于","Updated")} ${updatedDay}">${date}</time></div>
-    <a class="link" href="#home?resources=1${brand?"&amp;brand="+brandIds[brand]:""}" data-act="browse">${L("全部动态","All updates")}${icon("ChevronRight",15)}</a></div>
-    <section class="spotlight ${top.length===3?"featured":"papers"}">${top.map(changeCard).join("")}</section>`:"";
-  const more=list.length>3?`<section class="papers rail morePicks">${list.slice(3).map(resourceCard).join("")}</section>`:"";
-  return updates+more+(brand?"":digestPanels());
+function pickDetail(r){
+  const label=/^https:\/\/apps\.apple\.com\//.test(r.source_url)?"App Store":L("查看原文","View source");
+  modal(r.change_zh,`<div class="line wrap sourceLinks">${byline(r)}
+    ${external(r.source_url,label)}</div>
+    ${nonempty(r.feature)?`<p class="feature">${esc(r.feature)}</p>`:""}
+    ${checkText(r.check_zh)}
+    ${nonempty(r.original_text)?`<p class="summary" dir="auto">${esc(r.original_text)}</p>`:""}
+    ${pickImage(r,true)}${copyText(r.id)}`,r.id,"resourceDetail");
 }
+
+function issueBrands(group,selected){
+  const counts=new Map();
+  for(const [raw,n] of Object.entries(group.brands||{})){
+    const b=canonical(raw);
+    if(b&&(!selected||selected===b)&&n)counts.set(b,(counts.get(b)||0)+n);
+  }
+  return counts;
+}
+function issueStats(group,selected){
+  const brands=issueBrands(group,selected);
+  const now=selected?brands.get(selected):group.count_30d,prev=selected?null:group.count_prev_30d;
+  return `${count(now)||count(prev)?`<div class="issueStats">
+    ${count(now)?`<span>${L("近 30 天","Last 30 days")} <b>${now}</b> ${L("帖","posts")}</span>`:""}
+    ${count(prev)?`<span>${L("前 30 天","Prior 30 days")} ${prev} ${L("帖","posts")}</span>`:""}
+    </div>`:""}${brands.size?`<div class="issueBrands">${[...brands].map(([b,n])=>
+      `<span>${esc(brandName(b))}${selected?"":` ${n}`}</span>`).join("")}</div>`:""}`;
+}
+function feedback(data){
+  const groups=data.items.filter(g=>nonempty(g.issue_zh)&&(!brand||issueBrands(g,brand).size));
+  return `<div class="deskHeading"><h1>${L("大家在反馈什么","Community feedback")}</h1>
+    <p>${data.reference_date?L(`截至 ${esc(data.reference_date)}，`,`As of ${esc(data.reference_date)}. `):""}${L("按社区发帖数统计，不代表设备故障率。","Community post counts, not device failure rates.")}</p></div>
+    ${groups.length?`<section class="papers issues">${groups.map(g=>`<article class="paper issue">
+      <h2><button class="stretch" data-act="issue:${esc(g.issue)}">${esc(g.issue_zh)}${icon("ChevronRight")}</button></h2>
+      ${issueStats(g,brand)}${checkText(g.check_zh)}
+    </article>`).join("")}</section>`:emptyBrand()}`;
+}
+function issueDetail(id,selected){
+  const g=boards.get("pains")?.items.find(group=>group.issue===id);
+  if(!g)return;
+  const posts=(g.items||[]).filter(p=>!selected||canonical(p.brand)===selected);
+  const examples=posts.map(p=>{
+    const title=nonempty(p.title_zh)?`<p>${esc(p.title_zh)}</p>`:"";
+    const original=nonempty(p.original_text)?`<p class="summary" dir="auto">${esc(p.original_text)}</p>`:"";
+    const link=external(p.source_url,L("查看原帖","View post"));
+    if(!title&&!link&&!original)return "";
+    return `<li>${title}<div class="line wrap">${byline(p)}${link}</div>${original}</li>`;
+  }).join("");
+  modal(g.issue_zh,`${issueStats(g,selected)}${checkText(g.check_zh)}${examples?`<ul class="examples">${examples}</ul>`:""}`,"","issueDetail");
+}
+
 const studyUrl=(s,b="")=>`#compare/${s.id}${b?"?brand="+brandIds[canonical(b)]:""}`;
 function scopedStudy(s,b){
   if(!b)return s;
@@ -187,27 +205,33 @@ function scopedStudy(s,b){
   const summary=rows.map(r=>r.frames.map(f=>f.label).join(" → ")).join(" · ");
   return {...s,rows,summary,take:"",caution:""};
 }
+const covers={live:"ipc-tp-2",playback:"tp-playback",settings:"ipc-tp-zone",notifications:"ipc-tp-9",privacy:"ipc-xm-1",setup:"eu-led"};
 function directory(){
   const tasks=studies.map(s=>scopedStudy(s,brand)).filter(s=>s.rows.length);
-  if(!tasks.length)return "";
-  return `<div class="line wrap deskHeading"><h2>${L("操作流程","Task flows")}</h2>${libraryAnchor()}</div><section class="papers directory rail">${tasks.map(s=>`
-    <article class="paper topicCard ${s.id}">
-      ${thumbnail({title:s.title,image:s.rows[0].frames[0].image,brand:s.rows[0].brand})}
+  const heading=`<h1 class="deskHeading">${L("操作流程","Task flows")}</h1>`;
+  if(!tasks.length)return heading+emptyBrand();
+  return heading+`<section class="papers directory">${tasks.map(s=>{
+    const frames=s.rows.flatMap(r=>r.frames).filter(f=>f.image);
+    const cover=frames.find(f=>f.image===covers[s.id])||frames[0];
+    return `<article class="paper topicCard ${s.id}">
+      ${cover?`<div class="guideArt"><img src="${asset(cover.image)}" alt="${esc(cover.label)}"></div>`:""}
       ${saveControl(s.id)}
-      <h2><a class="stretch" href="${studyUrl(s,brand)}">${s.title}${icon("ArrowRight",20)}</a></h2>
-      <div class="checkLine"><p>${s.summary}</p>${copyText(s.id)}</div>
-    </article>`).join("")}</section>`;
+      <h2><a class="stretch" href="${studyUrl(s,brand)}">${esc(s.title)}${icon("ArrowRight",20)}</a></h2>
+      <div class="checkLine"><p>${esc(s.summary)}</p>${copyText(s.id)}</div>
+    </article>`;
+  }).join("")}</section>`;
 }
 function flowRow(r){
-  const steps=r.partial?L("步骤待核实","Partial steps"):r.frames.length+L(" 步"," steps");
-  return `<article class="pathRow">
-    <div class="pathBrand"><div class="flex">${appIcon(r.brand)}<strong>${brandName(r.brand)}</strong></div>
-      <span>${steps}</span>
+  const shots=r.frames.some(f=>f.image);
+  return `<article class="pathRow ${shots?r.frames.length>2?"long":"short":"textPath"}">
+    <div class="pathBrand flex wrap">${appIcon(r.brand)}<strong>${esc(brandName(r.brand))}</strong>
+      <small>${r.frames.length+L(" 步"," steps")}</small>
       <div class="refLinks">${r.urls.map((url,i)=>external(url,i?L("补充说明","More"):L("原始来源","Source"))).join("")}</div>
     </div>
-    <ol class="steps" tabindex="0" aria-label="${brandName(r.brand)}">${r.frames.map(({label,image},i)=>`<li>
-      <div class="stepFrame"><button data-act="zoom:${image}" aria-label="${esc(L("放大","Enlarge")+" "+label)}">${picture(image,label,r.brand)}</button>${copyImage(image)}</div>
-      <span class="caption"><b>${i+1}</b>${esc(label)}</span>
+    <ol class="steps" aria-label="${esc(brandName(r.brand))}">${r.frames.map(({label,image},i)=>`<li>
+      ${image?`<div class="stepFrame"><button data-act="zoom:${image}" aria-label="${esc(L("放大","Enlarge")+" "+label)}">
+        <img src="${asset(image)}" loading="lazy" alt="${esc(label)}"></button></div>`:""}
+      <span class="caption"><b>${i+1}</b>${esc(label)}${image?copyImage(image):""}</span>
     </li>`).join("")}</ol>
   </article>`;
 }
@@ -218,7 +242,6 @@ function comparison(){
     <div class="flex"><h1>${study.title}</h1>${saveControl(study.id)}</div>
     <div class="flex conclusion"><p>${scopedStudy(study,brand).summary}</p>${copyText(study.id)}</div>
     <section class="routes">${study.rows.filter(r=>matches(r.brand)).map(flowRow).join("")}</section>
-    <p class="flowNote">${L("来源未标注 App 版本和截图日期。","App versions and capture dates are not specified.")}</p>
     ${brand?"":`<div class="lessons">${tips("take",L("值得借鉴","Worth borrowing"),say(study.take))}
       ${tips("avoid",L("需要避免","What to avoid"),say(study.caution))}</div>`}`;
 }
@@ -231,81 +254,74 @@ function modal(title,html,id="",mode=""){
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
 }
-function largeImage(key,title,b){
-  return `<div class="photo">${picture(key,title,b,true)}${key?copyImage(key):""}</div>
-    <div class="line wrap credit">${external(media[key],L("图片来源","Image source"))}</div>`;
+const searchLabel=L("搜索精选与流程","Search highlights and flows");
+function hit(r,saved,selected=""){
+  const title=r.title||r.change_zh||r.issue_zh;
+  const subtitle=r.rows||r.issue?[selected&&brandName(selected),r.rows?pages.compare:pages.voice].filter(Boolean).join(" · "):meta(r);
+  const target=r.rows?`href="${studyUrl(r,selected)}"`:`data-act="${r.issue?"issue:"+esc(r.issue)+":"+esc(selected):"open:"+esc(r.id)}"`;
+  const tag=r.rows?"a":"button";
+  return `<div class="flex"><${tag} class="hit" ${target}><span>${esc(title)}
+    ${subtitle?`<small>${esc(subtitle)}</small>`:""}</span>${icon("ChevronRight")}</${tag}>${saved?saveControl(r.id):""}</div>`;
 }
-function openDetail(id){
-  const r=library.find(item=>item.id===id);
-  if(!r)return;
-  modal(displayTitle(r),detailBody(r),r.id,"resourceDetail");
-  const strip=dialog.querySelector(".galleryStrip");
-  if(!strip)return;
-  const photo=dialog.querySelector(".photo img"),credit=dialog.querySelector(".credit span");
-  strip.onclick=e=>{
-    const button=e.target.closest("button");
-    if(!button)return;
-    const next=button.querySelector("img");
-    for(const thumb of strip.children)thumb.setAttribute("aria-pressed",thumb===button);
-    const label=button.dataset.label;
-    photo.className=label?"example":"original";
-    photo.nextElementSibling?.remove();
-    if(label)photo.insertAdjacentHTML("afterend",`<small class="illustration">${esc(label)}</small>`);
-    photo.alt=next.alt;
-    photo.src=next.src;
-    credit.textContent=button.dataset.source;
-  };
-}
-const searchLabel=L("全站搜索","Search all");
 function picker(saved=false){
-  const label=saved?L("我的收藏","Saved"):searchLabel;
-  modal(label,`${saved?"":`<label class="qwrap flex">${icon("Search",20)}<input class="qinput" type="search" placeholder="${L("搜索全站内容","Search all content")}" aria-label="${label}"></label>`}
-    <output class="resultCount"></output><div class="results ${saved?"savedList":""}"></div>`, "","picker");
-  function populate(){
-    const terms=words($(".qinput")?.value||"");
-    const scope=terms.find(t=>t.brand)?.brand;
-    const list=saved?watch.map(id=>all.find(r=>r.id===id)).filter(Boolean):searchResults(terms);
-    const results=$(".results");
-    const flows=list.filter(r=>r.rows).length;
-    $(".resultCount").textContent=`${formatCount(list.length-flows)}${L(" 条内容"," items")}`+
-      (flows?L(` · ${flows} 个操作流程`,` · ${flows} task flows`):"");
-    results.innerHTML=list.length?"":`<p class="emptyList">${saved?L("还没有收藏","Nothing saved yet"):L("没有找到相关内容","No matches")}</p>`;
-    let cursor=0;
-    function more(){
-      results.querySelector(".moreHits")?.remove();
-      results.insertAdjacentHTML("beforeend",list.slice(cursor,cursor+25).map(r=>{
-        const tag=r.rows?"a":"button",attr=r.rows?`href="${studyUrl(r,scope)}"`:`data-act="open:${r.id}"`;
-        const info=[r.is_thin&&pendingLabel,r.rows?[pages.compare,brandName(scope)].filter(Boolean).join(" · "):meta(r),...themeLabels(r)].filter(Boolean).join(" · ");
-        const image=r.rows?picture(r.rows[0].frames[0].image,"",r.rows[0].brand):itemPicture(r);
-        return `<div class="line"><${tag} class="hit" ${attr}>${image?`<span class="hitImage">${image}</span>`:""}<span>${esc(displayTitle(r))}<small>${esc(info)}</small></span></${tag}>${saveControl(r.id)}</div>`;
-      }).join(""));
-      cursor+=25;
-      if(cursor<list.length){
-        results.insertAdjacentHTML("beforeend",`<button class="moreHits link">${L("查看更多","Show more")} ${icon("ChevronDown")}</button>`);
-        results.querySelector(".moreHits").onclick=more;
-      }
-    }
-    more();
+  const input=`<label class="flex qwrap">${icon("Search")}<input type="search" class="qinput" autocomplete="off"
+    aria-label="${searchLabel}" placeholder="${L("搜索品牌、功能或问题","Brand, feature or issue")}"></label>`;
+  modal(saved?L("我的收藏","Saved"):searchLabel,`${saved?"":input}<div class="results ${saved?"savedList":""}" aria-live="polite"></div>`,"","picker");
+  const results=$(".results");
+  if(saved){
+    const savedRows=watch.map(findItem).filter(Boolean);
+    results.innerHTML=savedRows.map(r=>hit(r,true)).join("")||`<p class="emptyList">${L("还没有收藏","No saved items")}</p>`;
+    return;
+  }
+  const field=$(".qinput");
+  field.focus();
+  field.oninput=async()=>{
+    const query=field.value.trim();
+    if(!query){results.replaceChildren();return}
+    const requests=await Promise.allSettled(["picks","pains"].map(k=>boards.get(k)||loadBoard(k)));
+    if(!field.isConnected||field.value.trim()!==query)return;
+    const partial=requests.some(r=>r.status==="rejected");
+    const rows=searchResults(query);
+    const selected=words(query).find(t=>t.brand)?.brand;
+    results.innerHTML=`<span class="resultCount">${L(`${rows.length} 条结果`,`${rows.length} results`)}
+      ${partial?L("部分内容暂时不可用","Some data unavailable"):""}</span>`+rows.map(r=>hit(r,false,selected)).join("");
     results.scrollTop=0;
-  }
-  populate();
-  if(!saved){
-    $(".qinput").focus();
-    $(".qinput").oninput=populate;
-    $(".qinput").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$(".hit")?.click()};
-  }
+  };
+  field.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)results.querySelector(".hit")?.click()};
 }
 
-function updateBrandBar(){
-  const strip=$(".brandStrip");
-  const {scrollLeft,scrollWidth,clientWidth}=strip;
-  const more=scrollLeft+clientWidth<scrollWidth-2;
-  strip.classList.toggle("more",more);
-  strip.previousElementSibling.disabled=scrollLeft<2;
-  strip.nextElementSibling.disabled=!more;
-  strip.parentElement.classList.toggle("scrollable",scrollWidth>strip.parentElement.clientWidth+6);
+function zoom(button){
+  const row=button.closest(".pathRow");
+  const frames=[...row.querySelectorAll(".stepFrame button")];
+  let i=frames.indexOf(button);
+  modal(row.querySelector("strong").textContent,`<div class="photo"><img alt=""></div>
+    <div class="line credit">
+      ${frames.length>1?tool("ChevronLeft",L("上一步","Previous"),"prev"):""}
+      <span aria-live="polite"></span><div class="imageCopy"></div>
+      ${frames.length>1?tool("ChevronRight",L("下一步","Next"),"next"):""}
+    </div>`,"","enlarged");
+  function show(step){
+    i=(step+frames.length)%frames.length;
+    const frame=frames[i],img=frame.querySelector("img");
+    $(".photo img").src=img.src;
+    $(".photo img").alt=img.alt;
+    $(".credit span").textContent=`${i+1} / ${frames.length}  ${img.alt}`;
+    $(".imageCopy").innerHTML=copyImage(frame.dataset.act.slice(5));
+  }
+  show(i);
+  if(frames.length<2)return;
+  $('[data-act="prev"]').onclick=()=>show(i-1);
+  $('[data-act="next"]').onclick=()=>show(i+1);
+  let start;
+  const photo=$(".photo");
+  photo.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+  photo.ontouchend=e=>{
+    if(!start)return;
+    const end=e.changedTouches[0],dx=start.clientX-end.clientX;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(start.clientY-end.clientY))show(i+Math.sign(dx));
+    start=null;
+  };
 }
-const brandSize=new ResizeObserver(updateBrandBar);
 function bindRail(rail){
   const items=[...rail.children];
   const dots=document.createElement("div");
@@ -361,88 +377,82 @@ function bindRail(rail){
   measure();
   return measure;
 }
-let measureRails=[],atLibrary=false;
-function trackLibrary(){
-  const root=$("#library");
-  atLibrary=!!root&&Math.abs(root.getBoundingClientRect().top-parseFloat(getComputedStyle(root).scrollMarginTop))<3;
+
+function brandBar(available,route){
+  const link=b=>`<a href="${route}${b?"?brand="+brandIds[b]:""}" ${brand===b?'aria-current="true"':""}>${b?appIcon(b)+esc(brandName(b)):L("全部","All")}</a>`;
+  const shown=available.filter(b=>study||firstBrands.includes(b)||brand===b);
+  const more=available.filter(b=>!shown.includes(b));
+  return `<div class="brandBar"><div class="brandStrip" role="group" aria-label="${L("品牌","Brand")}">${["",...shown].map(link).join("")}</div>
+    ${more.length?`<details class="moreBrands"><summary>${L("更多","More")}${icon("ChevronDown",15)}</summary>
+    <div>${more.map(link).join("")}</div></details>`:""}</div>`;
 }
-window.addEventListener("scroll",trackLibrary,{passive:true});
-window.addEventListener("resize",()=>{
-  measureRails.forEach(measure=>measure());
-  revealTheme($(".themeLinks"));
-  if(atLibrary)$("#library")?.scrollIntoView();
-});
-function updateStamp(){
-  const stamp=$(".archiveInfo time");
-  if(!stamp)return;
-  const text=updatedDay===beijingDay(new Date())?L("今日更新","Updated today"):L(`${updatedDay} 更新`,updatedDay);
-  if(stamp.textContent!==text)stamp.textContent=text;
+function fitBrands(){
+  const strip=$(".brandStrip"),menu=$(".moreBrands>div");
+  if(!menu)return;
+  for(const link of menu.querySelectorAll("[data-overflow]"))strip.append(link);
+  while(strip.scrollWidth>strip.clientWidth&&strip.children.length>2){
+    let last=strip.lastElementChild;
+    if(last.hasAttribute("aria-current"))last=last.previousElementSibling;
+    last.dataset.overflow="";
+    menu.prepend(last);
+  }
 }
-function navigate(){
+let measureRails=[],navigation=0;
+async function navigate(){
+  const seq=++navigation;
   if(dialog.open)dialog.close();
   const [path,query]=location.hash.slice(1).split("?");
   const [view,id]=path.split("/");
   section=Object.hasOwn(pages,view)?view:"home";
   study=section==="compare"?studies.find(s=>s.id===id):null;
   const available=study?unique(study.rows.map(r=>canonical(r.brand))):brandList;
-  const params=new URLSearchParams(query);
-  const selected=params.get("brand");
+  const selected=new URLSearchParams(query).get("brand");
   brand=available.find(b=>brandIds[b]===({"ezviz-us":"ezviz",nest:"google"}[selected]||selected))||"";
-  const title=study?.title||pages[section];
-  document.title=title+" · Lumo";
+  document.title=(study?.title||pages[section])+" · Lumo";
   $("nav").innerHTML=Object.entries(pages).map(([key,text])=>`<a class="tab ${section===key?"on":""}" ${section===key?'aria-current="page"':""} href="#${key}${brand?"?brand="+brandIds[brand]:""}">${text}</a>`).join("");
   $("#actions").innerHTML=tool("Search",searchLabel,"search")+tool(hasSaved()?"BookmarkCheck":"Bookmark",L("我的收藏","Saved"),"saved")+
     `<button class="language" data-act="language">${icon("Globe2",16)}${L("EN","中文")}</button>`;
-  const brands=["",...available];
-  const route=study?studyUrl(study):"#"+section;
-  const filters=`<div class="brandStrip" role="group" aria-label="${L("品牌","Brand")}">${brands.map(b=>`<a href="${route}${b?"?brand="+brandIds[b]:""}" ${brand===b?'aria-current="true"':""}>${b?appIcon(b)+esc(brandName(b)):L("全部","All")}</a>`).join("")}</div>`;
-  const themeOffset=params.has("resources")?$(".themeLinks")?.scrollLeft||0:0;
-  brandSize.disconnect();
-  const bar=`<div class="brandBar">${tool("ChevronLeft",L("前面的品牌","Previous brands"),"brands:prev")}${filters}${tool("ChevronRight",L("更多品牌","More brands"),"brands:next")}</div>`;
-  main.innerHTML=`${study?"":`<h1 class="srOnly">${title}</h1>`}${bar}`+
-    (study?comparison():section==="compare"?directory():section==="voice"?"":home())+
-    `<section id="library" tabindex="-1"></section>`+libraryFooter();
-  updateStamp();
-  bindLibrary(params,route,brands,themeOffset);
-  const notes=$(".archiveInfo details");
-  notes.ontoggle=()=>{if(notes.open)notes.scrollIntoView({block:"nearest"})};
-  measureRails=[...main.querySelectorAll(".rail,.featured,.steps")].map(bindRail);
+  measureRails=[];
+  main.innerHTML=brandBar(available,study?studyUrl(study):"#"+section)+`<div class="content"></div>`;
+  fitBrands();
   const active=$(".brandStrip [aria-current]");
-  if(active){
-    const strip=active.parentElement;
-    updateBrandBar();
-    strip.scrollLeft=active.offsetLeft-strip.clientWidth/2+active.clientWidth/2;
-    strip.onscroll=updateBrandBar;
-    brandSize.observe(strip);
+  if(active)active.parentElement.scrollLeft=active.offsetLeft-(active.parentElement.clientWidth-active.clientWidth)/2;
+  const content=$(".content");
+  if(section==="compare"){
+    content.innerHTML=study?comparison():directory();
+    measureRails=[...content.querySelectorAll(".pathRow:not(.textPath) .steps")].map(bindRail);
+    return;
   }
-  if(params.has("resources"))$("#library")?.scrollIntoView();
-  trackLibrary();
+  content.innerHTML=`<p class="emptyList" role="status">${L("正在加载…","Loading…")}</p>`;
+  const name=section==="home"?"picks":"pains";
+  const retry=`<button class="link" data-act="retry">${L("重新加载","Retry")}${icon("RefreshCw",15)}</button>`;
+  let result;
+  try{result=await loadBoard(name)}catch{
+    if(seq===navigation)content.innerHTML=`<div class="emptyList" role="alert">${L("内容暂时无法加载。","Content unavailable. ")}${retry}</div>`;
+    return;
+  }
+  if(seq!==navigation)return;
+  const {data,stale}=result;
+  const status=stale?`<p role="status" class="stale">${L("暂时显示上次加载的内容。","Showing the last available copy. ")}${retry}</p>`:"";
+  content.innerHTML=status+(section==="home"?home(data):feedback(data));
 }
 document.addEventListener("click",e=>{
-  const a=e.target.closest('a[href^="#"]');
-  if(a&&dialog.open)dialog.close();
+  const menu=$(".moreBrands");
+  if(menu&&!menu.contains(e.target))menu.open=false;
+  if(e.target.closest('a[href^="#"]')&&dialog.open)dialog.close();
   const button=e.target.closest("[data-act]");
   if(!button)return;
   const [action,id,part]=button.dataset.act.split(":");
   switch(action){
-    case "brands":{
-      const strip=$(".brandStrip");
-      strip.scrollBy({left:strip.clientWidth*.85*(id==="prev"?-1:1),
-        behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
-      break;
-    }
-    case "browse":if(location.hash===button.hash)$("#library")?.scrollIntoView();break;
-    case "open":openDetail(id);break;
-    case "zoom":{
-      const label=button.querySelector("img").alt;
-      modal(label,largeImage(id,label),"","enlarged");
-      break;
-    }
+    case "open":pickDetail(findItem(id));break;
+    case "issue":issueDetail(id,button.closest(".results")?part:brand);break;
+    case "zoom":zoom(button);break;
     case "close":dialog.close();break;
     case "search":picker();break;
     case "saved":picker(true);break;
     case "save":toggleSave(id);break;
     case "text":case "image":copy(button,action,id,part);break;
+    case "retry":navigate();break;
     case "language":{
       const url=new URL(location.href);
       const next=L("en","zh");
@@ -453,32 +463,33 @@ document.addEventListener("click",e=>{
     }
   }
 });
+dialog.addEventListener("close",()=>{
+  if(dialog.open)return;
+  if(dialog.contains(notice))document.body.append(notice);
+  dialog.replaceChildren();
+});
 dialog.addEventListener("click",e=>{
   const rect=dialog.getBoundingClientRect();
   if(e.target===dialog&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))dialog.close();
 });
 document.addEventListener("keydown",e=>{
-  if(all&&e.key.toLowerCase()==="k"&&(e.metaKey||e.ctrlKey)){e.preventDefault();picker()}
+  if(e.key.toLowerCase()==="k"&&(e.metaKey||e.ctrlKey)){e.preventDefault();picker()}
+  if(dialog.open&&dialog.classList.contains("enlarged")){
+    if(e.key==="ArrowLeft")$('[data-act="prev"]')?.click();
+    if(e.key==="ArrowRight")$('[data-act="next"]')?.click();
+  }
+  if(e.key==="Escape"&&$(".moreBrands[open]")){
+    $(".moreBrands").open=false;
+    $(".moreBrands summary").focus();
+  }
+});
+window.addEventListener("resize",()=>{
+  fitBrands();
+  measureRails.forEach(measure=>measure());
 });
 window.addEventListener("hashchange",()=>{
-  if(!all)return;
   navigate();
-  if(!location.hash.includes("resources=1"))window.scrollTo(0,0);
+  window.scrollTo(0,0);
   main.focus({preventScroll:true});
 });
-async function start(){
-  main.innerHTML=`<p class="emptyList" role="status">${L("正在载入最新资料…","Loading latest sources…")}</p>`;
-  try{
-    try{await loadFeed()}catch{await loadFeed()}
-    navigate();
-  }catch(error){
-    console.error(error);
-    all=null;
-    main.innerHTML=`<div class="emptyList" role="alert">${L("资料未能完整载入。","Incomplete data.")}
-      <button class="link">${L("重新加载","Retry")}</button></div>`;
-    main.querySelector("button").onclick=start;
-  }
-}
-document.addEventListener("visibilitychange",updateStamp);
-setInterval(updateStamp,60000);
-start();
+navigate();
