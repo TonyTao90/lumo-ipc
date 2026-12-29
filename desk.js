@@ -171,7 +171,10 @@ function digestPanels(){
 function home(){
   const list=changes.filter(r=>matches(itemBrand(r)));
   const top=list.slice(0,3);
-  const updates=top.length?`<div class="line deskHeading"><h2>${L("今日必读","Daily picks")}</h2>
+  const date=new Intl.DateTimeFormat(L("zh-CN","en-US"),{month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(updatedDay));
+  const updates=top.length?`<div class="line deskHeading">
+    <div class="picksTitle"><h2>${L("今日必读","Daily picks")}</h2>
+      <time datetime="${updatedDay}" title="${L("更新于","Updated")} ${updatedDay}">${date}</time></div>
     <a class="link" href="#home?resources=1${brand?"&amp;brand="+brandIds[brand]:""}" data-act="browse">${L("全部动态","All updates")}${icon("ChevronRight",15)}</a></div>
     <section class="spotlight ${top.length===3?"featured":"papers"}">${top.map(changeCard).join("")}</section>`:"";
   const more=list.length>3?`<section class="papers rail morePicks">${list.slice(3).map(resourceCard).join("")}</section>`:"";
@@ -370,10 +373,10 @@ window.addEventListener("resize",()=>{
   if(atLibrary)$("#library")?.scrollIntoView();
 });
 function updateStamp(){
-  const stamp=$(".updateStamp");
+  const stamp=$(".archiveInfo time");
   if(!stamp)return;
-  stamp.innerHTML=`${updatedDay===beijingDay(new Date())?`<strong>${L("今日更新","Updated today")}</strong>`:L("数据更新","Data updated")}
-    <time datetime="${updatedDay}">${updatedDay}</time>`;
+  const text=updatedDay===beijingDay(new Date())?L("今日更新","Updated today"):L(`${updatedDay} 更新`,updatedDay);
+  if(stamp.textContent!==text)stamp.textContent=text;
 }
 function navigate(){
   if(dialog.open)dialog.close();
@@ -396,7 +399,7 @@ function navigate(){
   const themeOffset=params.has("resources")?$(".themeLinks")?.scrollLeft||0:0;
   brandSize.disconnect();
   const bar=`<div class="brandBar">${tool("ChevronLeft",L("前面的品牌","Previous brands"),"brands:prev")}${filters}${tool("ChevronRight",L("更多品牌","More brands"),"brands:next")}</div>`;
-  main.innerHTML=`${study?"":`<h1 class="srOnly">${title}</h1>`}${bar}<div class="updateStamp"></div>`+
+  main.innerHTML=`${study?"":`<h1 class="srOnly">${title}</h1>`}${bar}`+
     (study?comparison():section==="compare"?directory():section==="voice"?"":home())+
     `<section id="library" tabindex="-1"></section>`+libraryFooter();
   updateStamp();
