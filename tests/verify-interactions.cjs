@@ -1,9 +1,12 @@
 // node tests/verify-interactions.cjs http://127.0.0.1:4386/lumo-ipc/
-// Only the test browser sees these responses; no writes to the two boards.
+// Only the test browser sees these responses; no writes to the boards.
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const path=require("node:path");
 const site=process.argv[2];
+const topics=structuredClone(require("../data/topics.json"));
+const camera=topics.topics.find(t=>t.id==="add_camera");
+Object.assign(camera.brands[0],{found:false,steps_zh:["未找到"],screenshots:[],screenshot_note:"未找到",source_urls:[]});
 const labels=["全部","直播","回放","检测","通知","隐私","配网","基站","跨镜追踪","安全报告"];
 const photo="https://is1-ssl.mzstatic.com/image/thumb/example/392x696bb.jpg";
 const picks={count:25,items:Array.from({length:25},(_,i)=>({
@@ -38,7 +41,7 @@ async function verify(browser,width,scale){
   await page.route("https://is1-ssl.mzstatic.com/**",r=>r.fulfill({path:path.join(__dirname,"../assets/ipc-tp-1.webp")}));
   await page.route("**/data/**",async r=>{
     const name=new URL(r.request().url()).pathname.split("/").pop();
-    const json={"picks.json":current,"pains.json":pains}[name];
+    const json={"picks.json":current,"pains.json":pains,"topics.json":topics}[name];
     if(!json)errors.push(name);
     await gate?.promise;
     await r.fulfill({json});
@@ -136,7 +139,15 @@ async function verify(browser,width,scale){
   assert.equal(await count(".issue"),4);
   release();
   await settled();
+  await page.route(/^https:\/\/(?!is1-ssl\.mzstatic\.com)/,r=>r.request().resourceType()==="image"&&
+    !r.request().url().startsWith(site)?r.abort():r.fallback());
   await click('nav [href="#compare"]');
+  await click('.directory [href="#compare/add-camera"]');
+  const empty=loc(`.brandColumn[data-brand="${camera.brands[0].brand}"] [data-path="${camera.brands[0].path}"]`);
+  assert.equal(await empty.locator(".missing").innerText(),"未找到");
+  assert.equal(await empty.locator("ol,.officialShots,.models,.refLinks").count(),0);
+  await loc(".taskPath").filter({hasText:"截图加载失败"}).first().waitFor();
+  await click(".backLink");
   const cover=loc(".topicCard.setup .guideArt img");
   await cover.scrollIntoViewIfNeeded();
   await cover.evaluate(img=>img.decode());

@@ -10,7 +10,7 @@ const data=file=>JSON.parse(read(file));
 function browser(mutate=()=>{},storage=new Map()){
   const requests=[];
   const context=vm.createContext({
-    URL,AbortSignal,L:zh=>zh,studies:[],location:{pathname:"/lumo-ipc/"},
+    URL,AbortSignal,L:zh=>zh,ICONS:{},studies:[],location:{pathname:"/lumo-ipc/"},
     localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     async fetch(url,options){
       const u=new URL(url,"https://example.org/");
@@ -18,7 +18,7 @@ function browser(mutate=()=>{},storage=new Map()){
       requests.push(file);
       assert.equal(options.cache,"no-store");
       assert.ok(u.searchParams.get("v"));
-      assert.match(file,/^data\/(picks|pains)\.json$/);
+      assert.match(file,/^data\/(picks|pains|topics)\.json$/);
       const result=data(file);
       mutate(file,result);
       return {ok:true,json:()=>result};
@@ -31,7 +31,7 @@ function browser(mutate=()=>{},storage=new Map()){
 
 test("only requests a selected board; concurrent requests share a single fetch",async()=>{
   const {run,requests}=browser();
-  for(const name of ["picks","pains"]){
+  for(const name of ["picks","pains","topics"]){
     const [a,b]=await Promise.all([run(`loadBoard("${name}")`),run(`loadBoard("${name}")`)]);
     assert.equal(a,b);
     assert.equal(a.stale,false);
@@ -40,7 +40,34 @@ test("only requests a selected board; concurrent requests share a single fetch",
   for(const name of ["archive","manifest","official","voice","themes","../other"]){
     await assert.rejects(run(`loadBoard("${name}")`),/Incomplete/);
   }
-  assert.deepEqual(requests,["data/picks.json","data/pains.json"]);
+  assert.deepEqual(requests,["data/picks.json","data/pains.json","data/topics.json"]);
+});
+
+test("compare keeps the last complete snapshot if a path, brand or source is invalid",async()=>{
+  const {run,storage}=browser();
+  const good=await run(`loadBoard("topics")`);
+  for(const mutate of [
+    t=>t.brands.pop(),
+    t=>t.brands[1]=t.brands[0],
+    t=>t.brands[0].steps_zh=[],
+    t=>t.brands[0].screenshots[0].source_url="https://other.example/",
+    t=>t.brands[0].screenshots[0].url="javascript:void(0)"
+  ]){
+    const page=browser((_,d)=>mutate(d.topics.find(t=>t.id==="add_camera")),storage);
+    const result=await page.run(`loadBoard("topics")`);
+    assert.equal(result.stale,true);
+    assert.deepEqual(structuredClone(result.data),good.data);
+  }
+});
+
+test("search matches current topic titles, models and both camera paths by brand",async()=>{
+  const {run}=browser();
+  await run(`loadBoard("topics")`);
+  const ids=q=>Array.from(run(`searchResults(${JSON.stringify(q)})`),r=>r.id);
+  for(const q of ["IPC配网","Tapo 首页直连","Arlo 从基站添加摄像机","eufy SoloCam E20"])
+    assert.ok(ids(q).includes("add-camera"),q);
+  assert.deepEqual(ids("Wyze 添加摄像机"),[]);
+  for(const t of data("data/topics.json").topics)assert.ok(ids(t.topic_zh).includes(t.id.replace("_","-")));
 });
 
 test("unbounded picks restore synchronously and reuse an unchanged snapshot",async()=>{
