@@ -1,7 +1,7 @@
 {
   "schema_version": "1.4.0",
   "source_package_version": "round3-2026-12-28+detail-enrichment",
-  "generated_at": "2026-12-28T00:00:00Z",
+  "generated_at": "2026-12-29T00:29:19Z",
   "reference_date": "2026-12-28",
   "total": 3662,
   "archive_count": 2213,
@@ -93,34 +93,34 @@
     "add_camera_via_hub": 17
   },
   "by_priority": {
-    "P2": 1530,
-    "P1": 75,
-    "P3": 2056,
+    "P2": 1516,
+    "P1": 67,
+    "P3": 2078,
     "P0": 1
   },
   "by_category": {
-    "产品更新": 2299,
+    "产品更新": 2298,
     "用户吐槽": 395,
     "官方博客": 269,
-    "功能更新": 180,
-    "基站专题": 155,
+    "功能更新": 175,
+    "基站专题": 154,
     "体验痛点": 152,
+    "订阅与价格": 94,
     "行业动态": 92,
-    "订阅与价格": 88,
-    "隐私安全": 20,
+    "隐私安全": 21,
     "产品发布": 9,
     "发布会/展会": 3
   },
   "by_category_key": {
-    "product_update": 2299,
+    "product_update": 2298,
     "user_complaint": 395,
     "official_blog": 269,
-    "feature_update": 180,
-    "hub_theme": 155,
+    "feature_update": 175,
+    "hub_theme": 154,
     "experience_pain": 152,
+    "subscription_pricing": 94,
     "industry": 92,
-    "subscription_pricing": 88,
-    "privacy_security": 20,
+    "privacy_security": 21,
     "product_launch": 9,
     "event_expo": 3
   },
@@ -169,13 +169,14 @@
     "thin_rate_counted": 0.0997,
     "thin_themes": 22,
     "by_status": {
-      "not_needed": 2222,
-      "ok": 1120,
-      "failed": 304,
-      "robots_disallowed": 15,
+      "not_needed": 1173,
+      "ok": 1700,
+      "failed": 71,
+      "robots_disallowed": 49,
+      "skipped_budget": 668,
       "ok_verified_cache": 1
     },
-    "with_gallery_images": 2077,
+    "with_gallery_images": 2104,
     "note": "thin = sitemap/list-only record without a real body excerpt; detail enrichment fetches the original page (robots honoured, cached in collector/enrichment_cache.json). Fallback images remain labelled and are never item screenshots."
   },
   "analysis_zh": {
@@ -189,12 +190,12 @@
       "cause_zh_voice_pct": 100.0
     },
     "p0_p1": {
-      "total": 76,
-      "summary_zh": 76,
+      "total": 68,
+      "summary_zh": 68,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 76,
-      "cause_zh_voice": 48,
-      "voice_total": 48,
+      "suggestion_zh": 68,
+      "cause_zh_voice": 39,
+      "voice_total": 39,
       "cause_zh_voice_pct": 100.0
     },
     "themes": {
@@ -216,20 +217,30 @@
       "cause_zh_voice_pct": 100.0
     },
     "by_analysis_source": {
-      "glossary_rule": 2387,
-      "template": 1273,
+      "glossary_rule": 2418,
+      "template": 1242,
       "curated": 2
     },
     "by_analysis_confidence": {
-      "medium": 1770,
-      "high": 619,
-      "low": 1273
+      "medium": 1774,
+      "high": 646,
+      "low": 1242
     },
+    "title_zh": 3662,
+    "title_zh_pct": 100.0,
+    "by_image_status": {
+      "real": 2022,
+      "none_text_card": 1558,
+      "product": 61,
+      "app_screenshot": 21
+    },
+    "text_card_count": 1558,
+    "gallery_coverage": 2104,
     "note": "summary_zh/cause_zh/suggestion_zh are Muse's data-layer analysis; curated = hand-written (collector/analysis_curated.json), glossary_rule = domain glossary + rules, template = thin-record topic summary. Rule output is not human translation. cause_zh is inference labelled 可能原因； official items have empty cause_zh."
   },
   "digest": {
     "date": "2026-12-28",
-    "must_read_p0_p1": 76,
+    "must_read_p0_p1": 68,
     "files": [
       "data/daily-digest.json",
       "docs/daily-digest.md"
@@ -238,10 +249,10 @@
   "image_coverage": {
     "all": {
       "total": 3662,
-      "real": 2077,
-      "fallback": 1585,
+      "real": 2104,
+      "fallback": 1558,
       "none": 0,
-      "real_pct": 56.7
+      "real_pct": 57.5
     },
     "archive": {
       "total": 2213,
@@ -252,28 +263,28 @@
     },
     "official": {
       "total": 3092,
-      "real": 2028,
-      "fallback": 1064,
+      "real": 2037,
+      "fallback": 1055,
       "none": 0,
-      "real_pct": 65.6
+      "real_pct": 65.9
     },
     "voice": {
       "total": 570,
-      "real": 49,
-      "fallback": 521,
+      "real": 67,
+      "fallback": 503,
       "none": 0,
-      "real_pct": 8.6
+      "real_pct": 11.8
     },
     "themes": {
       "total": 398,
-      "real": 180,
-      "fallback": 218,
+      "real": 184,
+      "fallback": 214,
       "none": 0,
-      "real_pct": 45.2
+      "real_pct": 46.2
     },
     "by_image_type": {
-      "article": 1951,
-      "brand-fallback": 1582,
+      "article": 1978,
+      "brand-fallback": 1555,
       "product": 61,
       "community": 44,
       "app-screenshot": 21,

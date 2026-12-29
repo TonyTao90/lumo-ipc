@@ -217,3 +217,7 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
   流水线校验不达标不发布；manifest.analysis_zh 报告各分段覆盖率与 analysis_source 分布。
 - GitHub Actions 每日只跑术语表/规则版；Muse 在每日简报中复核并升级 P0/P1 中文分析，
   人工版写入 collector/analysis_curated.json（按 id 覆盖，analysis_source=curated）。
+- `title_zh`：中文展示标题（完整概括标题/内容，碎片标题由摘录补全）；英文原标题完整保存在 `title`。
+- `image_status`：real 真实条目图 / product 产品图（含产品示意图）/ app_screenshot App 截图（含界面示意）/
+  none_text_card 无真实配图，站内渲染文字卡（品牌小图标仅卡头，无大占位、无示意图标注）。
+  数据侧仍优先富集原文真实图，但不为填卡硬凑示意图；品牌图标只作最后兜底且不进图片区。

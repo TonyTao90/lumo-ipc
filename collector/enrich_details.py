@@ -372,7 +372,8 @@ def apply_detail(it, detail, status):
 
 def _priority_key(it):
     prio = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}.get(it.get("priority"), 2)
-    return (0 if it.get("themes") else 1, prio, -(len(it.get("excerpt") or "") == 0))
+    return (0 if it.get("type") == "voice" else 1, 0 if it.get("themes") else 1,
+            prio, -(len(it.get("excerpt") or "") == 0))
 
 
 def enrich_items(items, max_fetch=None, workers=6, use_cache=True):
@@ -381,7 +382,9 @@ def enrich_items(items, max_fetch=None, workers=6, use_cache=True):
     stats = Counter()
     todo = []
     for it in items:
-        if not is_thin(it):
+        needs_image = "fallback" in (it.get("image_type") or "") and not it.get("images")
+        known_blocked = (it.get("enrichment_error") or "").startswith(("http_403", "robots"))
+        if not is_thin(it) and not (needs_image and not known_blocked):
             it.setdefault("enrichment_status", "not_needed")
             it.setdefault("enrichment_error", "")
             it.setdefault("detail_outline", it.get("detail_outline") or [])
@@ -391,7 +394,7 @@ def enrich_items(items, max_fetch=None, workers=6, use_cache=True):
                                           "source": it.get("image_source", "")}])
             else:
                 it.setdefault("images", [])
-            it["is_thin"] = False
+            it["is_thin"] = is_thin(it)
             stats["not_needed"] += 1
             continue
         entry = cache.get(it["url"])
@@ -430,7 +433,7 @@ def enrich_items(items, max_fetch=None, workers=6, use_cache=True):
                                                else "failed")
                     it["enrichment_error"] = err
                     it.setdefault("detail_outline", []); it.setdefault("images", [])
-                    it["is_thin"] = True
+                    it["is_thin"] = is_thin(it)
                     stats[it["enrichment_status"]] += 1
                     stats[f"err:{err}"] += 1
     if use_cache:

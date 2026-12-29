@@ -422,14 +422,50 @@ def _clip(text, limit=180):
     return cut.strip() + "…"
 
 
+def _title_zh(it):
+    """Chinese display title; never a truncated fragment like 'Yesterday my'.
+    Full original title stays in `title`."""
+    brand = it.get("brand_canonical") or it.get("brand", "")
+    title = (it.get("title") or "").strip()
+    zh, hits = translate_fragment(title)
+    zh = zh.strip(" 。，；：-")
+    fragment = len(title.split()) <= 3 or title.endswith(("...", "…"))
+    if fragment or len(zh) < 4:
+        excerpt = (it.get("excerpt") or "").strip()
+        clause = re.split(r"[.!?。！？\n]", excerpt)[0][:90] if excerpt else ""
+        cz, _ = translate_fragment(clause)
+        topic = "、".join(dict.fromkeys((it.get("theme_labels") or [])
+                          + (it.get("concept_tags") or [])[:2]))
+        base = cz.strip(" 。，；：-") if len(cz) >= 6 else (zh or title)
+        zh = f"{brand}｜{base}" if base else f"{brand}｜{topic or it.get('category') or '竞品动态'}"
+    return _clip(zh, 60).rstrip("…")
+
+
+def _image_status(it):
+    """real/product/app_screenshot/none_text_card. Icon-only fallback records
+    render as text cards (no large placeholder, no 示意图 label)."""
+    t = it.get("image_type") or ""
+    if "fallback" in t or not it.get("image_url"):
+        it["image_status"] = "none_text_card"
+    elif t in ("product", "product-illustration"):
+        it["image_status"] = "product"
+    elif t in ("app-screenshot", "app-screenshot-illustration"):
+        it["image_status"] = "app_screenshot"
+    else:
+        it["image_status"] = "real"
+    return it["image_status"]
+
+
 def analyze_one(it, curated=None):
     """Add summary_zh/cause_zh/suggestion_zh/analysis_source/confidence."""
     curated = curated if curated is not None else _load_curated()
     if it.get("id") in curated:
         c = curated[it["id"]]
-        it.update({"summary_zh": c["summary_zh"], "cause_zh": c.get("cause_zh", ""),
+        it.update({"title_zh": c.get("title_zh") or _title_zh(it),
+                   "summary_zh": c["summary_zh"], "cause_zh": c.get("cause_zh", ""),
                    "suggestion_zh": c.get("suggestion_zh", ""),
                    "analysis_source": "curated", "analysis_confidence": "high"})
+        _image_status(it)
         return it
     brand = it.get("brand_canonical") or it.get("brand", "")
     title = (it.get("title") or "").strip()
@@ -507,8 +543,10 @@ def analyze_one(it, curated=None):
                 break
         if not suggestion:
             suggestion = CATEGORY_SUGGESTION.get(it.get("category") or "", "")
-    it.update({"summary_zh": summary, "cause_zh": cause, "suggestion_zh": suggestion,
+    it.update({"title_zh": _title_zh(it), "summary_zh": summary, "cause_zh": cause,
+               "suggestion_zh": suggestion,
                "analysis_source": source, "analysis_confidence": confidence})
+    _image_status(it)
     return it
 
 
@@ -539,6 +577,11 @@ def analysis_coverage(counted):
         "voice": seg([i for i in counted if i.get("type") == "voice"]),
         "by_analysis_source": dict(Counter(i.get("analysis_source") or "none" for i in counted)),
         "by_analysis_confidence": dict(Counter(i.get("analysis_confidence") or "none" for i in counted)),
+        "title_zh": sum(1 for i in counted if i.get("title_zh")),
+        "title_zh_pct": round(100 * sum(1 for i in counted if i.get("title_zh")) / len(counted), 1) if counted else 0,
+        "by_image_status": dict(Counter(i.get("image_status") or "none" for i in counted)),
+        "text_card_count": sum(1 for i in counted if i.get("image_status") == "none_text_card"),
+        "gallery_coverage": sum(1 for i in counted if i.get("images")),
         "note": "summary_zh/cause_zh/suggestion_zh are Muse's data-layer analysis; "
                 "curated = hand-written (collector/analysis_curated.json), "
                 "glossary_rule = domain glossary + rules, template = thin-record "
