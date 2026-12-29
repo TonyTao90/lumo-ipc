@@ -1,4 +1,4 @@
-// Only publish paths with one verified screenshot per checkpoint.
+// A sourced sequence can be text-only. Never substitute another brand's screenshots.
 const eu=slug=>"https://service.eufy.com/article-description/"+slug;
 const ao=slug=>"https://community.aosulife.com/t/"+slug;
 function track(brand,keys,steps,urls=[],partial=false){
@@ -92,5 +92,5 @@ const studies=[
     caution:"别等到配网失败才提基站。有用户说，直接连设备很费劲，添加基站后就快多了。~Explain the hub option before pairing. One user reported a much quicker setup after adding a hub.",
     avoid:"pair"
   }
-].map(s=>({...s,rows:s.rows.filter(r=>r.frames.length&&r.frames.every(f=>f.image&&media[f.image]))}))
+].map(s=>({...s,rows:s.rows.filter(r=>!r.partial&&r.frames.length&&r.urls.length&&r.urls.every(Boolean))}))
   .filter(s=>s.rows.length);
