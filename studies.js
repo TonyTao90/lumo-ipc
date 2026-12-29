@@ -79,6 +79,39 @@ const studies=[
     caution:"别只显示黑屏。说明直播和录像是否都已停止。~Avoid a blank screen. Say whether live view and recording have both stopped."
   },
   {
+    id:"tracking",title:L("跨镜追踪","Cross-camera tracking"),symbol:"Split",
+    summary:L("eufy 把多台摄像机的片段拼成一段视频，Reolink 归为一个事件，Wyze 合成一个带标题和摘要的故事。","eufy stitches clips into one video, Reolink groups them as one event and Wyze turns them into a titled story."),
+    rows:[
+      track("eufy","eu-s1-guard eu-s1-cross eu-s1-rules eu-s1-home eu-s1-report","在智能页打开 Vision Guard|进入跨镜追踪|开启追踪并选择摄像机|从首页打开安全报告|查看跨镜事件~Open Vision Guard|Open Cross-Camera Tracking|Turn on and choose cameras|Open Security Report from Home|Review cross-camera events",
+        [eu("Introducing-the-Cross-Camera-Tracking-Function-in-the-eufy-Security-App")]),
+      track("Reolink","","打开 Home Hub 2 设置|点顶部的 AI|开启跨镜事件|查看哪些摄像机支持|在日报或事件历史中查看~Open Home Hub 2 settings|Tap AI|Enable Cross-Camera Events|Check supported cameras|Review in Daily Report or Event History",
+        ["https://support.reolink.com/articles/57217747457305-Introduction-to-Reolink-Cross-Camera-Events/"]),
+      track("Wyze","","进入 Account|打开 Wyze Intelligence|开启 Wyze Stories|选择要加入的摄像机|在事件页查看故事~Open Account|Wyze Intelligence|Turn on Wyze Stories|Choose cameras|Review stories in Events",
+        ["https://support.wyze.com/hc/en-us/articles/55093573659419-How-do-I-turn-on-Wyze-Stories","https://support.wyze.com/hc/en-us/articles/55093423050139-What-are-Wyze-Stories"])
+    ],
+    example:"eufy",
+    take:"eufy 写明 2 分钟内没有再出现就结束追踪，之后再出现算新事件，时长还可以调整。~eufy explains that tracking ends after two minutes without the person, and lets users change that.",
+    caution:"别让合并影响提醒。有 Wyze 用户说，几个事件合成一个故事后，后面的新事件不一定再通知。~Don’t let grouping hide alerts. A Wyze user said later events in the same story may not trigger a notification."
+  },
+  {
+    id:"report",title:L("安全报告","Security reports"),symbol:"FileText",
+    summary:L("Google Home 和 Tapo 每天主动发摘要，Arlo 由用户点击生成，Reolink 按周统计，eufy 按日期查看。","Google Home and Tapo send a daily recap, Arlo creates one on request, Reolink summarizes by week and eufy by date."),
+    rows:[
+      track("eufy","eu-s1-home eu-s1-report","在首页点安全报告|选日期，切换洞察和汇总~Tap Security Report on Home|Pick a date, then switch between Insight and Summary"),
+      track("Tapo","","进入“我”|选择 Aireal|打开 Daily Summary|开启每日推送并设时间|点首页铃铛查看~Open Me|Select Aireal|Open Daily Summary|Turn on push and set a time|Tap the bell on Home",
+        ["https://www.tapo.com/us/faqs/how-to-enable-and-use-aireal-features-in-the-tapo-app"]),
+      track("Google Home","","启用 Gemini 摄像机功能|打开 Activity|查看当天的 Home Brief~Enable Gemini camera features|Open Activity|Read the Home Brief",
+        ["https://support.google.com/googlehome/answer/15542305","https://support.google.com/googlehome/answer/9691801"]),
+      track("Arlo","","点 Generate Summary|在 Feed 查看过去 24 小时的摘要~Tap Generate Summary|Read the past 24 hours in Feed",
+        ["https://blog.arlo.com/arlo-innovations/arlo-secure-7/","https://kb.arlo.com/000063776/Arlo-Summary-Troubleshooting"]),
+      track("Reolink","","打开 Home Hub 设置|进入 Event History|点 Weekly Summary|选择周，按类型和摄像机查看~Open Home Hub settings|Event History|Tap Weekly Summary|Pick a week and review by type and camera",
+        ["https://support.reolink.com/articles/30167512591257-Introduction-to-Smart-Surveillance-Analytics/"])
+    ],
+    example:"Arlo",
+    take:"没什么事的日子，Arlo 直接告诉用户一切正常，不让报告空着。~On quiet days, Arlo gives an all-clear instead of an empty report.",
+    caution:"别让共享成员找不到报告却不知道原因。eufy 帮助文档写明，每日报告只有管理员能看。~Tell shared members why a report is missing. eufy’s help page says only the admin can view the daily report."
+  },
+  {
     id:"setup",title:L("基站配网","Hub setup"),symbol:"Router",
     summary:L("有线配网时，Tapo H500 可在同一网络查找，Reolink 可扫码识别，eufy 还要按机身键确认。","On Ethernet, Tapo H500 uses local discovery, Reolink offers scanning and eufy requires a physical confirmation."),
     rows:[
