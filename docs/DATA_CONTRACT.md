@@ -260,6 +260,7 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
   `count_prev_30d` 为前 30 天不同帖子数（不列出，口径写在 count_basis）。
   同一问题至少 2 条不同帖子才单独成组；manual 种子组保留，
   若仅剩 manual 原帖则标 manual_exception 说明。
+  issue_zh ≤16 字，check_zh ≤20 字且只写一个问题（validate_pains 拦截）。
 - **图片**：picks 的 `image_url` 只放这次改动的真实界面截图
   （image_note=真实界面）；没有就留空，image_note=无，渲染文字卡。
   应用商店示意图一律不进 picks（manual 条目亦清除并报告）。

@@ -229,3 +229,7 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
 - check_zh 写给设计师看，用观察/提问句，不要写成测试步骤（错误：“插入或拔出门铃 SD 卡，确认 App 收到提醒”；正确：“存储卡被拔出时，用户多久能知道”）。
 - manual=true 内容不覆盖、不删除；pains.json 为用户提供原版，计数口径见文件内 count_basis。
 - Codex 界面：筛选入口用「基站」「跨镜追踪」「安全报告」，安全日报改名为安全报告。
+
+## pains 字数规则（2026-12-29）
+- pains 每组 issue_zh 不超过 16 个字，check_zh 不超过 20 个字，且只写一个问题；collector/picks.py validate_pains 校验拦截。
+- 用户所指 11 组 pains.json 在工作区、Word 全文、仓库历史中未找到（现有为 Word 第六部分 6 组）；收到用户上传 11 组版后整文件替换并标 manual。

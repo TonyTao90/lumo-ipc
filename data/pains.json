@@ -8,7 +8,7 @@
   {
    "issue": "detection",
    "issue_zh": "有移动提醒却没有录像",
-   "check_zh": "没有录像时，能否说明是未开启、不在时段内还是保存失败",
+   "check_zh": "没有录像时，能说明原因吗",
    "manual": true,
    "seed": "word_part6",
    "count_30d": 18,
@@ -33,7 +33,7 @@
   {
    "issue": "alerts",
    "issue_zh": "警报响了却不知道触发来源",
-   "check_zh": "警报记录里有没有写明触发来源",
+   "check_zh": "警报记录写明触发来源了吗",
    "manual": true,
    "seed": "word_part6",
    "count_30d": 9,
@@ -59,7 +59,7 @@
   {
    "issue": "pair",
    "issue_zh": "找不到添加摄像机的入口",
-   "check_zh": "已有基站时，添加摄像机的入口是否明显",
+   "check_zh": "已有基站时，入口明显吗",
    "manual": true,
    "seed": "word_part6",
    "count_30d": 16,
@@ -85,7 +85,7 @@
   {
    "issue": "storage",
    "issue_zh": "存储卡反复提示要格式化",
-   "check_zh": "反复提醒时，能否说明原因和下一步",
+   "check_zh": "反复提醒时，能说明原因吗",
    "manual": true,
    "seed": "word_part6",
    "count_30d": 16,
@@ -111,7 +111,7 @@
   {
    "issue": "multi_device",
    "issue_zh": "设备很多时手机上难查看",
-   "check_zh": "设备很多时，怎么快速找到和切换画面",
+   "check_zh": "设备多时，怎么快速切换画面",
    "manual": true,
    "seed": "word_part6",
    "count_30d": 4,
@@ -135,7 +135,7 @@
   {
    "issue": "battery",
    "issue_zh": "电池一天就没电",
-   "check_zh": "能否告诉用户是什么在耗电",
+   "check_zh": "能告诉用户什么在耗电吗",
    "manual": true,
    "seed": "word_part6",
    "count_30d": 6,

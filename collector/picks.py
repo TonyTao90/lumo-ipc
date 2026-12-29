@@ -281,6 +281,12 @@ def validate_pains(pains):
         for f in ("issue_zh", "check_zh", "brands", "items"):
             if p.get(f) in (None, "", []):
                 errors.append(f"pain missing {f}: {p.get('issue_zh')}")
+        if len(p.get("issue_zh") or "") > 16:
+            errors.append(f"issue_zh >16: {p.get('issue_zh')}")
+        if len(p.get("check_zh") or "") > 20:
+            errors.append(f"check_zh >20: {p.get('check_zh')}")
+        if len(re.findall(r"[？?]", p.get("check_zh") or "")) > 1:
+            errors.append(f"check_zh must be one question: {p.get('check_zh')}")
         if p.get("manual") and p.get("count_basis"):
             pass  # user version counts win, documented in count_basis
         elif p.get("count_30d") != len(p.get("items", [])):
