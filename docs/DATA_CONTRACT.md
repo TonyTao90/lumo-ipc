@@ -246,4 +246,6 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
 「精选阅读文件」；original_text 为完整原文（App Store 为完整 What's New，
 禁止商店描述冒充）。pains 按问题分组含近 30 天/前 30 天计数与品牌分布。
 生成器 collector/picks.py，人工精选源 collector/picks_curated.json，
-流水线每日生成且不覆盖人工内容，校验不过不发布。
+流水线每日生成且不覆盖人工内容，校验不过不发布。首批 seed_source=word_part6：
+来自用户 Word 第六部分，逐条核验 App Store 完整 What's New / 社区原帖后播种，
+manual 条目永不被流水线覆盖，pains 计数按清理后吐槽每日刷新。

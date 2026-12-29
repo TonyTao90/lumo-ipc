@@ -206,5 +206,6 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
 - 每日检查，有新内容才更新、无则保持不变不凑数；人工编辑内容
   （collector/picks_curated.json / manual_edited）永不被流水线覆盖；
   推送前自检（字段完整、中文通顺、链接可达、无重复），不过不推、保留上一版。
-- 首批 picks 由 Muse 依据完整 What's New 人工拆分撰写；
-  用户提到的 Word 第六部分尚未提供，待上传后以其为准替换/播种，不得编造。
+- 首批 picks/pains 来自用户 Word《Lumo 第二轮打磨说明》第六部分（2026-12-29 上传），
+  逐条与 App Store 完整 What's New / 社区原帖核验后播种，seed_source=word_part6，
+  manual 内容流水线不得覆盖；pains 计数每日按清理后吐槽（排除视频分享/闲聊）刷新。

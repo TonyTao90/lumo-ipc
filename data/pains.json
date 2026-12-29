@@ -1,183 +1,90 @@
 {
- "generated_at": "2026-12-29T01:20:00Z",
- "count": 14,
+ "generated_at": "2026-12-29T09:30:00+08:00",
+ "count": 6,
+ "manual": true,
+ "seed_source": "word_part6",
  "reference_date": "2026-12-29",
  "items": [
   {
    "issue": "detection",
-   "issue_zh": "检测误报/漏报",
-   "check_zh": "看灵敏度与活动区域设置是否给出误报反馈闭环，用户能否自己调准而不是关掉检测。",
-   "count_30d": 21,
+   "issue_zh": "有移动提醒却没有录像",
+   "check_zh": "没有录像时，能否说明是未开启、不在时段内还是保存失败",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 18,
    "count_prev_30d": 9,
    "brands": {
     "Aqara": 8,
     "Wyze": 7,
-    "eufy": 5,
+    "eufy": 2,
     "aosu": 1
    },
    "items": [
     {
-     "title_zh": "Could 摄像机片段 ’ ?",
-     "brand": "Aqara",
+     "title_zh": "收到移动提醒，却没有录像，也看不出原因",
+     "brand": "绿米 Aqara",
      "date": "2026-12-27",
-     "original_text": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera c",
+     "original_text": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera could not write to the card, or that the app could not determine the cause. This would help narrow down which setting or storage destination to check before changing anything.",
      "source_url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750"
-    },
+    }
+   ]
+  },
+  {
+   "issue": "alerts",
+   "issue_zh": "警报响了却不知道触发来源",
+   "check_zh": "警报记录里有没有写明触发来源",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 9,
+   "count_prev_30d": 1,
+   "brands": {
+    "Aqara": 3,
+    "Wyze": 2,
+    "aosu": 2,
+    "Ring": 1,
+    "eufy": 1
+   },
+   "items": [
     {
-     "title_zh": "Aqara｜有人 FP300 车库",
-     "brand": "Aqara",
-     "date": "2026-12-27",
-     "original_text": "Anyone uses FP300 in their garage with parked cars? Wondering how the presence detection works with static parked cars in the garage. Any false positives? Was hoping to use these to automate some garage lights.",
-     "source_url": "https://forum.aqara.com/t/fp300-in-garage/373924"
-    },
-    {
-     "title_zh": "eufy｜Why E340 泛光灯摄像机",
-     "brand": "eufy",
-     "date": "2026-12-23",
-     "original_text": "Why does my E340 floodlight camera? Keep telling me car detected in driveway, but it is my parked car that has not moved?",
-     "source_url": "https://community.eufy.com/t/why-does-my-e34/5835450"
-    },
-    {
-     "title_zh": "eufy｜摄像机录像移动侦测",
-     "brand": "eufy",
-     "date": "2026-12-23",
-     "original_text": "Camera recording due to motion detection when set to human only. anyone know why? #error #misidentification #spuriousalerts https://VIDEO_URL?video_id=12244800789a008b846a62f28990d298j3w",
-     "source_url": "https://community.eufy.com/t/camera-recordin/5835443"
-    },
-    {
-     "title_zh": "eufy｜Set 移动",
-     "brand": "eufy",
-     "date": "2026-12-23",
-     "original_text": "Set for human motion . It’s my dog for crying out loud not working properly and reset everything https://VIDEO_URL?video_id=8c24104835f6d3dec1baf1009de8f8e67Ba",
-     "source_url": "https://community.eufy.com/t/set-for-human-m/5835435"
-    },
-    {
-     "title_zh": "摄像机基站 G2H Pro",
-     "brand": "Aqara",
-     "date": "2026-12-23",
-     "original_text": "Why does my Aqara Camera Hub G2H Pro trigger a motion alert whenever the infrared (IR) night vision activates?",
-     "source_url": "https://forum.aqara.com/t/camera-hub-g2h-pro/372665"
-    },
-    {
-     "title_zh": "Wyze｜Wyze 移动 AI",
-     "brand": "Wyze",
-     "date": "2026-12-22",
-     "original_text": "When is Wyze ever going to make the motion tagging box be the thing that the AI uses to label a video? So tired of a person or pet walking by yet the video was tagged as the event being a vehicle because way off in the distance it saw a parked car, yet didn’t label the person or",
-     "source_url": "https://forums.wyze.com/t/motion-labeling/348766"
-    },
-    {
-     "title_zh": "移动 … 录制",
-     "brand": "Wyze",
-     "date": "2026-12-22",
-     "original_text": "Floodlight with wyze cam plus service. Stops recording or misses motion and doesn’t record altogether. E.g. as my wife walks in the driveway it records her walking to her car but as she’s sitting in the car for a few minutes, it stops recording. Then she starts backing up to leav",
-     "source_url": "https://forums.wyze.com/t/motion-pause-no-more-record/348771"
-    },
-    {
-     "title_zh": "eufy｜通知天 手机， ,",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "I will get multiple notifications a day on my phone, but when I look in the app, it says there are no events. Everything is updated and to allow all motion activity. Any suggestions???",
-     "source_url": "https://community.eufy.com/t/i-will-get-mult/5835327"
-    },
-    {
-     "title_zh": "Wyze｜15 移动提醒 / 天",
-     "brand": "Wyze",
-     "date": "2026-12-20",
-     "original_text": "I am getting about 15 false motion alerts/day. My detection zone only includes the front steps and my sensitivity is at medium. Whenever a vehicle goes by the house, way outside the detection zone, I get the green square alert appearing at my door on in the front entrance. This i",
-     "source_url": "https://forums.wyze.com/t/false-motion-alerts/348732"
+     "title_zh": "警报响了，想知道是哪台设备触发的",
+     "brand": "绿米 Aqara",
+     "date": "2026-12-24",
+     "original_text": "If a door sensor triggers an automation that plays a sound on several cameras, I’d like the alarm history to show what set it off. An entry like “Back door opened at 02:14 → Night alarm → Hall camera and porch camera” would tell me where to look first. Could each alarm entry show the triggering device or manual action, the automation that ran, and which devices were asked to sound?",
+     "source_url": "https://forum.aqara.com/t/could-aqara-home-show-which-device-started-an-alarm/372835"
     }
    ]
   },
   {
    "issue": "pair",
-   "issue_zh": "配网/添加设备",
-   "check_zh": "看添加失败是否按步骤定位卡点，基站添加与直连添加入口是否分清。",
-   "count_30d": 19,
+   "issue_zh": "找不到添加摄像机的入口",
+   "check_zh": "已有基站时，添加摄像机的入口是否明显",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 16,
    "count_prev_30d": 7,
    "brands": {
     "Aqara": 6,
     "Wyze": 5,
-    "eufy": 4,
     "aosu": 3,
+    "eufy": 1,
     "Ring": 1
    },
    "items": [
     {
-     "title_zh": "需要 PC Laptop",
-     "brand": "aosu",
-     "date": "2026-12-27",
-     "original_text": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone w",
-     "source_url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314"
-    },
-    {
-     "title_zh": "G5 PoE 供电摄像机",
-     "brand": "Aqara",
-     "date": "2026-12-23",
-     "original_text": "Has anyone got any ways to get the light on the camera to show in HA so I can turn it on and off / set up automations for it?",
-     "source_url": "https://forum.aqara.com/t/g5-poe-camera-home-assistant/372720"
-    },
-    {
-     "title_zh": "G400 如何响铃器",
-     "brand": "Aqara",
-     "date": "2026-12-23",
-     "original_text": "Trying to pair an extra chime to my g400. I bought a home zone wireless doorbell from Walmart just planning to use the chime from the kit. I have tried holding the volume buttons while holding the button on the g400 to no avail. Has anyone successfully paired these??",
-     "source_url": "https://forum.aqara.com/t/g400-how-to-pair-extra-chime/372748"
-    },
-    {
-     "title_zh": "Wanted 共享社区",
-     "brand": "aosu",
-     "date": "2026-12-22",
-     "original_text": "I am so happy to have the opportunity to be a tester for this camera! Initially, I was skeptical about whether it would even work for my setup. My pond is about 200 feet from my house, and I worried that the distance wou…",
-     "source_url": "https://community.aosulife.com/t/wanted-to-share-this-with-the-community/7309"
-    },
-    {
-     "title_zh": "I'm S",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "I’m running a Schedule from 12 am to 430am, which all cameras are set to alarm. How do I set my two S4’s to only alarm eachother from 12am to 430am not all day. It’s just in case one S4 misses something? Thank you. https://VIDEO_URL?video_id=f18e7a45df45672264cca43663585c12yUg",
-     "source_url": "https://community.eufy.com/t/im-running-a-s/5835330"
-    },
-    {
-     "title_zh": "eufy｜,",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "This is a dog, not a human. how do I make the camera recognize the difference? https://VIDEO_URL?video_id=5e585ab97da02afba1f1224a210aa69cahE",
-     "source_url": "https://community.eufy.com/t/this-is-a-dog/5835329"
-    },
-    {
-     "title_zh": "eufy｜需要帮助如何 NVR 录像机",
+     "title_zh": "App 里只有录像机，找不到添加摄像机的入口",
      "brand": "eufy",
      "date": "2026-12-21",
      "original_text": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
      "source_url": "https://community.eufy.com/t/need-help-on-ho/5835163"
-    },
-    {
-     "title_zh": "Wi-Fi 信号 G410 门铃 & 响铃器",
-     "brand": "Aqara",
-     "date": "2026-12-21",
-     "original_text": "New to Aqara camera products and going all in. I believe this network details in the G410 settings are for the Chime specifically as it shows a 5ghz channel which the doorbell itself does not have. Is there a way to see the actual doorbell 2.4ghz WiFi network connection details t",
-     "source_url": "https://forum.aqara.com/t/wifi-signal-level-between-g410-doorbell-chime/372068"
-    },
-    {
-     "title_zh": "如何识别 Aqara",
-     "brand": "Aqara",
-     "date": "2026-12-19",
-     "original_text": "At this year’s IFA, we demonstrated a scene where the G350 camera’s dynamic gesture recognition controls lighting adjustments. Many visitors were impressed. They were unaware that Aqara camera gesture recognition has adv…",
-     "source_url": "https://forum.aqara.com/t/how-to-correctly-use-the-gesture-recognition-function-of-aqara-cameras/371324"
-    },
-    {
-     "title_zh": "eufy｜My",
-     "brand": "eufy",
-     "date": "2026-12-17",
-     "original_text": "My dog but idk why it didn’t track it. I set up ai tracking and it usually works https://VIDEO_URL?video_id=d5aa8a58aa60b1429ec8f715ff8f432bJTk",
-     "source_url": "https://community.eufy.com/t/my-dog-but-idk/5834741"
     }
    ]
   },
   {
    "issue": "storage",
-   "issue_zh": "存储录像",
-   "check_zh": "看本地存储剩余天数、满盘策略与回放限制是否在设置页明示。",
+   "issue_zh": "存储卡反复提示要格式化",
+   "check_zh": "反复提醒时，能否说明原因和下一步",
+   "manual": true,
+   "seed": "word_part6",
    "count_30d": 16,
    "count_prev_30d": 6,
    "brands": {
@@ -189,713 +96,57 @@
    },
    "items": [
     {
-     "title_zh": "Any IP-based 门铃 LAN \"\" 服务 ?",
-     "brand": "综合论坛",
-     "date": "2026-12-27",
-     "original_text": "Any IP-based doorbell working only in LAN without requiring \"cloud\" services?",
-     "source_url": "https://ipcamtalk.com/threads/any-ip-based-doorbell-working-only-in-lan-without-requiring-cloud-services.60426/"
-    },
-    {
-     "title_zh": "ANNKE｜Dear ANNKE 支持 Team, NVR 录像机密码",
-     "brand": "ANNKE",
-     "date": "2026-12-25",
-     "original_text": "Dear ANNKE Support Team, I forgot my NVR administrator password. Please help me reset or change it. Device Model: H48P8B Serial Number: F64556074 I kindly request your assistance. Please provide a way to reset my password without requiring…",
-     "source_url": "https://help.annke.com/hc/en-us/community/posts/65782894043289-iraq-kurdstan"
-    },
-    {
-     "title_zh": "ANNKE｜DVR 录像机型号 DW81KD",
-     "brand": "ANNKE",
-     "date": "2026-12-25",
-     "original_text": "I bought a used DVR recorder model DW81KD. Previous owner doesn't know the administrator password what can I do. I can get in to it",
-     "source_url": "https://help.annke.com/hc/en-us/community/posts/53913785990937-Password-problems"
-    },
-    {
-     "title_zh": "My Eufy C35 Cam 格式化 SD 卡 ?",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebase. I formatted the card in the app during installation, and it records fine. It is set up in my backyard with the solar panel hooked up.",
-     "source_url": "https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353"
-    },
-    {
-     "title_zh": "摄像机录像时长 - G100",
-     "brand": "Aqara",
-     "date": "2026-12-22",
-     "original_text": "Is there a way to set the duration that the G100 camera will record video for, once it has been triggered? I have looked through the settings, but I cannot find anything that corresponds to a setting that would allow me to do this. Thanks in advance.",
-     "source_url": "https://forum.aqara.com/t/camera-recording-duration-g100/372337"
-    },
-    {
-     "title_zh": "Eufy C35 Cam 格式化 SD 卡",
+     "title_zh": "存储卡格式化后，仍反复提示要格式化",
      "brand": "eufy",
      "date": "2026-12-21",
-     "original_text": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format",
+     "original_text": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format the SD card immediately\". I then go to the app, General, Storage, and format the SD card, and it erases recorded events. Why does it keep saying format SD card again and again, and is there any way to fix this? Thanks",
      "source_url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194"
-    },
-    {
-     "title_zh": "eufy｜​Yesterday Wi-Fi , Eufy S4 录像",
-     "brand": "eufy",
-     "date": "2026-12-21",
-     "original_text": "​Yesterday my home Wi-Fi went down, and I expected my Eufy S4 cameras to keep recording locally to my HomeBase 3 it to the internal memory. However, when the internet came back, there were no recordings from the outage period at all—I even asked my neighbor to come over and check",
-     "source_url": "https://community.eufy.com/t/yesterday-my/5835147"
-    },
-    {
-     "title_zh": "eufy｜Has 有人",
-     "brand": "eufy",
-     "date": "2026-12-17",
-     "original_text": "Has anyone else seen this individual in the neighborhood today? Does anyone know if he’s a door-to-door salesman? He came up to my front porch and appeared to be reaching toward the door when my camera stopped recording, so I couldn’t see what happened afterward.",
-     "source_url": "https://community.eufy.com/t/has-anyone-else/5834718"
-    },
-    {
-     "title_zh": "Aqara｜’ 录制 24/7 安防",
-     "brand": "Aqara",
-     "date": "2026-12-15",
-     "original_text": "I’m trying to record 24/7 for security reasons. But how can I make it possible",
-     "source_url": "https://forum.aqara.com/t/24-7-recording-how/370171"
-    },
-    {
-     "title_zh": "G410 门铃 HomeKit 录像重启",
-     "brand": "Aqara",
-     "date": "2026-12-13",
-     "original_text": "The Aqara G410 doorbell stops sending iOS Home App activity recordings after about a day or two until I restart the doorbell through the Aqara app, which fixes it. Is this a common issue? Fix on the way? It seemed to start after I upgraded to iOS 27, but I could be wrong.",
-     "source_url": "https://forum.aqara.com/t/g410-doorbell-stops-sending-homekit-recordings-until-restart/369624"
     }
    ]
   },
   {
-   "issue": "alerts",
-   "issue_zh": "通知提醒",
-   "check_zh": "看通知送达是否有自检与聚合静默策略，重要告警是否多通道兜底。",
-   "count_30d": 12,
+   "issue": "multi_device",
+   "issue_zh": "设备很多时手机上难查看",
+   "check_zh": "设备很多时，怎么快速找到和切换画面",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 4,
    "count_prev_30d": 1,
    "brands": {
-    "eufy": 4,
-    "Aqara": 3,
-    "Wyze": 2,
     "aosu": 2,
-    "Ring": 1
-   },
-   "items": [
-    {
-     "title_zh": "eufy｜Early 访客",
-     "brand": "eufy",
-     "date": "2026-12-24",
-     "original_text": "Early evening visitor. Watched him live for about five minutes after the camera alert. https://VIDEO_URL?video_id=d4a2a4438a2884c48fbed8ec27001cdftB2",
-     "source_url": "https://community.eufy.com/t/early-evening-v/5835495"
-    },
-    {
-     "title_zh": "eufy｜包裹通知 ",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "Package picked up notification… https://VIDEO_URL?video_id=0e5857beaf74d9e42a9a836fa90f38b1nUV",
-     "source_url": "https://community.eufy.com/t/package-picked/5835336"
-    },
-    {
-     "title_zh": "门铃通知门铃",
-     "brand": "Wyze",
-     "date": "2026-12-21",
-     "original_text": "when someone rings my doorbell, i get a push notification that says “someone is calling you”. unfortunately, I have two doorbells and this notification does not indicate which doorbell is being rung. would be useful to include the doorbell name in the notification.",
-     "source_url": "https://forums.wyze.com/t/doorbell-push-notifications-do-not-identify-which-doorbell/348751"
-    },
-    {
-     "title_zh": "Are 通知 Apple Home 有人门铃按钮 G400?",
-     "brand": "Aqara",
-     "date": "2026-12-20",
-     "original_text": "Hi All So I just finished setting up the Aqara G400 at my home and I have it paired with Apple Home, but I seem to be having an issue where I am not getting any audible notifications when someone rings the bell. I made …",
-     "source_url": "https://forum.aqara.com/t/are-you-able-to-get-audible-notifications-from-apple-home-when-someone-presses-the-doorbell-button-on-the-g400/371874"
-    },
-    {
-     "title_zh": "G5 Pro Wi-Fi 慢",
-     "brand": "Aqara",
-     "date": "2026-12-20",
-     "original_text": "I have 2 G5 Pro’s and a G410 doorbell. On the G5 Pro’s I have notifications set to human only. They were pretty good, about 2 - 3 seconds. I noticed the notifications were text only, no preview image which I was fine with. Since signing up for HomeGuardian about a week ago they h",
-     "source_url": "https://forum.aqara.com/t/g5-pro-wifi-notificationsn-very-slow/371868"
-    },
-    {
-     "title_zh": "Aqara｜We 每 Friday 很好",
-     "brand": "Aqara",
-     "date": "2026-12-19",
-     "original_text": "We play games every Friday with some great friends. We are all retired. After a game of Cribbage that did not go well for my partner and I, I got an alert on my Apple watch from my (nearby) G350 camera hub. “Baby crying detected.” Maybe you had to be there, but it cracked us all",
-     "source_url": "https://forum.aqara.com/t/unexpected-comedian/371254"
-    },
-    {
-     "title_zh": "聚光灯 Cam Plus Plug Stopped 供电",
-     "brand": "Ring",
-     "date": "2026-12-19",
-     "original_text": "I have recently put up 2 external Spotlight Cam Plus both plugged in via an external socket. These worked fantastic for the... Few days they seemed to last before coming up with power issues. In particular I got tonnes of notifications sayi…",
-     "source_url": "https://community.ring.com/en_GB/conversations/ring-security-cameras/spotlight-cam-plus-plug-in-stopped-receiving-power/6b25d499895245b9b1f69d12"
-    },
-    {
-     "title_zh": "eufy｜2 泛光灯 Eufy",
-     "brand": "eufy",
-     "date": "2026-12-17",
-     "original_text": "I have 2 different types of floodlight cameras and I have noticed how strict Eufy is on their notifications while other brands have a better and more detail notification even for cheaper brands. Why isn’t possible for Eufy to have something like this when other cheaper brands hav",
-     "source_url": "https://community.eufy.com/t/i-have-2-differ/5834701"
-    },
-    {
-     "title_zh": "eufy｜摄像机 ’ 住宅人 设置人 提醒",
-     "brand": "eufy",
-     "date": "2026-12-17",
-     "original_text": "Camera keeps thinking my neighbor’s house is a person with Settings for person alert only https://VIDEO_URL?video_id=22a993f2c48dad135d3754614a58414fTdZ",
-     "source_url": "https://community.eufy.com/t/camera-keeps-th/5834691"
-    },
-    {
-     "title_zh": "Cameras 上传片段提醒 : DNS Wyze 大 UDP",
-     "brand": "Wyze",
-     "date": "2026-12-15",
-     "original_text": "Since about December 7, 2026, my Wyze cameras haven’t been able to reach several Wyze cloud services. Motion is detected, but the app shows “Video failed to upload” and “Failed to load from Cloud server”, and no motion alerts arrive. The cause is on Wyze’s side: the DNS records f",
-     "source_url": "https://forums.wyze.com/t/cameras-cant-upload-event-clips-or-send-alerts-dns-answers-for-wyze-cloud-names-are-too-large-for-udp/348605"
-    }
-   ]
-  },
-  {
-   "issue": "connection",
-   "issue_zh": "离线断连",
-   "check_zh": "看离线时是否给出可行动归因（信号/基站/云端）与自愈进度，而不是只显示离线。",
-   "count_30d": 11,
-   "count_prev_30d": 3,
-   "brands": {
-    "Wyze": 4,
-    "Aqara": 3,
-    "Ring": 2,
-    "综合论坛": 1,
-    "eufy": 1
-   },
-   "items": [
-    {
-     "title_zh": "Remote 访问无法工作 SmartPSSLite 之后摄像机重置",
-     "brand": "综合论坛",
-     "date": "2026-12-27",
-     "original_text": "Remote access not working on SmartPSSLite after camera reset",
-     "source_url": "https://ipcamtalk.com/threads/remote-access-not-working-on-smartpsslite-after-camera-reset.85409/"
-    },
-    {
-     "title_zh": "Ring 门铃 2 EE 智能基站 7 路由器连接",
-     "brand": "Ring",
-     "date": "2026-12-27",
-     "original_text": "I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the doorway. Recently got a new EE smart hub 7 router and everything in my house connects bar the ring…",
-     "source_url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e"
-    },
-    {
-     "title_zh": "Ring 聚光灯 Plus 更新",
-     "brand": "Ring",
-     "date": "2026-12-19",
-     "original_text": "Our Ring outdoor camera stopped working on live mode, it seemed to have gotten stuck whilst trying to do an update. We have totally disconnected it from any power source and tried to do a reset/reboot even removed it from the app, but it wo…",
-     "source_url": "https://community.ring.com/en_GB/conversations/ring-updates/ring-spotlight-cam-plus-failure-to-connect-as-trying-to-do-update/6b26b05659d4a7d93c9357aa"
-    },
-    {
-     "title_zh": "eufy｜Has 有人之前",
-     "brand": "eufy",
-     "date": "2026-12-17",
-     "original_text": "Has someone had did situation before ? All my cameras shows like this .But i can have an access of the even videos .they all suddenly got offline .we reset everything too work on internet and all .any advice ?",
-     "source_url": "https://community.eufy.com/t/has-someone-had/5834694"
-    },
-    {
-     "title_zh": "摄像机需要供电",
-     "brand": "Wyze",
-     "date": "2026-12-16",
-     "original_text": "One of my four v4 disconnects occasionally from the WiFi and does not reconnect until power cycled. The Eero hub it connects to is only 15 feet away, while connected the signal strength is strong. When it is disconnected the blue light flashes slowly. All software is up to date.",
-     "source_url": "https://forums.wyze.com/t/camera-disconnects-and-needs-to-be-power-cycled/348628"
-    },
-    {
-     "title_zh": "Could G5 Pro Ethernet ?",
-     "brand": "Aqara",
-     "date": "2026-12-15",
-     "original_text": "When a PoE camera shows as offline, it would help to know whether the Ethernet link dropped or the camera stayed on the network but stopped responding in Aqara Home. Could the G5 Pro show the last Ethernet link-down and reconnect times next to the app’s offline and online times?",
-     "source_url": "https://forum.aqara.com/t/could-the-g5-pro-show-when-its-ethernet-link-dropped/370133"
-    },
-    {
-     "title_zh": "Cameras 离线",
-     "brand": "Wyze",
-     "date": "2026-12-11",
-     "original_text": "I have 4 Wyze cameras, and they have always been very reliable. After a recent iPhone upgrade, after reconnecting my account, I’ve noticed the cameras keep going offline. When I open the app and go to “Home”, where I have all 4 cameras in my favorites, I notice the devices consta",
-     "source_url": "https://forums.wyze.com/t/cameras-keep-going-offline/348525"
-    },
-    {
-     "title_zh": "G5 Pro PoE 供电离线之后固件更新",
-     "brand": "Aqara",
-     "date": "2026-12-10",
-     "original_text": "Is anyone else having issues with their G5 Pros constantly going offline since the latest firmware update? For reference, my current Aqara setup consists of: All 12 cameras are integrated into Scrypted NVR and Apple Home.",
-     "source_url": "https://forum.aqara.com/t/g5-pro-poe-cameras-repeatedly-going-offline-after-latest-firmware-update/368544"
-    },
-    {
-     "title_zh": "G5 Pro 离线更新",
-     "brand": "Aqara",
-     "date": "2026-12-09",
-     "original_text": "My two G5 Pro Cameras are offline after a few hours with online status. They connect itself again after some hours offline mode. Since today they are still offline since yesterday evening… a reset helps just for a few hours. They are on the actual firmware: 4.5.90_0008.0017. I ha",
-     "source_url": "https://forum.aqara.com/t/g5-pro-offline-since-latest-update/368194"
-    },
-    {
-     "title_zh": "Cameras ’ . 总是离线帮助",
-     "brand": "Wyze",
-     "date": "2026-12-08",
-     "original_text": "I’ve been trying to have cameras to work for a year, trying to get help. I know one is helping, so I will have to change platform. Cancel my services because the cameras don’t work and you can’t find any help at all.",
-     "source_url": "https://forums.wyze.com/t/cameras-don-t-work-always-offline-and-no-help/348463"
-    }
-   ]
-  },
-  {
-   "issue": "night",
-   "issue_zh": "夜视画质",
-   "check_zh": "看安装引导是否有夜视预览与反光检测，夜视模式切换原因是否可见。",
-   "count_30d": 11,
-   "count_prev_30d": 2,
-   "brands": {
-    "eufy": 8,
-    "Aqara": 1,
-    "aosu": 1,
-    "Wyze": 1
-   },
-   "items": [
-    {
-     "title_zh": "eufy｜Nightly 访客",
-     "brand": "eufy",
-     "date": "2026-12-24",
-     "original_text": "Nightly visitor https://VIDEO_URL?video_id=41e660abd3e9d4d2163a703fbdf9a25953g",
-     "source_url": "https://community.eufy.com/t/nightly-visitor/5835515"
-    },
-    {
-     "title_zh": "Could Aqara Home 设备 ?",
-     "brand": "Aqara",
-     "date": "2026-12-24",
-     "original_text": "If a door sensor triggers an automation that plays a sound on several cameras, I’d like the alarm history to show what set it off. An entry like “Back door opened at 02:14 → Night alarm → Hall camera and porch camera” would tell me where to look first.",
-     "source_url": "https://forum.aqara.com/t/could-aqara-home-show-which-device-started-an-alarm/372835"
-    },
-    {
-     "title_zh": "eufy｜Checking",
-     "brand": "eufy",
-     "date": "2026-12-23",
-     "original_text": "Checking cars at night https://VIDEO_URL?video_id=cbf618f78e588cff65600a51e5a5954cXje",
-     "source_url": "https://community.eufy.com/t/checking-cars-a/5835454"
-    },
-    {
-     "title_zh": "eufy｜有人 ’ , 雪",
-     "brand": "eufy",
-     "date": "2026-12-23",
-     "original_text": "someone’s in a hurry tonight, thats very deep snow https://VIDEO_URL?video_id=5fc27b06a183bc770176887a8d45c44fkoh",
-     "source_url": "https://community.eufy.com/t/someones-in-a/5835415"
-    },
-    {
-     "title_zh": "eufy｜Loving Daylike 夜视摄像机",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "Loving the Daylike night vision on this camera https://VIDEO_URL?video_id=b5169f95fdbdbb071c958db78a8fa80eFbq",
-     "source_url": "https://community.eufy.com/t/loving-the-dayl/5835365"
-    },
-    {
-     "title_zh": "eufy｜有人前门， 打开 , 左",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "Someone just ran up to our front door, tried to open it, and left. Does anyone recognize this guy or have a similar experience tonight? Please keep your doors locked! https://VIDEO_URL?video_id=31e6f89a89635757e75d43b23f80811dE4n",
-     "source_url": "https://community.eufy.com/t/someone-just-ra/5835364"
-    },
-    {
-     "title_zh": "eufy｜Our 包裹",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "Our package was stolen last night.. https://VIDEO_URL?video_id=7f76432814e1aad226f591dc26607d1bSZs",
-     "source_url": "https://community.eufy.com/t/our-package-was/5835360"
-    },
-    {
-     "title_zh": "eufy｜2",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "2 nights in the row my car window glass was smashed some tools were stolen. This one by bicycle rider https://VIDEO_URL?video_id=b472d7528dbbd9b9788c5cc1c1f60d52Odj",
-     "source_url": "https://community.eufy.com/t/2-nights-in-the/5835346"
-    },
-    {
-     "title_zh": "eufy｜Midnight 宠物",
-     "brand": "eufy",
-     "date": "2026-12-17",
-     "original_text": "Midnight pet on the loose. https://VIDEO_URL?video_id=2d9333b64680e32005cea62a9d9eaf32qCm",
-     "source_url": "https://community.eufy.com/t/midnight-pet-on/5834721"
-    },
-    {
-     "title_zh": "Decrease 摄像机画面画质",
-     "brand": "aosu",
-     "date": "2026-12-11",
-     "original_text": "I currently have five Aosu cameras, three of which are on 24-7. Two of those three are solar units. On the two solar units, I have noticed a “haziness” over the past year or so. The image appears noticeably less vibrant than the non-solar unit. I have cleaned the lenses but this",
-     "source_url": "https://community.aosulife.com/t/decrease-in-camera-image-quality/7289"
-    }
-   ]
-  },
-  {
-   "issue": "firmware",
-   "issue_zh": "固件更新后问题",
-   "check_zh": "看更新前是否明示影响范围，更新后异常是否提供一键回退。",
-   "count_30d": 10,
-   "count_prev_30d": 2,
-   "brands": {
-    "Wyze": 8,
-    "乐橙 Imou": 1,
+    "Wyze": 1,
     "Aqara": 1
    },
    "items": [
     {
-     "title_zh": "乐橙 Imou｜Dahua NVR 录像机 4108HS-EI 之后固件更新 Eng_PN_V5",
-     "brand": "乐橙 Imou",
+     "title_zh": "30 台摄像机只能在手机上看",
+     "brand": "aosu",
      "date": "2026-12-27",
-     "original_text": "Dahua NVR4108HS-EI fan stuck on after firmware update Eng_PN_V5.001.....",
-     "source_url": "https://ipcamtalk.com/threads/dahua-nvr4108hs-ei-fan-stuck-on-after-firmware-update-eng_pn_v5-001.87174/"
-    },
-    {
-     "title_zh": "摄像机 G350 追踪人脸识别",
-     "brand": "Aqara",
-     "date": "2026-12-26",
-     "original_text": "Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. Everything is checked for porpouse but isn’t working Please help",
-     "source_url": "https://forum.aqara.com/t/camera-g350-tracking-and-face-recognition-issues/373554"
-    },
-    {
-     "title_zh": "之后更新， 4 每 20- 秒",
-     "brand": "Wyze",
-     "date": "2026-12-22",
-     "original_text": "My Wyze Cam v4 was working fine until the latest update, and now when streaming the connection breaks every 20 or so seconds. It usually (not always) reconnects quickly, but it’s still distracting and irritating. Is there some kind of fix for this?",
-     "source_url": "https://forums.wyze.com/t/after-update-v4-cam-reconnects-every-20-ish-seconds/348759"
-    },
-    {
-     "title_zh": "Cam V4 RTSPS 问题固件 4.52.17.44",
-     "brand": "Wyze",
-     "date": "2026-12-21",
-     "original_text": "I’ve just installed several V4 cams and set them up to stream to a Synology NAS running Surveillance Station. The first few cameras prompted for a firmware update and were updated to 4.52.17.37. I was then able to set up RTSPS streaming and everything worked fine.",
-     "source_url": "https://forums.wyze.com/t/cam-v4-rtsps-issue-in-firmware-4-52-17-44/348752"
-    },
-    {
-     "title_zh": "Wyze 窗 Bird Cam 固件 Beta Test 12/18/2026",
-     "brand": "Wyze",
-     "date": "2026-12-18",
-     "original_text": "Wyze Window Bird Cam Beta: Version: 1.0.0.46 What’s New: Fixed an occasional image pixelation issue. Fixed an issue where some free-user events had no thumbnails.",
-     "source_url": "https://forums.wyze.com/t/wyze-window-bird-cam-firmware-beta-test-12-18-2026/348672"
-    },
-    {
-     "title_zh": "Wyze Cam 泛光灯 2 固件 Beta Test 12/17/2026",
-     "brand": "Wyze",
-     "date": "2026-12-17",
-     "original_text": "Wyze Cam Floodlight v2 Beta: Version: 4.53.13.8788 What’s New:",
-     "source_url": "https://forums.wyze.com/t/wyze-cam-floodlight-v2-firmware-beta-test-12-17-2026/348649"
-    },
-    {
-     "title_zh": "Wyze 太阳能 Cam 固件 Beta Test 12/10/2026",
-     "brand": "Wyze",
-     "date": "2026-12-10",
-     "original_text": "Wyze Solar Cam Beta: Version: 3.0.2.2941 What’s New: Updated the IoT SDK and optimized connectivity and mechanism Optimized user experience of power on/off",
-     "source_url": "https://forums.wyze.com/t/wyze-solar-cam-firmware-beta-test-12-10-2026/348503"
-    },
-    {
-     "title_zh": "Wyze Cam 4, Cam 3 Pro， Cam 3, Cam Pan 3, Cam Pan 2 太阳能 Cam",
-     "brand": "Wyze",
-     "date": "2026-12-08",
-     "original_text": "Wyze Cam v4 Beta: Version: 4.52.17.44 What’s New: Bug fixes for Continuous Video Recording Fixed an issue that caused event upload failure",
-     "source_url": "https://forums.wyze.com/t/wyze-cam-v4-cam-v3-pro-cam-v3-cam-pan-v3-cam-pan-v2-and-solar-cam-pan-firmware-beta-test-12-8-2026/348468"
-    },
-    {
-     "title_zh": "Wyze Cam 4, Cam 3 Pro， Cam 3, Cam Pan 3, Cam Pan 2 窗 Bird",
-     "brand": "Wyze",
-     "date": "2026-12-04",
-     "original_text": "Wyze Cam v4 Beta: Version: 4.52.17.43 What’s New: Bug fixes for Continuous Video Recording Wyze Cam v3 Pro Beta: Version: 4.58.17.43 What’s New:",
-     "source_url": "https://forums.wyze.com/t/wyze-cam-v4-cam-v3-pro-cam-v3-cam-pan-v3-cam-pan-v2-and-window-bird-cam-firmware-beta-test-12-4-2026/348369"
-    },
-    {
-     "title_zh": "Wyze Cam Pan 4, Duo Cam 门铃， Sense 基站，",
-     "brand": "Wyze",
-     "date": "2026-12-01",
-     "original_text": "Wyze Cam Pan v4 Beta: Version: 4.70.8.4471 What’s New: Improved Wi-Fi setup and Change Wi-Fi reliability. Fixed an issue where siren status may not update correctly after the siren stops.",
-     "source_url": "https://forums.wyze.com/t/wyze-cam-pan-v4-duo-cam-doorbell-sense-hub-sense-keypad-scale-ultra-and-scale-ultra-bodyscan-firmware-beta-test-12-1-2026/348276"
-    }
-   ]
-  },
-  {
-   "issue": "connected",
-   "issue_zh": "在线但看不到画面",
-   "check_zh": "看在线状态是否以码流可用为准，恢复过程是否分层自检可见。",
-   "count_30d": 8,
-   "count_prev_30d": 0,
-   "brands": {
-    "Aqara": 3,
-    "Wyze": 3,
-    "eufy": 1,
-    "Ring": 1
-   },
-   "items": [
-    {
-     "title_zh": "eufy｜Thief 包裹 Sand Stream Rd",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "Thief stole our amazon package in Sand Stream Rd https://VIDEO_URL?video_id=1d753d9ca911806bb4ef79c915b62fe7iuo",
-     "source_url": "https://community.eufy.com/t/thief-stole-our/5835323"
-    },
-    {
-     "title_zh": "新功能 Suggestion G400",
-     "brand": "Aqara",
-     "date": "2026-12-21",
-     "original_text": "I am a new user to the G400, and after using it for the last few days, I must implore you to change the ring light on the Doorbell itself when you have it set to Stream and Record. Over the last few days, I have had several deliveries to my home (holidays and all), and I think th",
-     "source_url": "https://forum.aqara.com/t/new-feature-suggestion-for-g400/372151"
-    },
-    {
-     "title_zh": "Docker Wyze Bridge 5.3.0 : 视频 Home Assistant, ONVIF， , 修复",
-     "brand": "Wyze",
-     "date": "2026-12-19",
-     "original_text": "Hi all. In April I posted that I had rewritten Docker Wyze Bridge in Go, and I said to get 4.2.2 or later. A lot has changed since then. 5.3.0 is out now, as a Docker image and as a Home Assistant add-on. This post tells you what is new since 4.2.2.",
-     "source_url": "https://forums.wyze.com/t/docker-wyze-bridge-5-3-0-released-live-video-in-home-assistant-onvif-more-cameras-and-streams-that-fix-themselves/348708"
-    },
-    {
-     "title_zh": "Aqara G5 Pro 报告 : RTSP",
-     "brand": "Aqara",
-     "date": "2026-12-18",
-     "original_text": "Two Aqara G5 Pro cameras send damaged H.264 frames on the main RTSP stream (ch1, 2688x1520). The damaged frames show as a smeared lower part of the picture in live view and recordings. Over 24 hours, 59% and 63% of 10-se…",
-     "source_url": "https://forum.aqara.com/t/aqara-g5-pro-bug-report-smeared-frames-on-the-main-rtsp-stream/371130"
-    },
-    {
-     "title_zh": "WYZE Duo Cam Pan 视频 Stream",
-     "brand": "Wyze",
-     "date": "2026-12-14",
-     "original_text": "I have had a Wyze Duo Cam Pan in my front yard for about 9 months now and the performance has always been hit or miss for me. The stream always seems to be slow to load and very choppy at best once it does. There are even times that it doesn’t load at all. To help narrow down the",
-     "source_url": "https://forums.wyze.com/t/wyze-duo-cam-pan-video-stream/348584"
-    },
-    {
-     "title_zh": "Loving RTSP 功能 Aqara G5 Pro ! 车辆安防系统",
-     "brand": "Aqara",
-     "date": "2026-12-12",
-     "original_text": "One of the features I absolutely love about my Aqara Camera Hub G5 Pro is its RTSP support. As a Home Assistant enthusiast, having access to the camera stream opens up so many possibilities for custom integrations and au…",
-     "source_url": "https://forum.aqara.com/t/loving-the-rtsp-feature-of-my-aqara-g5-pro-i-built-my-own-overnight-vehicle-security-system/369218"
-    },
-    {
-     "title_zh": "Live 视频门铃 Duo Pan 4 Home Assistant (RTSP API )",
-     "brand": "Wyze",
-     "date": "2026-12-10",
-     "original_text": "I own three Wyze cameras: a Video Doorbell Duo, a Cam Pan v4 and a second video doorbell. I use Home Assistant to run my home, and I’ve found there is no way to view live video from any of them outside the Wyze app.",
-     "source_url": "https://forums.wyze.com/t/live-video-for-doorbell-duo-and-pan-v4-in-home-assistant-rtsp-or-api-streaming/348498"
-    },
-    {
-     "title_zh": "Add 选项禁用 Mbps",
-     "brand": "Ring",
-     "date": "2026-12-04",
-     "original_text": "Please add a setting in the Ring iOS app to turn off or hide the Mbps streaming speed indicator on Live View and recorded event videos. On iOS, tapping the screen does not hide this badge, so it stays permanently on top of the video feed an…",
-     "source_url": "https://community.ring.com/en_GB/conversations/ringapp/add-an-option-to-disable-the-mbps-bitrate-indicator/6b131d32b90b66618dd72bf0"
+     "original_text": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone would los signal. A laptop or PC the signal will be more strong b cause you can connect to eithernet",
+     "source_url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314"
     }
    ]
   },
   {
    "issue": "battery",
-   "issue_zh": "续航供电",
-   "check_zh": "看电量页是否有耗电归因，配网时是否预估续航并引导改善安装位置。",
-   "count_30d": 7,
+   "issue_zh": "电池一天就没电",
+   "check_zh": "能否告诉用户是什么在耗电",
+   "manual": true,
+   "seed": "word_part6",
+   "count_30d": 6,
    "count_prev_30d": 3,
    "brands": {
     "Wyze": 3,
     "Aqara": 2,
-    "eufy": 1,
     "Ring": 1
    },
    "items": [
     {
-     "title_zh": "Son 升级 Wyze Wyze 电池 Cam Pro",
+     "title_zh": "缩小了检测范围，电池还是一天就没电",
      "brand": "Wyze",
      "date": "2026-12-27",
      "original_text": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains. Missing a couple hours of activity a day because of the batteries.",
      "source_url": "https://forums.wyze.com/t/son-upgraded-my-wyze-to-the-wyze-battery-cam-pro/348851"
-    },
-    {
-     "title_zh": "Would 小太阳能板 L Bracket 电池 Cam Pro",
-     "brand": "Wyze",
-     "date": "2026-12-26",
-     "original_text": "I have a few Battery Cam Pro’s and they work great but the battery draining and needing replace is getting old, it would be great if there was a Retrofit package that lets the Battery Cam Pro’s be used with a stand alone the Solar Panel and L Bracket package that can be purchased",
-     "source_url": "https://forums.wyze.com/t/would-like-the-small-solar-panel-and-l-bracket-for-battery-cam-pro/348809"
-    },
-    {
-     "title_zh": "G5 Apple",
-     "brand": "Aqara",
-     "date": "2026-12-26",
-     "original_text": "I have 2 G5 Pro cameras and both of them repeatedly drop from Apple home. The video is available in the Aqara app but I have to unplug and restore power for the them to be seen on Apple home again only for them to drop a couple hours later. Frustrating.",
-     "source_url": "https://forum.aqara.com/t/g5-drops-from-apple-home/373585"
-    },
-    {
-     "title_zh": "eufy｜Tree 供电之后风",
-     "brand": "eufy",
-     "date": "2026-12-21",
-     "original_text": "Tree company looking for tree branches down on power lines after big wind storm seen on the E330 pro camera https://VIDEO_URL?video_id=b85d4994f3ba4ed9350485f1e6a948538lq",
-     "source_url": "https://community.eufy.com/t/tree-company-lo/5835190"
-    },
-    {
-     "title_zh": "Ring｜Replaced 门铃电池 ,, 试用",
-     "brand": "Ring",
-     "date": "2026-12-20",
-     "original_text": "Replaced doorbell from battery operated to witred one,, the message trial period ends in so many days have already paid,,dont the automatically adjust the doorbell exactly at the same location it is",
-     "source_url": "https://community.ring.com/en_GB/conversations/ring-protect-plan/replaced-doorbell/6b28189a56a3700c8e19fceb"
-    },
-    {
-     "title_zh": "太阳能 Pan Cam - 电池太阳能 100%",
-     "brand": "Wyze",
-     "date": "2026-12-19",
-     "original_text": "I have 3 cameras operating on solar panels: battery cam pro, solar cam, and solar pan cam. All three are using a WYZE solar panel. The battery cam pro and solar cam stay at or near 100% even when it’s been cloudy for a day or two. The solar pan cam is dying every few days and I h",
-     "source_url": "https://forums.wyze.com/t/solar-pan-cam-battery-dies-while-other-solar-cameras-at-100/348683"
-    },
-    {
-     "title_zh": "新电池摄像机 Europe?!",
-     "brand": "Aqara",
-     "date": "2026-12-14",
-     "original_text": "just wondering if there is any news on the battery camera for external use and wall thermostat for the European market!? right now I’ve migrated everything from Imou to Aqara for my parents (I already have everything aqara for me) but those 2 products are missing for Italy and it",
-     "source_url": "https://forum.aqara.com/t/new-external-battery-camera-and-thermostat-for-europe/369982"
-    }
-   ]
-  },
-  {
-   "issue": "audio",
-   "issue_zh": "双向语音",
-   "check_zh": "看对讲延迟与音量状态是否可见，按住说话与免提模式是否可切换可记忆。",
-   "count_30d": 7,
-   "count_prev_30d": 1,
-   "brands": {
-    "eufy": 2,
-    "Wyze": 2,
-    "Aqara": 1,
-    "Ring": 1,
-    "ANNKE": 1
-   },
-   "items": [
-    {
-     "title_zh": "Does \"Stop \" Alarm 声音 G2H, G100 G3?",
-     "brand": "Aqara",
-     "date": "2026-12-23",
-     "original_text": "I have two automations on a Hub M3. One plays an Alarm sound on several cameras, and the other should stop it. My G5 Pros offer “Turn off the alarm”, but my G2H, G100 and G3 only offer “Stop ringtone”. Does “Stop ringto…",
-     "source_url": "https://forum.aqara.com/t/does-stop-ringtone-stop-the-alarm-sound-on-g2h-g100-and-g3/372675"
-    },
-    {
-     "title_zh": "eufy｜I don't get y t",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "I don’t get y the sound is not matching with the out side noice https://VIDEO_URL?video_id=8dea4ed12135d87eda47a79d93bab1b4uf8",
-     "source_url": "https://community.eufy.com/t/i-dont-get-y-t/5835314"
-    },
-    {
-     "title_zh": "Ring｜Very 低声音",
-     "brand": "Ring",
-     "date": "2026-12-20",
-     "original_text": "I have two video door bells. Both are wired. Each one is pretty much equal in distance from my router. The speech volume from the front one is perfect. However, the back door one is abismal. Only audible about 20 cms from the unit. The slid…",
-     "source_url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/very-low-sound/6b284e7756a3700c8e1bf9e9"
-    },
-    {
-     "title_zh": "功能 : Allow 音频摄像机",
-     "brand": "eufy",
-     "date": "2026-12-17",
-     "original_text": "I am aware that this issue has been discussed in the Eufy Community before, dating back to at least 2021. However, as it remains unresolved in December 2026, I would like to revisit the topic and ask whether there has be…",
-     "source_url": "https://community.eufy.com/t/ios-feature-request-allow-background-audio-during-live-camera-viewing/5834738"
-    },
-    {
-     "title_zh": "Cam 泛光灯 Pro 扬声器问题",
-     "brand": "Wyze",
-     "date": "2026-12-10",
-     "original_text": "hello all after much rain my Cam Floodlight Pro sounds like its underwater . i have it sett to say \" you are being recorded \" and it sounds like its under water . is there anyway to clear out any trapped water or clean it ? support was no help",
-     "source_url": "https://forums.wyze.com/t/cam-floodlight-pro-speaker-issue/348497"
-    },
-    {
-     "title_zh": "动物 Deterrent 声音 Cameras",
-     "brand": "Wyze",
-     "date": "2026-12-09",
-     "original_text": "Hello, Would you guys please add an ultrasonic sound to all outdoor cams. This would be to help deter animals. Neighborhood Cats, Dogs, Deer, Racoons, Possums, ETC. Also, would be nice to have it for all the dogs in the neighborhood that bark constantly all day and all night. Tal",
-     "source_url": "https://forums.wyze.com/t/animal-deterrent-sound-on-cameras/348484"
-    },
-    {
-     "title_zh": "N98WHR Wont 视频 ANNKE Sight PC",
-     "brand": "ANNKE",
-     "date": "2026-12-01",
-     "original_text": "Hello I have an ANNKE N98WHR. All is working through the mobile app but while using the ANNKE Sight on my PC everything works except for the video visual. I can not see the video nor the replay video on the app. It shows a black screen. The…",
-     "source_url": "https://help.annke.com/hc/en-us/community/posts/64794841721881-N98WHR-Wont-show-video-visual-on-ANNKE-Sight-app-PC"
-    }
-   ]
-  },
-  {
-   "issue": "subscription",
-   "issue_zh": "订阅收费",
-   "check_zh": "看付费墙位置与套餐档位是否按摄像机台数细分，取消路径是否透明。",
-   "count_30d": 3,
-   "count_prev_30d": 2,
-   "brands": {
-    "Wyze": 2,
-    "Ring": 1
-   },
-   "items": [
-    {
-     "title_zh": "Wyze｜Getting ’ Wyze",
-     "brand": "Wyze",
-     "date": "2026-12-20",
-     "original_text": "Getting really tired of the constant nickel-and-diming I’ve stuck with Wyze because the hardware value used to be hard to beat, but lately the constant nickel-and-diming is wearing thin. Between subscription prompts, paywalled features, and basic playback/thumbnail hiccups on mul",
-     "source_url": "https://forums.wyze.com/t/constant-nickel-and-diming/348735"
-    },
-    {
-     "title_zh": "Keeps",
-     "brand": "Wyze",
-     "date": "2026-12-01",
-     "original_text": "Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.",
-     "source_url": "https://forums.wyze.com/t/keeps-marking-false-events/348277"
-    },
-    {
-     "title_zh": "Ring｜August Ring 门铃， 用户服务产品",
-     "brand": "Ring",
-     "date": "2026-11-30",
-     "original_text": "I phoned in August about my Ring doorbell,The customer service said my product was faulty and advised me to get a new one. I have just noticed today that the subscription is still active. I assumed The Customer Service Would of Cancelled th…",
-     "source_url": "https://community.ring.com/en_GB/conversations/ring-device-tips/subscription-ongoing/6b0dc543be51639c88d30701"
-    }
-   ]
-  },
-  {
-   "issue": "ads",
-   "issue_zh": "广告推广打扰",
-   "check_zh": "看营销内容是否与告警流隔离，关闭推广的开关是否尊重用户选择。",
-   "count_30d": 2,
-   "count_prev_30d": 2,
-   "brands": {
-    "aosu": 2
-   },
-   "items": [
-    {
-     "title_zh": "aosu｜Pop-up 广告",
-     "brand": "aosu",
-     "date": "2026-12-18",
-     "original_text": "Anyone here have success in permanently turning off the pop-up ads that block your ability to view your camera(s)?",
-     "source_url": "https://community.aosulife.com/t/pop-up-ads/7301"
-    },
-    {
-     "title_zh": "aosu｜Pop-up 广告",
-     "brand": "aosu",
-     "date": "2026-12-18",
-     "original_text": "Anyone here have success in permanently turning off the pop-up ads that block you ability to see your cameras?",
-     "source_url": "https://community.aosulife.com/t/pop-up-ads/7300"
-    }
-   ]
-  },
-  {
-   "issue": "privacy",
-   "issue_zh": "隐私安全",
-   "check_zh": "看登录与共享权限是否可审计，异常登录是否主动提醒。",
-   "count_30d": 1,
-   "count_prev_30d": 0,
-   "brands": {
-    "eufy": 1
-   },
-   "items": [
-    {
-     "title_zh": "S4 门铃摄像机 2",
-     "brand": "eufy",
-     "date": "2026-12-22",
-     "original_text": "Hi I have just installed the S; doorbell it all works apart from 2 issues. My previous E340 would record onto the chime as card. This does not seem possible on the S3 which makes it exposed to a security risk of being taken including your recordings. No I don’t want to pay for cl",
-     "source_url": "https://community.eufy.com/t/s4-doorbell-camera-2-issues/5835339"
-    }
-   ]
-  },
-  {
-   "issue": "overlap",
-   "issue_zh": "界面遮挡",
-   "check_zh": "看关键状态信息是否避开视频安全区，横竖屏是否分别验收遮挡。",
-   "count_30d": 1,
-   "count_prev_30d": 0,
-   "brands": {
-    "Aqara": 1
-   },
-   "items": [
-    {
-     "title_zh": "Could Aqara Home ?",
-     "brand": "Aqara",
-     "date": "2026-12-18",
-     "original_text": "Could the automation editor flag a possible conflict before saving? For example, a motion rule might turn the hallway light on while a scheduled bedtime rule turns the same light off. If their active hours overlap, a note could name the other rule and show the two actions side by",
-     "source_url": "https://forum.aqara.com/t/could-aqara-home-warn-when-two-automations-send-opposite-commands/371034"
     }
    ]
   }

@@ -1,146 +1,255 @@
 {
  "manual": true,
- "note": "首批精选由 Muse 依据 App Store 完整 What's New 原文人工拆分撰写（2026-12-29）；Word 第六部分未提供，待用户上传后以其为准替换/播种。manual=true 的内容流水线不得覆盖。",
+ "note": "首批精选来自用户 Word《Lumo 第二轮打磨说明》第六部分（2026-12-29 上传），逐条与 App Store 完整 What's New / 社区原帖核验；manual 内容流水线不得覆盖，每日只在有新内容时更新。",
+ "seed_source": "word_part6",
  "picks": [
   {
-   "id": "pick-8b10e05d59c1-8084",
-   "record_id": "off-8b10e05d59c1",
-   "brand": "eufy",
-   "version": "6.1.60",
-   "date": "2026-12-26",
-   "feature": "通知",
-   "change_zh": "门铃SD卡插拔时提醒",
-   "check_zh": "看插拔提醒是否区分插入与拔出、是否说明录像是否中断，避免用户以为卡坏了。",
-   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/96/57/63/965763b0-db2c-5733-baf2-b2c21c209c42/IOS-5.5-1.jpg/392x696bb.jpg",
+   "id": "word-lorex-1-3-5-playback",
+   "brand": "Lorex Connect",
+   "version": "1.3.5",
+   "date": "2026-12-15",
+   "feature": "回放",
+   "change_zh": "打开回放，直接到最近一次事件",
+   "check_zh": "进入回放时，默认停在哪里，用户还要不要自己找",
+   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/f2/c1/1df2c1d1-5ff8-429c-4961-296ff42c83e3/15__U00281_U0029.jpg/320x480bb.jpg",
    "image_note": "应用商店示意图",
-   "source_url": "https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4",
-   "original_text": "· Refreshed AI assistant welcome page on select devices\n· Data usage reminder before video on mobile networks\n· Custom welcome light duration on some devices\n· Alerts when a doorbell SD card is added or removed\n· Better no-go zone and carpet editing on vacuum maps\n· Tasks no longer interrupt mop washing or dust collection\n· Clearer video backup progress\n· New breast pump widget for a quick view of your records\n· Various bug fixes and stability improvements"
+   "source_url": "https://apps.apple.com/us/app/lorex-connect/id6504659499?uo=4",
+   "original_text": "• AI Smart Search Beta: results filtered to the camera you're viewing, plus support for up to 3 devices\n• Playback now opens to your most recent event\n• Improvements to Motion Zones for some devices\n• Fixed a crash when tapping notifications\n• Stability and accessibility improvements\n• General bug fixes",
+   "manual": true,
+   "seed": "word_part6"
   },
   {
-   "id": "pick-8b10e05d59c1-6716",
-   "record_id": "off-8b10e05d59c1",
+   "id": "word-aosu-5-12-40-mute",
+   "brand": "aosu",
+   "version": "5.12.40",
+   "date": "2026-12-25",
+   "feature": "回放",
+   "change_zh": "切换录像后仍记住静音设置",
+   "check_zh": "换一段录像或重启 App 后，静音状态会不会丢失",
+   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/9e/d3/b29ed3b4-0931-555d-4d8d-22e279488693/0f7f1da1-8401-4f0c-a539-b21644838100_iPhone_8_Plus@3x.png/392x696bb.png",
+   "image_note": "应用商店示意图",
+   "source_url": "https://apps.apple.com/us/app/aosu/id1577324124?uo=4",
+   "original_text": "1. Added support for 2× MicroSD playback on more devices.\n2. The app now remembers your mute setting across recording lists and playback, even after restarting the app.\n3. Improved zoom controls and transitions between wide-angle and telephoto views on dual-lens cameras.\n4. Fixed an issue where some MicroSD recordings appeared under the wrong date.",
+   "manual": true,
+   "seed": "word_part6"
+  },
+  {
+   "id": "word-eufy-6-1-60-data",
    "brand": "eufy",
    "version": "6.1.60",
    "date": "2026-12-26",
    "feature": "直播",
-   "change_zh": "移动网络看视频前提醒流量",
-   "check_zh": "看提醒出现时机与可否关闭/记住选择，别在紧急查看时多挡一步。",
+   "change_zh": "用流量看视频前会先提醒",
+   "check_zh": "提醒出现在什么时候，会不会打断紧急查看",
    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/96/57/63/965763b0-db2c-5733-baf2-b2c21c209c42/IOS-5.5-1.jpg/392x696bb.jpg",
    "image_note": "应用商店示意图",
    "source_url": "https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4",
-   "original_text": "· Refreshed AI assistant welcome page on select devices\n· Data usage reminder before video on mobile networks\n· Custom welcome light duration on some devices\n· Alerts when a doorbell SD card is added or removed\n· Better no-go zone and carpet editing on vacuum maps\n· Tasks no longer interrupt mop washing or dust collection\n· Clearer video backup progress\n· New breast pump widget for a quick view of your records\n· Various bug fixes and stability improvements"
+   "original_text": "· Refreshed AI assistant welcome page on select devices\n· Data usage reminder before video on mobile networks\n· Custom welcome light duration on some devices\n· Alerts when a doorbell SD card is added or removed\n· Better no-go zone and carpet editing on vacuum maps\n· Tasks no longer interrupt mop washing or dust collection\n· Clearer video backup progress\n· New breast pump widget for a quick view of your records\n· Various bug fixes and stability improvements",
+   "manual": true,
+   "seed": "word_part6"
   },
   {
-   "id": "pick-956536e5ab1f-4819",
-   "record_id": "off-956536e5ab1f",
+   "id": "word-aosu-5-12-40-2x",
    "brand": "aosu",
    "version": "5.12.40",
    "date": "2026-12-25",
    "feature": "回放",
-   "change_zh": "更多设备支持双MicroSD回放",
-   "check_zh": "看双卡回放的时间轴如何合并呈现、单卡缺失时如何提示。",
+   "change_zh": "更多设备支持存储卡 2 倍速回放",
+   "check_zh": "倍速入口好不好找，存储卡和云录像的档位是否一致",
    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/9e/d3/b29ed3b4-0931-555d-4d8d-22e279488693/0f7f1da1-8401-4f0c-a539-b21644838100_iPhone_8_Plus@3x.png/392x696bb.png",
    "image_note": "应用商店示意图",
    "source_url": "https://apps.apple.com/us/app/aosu/id1577324124?uo=4",
-   "original_text": "1. Added support for 2× MicroSD playback on more devices.\n2. The app now remembers your mute setting across recording lists and playback, even after restarting the app.\n3. Improved zoom controls and transitions between wide-angle and telephoto views on dual-lens cameras.\n4. Fixed an issue where some MicroSD recordings appeared under the wrong date."
+   "original_text": "1. Added support for 2× MicroSD playback on more devices.\n2. The app now remembers your mute setting across recording lists and playback, even after restarting the app.\n3. Improved zoom controls and transitions between wide-angle and telephoto views on dual-lens cameras.\n4. Fixed an issue where some MicroSD recordings appeared under the wrong date.",
+   "manual": true,
+   "seed": "word_part6"
   },
   {
-   "id": "pick-956536e5ab1f-9700",
-   "record_id": "off-956536e5ab1f",
+   "id": "word-aosu-5-12-40-dual-lens",
    "brand": "aosu",
    "version": "5.12.40",
    "date": "2026-12-25",
-   "feature": "回放",
-   "change_zh": "静音设置跨页并重启后记住",
-   "check_zh": "看静音状态在录像列表与回放页是否一致可见，别让用户误以为没声音是故障。",
+   "feature": "直播",
+   "change_zh": "双摄的广角和长焦切换更顺",
+   "check_zh": "切换镜头时画面会不会跳，用户知不知道当前是哪个镜头",
    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b2/9e/d3/b29ed3b4-0931-555d-4d8d-22e279488693/0f7f1da1-8401-4f0c-a539-b21644838100_iPhone_8_Plus@3x.png/392x696bb.png",
    "image_note": "应用商店示意图",
    "source_url": "https://apps.apple.com/us/app/aosu/id1577324124?uo=4",
-   "original_text": "1. Added support for 2× MicroSD playback on more devices.\n2. The app now remembers your mute setting across recording lists and playback, even after restarting the app.\n3. Improved zoom controls and transitions between wide-angle and telephoto views on dual-lens cameras.\n4. Fixed an issue where some MicroSD recordings appeared under the wrong date."
+   "original_text": "1. Added support for 2× MicroSD playback on more devices.\n2. The app now remembers your mute setting across recording lists and playback, even after restarting the app.\n3. Improved zoom controls and transitions between wide-angle and telephoto views on dual-lens cameras.\n4. Fixed an issue where some MicroSD recordings appeared under the wrong date.",
+   "manual": true,
+   "seed": "word_part6"
   },
   {
-   "id": "pick-24ae6cf4bc69-1375",
-   "record_id": "off-24ae6cf4bc69",
-   "brand": "萤石（EZVIZ）",
-   "version": "7.9.11",
-   "date": "2026-12-22",
-   "feature": "配网",
-   "change_zh": "添加时自动检索蓝牙设备",
-   "check_zh": "看自动检索的等待时长与无结果兜底，是否仍保留手动添加入口。",
-   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8f/10/da/8f10da28-05a3-d581-e1d0-5d2d2e22e197/0-1242-2208_U5907_U4efd.png/392x696bb.png",
-   "image_note": "应用商店示意图",
-   "source_url": "https://apps.apple.com/cn/app/%E8%90%A4%E7%9F%B3%E4%BA%91%E8%A7%86%E9%A2%91/id571195405?uo=4",
-   "original_text": "1.首页封面优化时间戳显示\n2.添加支持自动检索蓝牙设备"
-  },
-  {
-   "id": "pick-aeaef8dab35e-9949",
-   "record_id": "off-aeaef8dab35e",
+   "id": "word-wyze-3-27-dark",
    "brand": "Wyze",
    "version": "3.27.0.23",
    "date": "2026-12-16",
    "feature": "其他",
-   "change_zh": "平板首页与事件页改版",
-   "check_zh": "看平板大屏信息密度提升后，事件筛选与回放跳转是否仍一步可达。",
+   "change_zh": "更多页面支持暗黑模式",
+   "check_zh": "设置、弹窗和空状态页有没有漏掉",
    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/ff/4d/10ff4da7-5291-93b2-4a1e-22e1b3cbad86/Screenshot_01.png/392x696bb.png",
    "image_note": "应用商店示意图",
    "source_url": "https://apps.apple.com/us/app/the-official-wyze-app/id1288415553?uo=4",
-   "original_text": "- Redesigned the Home and Events tabs for tablets to show more content at once.\n- Redesigned Favorites lock cards and extended Comfortable/Condensed styles to lock and scale cards.\n- Added dark mode to more pages.\n- Made the subscription offer close button easier to tap during setup.\n- Added automation actions to turn Smart Track on/off for Pan v4 and Indoor Cam Pan, and notifications on/off for Lock Bolt v2, Palm Lock and Lever Lock.\n- Bug fixes."
+   "original_text": "- Redesigned the Home and Events tabs for tablets to show more content at once.\n- Redesigned Favorites lock cards and extended Comfortable/Condensed styles to lock and scale cards.\n- Added dark mode to more pages.\n- Made the subscription offer close button easier to tap during setup.\n- Added automation actions to turn Smart Track on/off for Pan v4 and Indoor Cam Pan, and notifications on/off for Lock Bolt v2, Palm Lock and Lever Lock.\n- Bug fixes.",
+   "manual": true,
+   "seed": "word_part6"
   },
   {
-   "id": "pick-25b8a349b399-3471",
-   "record_id": "off-25b8a349b399",
-   "brand": "Lorex",
+   "id": "word-wyze-3-27-tablet",
+   "brand": "Wyze",
+   "version": "3.27.0.23",
+   "date": "2026-12-16",
+   "feature": "其他",
+   "change_zh": "平板首页和事件页一屏看更多",
+   "check_zh": "平板上是重新排版，还是只把手机界面放大",
+   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/ff/4d/10ff4da7-5291-93b2-4a1e-22e1b3cbad86/Screenshot_01.png/392x696bb.png",
+   "image_note": "应用商店示意图",
+   "source_url": "https://apps.apple.com/us/app/the-official-wyze-app/id1288415553?uo=4",
+   "original_text": "- Redesigned the Home and Events tabs for tablets to show more content at once.\n- Redesigned Favorites lock cards and extended Comfortable/Condensed styles to lock and scale cards.\n- Added dark mode to more pages.\n- Made the subscription offer close button easier to tap during setup.\n- Added automation actions to turn Smart Track on/off for Pan v4 and Indoor Cam Pan, and notifications on/off for Lock Bolt v2, Palm Lock and Lever Lock.\n- Bug fixes.",
+   "manual": true,
+   "seed": "word_part6"
+  },
+  {
+   "id": "word-lorex-1-3-5-ai-search",
+   "brand": "Lorex Connect",
    "version": "1.3.5",
    "date": "2026-12-15",
    "feature": "检测",
-   "change_zh": "AI搜索按当前摄像机过滤",
-   "check_zh": "看搜索范围限定在当前摄像机时，界面是否明示范围与一键扩大到全部设备。",
+   "change_zh": "AI 搜索只显示当前摄像机结果",
+   "check_zh": "从单台设备进入搜索时，范围是否默认为这台设备",
    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/f2/c1/1df2c1d1-5ff8-429c-4961-296ff42c83e3/15__U00281_U0029.jpg/320x480bb.jpg",
    "image_note": "应用商店示意图",
    "source_url": "https://apps.apple.com/us/app/lorex-connect/id6504659499?uo=4",
-   "original_text": "• AI Smart Search Beta: results filtered to the camera you're viewing, plus support for up to 3 devices\n• Playback now opens to your most recent event\n• Improvements to Motion Zones for some devices\n• Fixed a crash when tapping notifications\n• Stability and accessibility improvements\n• General bug fixes"
+   "original_text": "• AI Smart Search Beta: results filtered to the camera you're viewing, plus support for up to 3 devices\n• Playback now opens to your most recent event\n• Improvements to Motion Zones for some devices\n• Fixed a crash when tapping notifications\n• Stability and accessibility improvements\n• General bug fixes",
+   "manual": true,
+   "seed": "word_part6"
   },
   {
-   "id": "pick-25b8a349b399-6261",
-   "record_id": "off-25b8a349b399",
-   "brand": "Lorex",
-   "version": "1.3.5",
-   "date": "2026-12-15",
-   "feature": "回放",
-   "change_zh": "回放打开即定位最近事件",
-   "check_zh": "看默认定位最近事件后，如何快速回到实时画面与更早录像。",
-   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/f2/c1/1df2c1d1-5ff8-429c-4961-296ff42c83e3/15__U00281_U0029.jpg/320x480bb.jpg",
-   "image_note": "应用商店示意图",
-   "source_url": "https://apps.apple.com/us/app/lorex-connect/id6504659499?uo=4",
-   "original_text": "• AI Smart Search Beta: results filtered to the camera you're viewing, plus support for up to 3 devices\n• Playback now opens to your most recent event\n• Improvements to Motion Zones for some devices\n• Fixed a crash when tapping notifications\n• Stability and accessibility improvements\n• General bug fixes"
-  },
-  {
-   "id": "pick-613dabed9f96-6788",
-   "record_id": "off-613dabed9f96",
-   "brand": "Reolink",
-   "version": "4.65",
-   "date": "2026-11-21",
-   "feature": "隐私",
-   "change_zh": "共享设备可排除录像查看权",
-   "check_zh": "看共享授权时录像权限是否单独开关、被共享者看到的空状态如何解释。",
-   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/fb/bb/7bfbbba0-412f-824e-9fda-ffea6cd2e423/1.png/392x696bb.png",
-   "image_note": "应用商店示意图",
-   "source_url": "https://apps.apple.com/us/app/reolink/id995927563?uo=4",
-   "original_text": "Added an option to include or exclude access to recorded videos when sharing a device.\nAdded fast-forward and rewind buttons for video playback.\nAdded a setting to automatically turn off the light (Elite Floodlight WiFi) after a specified time when switched on manually.\nFixed various bugs."
-  },
-  {
-   "id": "pick-31e9484162df-1100",
-   "record_id": "off-31e9484162df",
-   "brand": "萤石（EZVIZ）",
+   "id": "word-ezviz-7-6-12-share",
+   "brand": "EZVIZ",
    "version": "7.6.12",
    "date": "2026-12-10",
    "feature": "隐私",
-   "change_zh": "共享用户可控报警与灯光",
-   "check_zh": "看屋主授权后共享者的控制范围是否明示，收回权限是否即时生效。",
+   "change_zh": "共享成员获授权后可控制警报和灯光",
+   "check_zh": "共享时能不能分别设置“只能看”和“可以控制”",
    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/81/18/3c/81183c74-a5fe-01d9-f6c0-c20a447a2b3e/b85ff672-76d5-405f-b36e-4df56a13377c_appstore1_1242_U005e2208.png/392x696bb.png",
    "image_note": "应用商店示意图",
    "source_url": "https://apps.apple.com/us/app/ezviz/id886947564?uo=4",
-   "original_text": "Regular app updates. Bug fixes and user experience improvements. \n\n* Fixed: Shared users can now control alarm and light functions (after the owner grants control permission)\n* New: Tamo device support\n* New: AISHC for dual-channel battery devices"
+   "original_text": "Regular app updates. Bug fixes and user experience improvements. \n\n* Fixed: Shared users can now control alarm and light functions (after the owner grants control permission)\n* New: Tamo device support\n* New: AISHC for dual-channel battery devices",
+   "manual": true,
+   "seed": "word_part6"
+  },
+  {
+   "id": "word-reolink-4-65-ff",
+   "brand": "Reolink",
+   "version": "4.65",
+   "date": "2026-11-21",
+   "feature": "回放",
+   "change_zh": "回放新增快进、快退按钮",
+   "check_zh": "回放页是否只能靠拖动时间轴查找",
+   "image_url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/fb/bb/7bfbbba0-412f-824e-9fda-ffea6cd2e423/1.png/392x696bb.png",
+   "image_note": "应用商店示意图",
+   "source_url": "https://apps.apple.com/us/app/reolink/id995927563?uo=4",
+   "original_text": "Added an option to include or exclude access to recorded videos when sharing a device.\nAdded fast-forward and rewind buttons for video playback.\nAdded a setting to automatically turn off the light (Elite Floodlight WiFi) after a specified time when switched on manually.\nFixed various bugs.",
+   "manual": true,
+   "seed": "word_part6"
+  }
+ ],
+ "pains_seed": [
+  {
+   "issue": "detection",
+   "issue_zh": "有移动提醒却没有录像",
+   "check_zh": "没有录像时，能否说明是未开启、不在时段内还是保存失败",
+   "manual": true,
+   "seed": "word_part6",
+   "items": [
+    {
+     "title_zh": "收到移动提醒，却没有录像，也看不出原因",
+     "brand": "绿米 Aqara",
+     "date": "2026-12-27",
+     "original_text": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera could not write to the card, or that the app could not determine the cause. This would help narrow down which setting or storage destination to check before changing anything.",
+     "source_url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750"
+    }
+   ]
+  },
+  {
+   "issue": "alerts",
+   "issue_zh": "警报响了却不知道触发来源",
+   "check_zh": "警报记录里有没有写明触发来源",
+   "manual": true,
+   "seed": "word_part6",
+   "items": [
+    {
+     "title_zh": "警报响了，想知道是哪台设备触发的",
+     "brand": "绿米 Aqara",
+     "date": "2026-12-24",
+     "original_text": "If a door sensor triggers an automation that plays a sound on several cameras, I’d like the alarm history to show what set it off. An entry like “Back door opened at 02:14 → Night alarm → Hall camera and porch camera” would tell me where to look first. Could each alarm entry show the triggering device or manual action, the automation that ran, and which devices were asked to sound?",
+     "source_url": "https://forum.aqara.com/t/could-aqara-home-show-which-device-started-an-alarm/372835"
+    }
+   ]
+  },
+  {
+   "issue": "pair",
+   "issue_zh": "找不到添加摄像机的入口",
+   "check_zh": "已有基站时，添加摄像机的入口是否明显",
+   "manual": true,
+   "seed": "word_part6",
+   "items": [
+    {
+     "title_zh": "App 里只有录像机，找不到添加摄像机的入口",
+     "brand": "eufy",
+     "date": "2026-12-21",
+     "original_text": "Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up",
+     "source_url": "https://community.eufy.com/t/need-help-on-ho/5835163"
+    }
+   ]
+  },
+  {
+   "issue": "storage",
+   "issue_zh": "存储卡反复提示要格式化",
+   "check_zh": "反复提醒时，能否说明原因和下一步",
+   "manual": true,
+   "seed": "word_part6",
+   "items": [
+    {
+     "title_zh": "存储卡格式化后，仍反复提示要格式化",
+     "brand": "eufy",
+     "date": "2026-12-21",
+     "original_text": "Mine was purchased new, and so was the PNY Pro Elite High Endurance microSDXC flash card 256 GB. I don’t have Homebase. Installed outside with the solar panel and formatted the SD card in the app. Installed 2 weeks ago, and every few days I receive an alert asking me to \" format the SD card immediately\". I then go to the app, General, Storage, and format the SD card, and it erases recorded events. Why does it keep saying format SD card again and again, and is there any way to fix this? Thanks",
+     "source_url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194"
+    }
+   ]
+  },
+  {
+   "issue": "multi_device",
+   "issue_zh": "设备很多时手机上难查看",
+   "check_zh": "设备很多时，怎么快速找到和切换画面",
+   "manual": true,
+   "seed": "word_part6",
+   "items": [
+    {
+     "title_zh": "30 台摄像机只能在手机上看",
+     "brand": "aosu",
+     "date": "2026-12-27",
+     "original_text": "Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the footage it says camera is offline. Or you will notice phone would los signal. A laptop or PC the signal will be more strong b cause you can connect to eithernet",
+     "source_url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314"
+    }
+   ]
+  },
+  {
+   "issue": "battery",
+   "issue_zh": "电池一天就没电",
+   "check_zh": "能否告诉用户是什么在耗电",
+   "manual": true,
+   "seed": "word_part6",
+   "items": [
+    {
+     "title_zh": "缩小了检测范围，电池还是一天就没电",
+     "brand": "Wyze",
+     "date": "2026-12-27",
+     "original_text": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains. Missing a couple hours of activity a day because of the batteries.",
+     "source_url": "https://forums.wyze.com/t/son-upgraded-my-wyze-to-the-wyze-battery-cam-pro/348851"
+    }
+   ]
   }
  ]
 }

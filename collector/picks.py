@@ -92,10 +92,20 @@ def validate_picks(picks):
     return errors
 
 
-def build_pains(counted, ref):
-    voice = [i for i in counted if i.get("type") == "voice"
-             and i.get("issue") in ISSUE_ZH
-             and len(i.get("excerpt") or "") >= 40]
+VIDEO_SHARE = re.compile(r"VIDEO_URL|video_id=", re.I)
+MULTI_DEVICE = re.compile(r"\b(?:[89]|\d{2,}) cameras\b|multiview|"
+                          r"pc and laptop|app for pc", re.I)
+
+
+def _clean_voice(counted):
+    """Complaints only: drop video shares/chit-chat and thin excerpts."""
+    return [i for i in counted if i.get("type") == "voice"
+            and len(i.get("excerpt") or "") >= 40
+            and not VIDEO_SHARE.search(i.get("excerpt") or "")]
+
+
+def build_pains(counted, ref, seed=None):
+    voice = [i for i in _clean_voice(counted) if i.get("issue") in ISSUE_ZH]
     def in_window(i, lo, hi):
         try:
             d = date.fromisoformat((i.get("date") or "")[:10])
@@ -120,6 +130,31 @@ def build_pains(counted, ref):
                        "original_text": i.get("original_text") or i.get("excerpt"),
                        "source_url": i.get("url")} for i in cur[:10]],
         })
+    if seed:
+        # Word part-6 seed: curated groups/items are manual and never
+        # overwritten; only 30d counts/brands refresh from cleaned voice.
+        seeded = []
+        for g in seed:
+            issue = g["issue"]
+            if issue == "multi_device":
+                sub = [i for i in _clean_voice(counted)
+                       if MULTI_DEVICE.search((i.get("title") or "") + " " +
+                                              (i.get("excerpt") or ""))]
+            else:
+                sub = [i for i in voice if i.get("issue") == issue]
+            cur = [i for i in sub if in_window(i, ref - timedelta(days=30), ref)]
+            prev = [i for i in sub if in_window(i, ref - timedelta(days=60),
+                                                ref - timedelta(days=30))]
+            seeded.append({
+                "issue": issue, "issue_zh": g["issue_zh"],
+                "check_zh": g["check_zh"], "manual": True,
+                "seed": g.get("seed", "word_part6"),
+                "count_30d": len(cur), "count_prev_30d": len(prev),
+                "brands": dict(Counter(i.get("brand_canonical")
+                                       for i in cur).most_common()),
+                "items": g["items"],
+            })
+        return seeded
     pains.sort(key=lambda p: -p["count_30d"])
     return pains
 
@@ -148,16 +183,20 @@ def write_curated(counted, ref, now):
     Returns (report, errors). Writes only when content changed."""
     curated = load_curated()
     picks = curated.get("picks", [])
-    pains = build_pains(counted, ref)
+    pains = build_pains(counted, ref, curated.get("pains_seed"))
     errors = validate_picks(picks) + validate_pains(pains)
     report = {"picks": len(picks), "pains_issues": len(pains),
-              "picks_manual": bool(curated.get("manual"))}
+              "picks_manual": bool(curated.get("manual")),
+              "seed_source": curated.get("seed_source")}
     if errors:
         return report, errors
     for name, payload in (("picks.json", {"generated_at": now, "count": len(picks),
                                           "manual": bool(curated.get("manual")),
+                                          "seed_source": curated.get("seed_source"),
                                           "items": picks}),
                           ("pains.json", {"generated_at": now, "count": len(pains),
+                                          "manual": bool(curated.get("manual")),
+                                          "seed_source": curated.get("seed_source"),
                                           "reference_date": ref.isoformat(),
                                           "items": pains})):
         path = DATA / name
