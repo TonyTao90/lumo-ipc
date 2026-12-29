@@ -2,7 +2,7 @@ const fold=s=>String(s).toLowerCase().replace(/[\s.·-]/g,"");
 const brandIndex=new Map();
 const canonical=b=>brandIndex.get(fold(b||""))||b;
 const imageURL=value=>/^https?:\/\/[^\s/]+/i.test(value)?value.replace(/^http:/i,"https:"):"";
-const boardPaths={picks:"data/picks.json",pains:"data/pains.json"};
+const boardPaths={picks:"data/picks.json",pains:"data/pains.json",topics:"data/topics.json"};
 function verify(condition,part){
   if(!condition)throw Error(`Incomplete Lumo snapshot: ${part}`);
 }
@@ -11,7 +11,67 @@ const optionalText=(r,keys)=>keys.every(k=>r[k]==null||typeof r[k]==="string");
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const optionalCount=n=>n==null||n===""||count(n);
 const validSource=s=>!s||/^https:\/\/[^\s/]+/i.test(s);
+const strings=a=>Array.isArray(a)&&a.every(nonempty);
+function validateStudyItems(data){
+  const ids=new Set();
+  const https=s=>nonempty(s)&&/^https:\/\/[^\s/]+\S*$/.test(s);
+  verify(data.schema_version===1&&Array.isArray(data.items)&&data.count===data.items.length,"topics");
+  for(const t of data.items){
+    verify(nonempty(t.id)&&/^[a-z][a-z0-9-]*$/.test(t.id)&&!ids.has(t.id)&&nonempty(t.icon)&&
+      /^\d{4}-\d{2}-\d{2}$/.test(t.checked_at)&&
+      ["title","summary","take","caution"].every(k=>nonempty(t[k+"_zh"])&&nonempty(t[k+"_en"]))&&
+      (!("keywords" in t)||strings(t.keywords))&&Array.isArray(t.rows)&&t.rows.length,"topic");
+    ids.add(t.id);
+    const scenes=new Set(),images=new Set(),brands=new Set(),pictured=new Set();
+    for(const r of t.rows){
+      const scene=JSON.stringify([r.brand,r.scene_zh]);
+      verify(nonempty(r.brand)&&nonempty(r.scene_zh)&&nonempty(r.scene_en)&&!scenes.has(scene)&&
+        Array.isArray(r.urls)&&r.urls.length&&r.urls.every(https)&&Array.isArray(r.steps)&&r.steps.length,t.id);
+      scenes.add(scene);
+      brands.add(r.brand);
+      for(const f of r.steps){
+        verify(nonempty(f.zh)&&nonempty(f.en)&&typeof f.wide==="boolean"&&(f.image===""||https(f.image))&&
+          optionalText(f,["image_note_zh","image_note_en"]),`${t.id}/${r.brand}`);
+        if(f.image){
+          images.add(f.image);
+          pictured.add(r.brand);
+        }
+      }
+    }
+    verify(images.has(t.cover)&&brands.has(t.example)&&brands.size>=3&&pictured.size>=2,t.id);
+  }
+  return data;
+}
+// PR #13 groups screenshots by path; the bilingual feed attaches them to individual steps.
+function validateTopics(data){
+  if(data?.schema_version===1)return validateStudyItems(data);
+  const brands=data?.brands;
+  const url=s=>nonempty(s)&&!!imageURL(s);
+  const ids=new Set(data?.topics?.map(t=>t.id));
+  verify(strings(brands)&&brands.length===5&&["eufy","aosu","Reolink","Tapo","Arlo"].every(b=>brands.includes(b))&&
+    Array.isArray(data.topics)&&ids.size===data.topics.length&&
+    ["add_camera","events","offline","storage","sharing"].every(id=>ids.has(id)),"topics");
+  for(const t of data.topics){
+    const id=t.id;
+    const paths=id==="add_camera"?["direct","via_hub"]:[null];
+    verify(nonempty(id)&&/^[\w-]+$/.test(id)&&nonempty(t.topic_zh)&&optionalText(t,["comparison_notes_zh"])&&
+      (!("keywords" in t)||strings(t.keywords))&&Array.isArray(t.brands)&&
+      t.brands.length===brands.length*paths.length,id);
+    for(const brand of brands)for(const path of paths){
+      const r=t.brands.find(r=>r.brand===brand&&(r.path??null)===path);
+      verify(r&&(!path||nonempty(r.path_zh))&&typeof r.found==="boolean"&&strings(r.steps_zh)&&
+        strings(r.source_urls)&&r.source_urls.every(url)&&
+        (r.found?r.steps_zh.length&&!r.steps_zh.includes("未找到")&&r.source_urls.length:
+          r.steps_zh.length===1&&r.steps_zh[0]==="未找到")&&
+        (r.applicable_models==null||typeof r.applicable_models==="string"||strings(r.applicable_models))&&
+        Array.isArray(r.screenshots)&&(r.screenshots.length||r.screenshot_note==="未找到")&&
+        r.screenshots.every(s=>url(s.url)&&r.source_urls.includes(s.source_url)&&optionalText(s,["alt"])),`${id}/${brand}`);
+    }
+  }
+  return data;
+}
 function validateBoard(name,data){
+  if(name==="topics")return validateTopics(data);
   const keys=new Set(),picks=name==="picks";
   verify((picks||name==="pains")&&Array.isArray(data?.items)&&data.count===data.items.length&&
     optionalText(data,["generated_at","reference_date"])&&

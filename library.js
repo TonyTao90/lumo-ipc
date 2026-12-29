@@ -19,8 +19,9 @@ function initSynonyms(){
     "暗黑模式":["深色模式","暗色模式","黑暗模式","dark mode","dark theme"],
     "静音":["静音设置","mute","muted","muting","silence","silent mode"],
     "倍速":["播放速度","playback speed","play speed","double speed","2x","2×","2 倍速","2倍速"],
-    "从基站添加摄像机":["从基站入口添加摄像机","从基站入口添加"],"本地存储":["micro SD","NAS","local storage","存储卡","SD 卡","SD card","microSDXC"],
-    "首页直连添加":["首页直连","首页直连添加摄像机"],"添加摄像机":["添加摄像头","add camera"]};
+    "从基站添加摄像机":["从基站入口添加摄像机","从基站入口添加","添加到基站","从基站添加"],"本地存储":["micro SD","NAS","local storage","存储卡","SD 卡","SD card","microSDXC"],
+    "换 Wi-Fi":["切换 Wi-Fi","更改 Wi-Fi","更换 Wi-Fi","change wifi"],"访客":["Guest"],
+    "首页直连添加":["首页直连","首页直连添加摄像机","直接添加"],"添加摄像机":["添加摄像头","add camera","IPC 配网","摄像机配网"]};
   for(const [key,variants] of Object.entries(aliases)){
     const terms=[key,...variants];
     const pattern=new RegExp(terms.map(term=>{
@@ -58,6 +59,34 @@ function words(query){
   return terms;
 }
 
+const studyOrder=["setup","add-camera","offline","live","playback","events","tracking","report","settings","notifications","privacy","storage","sharing"];
+const studyId=id=>id==="add_camera"?"add-camera":id;
+const topicTitles={add_camera:"Add a camera",events:"Events and search",offline:"Offline and recovery",
+  storage:"Storage management",sharing:"Sharing and permissions"};
+const topicModels=r=>[r.applicable_models].flat().filter(nonempty);
+function studyFromItem(t){
+  const local=k=>L(t[k+"_zh"],t[k+"_en"]);
+  return {
+    id:t.id,title:local("title"),symbol:Object.hasOwn(ICONS,t.icon)?t.icon:"Layers3",
+    summary:local("summary"),take:local("take"),caution:local("caution"),cover:t.cover,example:t.example,
+    keywords:[t.title_zh,t.title_en,...(t.keywords||[])],
+    rows:t.rows.map(r=>({
+      brand:r.brand,scene:L(r.scene_zh,r.scene_en),urls:r.urls,
+      frames:r.steps.map(f=>({label:L(f.zh,f.en),image:f.image,wide:f.wide,note:L(f.image_note_zh,f.image_note_en||f.image_note_zh)}))
+    }))
+  };
+}
+function allStudies(){
+  const data=boards.get("topics");
+  const topics=data?.items?data.items.map(studyFromItem):(data?.topics||[]).map(t=>({
+    id:studyId(t.id),topic_zh:t.topic_zh,title:L(t.topic_zh,topicTitles[t.id]||t.topic_zh),summary:t.comparison_notes_zh||"",
+    keywords:[t.topic_zh,topicTitles[t.id],...(t.keywords||[])],
+    rows:data.brands.flatMap(b=>t.brands.filter(r=>r.brand===b))
+  }));
+  const byId=new Map([...studies,...topics].map(s=>[s.id,s]));
+  return [...new Set([...studyOrder,...byId.keys()])].map(id=>byId.get(id)).filter(Boolean);
+}
+
 // Several picks may share one release note. Prefer the specific matching change
 // and return at most one full-text-only match per release.
 function searchResults(query){
@@ -85,8 +114,11 @@ function searchResults(query){
     const brands=Object.keys(group.brands||{});
     if(match(brands,group.issue_zh)||group.items?.some(p=>match([p.brand],group.issue_zh,p.title_zh,p.original_text,p.date)))hits.push(group);
   }
-  for(const s of studies){
-    if(s.rows.some(row=>match([row.brand],s.title,...row.frames.map(f=>f.label))))hits.push(s);
+  for(const s of allStudies()){
+    const common=[s.title,...(s.keywords||[])];
+    if(s.rows.some(row=>s.topic_zh?
+      match([row.brand],...common,row.path_zh,...row.steps_zh,...topicModels(row)):
+      match([row.brand],...common,row.scene,...row.frames.map(f=>f.label))))hits.push(s);
   }
   return hits;
 }

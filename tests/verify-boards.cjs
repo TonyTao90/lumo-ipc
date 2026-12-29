@@ -26,6 +26,7 @@ async function check(browser){
     const file=git("show",`${commit}:${path}`);
     const data=JSON.parse(file);
     await page.locator(selector).first().waitFor();
+    await page.waitForFunction(key=>boards.has(key)&&!inflight.size,name);
     assert.equal(requests.length,report.requests.length+1);
     assert.equal(responses.length,requests.length);
     const res=responses.at(-1),url=new URL(res.url());
@@ -38,6 +39,17 @@ async function check(browser){
     const bytes=await res.body();
     assert.equal(sha(bytes),sha(file),path);
     const heading=page.locator(".deskHeading");
+    report.requests.push({method:res.request().method(),url:res.url(),status:res.status(),type:res.request().resourceType(),
+      etag:res.headers().etag,bytes:bytes.length,responseSHA256:sha(bytes),gitSHA256:sha(file),
+      generated_at:data.generated_at,reference_date:data.reference_date,heading:await heading.innerText(),
+      brands:await page.locator('.brandBar a[href*="?brand="]').count()});
+    if(name==="topics"){
+      for(const topic of data.items||data.topics){
+        const id=topic.id==="add_camera"?"add-camera":topic.id;
+        assert.equal(await page.locator(`.directory [href="#compare/${id}"]`).innerText(),topic.title_zh||topic.topic_zh);
+      }
+      return;
+    }
     assert.equal(await heading.locator("time").getAttribute("datetime"),data.generated_at);
     const note=await heading.locator("p").innerText();
     assert.ok(note.startsWith(`${data.count} ${name==="picks"?"条变化":"组问题"}`));
@@ -52,9 +64,6 @@ async function check(browser){
     }
     assert.equal(await page.locator(selector).count(),data.items.length);
     assert.equal(await page.locator(".stale").count(),0);
-    report.requests.push({method:res.request().method(),url:res.url(),status:res.status(),type:res.request().resourceType(),
-      etag:res.headers().etag,bytes:bytes.length,responseSHA256:sha(bytes),gitSHA256:sha(file),
-      generated_at:data.generated_at,reference_date:data.reference_date,heading:await heading.innerText()});
     return data.items;
   }
   async function original(scope,r){
@@ -121,7 +130,7 @@ async function check(browser){
     await close();
   }
   await page.locator('nav [href="#compare"]').click();
-  await page.locator(".directory").waitFor();
+  await board("topics",".directory");
   assert.deepEqual(requests,report.requests.map(r=>r.url));
   assert.deepEqual(errors,[]);
   report.finished=new Date().toISOString();
