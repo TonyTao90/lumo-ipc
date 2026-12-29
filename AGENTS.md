@@ -181,3 +181,30 @@ Codex 读取数据分析、打标签，呈现为用户可直接阅读的每日�
 - 多图画廊逐条验证可切换/网格展示，坏图隐藏不留灰块。
 - 搜索结果数与专题数展示口径一致并可解释（见上 search_expected_counts）。
 - Hero 只用 hero_eligible=true 的图；商店示意图带标注且不做 hero。
+
+## 精选阅读文件 picks/pains（2026-12-29 用户定版规格）
+
+Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师。资料库
+（official/voice/themes/archive）保留，**前端只读两个精选文件**：
+
+- `data/picks.json`：竞品 App 新变化，最多 10 条。字段 id/brand/version/date/
+  feature（直播/回放/检测/通知/隐私/配网/其他）/change_zh（≤20 字）/
+  check_zh（一句针对本条的设计核查点）/image_url/image_note
+  （真实界面/应用商店示意图/无）/source_url/original_text（完整原文）。
+- `data/pains.json`：用户吐槽按问题分组 issue_zh/check_zh/count_30d/
+  count_prev_30d/brands/items[]（title_zh/brand/date/original_text/source_url）。
+
+采集与撰写规则：
+
+- App Store 必须抓完整 What's New（iTunes Lookup releaseNotes 全文存
+  original_text），禁止用商店描述冒充更新日志；产品页抓取日期、帮助文档
+  更新日期不得当发布日期，picks 只用真实发布日期。
+- 排除：扫地机器人、门锁、纯传感器、只写“修复已知问题”的版本、
+  社区视频分享与闲聊。读完整原文后流畅中文改写，禁止术语表逐词替换，
+  型号/产品名不翻译；一版多变化拆多条；check_zh 必须针对本条；
+  不推测原文外内容，不确定条目不进 picks。
+- 每日检查，有新内容才更新、无则保持不变不凑数；人工编辑内容
+  （collector/picks_curated.json / manual_edited）永不被流水线覆盖；
+  推送前自检（字段完整、中文通顺、链接可达、无重复），不过不推、保留上一版。
+- 首批 picks 由 Muse 依据完整 What's New 人工拆分撰写；
+  用户提到的 Word 第六部分尚未提供，待上传后以其为准替换/播种，不得编造。

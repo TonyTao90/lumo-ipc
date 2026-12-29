@@ -238,7 +238,8 @@ def build_manifest(counted, archive, themes, digest, now, ref, quality=None):
                            "voice": coverage([i for i in counted if i["type"] == "voice"]),
                            "themes": coverage(themes),
                            "by_image_type": dict(Counter(i.get("image_type") or "none" for i in counted).most_common())},
-        "files": ["data/official.json", "data/voice.json", "data/themes.json", "data/archive.json",
+        "files": ["data/picks.json", "data/pains.json",
+                  "data/official.json", "data/voice.json", "data/themes.json", "data/archive.json",
                   "data/synonyms.json", "data/brands.json", "data/source-registry.json",
                   "data/daily-digest.json", "data/events.json", "docs/daily-digest.md"]
                  + [f"data/{q.name}" for q in sorted(DATA.glob("official-*.json"))]

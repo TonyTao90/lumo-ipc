@@ -19,6 +19,7 @@ from concept_tags import retag_item, search_counts, load_synonyms
 from dedupe import dedupe_items
 from backfill_quality import provenance_audit
 from image_provenance import enforce_image_provenance
+from picks import write_curated
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -158,6 +159,13 @@ def main():
         sys.exit(1)
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    # Curated reading files (picks/pains): front end reads only these;
+    # manual content is never overwritten; validation fails closed.
+    curated_report, curated_errors = write_curated(counted, ref, now)
+    print("curated:", json.dumps(curated_report, ensure_ascii=False))
+    if curated_errors:
+        print("CURATED VALIDATION FAILED:", "; ".join(curated_errors), file=sys.stderr)
+        sys.exit(1)
     def dump(name, subset):
         dump_dataset(DATA, name, subset, now)
     dump("official.json", official); dump("voice.json", voice); dump("themes.json", themes)

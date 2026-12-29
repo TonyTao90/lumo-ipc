@@ -239,3 +239,11 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
 - 搜索口径：专题 theme_labels ⊆ 搜索（concept_tags+同义词扩展
   title/excerpt/title_zh）；不索引 summary_zh/cause_zh/suggestion_zh；
   短词整词匹配。预期计数 manifest.data_quality.search_expected_counts。
+
+## 精选文件 picks.json / pains.json（2026-12-29）
+
+前端只读这两个文件，资料库保留。picks 最多 10 条，字段与规则见 AGENTS.md
+「精选阅读文件」；original_text 为完整原文（App Store 为完整 What's New，
+禁止商店描述冒充）。pains 按问题分组含近 30 天/前 30 天计数与品牌分布。
+生成器 collector/picks.py，人工精选源 collector/picks_curated.json，
+流水线每日生成且不覆盖人工内容，校验不过不发布。

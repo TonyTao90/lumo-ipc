@@ -547,6 +547,8 @@
     }
   },
   "files": [
+    "data/pains.json",
+    "data/picks.json",
     "data/official.json",
     "data/voice.json",
     "data/themes.json",
