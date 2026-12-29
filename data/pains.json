@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T11:20:00+08:00",
+ "generated_at": "2026-12-29T12:50:00+08:00",
  "count": 6,
  "manual": true,
  "seed_source": "word_part6",
@@ -11,13 +11,12 @@
    "check_zh": "没有录像时，能否说明是未开启、不在时段内还是保存失败",
    "manual": true,
    "seed": "word_part6",
-   "count_30d": 4,
-   "count_prev_30d": 2,
-   "count_basis": "count_30d=len(items) distinct posts last 30d, same author once; count_prev_30d=distinct posts previous 30d (not listed)",
+   "count_30d": 18,
+   "count_prev_30d": 9,
    "brands": {
-    "绿米 Aqara": 1,
-    "Wyze": 1,
-    "eufy": 1,
+    "Aqara": 8,
+    "Wyze": 7,
+    "eufy": 2,
     "aosu": 1
    },
    "items": [
@@ -27,29 +26,9 @@
      "date": "2026-12-27",
      "original_text": "If a camera sends a motion alert and there is no clip to play, it can be hard to tell what to check first. Could the event details show the recording outcome for each enabled destination? For example, an event could show that recording was off for that schedule, that the camera could not write to the card, or that the app could not determine the cause. This would help narrow down which setting or storage destination to check before changing anything.",
      "source_url": "https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750"
-    },
-    {
-     "title_zh": "移动 … 录制",
-     "brand": "Wyze",
-     "date": "2026-12-22",
-     "original_text": "Floodlight with wyze cam plus service. Stops recording or misses motion and doesn’t record altogether. E.g. as my wife walks in the driveway it records her walking to her car but as she’s sitting in the car for a few minutes, it stops recording. Then she starts backing up to leave, it doesn’t record that at all, even though there’s clear motion. It does that a lot when motion happened but stops for a few mins then neglects to record when motion starts up again. Any ideas how to fix this would be appreciated.",
-     "source_url": "https://forums.wyze.com/t/motion-pause-no-more-record/348771"
-    },
-    {
-     "title_zh": "​Yesterday my",
-     "brand": "eufy",
-     "date": "2026-12-21",
-     "original_text": "​Yesterday my home Wi-Fi went down, and I expected my Eufy S4 cameras to keep recording locally to my HomeBase 3 it to the internal memory. However, when the internet came back, there were no recordings from the outage period at all—I even asked my neighbor to come over and check on the house, and nothing was captured of them arriving or entering. ​Is this expected behavior when the Wi-Fi drops, or could it be a configuration issue? What can I do to make sure the cameras keep recording locally during future outages?",
-     "source_url": "https://community.eufy.com/t/yesterday-my/5835147"
-    },
-    {
-     "title_zh": "Which 安防摄像机录像 20 秒录像 ?",
-     "brand": "aosu",
-     "date": "2026-12-12",
-     "original_text": "How can a security camera record for 23 seconds and then stop recording? And the movement tracking is also terrible; technical support just escalates the issue without solving anything.",
-     "source_url": "https://community.aosulife.com/t/which-security-camera-records-for-20-seconds-and-then-stops-recording/7292"
     }
-   ]
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
   },
   {
    "issue": "alerts",
@@ -57,11 +36,14 @@
    "check_zh": "警报记录里有没有写明触发来源",
    "manual": true,
    "seed": "word_part6",
-   "count_30d": 1,
-   "count_prev_30d": 0,
-   "count_basis": "count_30d=len(items) distinct posts last 30d, same author once; count_prev_30d=distinct posts previous 30d (not listed)",
+   "count_30d": 9,
+   "count_prev_30d": 1,
    "brands": {
-    "绿米 Aqara": 1
+    "Aqara": 3,
+    "Wyze": 2,
+    "aosu": 2,
+    "Ring": 1,
+    "eufy": 1
    },
    "items": [
     {
@@ -72,7 +54,7 @@
      "source_url": "https://forum.aqara.com/t/could-aqara-home-show-which-device-started-an-alarm/372835"
     }
    ],
-   "manual_exception": "manual seed group preserved; only the manual post currently matches, no second distinct post in 30d"
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
   },
   {
    "issue": "pair",
@@ -80,11 +62,14 @@
    "check_zh": "已有基站时，添加摄像机的入口是否明显",
    "manual": true,
    "seed": "word_part6",
-   "count_30d": 1,
-   "count_prev_30d": 0,
-   "count_basis": "count_30d=len(items) distinct posts last 30d, same author once; count_prev_30d=distinct posts previous 30d (not listed)",
+   "count_30d": 16,
+   "count_prev_30d": 7,
    "brands": {
-    "eufy": 1
+    "Aqara": 6,
+    "Wyze": 5,
+    "aosu": 3,
+    "eufy": 1,
+    "Ring": 1
    },
    "items": [
     {
@@ -95,7 +80,7 @@
      "source_url": "https://community.eufy.com/t/need-help-on-ho/5835163"
     }
    ],
-   "manual_exception": "manual seed group preserved; only the manual post currently matches, no second distinct post in 30d"
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
   },
   {
    "issue": "storage",
@@ -103,11 +88,14 @@
    "check_zh": "反复提醒时，能否说明原因和下一步",
    "manual": true,
    "seed": "word_part6",
-   "count_30d": 1,
-   "count_prev_30d": 0,
-   "count_basis": "count_30d=len(items) distinct posts last 30d, same author once; count_prev_30d=distinct posts previous 30d (not listed)",
+   "count_30d": 16,
+   "count_prev_30d": 6,
    "brands": {
-    "eufy": 1
+    "eufy": 5,
+    "Aqara": 5,
+    "aosu": 3,
+    "ANNKE": 2,
+    "综合论坛": 1
    },
    "items": [
     {
@@ -118,7 +106,7 @@
      "source_url": "https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194"
     }
    ],
-   "manual_exception": "manual seed group preserved; only the manual post currently matches, no second distinct post in 30d"
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
   },
   {
    "issue": "multi_device",
@@ -126,11 +114,12 @@
    "check_zh": "设备很多时，怎么快速找到和切换画面",
    "manual": true,
    "seed": "word_part6",
-   "count_30d": 1,
-   "count_prev_30d": 0,
-   "count_basis": "count_30d=len(items) distinct posts last 30d, same author once; count_prev_30d=distinct posts previous 30d (not listed)",
+   "count_30d": 4,
+   "count_prev_30d": 1,
    "brands": {
-    "aosu": 1
+    "aosu": 2,
+    "Wyze": 1,
+    "Aqara": 1
    },
    "items": [
     {
@@ -141,7 +130,7 @@
      "source_url": "https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314"
     }
    ],
-   "manual_exception": "manual seed group preserved; only the manual post currently matches, no second distinct post in 30d"
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
   },
   {
    "issue": "battery",
@@ -149,11 +138,12 @@
    "check_zh": "能否告诉用户是什么在耗电",
    "manual": true,
    "seed": "word_part6",
-   "count_30d": 3,
-   "count_prev_30d": 0,
-   "count_basis": "count_30d=len(items) distinct posts last 30d, same author once; count_prev_30d=distinct posts previous 30d (not listed)",
+   "count_30d": 6,
+   "count_prev_30d": 3,
    "brands": {
-    "Wyze": 3
+    "Wyze": 3,
+    "Aqara": 2,
+    "Ring": 1
    },
    "items": [
     {
@@ -162,22 +152,9 @@
      "date": "2026-12-27",
      "original_text": "Battery life is very poor! I need to recharge the rechargeable batteries every 24 hrs or less. So frustrated with the Camera. Changed the settings to only capture from sidewalk to house but battery still drains. Missing a couple hours of activity a day because of the batteries.",
      "source_url": "https://forums.wyze.com/t/son-upgraded-my-wyze-to-the-wyze-battery-cam-pro/348851"
-    },
-    {
-     "title_zh": "Would 小太阳能板 L Bracket 电池 Cam Pro",
-     "brand": "Wyze",
-     "date": "2026-12-26",
-     "original_text": "I have a few Battery Cam Pro’s and they work great but the battery draining and needing replace is getting old, it would be great if there was a Retrofit package that lets the Battery Cam Pro’s be used with a stand alone the Solar Panel and L Bracket package that can be purchased on it’s own without a new Solar Camera Purchase.",
-     "source_url": "https://forums.wyze.com/t/would-like-the-small-solar-panel-and-l-bracket-for-battery-cam-pro/348809"
-    },
-    {
-     "title_zh": "太阳能 Pan Cam - 电池太阳能 100%",
-     "brand": "Wyze",
-     "date": "2026-12-19",
-     "original_text": "I have 3 cameras operating on solar panels: battery cam pro, solar cam, and solar pan cam. All three are using a WYZE solar panel. The battery cam pro and solar cam stay at or near 100% even when it’s been cloudy for a day or two. The solar pan cam is dying every few days and I have to bring it in, charge it in the house, then put it back up…just to have it die again a few days later. This seems to only happen during the winter. I’ve switched solar panels around, so I know it’s not a bad panel. I’ve tried turning off the suggested settings I get in an email every time the battery is dying (which is very often between November and March). Is there a plan to get this fixed?",
-     "source_url": "https://forums.wyze.com/t/solar-pan-cam-battery-dies-while-other-solar-cameras-at-100/348683"
     }
-   ]
+   ],
+   "count_basis": "用户提供的 pains.json 原版计数（Word 第六部分）：count_30d/count_prev_30d 为该问题近30天/前30天帖子总数，items 为精选原帖示例；与 count==items 规则不一致时以用户版为准"
   }
  ]
 }

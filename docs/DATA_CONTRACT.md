@@ -54,7 +54,7 @@ last_checked / item_count（本次采集条数）/ status（ok|failed|blocked/sk
 | 字段 | 类型 | 说明 |
 |---|---|---|
 | themes | string[] | cross_camera_tracking/ai_enhancement/security_daily_report/local_storage/hub_binding/add_camera_via_hub |
-| theme_labels | string[] | 跨镜追踪/AI增强/安全日报/本地存储/绑定基站/从基站添加摄像机 |
+| theme_labels | string[] | 跨镜追踪/AI增强/安全报告/本地存储/绑定基站/从基站添加摄像机 |
 | concept_tags | string[] | 中文概念标签（由 synonyms.json 匹配 title/excerpt + 主题标签），供中文搜索 |
 | hub_model | string | 条目提到的基站/Hub 型号，未提及为空 |
 | brand_canonical | string | 统一品牌名（brands.json），筛选/计数用此字段 |
@@ -83,12 +83,12 @@ Codex 读取数据分析、打标签，呈现为可阅读的每日视图。
 |---|---|---|
 | product_launch | 产品发布 | 新品/新系列发布（标题含发布信号） |
 | product_update | 产品更新 | App/固件/版本更新；无更强信号的官方资料参考也归此 |
-| feature_update | 功能更新 | 功能上线/增强（含 AI、安全日报类功能） |
+| feature_update | 功能更新 | 功能上线/增强（含 AI、安全报告类功能） |
 | official_blog | 官方博客 | 官方博客/新闻稿 |
 | event_expo | 发布会/展会 | CES/IFA/MWC/ISC West/CPSE 安博会/品牌发布会 |
 | experience_pain | 体验痛点 | 交互摩擦类吐槽（检测/遮挡/回放/通知/配网/看不到画面） |
 | user_complaint | 用户吐槽 | 其他社区吐槽 |
-| hub_theme | 基站专题 | 六专题：跨镜追踪/AI增强/安全日报/本地存储/绑定基站/从基站添加摄像机 |
+| hub_theme | 基站专题 | 六专题：跨镜追踪/AI增强/安全报告/本地存储/绑定基站/从基站添加摄像机 |
 | privacy_security | 隐私安全 | 隐私政策/安全事件/漏洞/加密 |
 | subscription_pricing | 订阅与价格 | 订阅套餐/价格/付费墙变化 |
 | industry | 行业动态 | 合作/收购/标准（Matter/ONVIF）/市场信号 |
@@ -208,7 +208,7 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
 
 规则（collector/analyze_zh.py，流水线 classify 阶段自动执行）：
 
-- 术语表覆盖六专题与 IPC 常用词（跨镜追踪/安全日报/本地存储/绑定基站/误报/漏报/离线/订阅等）；
+- 术语表覆盖六专题与 IPC 常用词（跨镜追踪/安全报告/本地存储/绑定基站/误报/漏报/离线/订阅等）；
   规则生成**不是人工翻译**，analysis_source 必须如实标注，站内不得把 glossary_rule/template
   呈现为人工翻译。
 - 吐槽 cause_zh 由问题类型+关键词规则归纳（续航/误报/离线/配网/订阅/存储/回放等），
@@ -248,7 +248,7 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
 - **picks.json**：不再限 10 条，保留近 6 个月，按日期倒序。只收与摄像头
   App 有关的功能/交互/界面变化，只写“修复问题”的不收；排除扫地机/门锁/
   纯传感器。字段 id/brand/version/date/feature（直播/回放/检测/通知/隐私/
-  配网/其他）/change_zh（≤20 字）/check_zh（针对本条）/image_url/
+  配网/其他/跨镜追踪/基站/安全报告）/change_zh（≤20 字）/check_zh（针对本条）/image_url/
   image_note/source_url/original_text（完整原文）。
 - **版本历史**：App Store 抓完整版本历史（产品页 Version History，
   collector/app_history.py，缓存 collector/app_version_history.json 只增不减），
@@ -266,3 +266,9 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
 - 生成器 collector/picks.py，人工精选源 collector/picks_curated.json；
   每日检查，有新内容才更新，校验（字段/中文/链接/重复/count==items/
   分组≥2/图片规则/6 个月窗口）不过不发布、保留上一版。
+
+- **基站专题精选**：跨镜追踪/基站/安全报告多由官方博客、帮助页、
+  产品发布宣布，不在 App Whats New 里；picks 须同时收官方博客/帮助/
+  发布页（date_type 标 published/updated/lastmod，帮助更新日期不作
+  发布日期）。Codex 前端筛选须新增「跨镜追踪」「基站」「安全报告」
+  三个 tab；picks 带 tags 数组可跨类检索。

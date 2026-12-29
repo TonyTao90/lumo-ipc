@@ -25,7 +25,7 @@
 - 中文搜索必须使用 `data/synonyms.json` + 每条的 `concept_tags`：
   误报 = false alert、本地存储 = local storage / microSD / NAS、日报 = daily report / Home Brief。
   短词（如 AI）用词边界匹配，不做英文子串匹配；搜品牌不混入其他品牌。
-- 六专题入口：跨镜追踪 / AI增强 / 安全日报 / 本地存储 / 绑定基站 / 从基站添加摄像机
+- 六专题入口：跨镜追踪 / AI增强 / 安全报告 / 本地存储 / 绑定基站 / 从基站添加摄像机
   （`themes` 字段 + `theme_labels`）。“添加摄像机”要区分从基站入口添加与首页直连添加。
   洞察背景见 `docs/theme-insights.md`，已知站点问题见 `docs/SITE_FIXES.md`。
 
@@ -192,7 +192,7 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
 - `data/picks.json`：竞品 App 新变化，**不再限 10 条，保留近 6 个月**，
   日期倒序。只收与摄像头 App 有关的功能/交互/界面变化，
   只写“修复问题”的不收；排除扫地机/门锁/纯传感器/社区视频分享与闲聊。
-  字段 id/brand/version/date/feature（直播/回放/检测/通知/隐私/配网/其他）/
+  字段 id/brand/version/date/feature（直播/回放/检测/通知/隐私/配网/其他/跨镜追踪/基站/安全报告）/
   change_zh（≤20 字）/check_zh（一句针对本条）/image_url/image_note/
   source_url/original_text（完整原文）。
 - **版本历史**：App Store 抓完整版本历史（产品页 Version History，
@@ -216,3 +216,16 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
   推送前自检（字段/中文/链接/重复/count==items/分组≥2/图片/6 个月），
   不过不推、保留上一版。
 - 首批 seed_source=word_part6（用户 Word 第六部分，manual）。
+
+- **基站专题精选**：跨镜追踪/基站/安全报告多由官方博客、帮助页、
+  产品发布宣布，不在 App Whats New 里；picks 须同时收官方博客/帮助/
+  发布页（date_type 标 published/updated/lastmod，帮助更新日期不作
+  发布日期）。Codex 前端筛选须新增「跨镜追踪」「基站」「安全报告」
+  三个 tab；picks 带 tags 数组可跨类检索。
+
+## 2026-12-29 用户补丁规则
+- feature 三个重点值：基站、跨镜追踪、安全报告（统一写“安全报告”，不再写“安防报告/安全日报”；后两者仅作搜索同义词）。
+- 重点抓这三类，品牌优先 eufy、aosu、Reolink、Tapo、Arlo、Google Home、Wyze。
+- check_zh 写给设计师看，用观察/提问句，不要写成测试步骤（错误：“插入或拔出门铃 SD 卡，确认 App 收到提醒”；正确：“存储卡被拔出时，用户多久能知道”）。
+- manual=true 内容不覆盖、不删除；pains.json 为用户提供原版，计数口径见文件内 count_basis。
+- Codex 界面：筛选入口用「基站」「跨镜追踪」「安全报告」，安全日报改名为安全报告。

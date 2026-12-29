@@ -541,5 +541,152 @@
    "url": "",
    "note": "Ring博客/Reolink博客/Tapo官网博客/Arlo官方新闻等已由 sitemaps 配置覆盖；新增品牌发布页时在此加 kind=rss|sitemap 条目（公开 feed/sitemap，遵守 robots/ToS）。"
   }
- ]
+ ],
+ "official_blogs": [
+  {
+   "brand": "eufy",
+   "url": "https://us.eufy.com/blogs/security-camera",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Reolink",
+   "url": "https://reolink.com/blog/",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Tapo",
+   "url": "https://www.tapo.com/us/blog",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Arlo",
+   "url": "https://blog.arlo.com/",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Ring",
+   "url": "https://ring.com/blog",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Wyze",
+   "url": "https://www.wyze.com/blogs/smart-home",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "aosu",
+   "url": null,
+   "status": "not_found_404",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "EZVIZ",
+   "url": "https://www.ezviz.com/blog",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "乐橙 Imou",
+   "url": "https://www.imou.com/blog",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Aqara",
+   "url": "https://www.aqara.com/en/blog",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "SwitchBot",
+   "url": null,
+   "status": "not_found_404_help_center_used",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Lorex",
+   "url": "https://www.lorex.com/blogs/news",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Swann",
+   "url": null,
+   "status": "not_found_404_help_center_used",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "ANNKE",
+   "url": null,
+   "status": "not_found_404_help_center_used",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Amcrest",
+   "url": "https://amcrest.com/blogs/news",
+   "status": "blocked_403",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Blink",
+   "url": null,
+   "status": "not_found_404",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "Google Nest",
+   "url": "https://blog.google/products-and-platforms/devices/google-nest/",
+   "status": "ok",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  },
+  {
+   "brand": "米家",
+   "url": null,
+   "status": "no_public_blog_found",
+   "window_days": 183,
+   "retention": "rolling_6_months_archive_older",
+   "verified_at": "2026-12-29"
+  }
+ ],
+ "official_blog_policy": "官方博客核心来源：全量抓取近6个月全部文章进资料库，picks按摄像头App规则子集；滚动保留6个月，过期归档不计入；每日报告每品牌窗口内篇数与新旧日期，sitemap/RSS计数与已采对比报缺口。"
 }
