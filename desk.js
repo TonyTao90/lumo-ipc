@@ -7,6 +7,7 @@ const external=(url,label)=>/^https:\/\//.test(url)?`<a class="link" target="_bl
 const asset=key=>`assets/${encodeURIComponent(key)}.webp`;
 const unique=list=>[...new Set(list)];
 const appIcon=b=>appIcons[canonical(b)]?`<img class="appIcon" src="${asset("icon-"+appIcons[canonical(b)])}" alt="">`:"";
+const cardIcon=r=>appIcon(itemBrand(r))||(r.image_type==="brand-fallback"?`<img class="appIcon" loading="lazy" src="${esc(r.image_url)}" alt="">`:"");
 const pages={home:L("新变化","Changes"),compare:L("怎么做","Compare"),voice:L("用户吐槽","Feedback")};
 const meta=r=>r.type?sourceMeta(r):[brandName(r.brand),r.version,r.date?.replaceAll("-",".")].filter(Boolean).join(" · ");
 let section,brand,study,watch=[],timer;
@@ -94,11 +95,16 @@ async function copy(button,type,id,part){
 }
 
 const illustration=L("示意图·非本条截图","Illustration · not a screenshot of this item");
-function itemPicture(r){
-  const file=appIcons[itemBrand(r)];
-  const fallback=file?asset("icon-"+file):"assets/lumo.svg";
-  return `<img loading="lazy" decoding="async" src="${esc(r.image_url)}" data-fallback="${fallback}"
-    class="${isFallback(r)?"example":"original"}" alt="${esc(r.image_alt||r.title)}"><small class="illustration">${illustration}</small>`;
+function imageLabel(type){
+  if(!type?.includes("illustration"))return "";
+  return type.includes("app")?L("App 界面示意，非本条截图","App illustration · not a screenshot of this item"):
+    L("产品示意图，非本条截图","Product illustration · not a screenshot of this item");
+}
+function itemPicture(r,image){
+  if(!image&&isTextCard(r))return "";
+  const label=imageLabel(image?.type||r.image_type);
+  return `<img loading="lazy" decoding="async" src="${esc(image?.url||r.image_url)}" data-feed
+    class="${label?"example":"original"}" alt="${esc(image?.alt||r.image_alt||r.title)}">${label?`<small class="illustration">${label}</small>`:""}`;
 }
 function picture(key,title,b="",eager=false){
   const file=appIcons[canonical(b)];
@@ -118,6 +124,18 @@ document.addEventListener("error",e=>{
     if(strip.childElementCount<2)strip.remove();
     return;
   }
+  if(img.hasAttribute("data-feed")){
+    const gallery=img.closest(".sourceGallery");
+    if(gallery){
+      const active=gallery.querySelector('[aria-pressed="true"] img');
+      if(active)active.dispatchEvent(new Event("error"));
+      else gallery.remove();
+    }else{
+      img.closest(".paper")?.classList.add("textCard");
+      img.closest(".preview,.guideArt,.hitImage")?.remove();
+    }
+    return;
+  }
   if(!img.dataset.fallback)return;
   const src=img.classList.contains("substitute")?"assets/lumo.svg":img.dataset.fallback;
   if(img.getAttribute("src")===src)return;
@@ -128,12 +146,12 @@ function thumbnail(r){
   return `<div class="guideArt ${esc(r.image)}">${picture(r.image,r.title,r.brand)}</div>`;
 }
 function changeCard(r){
-  const b=itemBrand(r);
-  return `<article class="paper change illustrated">
-    <div class="preview">${itemPicture(r)}</div>
+  const b=itemBrand(r),image=itemPicture(r);
+  return `<article class="paper change ${image?"illustrated":"textCard"}">
+    ${image?`<div class="preview">${image}</div>`:""}
     <div class="copyBlock">
-      <div class="byline">${appIcon(b)}<span>${esc([brandName(b),r.category,r.date].join(" · "))}</span></div>
-      <h2><button class="stretch" data-act="open:${r.id}" dir="auto">${esc(r.title)}</button></h2>
+      <div class="byline">${cardIcon(r)}<span>${esc([brandName(b),r.category,r.date].join(" · "))}</span></div>
+      <h2><button class="stretch" data-act="open:${r.id}" dir="auto">${esc(displayTitle(r))}</button></h2>
       ${summaries(r)}
       <span class="readMore">${L("查看详情","View details")}${icon("ChevronRight",16)}</span>
     </div>
@@ -217,7 +235,7 @@ function largeImage(key,title,b){
 function openDetail(id){
   const r=library.find(item=>item.id===id);
   if(!r)return;
-  modal(r.title,detailBody(r),r.id,"resourceDetail");
+  modal(displayTitle(r),detailBody(r),r.id,"resourceDetail");
   const strip=dialog.querySelector(".galleryStrip");
   if(!strip)return;
   const photo=dialog.querySelector(".photo img"),credit=dialog.querySelector(".credit span");
@@ -226,7 +244,10 @@ function openDetail(id){
     if(!button)return;
     const next=button.querySelector("img");
     for(const thumb of strip.children)thumb.setAttribute("aria-pressed",thumb===button);
-    photo.className=next.src===r.image_url&&isFallback(r)?"example":"original";
+    const label=button.dataset.label;
+    photo.className=label?"example":"original";
+    photo.nextElementSibling?.remove();
+    if(label)photo.insertAdjacentHTML("afterend",`<small class="illustration">${esc(label)}</small>`);
     photo.alt=next.alt;
     photo.src=next.src;
     credit.textContent=button.dataset.source;
@@ -253,7 +274,7 @@ function picker(saved=false){
         const tag=r.rows?"a":"button",attr=r.rows?`href="${studyUrl(r,scope)}"`:`data-act="open:${r.id}"`;
         const info=[r.is_thin&&pendingLabel,r.rows?[pages.compare,brandName(scope)].filter(Boolean).join(" · "):meta(r),...themeLabels(r)].filter(Boolean).join(" · ");
         const image=r.rows?picture(r.rows[0].frames[0].image,"",r.rows[0].brand):itemPicture(r);
-        return `<div class="line"><${tag} class="hit" ${attr}><span class="hitImage">${image}</span><span>${esc(r.title)}<small>${esc(info)}</small></span></${tag}>${saveControl(r.id)}</div>`;
+        return `<div class="line"><${tag} class="hit" ${attr}>${image?`<span class="hitImage">${image}</span>`:""}<span>${esc(displayTitle(r))}<small>${esc(info)}</small></span></${tag}>${saveControl(r.id)}</div>`;
       }).join(""));
       cursor+=25;
       if(cursor<list.length){

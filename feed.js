@@ -5,7 +5,7 @@ const weakDate=r=>["updated","lastmod"].includes(r.date_type)&&!["changed","new"
 const isHighlight=r=>!weakDate(r)&&r.change_status!=="unchanged"&&!r.source.includes("帮助中心");
 const byPriority=(a,b)=>a.priority.localeCompare(b.priority)||Number(isHighlight(b))-Number(isHighlight(a))||
   b.priority_score-a.priority_score||byDate(a,b);
-const isFallback=r=>r.image_type.includes("fallback");
+const isTextCard=r=>r.image_status==="none_text_card"||r.image_type.includes("fallback")||!r.image_url;
 const fold=s=>String(s).toLowerCase().replace(/[\s.·-]/g,"");
 const brandIndex=new Map();
 const canonical=b=>brandIndex.get(fold(b||""))||b;
@@ -14,7 +14,28 @@ let manifest,digest,events,official,discussions,library,changes,all,brandList,up
 
 const splitLabels=value=>value.replace(/\btapokasa\b/gi,"Tapo / Kasa").replace(/\bcamerasdevices\b/gi,"Cameras / Devices");
 const cleanExcerpt=text=>splitLabels(text||"").replace(/https?:\/\/VIDEO_URL\?\S+/gi,"").trim();
+function displayTitle(r){
+  const zh=cleanExcerpt(r.title_zh);
+  // Some generated labels contain only isolated keywords or a broken video placeholder.
+  return L(/\p{Script=Han}/u.test(zh)&&!/_URL|…|\.{3}/i.test(zh)?zh:r.title,r.title);
+}
 const imageURL=value=>/^https?:\/\/[^\s/]+/i.test(value)?value.replace(/^http:/i,"https:"):"";
+// Repeated community sharing images are often forum logos, not post attachments.
+function filterForumCovers(posts){
+  const uses=new Map();
+  for(const r of posts){
+    if(/og:image/i.test(r.image_source))uses.set(r.image_url,(uses.get(r.image_url)||0)+1);
+  }
+  for(const r of posts){
+    r.images=r.images.filter(img=>!(uses.get(img.url)>1&&/og:image/i.test(img.source)));
+    if(uses.get(r.image_url)>1&&/og:image/i.test(r.image_source)){
+      const next=r.images[0];
+      r.image_url=next?.url||"";
+      r.image_alt=next?.alt||r.title;
+      if(next)r.image_type=next.type||r.image_type;
+    }
+  }
+}
 function cleanTitle(value){
   const raw=value.trim();
   let title=splitLabels(raw).replace(/^[\da-z_-]+$/,s=>s.replace(/[-_]+/g," "))
@@ -35,18 +56,19 @@ async function loadFeed(){
   const version=m.schema_version+"-"+m.generated_at;
   const read=async path=>{
     const data=await readJSON(path,version);
-    if(data.generated_at)verify(data.generated_at===m.generated_at,path);
+    // An unchanged shard directory can predate the records it points to.
+    const directory=data.chunked===true&&data.items?.length===0;
+    if(data.generated_at&&!directory)verify(data.generated_at===m.generated_at,path);
     return data;
   };
   async function dataset(stem){
     const root=await read(`data/${stem}.json`);
     let rows=root.items;
     if(root.chunked){
-      const pattern=new RegExp(`^data/${stem}-[1-9]\\d*\\.json$`);
-      verify(root.parts?.length&&root.parts.every(p=>pattern.test(p)),stem);
+      verify(rows.length===0&&root.parts?.length&&root.parts.every((p,i)=>p===`data/${stem}-${i+1}.json`),stem);
       const parts=await Promise.all(root.parts.map(read));
       rows=parts.flatMap((part,i)=>{
-        verify(part.count===part.items.length&&part.part===i+1&&part.parts_total===parts.length,root.parts[i]);
+        verify(part.generated_at===m.generated_at&&part.count===part.items.length&&part.part===i+1&&part.parts_total===parts.length,root.parts[i]);
         return part.items;
       });
     }
@@ -74,11 +96,13 @@ async function loadFeed(){
     ids.set(r.id,r);
     urls.add(r.url.split("?")[0].replace(/\/+$/,"").toLowerCase());
     // Some community titles end mid-word. Only expand a verbatim prefix.
-    const cut=r.type==="voice"&&r.title.length<30&&r.excerpt?.startsWith(r.title)&&
-      /^[a-z]/i.test(r.excerpt.slice(r.title.length))&&r.excerpt.length<=100;
-    r.title=cleanTitle(cut?cleanExcerpt(r.excerpt)||r.title:r.title);
+    r.originalTitle=splitLabels(r.title);
+    const excerpt=cleanExcerpt(r.excerpt);
+    const cut=r.type==="voice"&&r.title.length<30&&excerpt.startsWith(r.originalTitle)&&excerpt.length<=120;
+    r.title=cleanTitle(cut?excerpt:r.title);
   }
   verify(rows.length===m.total&&urls.size===m.total&&ids.size===m.total,"totals");
+  filterForumCovers(posts);
   verify(new Set(topics.map(t=>t.id)).size===topics.length&&topics.every(t=>ids.get(t.id)?.themes.length)
     &&rows.filter(r=>r.themes.length).length===topics.length,"theme subset");
   for(const {canonical:name,aliases} of brands.brands){
@@ -98,5 +122,5 @@ async function loadFeed(){
   library=rows.sort(byPriority);
   all=[...library,...studies];
   changes=daily.must_read_top20.map(item=>ids.get(item.id)).filter(r=>r&&isHighlight(r))
-    .sort((a,b)=>a.priority.localeCompare(b.priority)||Number(isFallback(a))-Number(isFallback(b))||byPriority(a,b));
+    .sort((a,b)=>a.priority.localeCompare(b.priority)||Number(isTextCard(a))-Number(isTextCard(b))||byPriority(a,b));
 }

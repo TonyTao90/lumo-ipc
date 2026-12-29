@@ -210,8 +210,11 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
 .resourceBody .byline{margin:0;color:#404d51;font-weight:550}
 .resourceBody .icon{margin-right:-6px}
 .resource h3{font-size:17px;font-weight:610;line-height:1.48;margin:10px 0}
-.resource .stretch{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-align:start}
+.records{grid-auto-rows:auto}
+.resource .stretch,.change .stretch{display:block;text-align:start;overflow-wrap:anywhere}
+.featured .change.textCard .copyBlock{grid-column:1/-1;padding-inline:26px}
 .resource p,.paper .translation{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.resource.textCard p{-webkit-line-clamp:5}
 .resource p{color:#485055;font-size:14px;line-height:1.55;margin:0 0 8px}
 .resourceBody>small{font-size:12px;margin-top:auto;padding-top:8px}
 .pending{align-self:flex-start;display:inline-block;color:#765218;background:#faf3e1;font-size:12px;padding:3px 9px;border-radius:7px;margin:0 0 8px}
@@ -230,6 +233,7 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
 .libPager .icon{background:white;border-radius:50%;height:38px;width:38px}
 .libPager .icon:not(:disabled):hover{color:var(--teal);background:var(--mint)}
 .summary{margin-top:15px;font-size:16px}
+.originalTitle{margin-top:12px;font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .analysisSource{display:block;margin-top:6px}
 .designNotes{margin-top:18px;background:#edf8f4;color:#25443d;padding:14px 18px;border-radius:14px}
 .designNotes strong{color:var(--action-strong)}
@@ -255,8 +259,7 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
 .updateStamp{display:flex;justify-content:flex-end;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:0 0 14px}
 .updateStamp strong{color:var(--action);font-weight:550}
 .updateStamp+#library{margin-top:0}
-.change .stretch,.change .checkLine,.modalhead h2{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.change .stretch{text-align:start}
+.change .checkLine{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .featured .change:first-child .checkLine{-webkit-line-clamp:4}
 .featured .change:first-child .translation{-webkit-line-clamp:3}
 .modalhead h2{max-height:29dvh;overflow:auto;display:block}
@@ -380,8 +383,6 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
 }
 .illustration,.appIcon[hidden]{display:none}
 :is(.example,.substitute)+.illustration{display:block;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;text-align:center;font-size:12px;background:#fffe;padding:2px 8px;border-radius:8px;color:#34383a}
-.guideArt img.example,.photo img.example,.change .preview img.example{width:96px;height:96px;object-fit:contain;border-radius:22px}
-.guideArt:has(.example),.photo:has(.example){display:grid;place-items:center;min-height:210px}
 .guideArt:has(.substitute),.photo:has(.substitute){display:grid;place-items:center;min-height:190px}
 .preview img.substitute,.featured .change .preview img.substitute,.guideArt img.substitute,.photo img.substitute,.stepFrame img.substitute{width:52px;height:52px;border-radius:13px;box-shadow:none}
 .photo:has(.substitute)+.credit,:is(.photo,.stepFrame):has(.substitute) .picCopy{display:none}

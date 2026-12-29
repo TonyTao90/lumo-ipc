@@ -45,7 +45,7 @@ test("loads every counted shard once, with matching totals and priority groups",
     for(const [name,n] of Object.entries(counts))assert.equal(rows.filter(r=>r[field]===name).length,n,name);
   }
   for(const [topic,n] of Object.entries(m.by_theme))assert.equal(rows.filter(r=>r.themes.includes(topic)).length,n,topic);
-  assert.ok(rows.every(r=>r.image_url&&r.url&&r.date&&r.source&&!/tapokasa|camerasdevices|video_url/i.test(r.title)));
+  assert.ok(rows.every(r=>r.url&&r.date&&r.source&&!/tapokasa|camerasdevices|video_url/i.test(r.title)));
   assert.equal(run("library.every((r,i)=>!i||r.priority>=library[i-1].priority)"),true);
   for(const brand of ["Tapo","Arlo","Ring","米家","乐橙"])assert.ok(run(`brandList.includes(canonical("${brand}"))`));
   assert.equal(run("canonical('EZVIZ海外')"),run("canonical('萤石')"));
@@ -115,4 +115,40 @@ test("rejects an incomplete or mixed snapshot instead of displaying partial coun
     await assert.rejects(run("loadFeed()"),/Incomplete Lumo snapshot/);
     assert.equal(run("library"),undefined);
   }
+});
+
+test("allows an older empty directory but verifies its contents and every shard",async()=>{
+  const file="data/official.json";
+  if(!data(file).chunked)return;
+  for(const change of [d=>d.items.push({}),d=>d.parts.reverse(),d=>d.count++]){
+    const {run}=browser((path,d)=>{if(path===file)change(d)});
+    await assert.rejects(run("loadFeed()"),/Incomplete Lumo snapshot/);
+  }
+  const {run}=browser((path,d)=>{if(path===file)d.generated_at="2025-01-01T00:00:00Z"});
+  await run("loadFeed()");
+});
+
+test("1.4 cards and galleries reconcile with the snapshot without promoting brand icons",async()=>{
+  const {run}=browser();
+  await run("loadFeed()");
+  const counts=run("manifest.analysis_zh");
+  assert.equal(run("library.filter(r=>r.image_status==='none_text_card').length"),counts.text_card_count);
+  assert.equal(run("library.filter(isTextCard).length"),counts.text_card_count+run("library.filter(r=>!r.image_url).length"));
+  assert.ok(run("library.filter(r=>r.images.length).length")<=counts.gallery_coverage);
+  assert.equal(run("library.filter(r=>r.title_zh).length"),counts.title_zh);
+  assert.equal(run(`gallery({images:[],image_url:"https://example.org/brand.png"})`),"");
+  assert.equal(run(`displayTitle({title:"Keeps marking false events",title_zh:"Keeps"})`),"Keeps marking false events");
+  assert.equal(run(`displayTitle({title:"Test",title_zh:"跨镜事件"})`),"跨镜事件");
+  assert.ok(run(`library.every(r=>!/tapokasa|camerasdevices|_URL/i.test(displayTitle(r)))`));
+});
+
+test("reused forum artwork is suppressed without losing the post's own photos",()=>{
+  const {run}=browser();
+  run(`const cover={url:"https://example.org/icon",source:"og:image"};
+    const card={image_url:cover.url,image_source:cover.source,image_type:"article",images:[cover]};
+    const posts=[card,{...card,images:[cover,{url:"https://example.org/screen",source:"body"}]}];
+    filterForumCovers(posts)`);
+  assert.ok(run("isTextCard(posts[0]) && !gallery(posts[0])"));
+  assert.equal(run("posts[1].image_url"),"https://example.org/screen");
+  assert.equal(run("posts[1].images.length"),1);
 });

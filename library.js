@@ -60,7 +60,7 @@ function searchMatch(r,terms){
       r.type==="voice"?"用户吐槽 用户反馈 社区讨论":"怎么做 官方资料",...r.tags||[],...r.concept_tags||[],
       ...r.theme_labels||[],...themeLabels(r),...[...brands].map(brandName),
       !r.rows&&directAdd(r)?"首页直连添加摄像机":""].filter(Boolean);
-    const index=[...fields,r.summary_zh,r.subcategory,...r.designer_tags||[]].filter(Boolean).map(fold).join(" ");
+    const index=[...fields,displayTitle(r),r.summary_zh,r.subcategory,...r.designer_tags||[]].filter(Boolean).map(fold).join(" ");
     // A router called "smart hub" or a model ending in "nas" can inherit an unrelated tag.
     const binding=r.rows||termIndex.get("绑定基站").test(text)||
       (termIndex.get("基站").test(text)&&pairingAction.test(text)&&!/\bsmart ?hub\s*\d*\s*router\b/i.test(text));
@@ -99,6 +99,8 @@ function libraryAnchor(){
 }
 function libraryFooter(){
   const {total,counts,archive_count,reference_date,by_freshness:f}=manifest,n=formatCount;
+  const text=n(library.filter(isTextCard).length),photos=n(library.filter(r=>!isTextCard(r)).length);
+  const covers=library.filter(r=>!r.image_url).length;
   return `<footer class="archiveInfo"><details>
     <summary>
       <span>${L(`全站 ${n(total)} 条`,`${n(total)} items`)}</span>
@@ -120,7 +122,8 @@ function libraryFooter(){
       <dt>${L("展示","Lists")}</dt>
       <dd>${L("首页展示精选，列表按筛选结果分页。操作流程另计。","Home highlights a selection. Lists are filtered and paginated. Task flows are excluded.")}</dd>
       <dt>${L("配图","Images")}</dt>
-      <dd>${L(`原文配图不标注，替代图注明「${illustration}」。`,`Source images are unmarked. Replacements are labeled “${illustration}”.`)}</dd>
+      <dd>${L(`配图 ${photos} 条，文字卡 ${text} 条${covers?`（含 ${covers} 条重复社区封面）`:""}。原图不标注，示意图注明「${illustration}」。外链失效时只显示文字。`,
+        `${photos} with images, ${text} text cards${covers?` (including ${covers} shared forum covers)`:""}. Source images are unmarked. Illustrations are labeled “${illustration}”. Unavailable images are hidden.`)}</dd>
     </dl>
   </details></footer>`;
 }
@@ -132,12 +135,12 @@ function emptyState(route,filtered){
 }
 function resourceCard(r){
   const detail=[themeLabels(r)[0]||r.category,dateLabel(r)].join(" · ");
-  const b=itemBrand(r);
-  return `<article class="paper resource">
-    <div class="guideArt">${itemPicture(r)}</div>
+  const b=itemBrand(r),image=itemPicture(r);
+  return `<article class="paper resource${image?"":" textCard"}">
+    ${image?`<div class="guideArt">${image}</div>`:""}
     <div class="resourceBody">
-      <div class="line"><div class="byline">${appIcon(b)}${esc(brandName(b))}</div>${saveControl(r.id)}</div>
-      <h3><button class="stretch" data-act="open:${r.id}" dir="auto">${esc(r.title)}</button></h3>
+      <div class="line"><div class="byline">${cardIcon(r)}${esc(brandName(b))}</div>${saveControl(r.id)}</div>
+      <h3><button class="stretch" data-act="open:${r.id}" dir="auto">${esc(displayTitle(r))}</button></h3>
       ${summaries(r)}
       <small>${esc(detail)}</small>
     </div></article>`;
@@ -263,7 +266,7 @@ function bindLibrary(params,route,brands,themeOffset){
 const pendingLabel=L("详情待补全","Details pending");
 function summaryText(r){
   const text=cleanExcerpt(r.excerpt);
-  return cleanTitle(text)===r.title?"":text;
+  return cleanTitle(text)===displayTitle(r)?"":text;
 }
 const analysisLabels={
   curated:L("人工撰写","Editorial"),
@@ -294,17 +297,19 @@ function designNotes(r){
   </aside>`;
 }
 function gallery(r){
-  const photos=new Map([[r.image_url,{alt:r.image_alt||r.title,source:r.image_source}]]);
+  const photos=new Map();
   for(const image of r.images||[]){
     if(!photos.has(image.url)&&!image.type?.includes("fallback"))photos.set(image.url,image);
   }
+  if(!photos.size)return "";
+  const first=photos.values().next().value;
   const strip=photos.size>1?`<div class="galleryStrip" role="group" aria-label="${L("原文图片","Source images")}">
     ${[...photos].map(([url,img],i)=>`<button type="button" aria-pressed="${i===0}"
-      aria-label="${esc(`${i+1} / ${photos.size} · ${img.alt||r.title}`)}" data-source="${esc(img.source||r.image_source)}">
+      aria-label="${esc(`${i+1} / ${photos.size} · ${img.alt||r.title}`)}" data-label="${imageLabel(img.type)}" data-source="${esc(img.source||r.image_source)}">
       <img src="${esc(url)}" alt="${esc(img.alt||r.title)}" loading="lazy" decoding="async">
     </button>`).join("")}</div>`:"";
-  return `<div class="photo">${itemPicture(r)}</div>
-    <div class="credit"><small>${L("图片来源","Image source")} · <span>${esc(r.image_source)}</span></small></div>${strip}`;
+  return `<div class="sourceGallery"><div class="photo">${itemPicture(r,first)}</div>
+    <div class="credit"><small>${L("图片来源","Image source")} · <span>${esc(first.source||r.image_source)}</span></small></div>${strip}</div>`;
 }
 function detailBody(r){
   const tags=unique([r.priority,r.category,...themeLabels(r),...r.concept_tags,r.hub_model].filter(Boolean));
@@ -312,6 +317,7 @@ function detailBody(r){
     <ul>${r.detail_outline.map(line=>`<li dir="auto">${esc(cleanExcerpt(line))}</li>`).join("")}</ul></section>`:"";
   return `<div class="line wrap sourceLinks"><div class="byline">${appIcon(itemBrand(r))}<span>${esc(sourceMeta(r))}</span></div>
       ${external(r.url,L("查看原文","View source"))}</div>
+    ${r.originalTitle!==displayTitle(r)&&r.originalTitle!==summaryText(r)?`<p class="originalTitle" dir="auto">${esc(r.originalTitle)}</p>`:""}
     ${summaries(r,true)}
     ${designNotes(r)}
     ${gallery(r)}
