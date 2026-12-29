@@ -90,3 +90,22 @@ Codex 读取数据分析、打标签，呈现为用户可直接阅读的每日�
 > 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。
 
 > 工作流启用说明：Muse GitHub App 无 workflows 权限，无法直接写入 `.github/workflows/`。工作流副本在 `docs/daily-data-workflow.yml`，请 Codex 或用户将其复制为 `.github/workflows/daily-data.yml` 并提交，即可启用每日 07:00（Asia/Shanghai）自动采集。
+
+## 详情富集（schema 1.3.0，用户 2026-12-29 反馈：点进原文有数据，站内却只有标题）
+
+- 根因：sitemap 来源只有 URL+slug 标题+lastmod，采集器从未进详情页，所以摘录=标题、
+  摘要写“仅有标题与链接信息”、图片用品牌兜底图。**这不是原文没数据，是没抓详情。**
+- `collector/enrich_details.py` 是第二遍富集：对薄记录（`is_thin=true`）抓原文页，
+  提取 meta/og 描述、正文首段短摘录、标题/步骤结构（`detail_outline`）、
+  原文图片画廊（`images[]`，含真实 App 截图）、发布/修改日期核验。
+  只存短摘录+结构，不整篇转载；遵守 robots（robots 返回 403 视为禁止抓取），
+  不绕登录/CAPTCHA/付费墙；结果缓存 `collector/enrichment_cache.json`，
+  每日流水线只抓新增/变更的薄记录（专题与 P0-P2 优先，每日预算 400）。
+- 个别站点对脚本返回 403（如 support.reolink.com）：不得绕过；经人工打开原文核验的
+  条目标 `enrichment_status=ok_verified_cache`，其余保持薄记录并标明原因
+  （`enrichment_error`），不得编造摘录或图片。
+- **Codex 详情视图**：展示 `reading_summary_zh` + `detail_outline` 结构 +
+  `images[]` 画廊（多图轮播/网格，懒加载）；`is_thin=true` 的条目标注“详情待补全”，
+  兜底图仍必须标注“示意图 · 非本条截图”，不得把品牌图标当截图呈现。
+- 验收回报须含：计入薄记录数/占比、专题薄记录数、真图 vs 兜底图数、
+  富集失败按原因分布（以 manifest.enrichment 为准）。

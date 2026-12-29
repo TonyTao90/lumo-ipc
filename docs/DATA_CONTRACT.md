@@ -166,3 +166,29 @@ concept_tags 全部保留；category 是阅读层主分类，categories[] 是多
   themes 是计入条目的子集。归档条目的图片/链接/标签完整保留。
 
 > 分片规则：单个数据文件超过 3.5MB 时拆为 `<stem>-1.json`、`<stem>-2.json`…，`<stem>.json` 变为索引（`chunked:true`、`parts:[...]`、`items:[]`）。读取方（网站/Codex）必须按 `parts` 顺序加载全部条目，不得只读索引。当前 `data/official.json` 已分片。
+
+## 详情富集（schema 1.3.0）
+
+sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
+（`collector/enrich_details.py`，流水线在配图前自动执行）抓取原文页补齐详情。
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| is_thin | bool | 薄记录：只有标题/链接、无真实正文摘录（sitemap-only）；富集成功后为 false |
+| enrichment_status | string | ok / ok_cache / ok_verified_cache（人工核验缓存）/ not_needed / failed / robots_disallowed / skipped_budget |
+| enrichment_error | string | 失败原因，如 http_403、robots_unavailable_403_assume_disallowed、no_extractable_body |
+| enriched_at | string | 富集时间 ISO 8601 UTC |
+| detail_outline | string[] | 原文标题/步骤结构（≤12 条），详情页展示用 |
+| images | object[] | 原文图片画廊 {url, alt, type, source}（≤8）；type=article/community 为真实条目图 |
+| detail_published_at / detail_modified_at | string | 原文页核验到的发布/修改日期（YYYY-MM-DD，可空）；不覆盖既有 date 口径，无日期条目可用其补日期 |
+
+规则：
+
+- 只存短摘录（≤280 字）+ 结构大纲，不整篇转载；图片只存 URL 热链并标注来源。
+- 遵守 robots.txt（401/403 的 robots 视为禁止抓取，RFC 9309）；不绕登录/CAPTCHA/付费墙；
+  按域名限速，缓存于 `collector/enrichment_cache.json`，每日只抓新增/变更薄记录，
+  专题与 P0-P2 优先，每日预算 400 条，超出标 skipped_budget 次日继续。
+- 流水线校验：计入薄记录率 >45%、专题薄记录率 >50%、P0/P1 薄记录率 >20% 时不发布。
+- manifest.enrichment 报告薄记录数/占比、按状态分布与画廊覆盖；Codex 详情页须展示
+  摘要+detail_outline+images 画廊，is_thin 条目标注“详情待补全”，
+  兜底图（image_type 含 fallback）必须标注“示意图 · 非本条截图”。

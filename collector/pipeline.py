@@ -37,6 +37,7 @@ def main():
     run("collector.py")
     run("themes_collector.py")
     run("round3_merge.py")
+    run("enrich_details.py", "--work", "--max-fetch", "400")
     run("enrich_images.py")
 
     items = json.loads((WORK / "dataset.json").read_text(encoding="utf-8"))["items"]
@@ -82,6 +83,18 @@ def main():
     for i in archive:
         if i.get("is_counted") or not i.get("archive_reason"):
             errors.append(f"archive item miscounted {i.get('id')}"); break
+    thin = [i for i in counted if i.get("is_thin")]
+    thin_themes = [i for i in themes if i.get("is_thin")]
+    thin_must = [i for i in counted if i.get("is_thin") and i["priority"] in ("P0", "P1")]
+    must = [i for i in counted if i["priority"] in ("P0", "P1")]
+    print(f"thin records: counted {len(thin)}/{len(counted)} "
+          f"themes {len(thin_themes)}/{len(themes)} P0P1 {len(thin_must)}/{len(must)}")
+    if counted and len(thin) / len(counted) > 0.45:
+        errors.append(f"thin-record rate too high: {len(thin)}/{len(counted)}")
+    if themes and len(thin_themes) / len(themes) > 0.50:
+        errors.append(f"theme thin-record rate too high: {len(thin_themes)}/{len(themes)}")
+    if must and len(thin_must) / len(must) > 0.20:
+        errors.append(f"P0/P1 thin-record rate too high: {len(thin_must)}/{len(must)}")
     prio = Counter(i["priority"] for i in counted)
     if counted and prio["P0"] / len(counted) > 0.05: errors.append(f"P0 share too high: {prio}")
     if counted and (prio["P0"] + prio["P1"]) / len(counted) > 0.25: errors.append(f"P0+P1 share too high: {prio}")
