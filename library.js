@@ -9,8 +9,12 @@ for(const [a,b] of Object.entries({"萤石（EZVIZ）":"萤石","萤石 EZVIZ":"
 const brandName=b=>({"米家":L("米家","Xiaomi Home"),Aqara:L("绿米 Aqara","Aqara"),"萤石":L("萤石（EZVIZ）","EZVIZ"),"综合论坛":L("综合论坛","Forums"),"乐橙 Imou":L("乐橙 Imou","Imou")}[canonical(b)]||canonical(b));
 const termIndex=new Map();
 function initSynonyms(){
-  const aliases={"安全日报":["日报","Home Brief","daily report","daily security report"],"绑定基站":["hub setup","基站绑定","基站配网","pair HomeBase"],
-    "误报":["false alert","false positive","false alarm"],"跨镜追踪":["cross-camera tracking","cross camera events"],
+  const aliases={
+    "安全报告":["安防报告","安全日报","安全简报","日报","简报","每日摘要","每日总结","Security Report","Daily Security Report","Daily Summary","Home Brief","Weekly Summary","Arlo Summary","daily report"],
+    "跨镜追踪":["跨镜","跨镜头","跨镜头追踪","跨镜事件","跨境追踪","cross-camera tracking","cross camera events","Wyze Stories"],
+    "基站":["HomeBase","Home Hub","CentralHub","AI Hub","aosuBase","base station"],
+    "绑定基站":["hub setup","基站绑定","基站配网","pair HomeBase"],
+    "误报":["false alert","false positive","false alarm"],
     "AI增强":["AI 增强","AI enhancement"],"回放":["playback","replay"],
     "暗黑模式":["深色模式","暗色模式","黑暗模式","dark mode","dark theme"],
     "静音":["静音设置","mute","muted","muting","silence","silent mode"],
@@ -68,6 +72,7 @@ function searchResults(query){
   for(const r of boards.get("picks")?.items||[]){
     if(!nonempty(r.change_zh))continue;
     const args=[[r.brand],r.change_zh,r.feature,r.version,r.date];
+    if(Array.isArray(r.tags))args.push(...r.tags.filter(nonempty));
     const key=r.source_url?`${r.source_url}:${r.version}`:r.id;
     if(match(...args)){
       hits.push(r);

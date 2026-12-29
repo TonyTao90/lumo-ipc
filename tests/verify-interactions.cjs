@@ -4,7 +4,7 @@ const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const path=require("node:path");
 const site=process.argv[2];
-const labels=["全部","直播","回放","检测","通知","隐私","配网"];
+const labels=["全部","直播","回放","检测","通知","隐私","配网","基站","跨镜追踪","安全报告"];
 const photo="https://is1-ssl.mzstatic.com/image/thumb/example/392x696bb.jpg";
 const picks={count:25,items:Array.from({length:25},(_,i)=>({
   id:`item-${i}`,change_zh:`Change ${i}`,brand:i%2?"Tapo":"eufy",

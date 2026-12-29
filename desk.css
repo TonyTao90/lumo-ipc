@@ -31,7 +31,7 @@ body.explore{background:var(--base);overflow-wrap:anywhere}
 .moreBrands a:hover{background:var(--base)}
 .moreBrands img{width:22px;height:22px}
 .stale{color:var(--muted);margin-bottom:18px}
-.featureBar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-6px 0 var(--heading-gap);padding:3px 0}
+.featureBar{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 var(--heading-gap);padding:3px 0}
 .featureBar button{flex:none;min-height:36px;padding:0 15px;color:var(--muted);border-radius:18px;white-space:nowrap}
 .featureBar button:hover{color:var(--selection-ink);background:#ececef}
 .featureBar button[aria-pressed=true]{color:var(--selection-ink);background:#e5e5e9;font-weight:600}
@@ -124,6 +124,8 @@ body.explore{background:var(--base);overflow-wrap:anywhere}
 .topicCard.settings{--tint:#f3e9fc}
 .topicCard.notifications{--tint:#ffefde}
 .topicCard.privacy{--tint:#e4f2fa}
+.topicCard.tracking{--tint:#e1f1ed}
+.topicCard.report{--tint:#eeecfa}
 .topicCard.setup{--tint:#eef1db}
 .topicCard .guideArt{background:var(--tint)}
 .topicCard>.icon{position:absolute;right:12px;top:12px;background:white;border-radius:50%}
@@ -191,6 +193,7 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
   .short .steps li{flex-basis:calc((100% - 16px)/2)}
 }
 @media(max-width:950px){
+  .featureBar button{padding-inline:10px}
   .change,.issue,.pathRow{padding:20px}
   .frame .paper:not(.hero) h2{font-size:18px}
   .change{gap:12px}
@@ -207,7 +210,7 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
   .tab.on:after{bottom:3px}
   .frame h1{font-size:24px}
   .deskHeading time,.deskHeading p{font-size:12px}
-  .featureBar{gap:2px;justify-content:space-between;margin-top:-4px}
+  .featureBar{gap:2px;margin-top:-4px}
   .featureBar button{font-size:13px;min-width:40px;padding:0 7px}
   .brandBar{gap:10px}
   .brandStrip a{gap:5px;font-size:13px}
@@ -235,8 +238,11 @@ dialog.picker{width:min(540px,92vw);margin-top:min(12dvh,108px)}
   .refLinks{gap:6px}
   .pageDots button{width:30px}
 }
+@media(max-width:540px){
+  :lang(zh).featureBar{display:grid;grid-template-columns:repeat(3,1fr) repeat(2,1.4fr);gap:4px 2px}
+  :lang(zh).featureBar button{padding-inline:0;min-height:38px}
+}
 @media(max-width:375px){
-  .featureBar{gap:0}
   .change{padding:16px;gap:10px}
   .frame .hero h2{font-size:23px}
   .change .byline{font-size:12px}

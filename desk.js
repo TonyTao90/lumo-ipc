@@ -14,13 +14,15 @@ function appIcon(b,defer=false){
   return `<img class="appIcon" ${src} decoding="async" alt="">`;
 }
 // Most originals are already close to the 2x step size. Cap the larger ones.
-const largeFrames=new Set(["ipc-tp-zone","reo-hub0","tp-home","tp-ethernet-find","tp-lan0","tp-lan1"]);
+const largeFrames=new Set(["ipc-tp-zone","reo-hub0","tp-home","tp-ethernet-find","tp-lan0","tp-lan1",
+  "eu-s1-guard","eu-s1-cross","eu-s1-rules","eu-s1-home","eu-s1-report"]);
 function flowImage(key,label,cover=false){
   const small=asset((cover?"204-":"408-")+key);
   const large=asset((cover?"408-":largeFrames.has(key)?"816-":"")+key);
   return `<img loading="lazy" decoding="async" srcset="${large} 2x" src="${small}" data-original="${asset(key)}" alt="${esc(label)}">`;
 }
-const pages={home:L("新变化","Changes"),compare:L("怎么做","Compare"),voice:L("用户吐槽","Feedback")};
+const pages={home:L("新变化","Changes"),compare:L("竞品做法","Compare"),voice:L("用户吐槽","Feedback")};
+const compareHeading=L("同一功能，各家怎么做","How each brand does it");
 const meta=r=>[r.brand,r.version,r.date?.replaceAll("-",".")].filter(nonempty).join(" · ");
 let section,brand,study,watch=[],timer;
 try{
@@ -172,7 +174,8 @@ function boardHeading(data,visible,isPicks){
     <h1>${isPicks?L("最近值得看","Worth a look"):L("大家在反馈什么","Community feedback")}</h1>${updated}
     </div><p>${esc(note)}</p></div>`;
 }
-const features={"":"All","直播":"Live","回放":"Playback","检测":"Detection","通知":"Alerts","隐私":"Privacy","配网":"Setup"};
+const features={"":"All","直播":"Live","回放":"Playback","检测":"Detection","通知":"Alerts","隐私":"Privacy","配网":"Setup",
+  "基站":"Hub","跨镜追踪":"Cross-camera tracking","安全报告":"Security reports"};
 const batchSize=12;
 let feature="",limit=batchSize;
 function home(container,data){
@@ -181,13 +184,11 @@ function home(container,data){
   const filters=`<div class="featureBar" role="group" aria-label="${L("功能","Feature")}">${Object.entries(features).map(([key,en])=>
     `<button data-feature="${key}" aria-pressed="${feature===key}">${L(key||"全部",en)}</button>`).join("")}</div>`;
   const empty=feature?`<p class="emptyList">${L("当前筛选下暂无变化","No changes match these filters")}</p>`:emptyBrand();
-  const offset=container.querySelector(".featureBar")?.scrollLeft||0;
   container.innerHTML=boardHeading(data,list.length,true)+filters+
     (top.length?`<section class="spotlight ${top.length===3?"featured":"papers"}">${top.map((r,i)=>changeCard(r,top.length===3&&i===0)).join("")}</section>`:empty)+
     (rest.length?`<section class="papers morePicks">${rest.map(r=>changeCard(r)).join("")}</section>`:"")+
     (list.length>limit?`<button class="showMore link">${L("查看更多","Show more")}${icon("ChevronDown",16)}</button>`:"");
   const bar=container.querySelector(".featureBar");
-  bar.scrollLeft=offset;
   bar.onclick=e=>{
     const button=e.target.closest("[data-feature]");
     if(!button||feature===button.dataset.feature)return;
@@ -260,10 +261,14 @@ function scopedStudy(s,b){
   const summary=rows.map(r=>r.frames.map(f=>f.label).join(" → ")).join(" · ");
   return {...s,rows,summary,take:"",caution:""};
 }
-const covers={live:"ipc-tp-2",playback:"tp-playback",settings:"ipc-tp-zone",notifications:"ipc-tp-9",privacy:"ipc-xm-1",setup:"eu-led"};
+const covers={live:"ipc-tp-2",playback:"tp-playback",settings:"ipc-tp-zone",notifications:"ipc-tp-9",privacy:"ipc-xm-1",
+  tracking:"eu-s1-cross",report:"eu-s1-report",setup:"eu-led"};
 function directory(){
   const tasks=studies.map(s=>scopedStudy(s,brand)).filter(s=>s.rows.length);
-  const heading=`<h1 class="deskHeading">${L("操作流程","Task flows")}</h1>`;
+  const n=tasks.length;
+  const note=L(`${n} 个功能 · 对比入口、步骤和值得借鉴的地方`,
+    `${n} ${n===1?"feature":"features"} · Compare entry points, steps and ideas worth borrowing`);
+  const heading=`<div class="deskHeading"><h1>${compareHeading}</h1><p>${esc(note)}</p></div>`;
   if(!tasks.length)return heading+emptyBrand();
   return heading+`<section class="papers directory">${tasks.map(s=>{
     const frames=s.rows.flatMap(r=>r.frames).filter(f=>f.image);
@@ -309,7 +314,7 @@ function modal(title,html,id="",mode=""){
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
 }
-const searchLabel=L("搜索精选与流程","Search highlights and flows");
+const searchLabel=L("搜索变化、竞品做法和吐槽","Search changes, comparisons and feedback");
 function hit(r,saved,selected=""){
   const title=r.title||r.change_zh||r.issue_zh;
   const subtitle=r.rows||r.issue?[selected&&brandName(selected),r.rows?pages.compare:pages.voice].filter(Boolean).join(" · "):meta(r);
@@ -323,7 +328,7 @@ const unavailable=L("部分内容暂时不可用","Some data unavailable");
 const skeleton=(n=6)=>`<div class="papers skeleton" aria-busy="true">${'<div class="paper" aria-hidden="true"><i></i><i></i><i></i></div>'.repeat(n)}</div>`;
 async function picker(saved=false){
   const input=`<label class="flex qwrap">${icon("Search")}<input type="search" class="qinput" autocomplete="off"
-    aria-label="${searchLabel}" placeholder="${L("搜索品牌、功能或问题","Brand, feature or issue")}"></label>`;
+    aria-label="${searchLabel}" placeholder="${searchLabel}"></label>`;
   modal(saved?L("我的收藏","Saved"):searchLabel,`${saved?"":input}<div class="results ${saved?"savedList":""}" aria-live="polite"></div>`,"","picker");
   const results=$(".results");
   if(saved){
@@ -491,7 +496,7 @@ function navigate(){
   const available=study?unique(study.rows.map(r=>canonical(r.brand))):brandList;
   const selected=new URLSearchParams(query).get("brand");
   brand=available.find(b=>brandIds[b]===({"ezviz-us":"ezviz",nest:"google"}[selected]||selected))||"";
-  document.title=(study?.title||pages[section])+" · Lumo";
+  document.title=(study?.title||(section==="compare"?compareHeading:pages[section]))+" · Lumo";
   $("nav").innerHTML=Object.entries(pages).map(([key,text])=>`<a class="tab ${section===key?"on":""}" ${section===key?'aria-current="page"':""} href="#${key}${brand?"?brand="+brandIds[brand]:""}">${text}</a>`).join("");
   $("#actions").innerHTML=tool("Search",searchLabel,"search")+tool(hasSaved()?"BookmarkCheck":"Bookmark",L("我的收藏","Saved"),"saved")+
     `<button class="language" data-act="language">${icon("Globe2",16)}${L("EN","中文")}</button>`;
