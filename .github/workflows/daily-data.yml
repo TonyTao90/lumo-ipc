@@ -2,11 +2,15 @@ name: Daily data collection
 
 on:
   schedule:
-    - cron: "0 23 * * *" # 07:00 Asia/Shanghai
+    # 07:07 Asia/Shanghai. Off-the-hour minute: GitHub delays/drops
+    # scheduled runs at minute 0 under load (2026-12-30 07:00 run
+    # never fired). Do not move back to "0 23".
+    - cron: "7 23 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-data
@@ -22,16 +26,40 @@ jobs:
         with:
           python-version: "3.12"
       - name: Collect, freshness-split (counted <=180d vs archive), classify, digest, validate, publish
-        run: python3 collector/pipeline.py
+        run: |
+          set -o pipefail
+          python3 collector/pipeline.py 2>&1 | tee /tmp/pipeline.log
       - name: Commit data if changed
         run: |
-          if git diff --quiet -- data/ docs/daily-digest.md collector/enrichment_cache.json; then
+          # data/daily-status.json + manifest/picks/pains last_checked_at
+          # change every run (heartbeat), so a successful check always
+          # commits and the site date proves the run happened.
+          if git diff --quiet -- data/ docs/daily-digest.md collector/enrichment_cache.json collector/app_version_history.json; then
             echo "No data changes."
             exit 0
           fi
           SUMMARY=$(python3 -c "import json;m=json.load(open('data/manifest.json'));print(f\"total={m['total']} official={m['counts']['official']} voice={m['counts']['voice']} themes={m['counts']['themes']} archive_excluded={m.get('archive_count',0)}\")")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/daily-digest.md collector/enrichment_cache.json
+          git add data/ docs/daily-digest.md collector/enrichment_cache.json collector/app_version_history.json
           git commit -m "data: daily collection $SUMMARY"
           git push
+      - name: Alert on failure (open issue, never silent)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Daily data collection failed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```'
+            tail -n 80 /tmp/pipeline.log 2>/dev/null || echo "no pipeline log captured"
+            echo '```'
+          } > /tmp/issue-body.md
+          gh issue create \
+            --title "data: daily collection failed $(date -u +%F)" \
+            --label muse-data \
+            --body-file /tmp/issue-body.md \
+          || gh issue create \
+            --title "data: daily collection failed $(date -u +%F)" \
+            --body-file /tmp/issue-body.md
