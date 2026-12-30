@@ -257,3 +257,17 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
 - 开工前先拉取最新的 main，从 main 开新分支：Muse 用 `muse/…`，Codex 用 `codex/…`。提交 PR 前再同步一次 main。
 - 一个 PR 只改自己负责的文件。PR 里出现对方的文件时，先移出去再合并。
 - 数据检查没通过就不提交，网站继续用上一版。
+
+## 每日自动更新可靠性（2026-12-30 事故修复）
+- 2026-12-30 07:00 定时运行未触发，线上日期停在 12-29；此前唯一手动运行
+  因一条无品牌图标的综合论坛帖子缺 image_url 被校验整批拒绝。
+- 修复：无图记录是合法文字卡（image_status=none_text_card），不得因缺
+  image_url 失败；picks/pains/manifest 每日写 last_checked_at 心跳，
+  内容不变也更新时间戳；data/daily-status.json 每日提交证明检查已跑。
+- 工作流副本 docs/daily-data-workflow.yml：cron 改为 "7 23 * * *"
+  （07:07 Asia/Shanghai，避开整点调度拥堵丢弃），失败自动开 Issue
+  （muse-data）告警，不再静默。Codex 须把副本同步到
+  .github/workflows/daily-data.yml（Muse 无 workflows 权限），合并后
+  在 Actions 页确认 schedule 已启用并手动 dispatch 一次回报 run URL。
+- 前端数据更新日期读 picks.json 的 last_checked_at（或 daily-status.json），
+  不要只读 generated_at 的旧值。

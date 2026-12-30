@@ -122,14 +122,63 @@ def main():
 
     app_images = brand_app_images(cfg)
 
+    # Reuse images already published for the same record (by id, then
+    # URL) so daily runs do not refetch thousands of source pages.
+    # Fresh CI checkouts have no .work cache; without this the og:image
+    # pass alone took >10 minutes and starved the daily run.
+    prev = {}
+    for name in ("official.json", "voice.json", "archive.json"):
+        p = ROOT / "data" / name
+        if not p.exists():
+            continue
+        try:
+            payload = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        parts = payload.get("parts") if isinstance(payload, dict) else None
+        files = [ROOT / "data" / x for x in parts] if parts else [p]
+        for fp in files:
+            if not fp.exists():
+                continue
+            try:
+                old_items = json.loads(fp.read_text(encoding="utf-8")).get("items", [])
+            except Exception:
+                continue
+            for old in old_items:
+                if old.get("image_url") and "fallback" not in (old.get("image_type") or ""):
+                    prev[old.get("id")] = old
+                    prev[(old.get("url") or "").split("?")[0].rstrip("/").lower()] = old
+    reused = 0
+    for it in items:
+        if it["image_url"]:
+            continue
+        old = prev.get(it.get("id")) or prev.get(
+            (it.get("url") or "").split("?")[0].rstrip("/").lower())
+        if old:
+            for k in ("image_url", "image_type", "image_source", "image_alt",
+                      "images", "image_provenance", "image_extracted_from"):
+                if old.get(k):
+                    it[k] = old[k]
+            reused += 1
+    print(f"reused published images: {reused}", flush=True)
+
     # --- og:image for items without a real image (target brands first) ---
     todo = [it for it in items if not it["image_url"]]
     todo.sort(key=lambda x: (x["brand"] not in TARGET_BRANDS, x["type"] != "voice",
                              x["date"] == "", ), reverse=False)
     todo = todo[:args.max_fetch]
     print(f"og:image fetch for {len(todo)} items without images...", flush=True)
-    cache_path = WORK / "og-cache.json"
-    cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    # Persistent cache committed with the repo (collector/og_cache.json);
+    # .work is wiped on every CI run.
+    cache_path = HERE / "og_cache.json"
+    legacy = WORK / "og-cache.json"
+    cache = {}
+    for cp in (legacy, cache_path):
+        if cp.exists():
+            try:
+                cache.update(json.loads(cp.read_text()))
+            except Exception:
+                pass
     todo_urls = [it["url"] for it in todo if it["url"] not in cache]
     from concurrent.futures import as_completed
     with ThreadPoolExecutor(max_workers=28) as pool:

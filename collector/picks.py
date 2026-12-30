@@ -325,11 +325,13 @@ def write_curated(counted, ref, now):
     if errors:
         return report, errors
     for name, payload in (
-            ("picks.json", {"generated_at": now, "count": len(picks),
+            ("picks.json", {"generated_at": now, "last_checked_at": now,
+                            "count": len(picks),
                             "window": "近6个月", "manual": True,
                             "seed_source": curated.get("seed_source"),
                             "items": picks}),
-            ("pains.json", {"generated_at": now, "count": len(pains),
+            ("pains.json", {"generated_at": now, "last_checked_at": now,
+                            "count": len(pains),
                             "manual": True,
                             "seed_source": curated.get("seed_source"),
                             "reference_date": ref.isoformat(),
@@ -342,7 +344,16 @@ def write_curated(counted, ref, now):
                 report[name] = "kept manual edit, not overwritten"
                 continue
             if _hash(old.get("items")) == new_hash:
-                report[name] = "unchanged"
+                # Heartbeat: content unchanged, but the daily check DID
+                # run. Refresh timestamps so the site date proves the
+                # check happened (2026-12-30 stale-date incident).
+                old["last_checked_at"] = now
+                old["generated_at"] = now
+                if name == "pains.json":
+                    old["reference_date"] = ref.isoformat()
+                path.write_text(json.dumps(old, ensure_ascii=False, indent=1),
+                                encoding="utf-8")
+                report[name] = "unchanged items, heartbeat timestamp updated"
                 continue
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
                         encoding="utf-8")

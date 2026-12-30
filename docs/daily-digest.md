@@ -1,186 +1,189 @@
-# Lumo 每日阅读摘要 · 2026-12-29
+# Lumo 每日阅读摘要 · 2026-12-30
 
-计入数据 3127 条 = 官方 2559 + 吐槽 568（另有过期/无日期归档 2011 条在 data/archive.json，不计入总数）；基站专题子集 461 条（计入数据的子集，不相加）。
-优先级分布：{'P1': 106, 'P0': 1, 'P2': 1271, 'P3': 1749}。Codex 阅读顺序：manifest → 本摘要 → data/*.json 原始条目。
+计入数据 3136 条 = 官方 2563 + 吐槽 573（另有过期/无日期归档 2025 条在 data/archive.json，不计入总数）；基站专题子集 440 条（计入数据的子集，不相加）。
+优先级分布：{'P0': 2, 'P1': 74, 'P2': 922, 'P3': 2138}。Codex 阅读顺序：manifest → 本摘要 → data/*.json 原始条目。
 
 ## 今日必读（P0/P1，品牌限流 Top 20）
 
-- **[P1·75] eufy｜基站专题** Need help on ho（2026-12-21，eufy 论坛）
+- **[P0·76] eufy｜功能更新** eufy · 6.1.60（2026-12-26，App Store US 版本历史）
+  - 英文摘要：· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duration on some devices · Alerts when a doorbell SD card is added or removed · Better no-go zone and carpe…
+  - 中文摘要：eufy：eufy · 6.1.60。刷新优化 AI 助手欢迎页部分设备；流量用量提醒之前视频移动网络；自定义迎宾灯时长部分设备；提醒门铃 SD 卡已添加被移除；优化禁区
+  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
+  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://apps.apple.com/us/app/id1424956516#version-6.1.60
+- **[P1·75] eufy｜基站专题** Need help on how to add cameras to my app only shows my NVR and I have no cameras showing （2026-12-21，eufy 论坛（专题搜索））
   - 英文摘要：Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up
-  - 中文摘要：eufy：需要帮助。需要帮助如何 NVR 录像机
+  - 中文摘要：eufy：需要帮助如何 NVR 录像机。需要帮助如何 NVR 录像机
   - 可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关。
   - 设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。
   - 为什么重要：从基站加机的入口与台数口径，决定扩容体验是否顺畅、预期是否被管理好。 原文：https://community.eufy.com/t/need-help-on-ho/5835163
-- **[P0·72] eufy｜基站专题** Anker eufy · 6.1.60（2026-12-26，App Store US）
-  - 英文摘要：· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duration on some devices · Alerts when a doorbell SD card is added or removed · Better no-go zone and carpe…
-  - 中文摘要：eufy App 6.1.60 更新：部分设备刷新 AI 助手欢迎页；移动网络看视频前增加流量提醒；部分设备可自定义迎宾灯时长；门铃 SD 卡插入/移除时给出提醒；优化禁区与地毯区域检测（原文摘录在此截断，余项见英文原文）。
-  - 设计启示：流量提醒与 SD 卡插拔提醒都是“事前/事中告知”型设计，把用户容易踩坑的时刻前置提醒，比事后报错更省客服与差评；迎宾灯时长自定义则说明氛围类参数也要给用户控制权。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4
-- **[P1·71] eufy｜用户吐槽** My Eufy C35 Cam keeps asking to format SD card ?（2026-12-22，eufy 论坛）
-  - 英文摘要：I bought mine brand new, and so is the microSD card. It is PNY Pro Elite High Endurance 256 GB microSDXC Flash Card. I don’t use the Homebase. I formatted the card in the app during installation, and it records fine. It is set up in my backyard with the solar panel hooked up.
-  - 中文摘要：eufy 的用户吐槽条目，主题涉及本地存储、基站、用户吐槽。英文要点见上方摘要，中文术语对照见标签。
-  - 可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。
-  - 设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353
-- **[P1·68] Wyze｜订阅与价格** Constant nickel-and-diming（2026-12-20，Wyze 论坛（专题搜索））
-  - 英文摘要：Getting really tired of the constant nickel-and-diming I’ve stuck with Wyze because the hardware value used to be hard to beat, but lately the constant nickel-and-diming is wearing thin. Between subscription prompts, paywalled features, and basic playback/thumbnail hiccups on mul
-  - 中文摘要：Wyze 的订阅与价格条目，主题涉及本地存储、回放、订阅、订阅与价格。英文要点见上方摘要，中文术语对照见标签。
-  - 可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配；回放/加载卡顿，可能与本地存储读取、网络带宽、基站性能或云端转码延迟有关。
-  - 设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://forums.wyze.com/t/constant-nickel-and-diming/348735
+- **[P1·73] Wyze｜体验痛点** Firmware Update - Released 12/29/2026（2026-12-29，Wyze 论坛）
+  - 英文摘要：We are releasing new firmware for Wyze Cam Floodlight v2 today. Here are the release notes. Wyze Cam Floodlight v2: Version: 4.53.13.8788 What’s New: Improved face detection accuracy. Updated security certificates. I…
+  - 中文摘要：Wyze：固件更新 - Released 12/29/2026。We 新固件 Wyze Cam 泛光灯 2 . Here 更新日志。 Wyze Cam 泛光灯 2: 版本 : 4.53.13.8788 What’ 新 : 优化检测 . 已更新安防 . …
+  - 可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。
+  - 设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。
+  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forums.wyze.com/t/firmware-update-released-12-29-2026/348881
+- **[P0·72] aosu｜功能更新** aosu · 5.12.40（2026-12-25，App Store US 版本历史）
+  - 英文摘要：1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, even after restarting the app. 3. Improved zoom controls and transitions between wide-angle and teleph…
+  - 中文摘要：aosu：aosu · 5.12.40。1. 已添加支持 2× MicroSD 回放设备。 2. 设置录像回放， 之后 . 3. 优化变焦角度 …
+  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
+  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://apps.apple.com/us/app/id1577324124#version-5.12.40
+- **[P1·72] eufy｜体验痛点** I have my camer（2026-12-29，eufy 论坛）
+  - 英文摘要：I have my camera selected to store stuff on my homebase s380. I even cleared the storage and turned my settings to record on video or audio motion detection. It worked at first for a few weeks then stopped. I reset and c…
+  - 中文摘要：eufy：摄像机 HomeBase 基站 380. 存储设置录制视频音频移动侦测。 第一 . 重置 …
+  - 可能原因：双向语音体验差，可能与降噪/回声消除、扬声器音量或网络延迟有关；基站相关体验问题，可能与绑定关系不透明、台数口径不清或基站离线时整套设备不可用有关。
+  - 设计建议：对讲界面显示延迟与音量状态，提供按住说话与免提两种模式并记住偏好。
+  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://community.eufy.com/t/i-have-my-camer/5836044
+- **[P1·72] Aqara｜体验痛点** G410 lingerer detection not working（2026-12-29，Aqara 论坛）
+  - 英文摘要：Hi , my G410 was going crazy last night lingerer detection kept going off thought it was because the batteries where low. Fitted new batteries and Lingerer not working at all now Any ideas ?
+  - 中文摘要：Aqara：G410 检测无法工作。Hi， G410 检测低。 Fitted 新 Lingerer 无法工作 Any ?
+  - 可能原因：夜视效果不达预期，可能与红外补光距离、玻璃反光、安装角度或全彩夜视光源不足有关。
+  - 设计建议：安装引导里加入夜视预览与反光检测，夜视模式切换原因对用户可见。
+  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forum.aqara.com/t/g410-lingerer-detection-not-working/374557
+- **[P1·71] Wyze｜基站专题** Release Notes & Firmware（2026-12-29，Wyze 帮助中心）
+  - 英文摘要：Looking for the Wyze Cam v2 and Wyze Cam Pan webcam firmware? Download it here . Wyze App To update the Wyze app, go to the Google Play Store or the Apple App Store to download the update. Click here to learn more about updating the Wyze ap…
+  - 中文摘要：Wyze 的基站专题条目，主题涉及AI增强、绑定基站、本地存储、安全日报、基站专题。英文要点见上方摘要，中文术语对照见标签。
+  - 设计启示：更新日志按用户任务组织（新增/优化/修复），而不是按工程模块罗列，方便用户判断要不要更新。
+  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware
 - **[P1·67] Aqara｜发布会/展会** How to correctly use the gesture recognition function of Aqara cameras（2026-12-19，Aqara 论坛）
   - 英文摘要：At this year’s IFA, we demonstrated a scene where the G350 camera’s dynamic gesture recognition controls lighting adjustments. Many visitors were impressed. They were unaware that Aqara camera gesture recognition has adv…
   - 中文摘要：Aqara：如何识别 Aqara。年 ’ IFA, 场景 G350 摄像机 ’ 识别 . Many . They Aqara 摄像机识别 …
   - 可能原因（通用推断）：配网/添加流程受阻，失败归因不清。
   - 设计建议：区分基站添加与直连添加，失败按步骤定位。
   - 为什么重要：发布会/展会是新品与路线图集中释放的窗口，提前排期能抢到第一手对比素材。 原文：https://forum.aqara.com/t/how-to-correctly-use-the-gesture-recognition-function-of-aqara-cameras/371324
-- **[P1·67] 乐橙 Imou｜基站专题** Aov pt 5mp（2026-12-22，Imou 官网）
-  - 英文摘要：Imou is a consumer IoT brand which provides smart security cameras and video doorbells with features ready for your home or business: 1080p HD, night vision, two-way audio, PIR detection, cloud or local storage and more.
-  - 中文摘要：乐橙 Imou：Aov 5。Imou IoT 智能安防视频功能 : 1080 HD, 夜视， 双向语音， PIR 检测， 本地存储 .
-  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://www.imou.com/fr/product/detail/aov-pt-5mp
-- **[P1·67] Aqara｜用户吐槽** Camera G350 tracking and face recognition issues（2026-12-26，Aqara 论坛）
-  - 英文摘要：Hello Since latest firmware updates i’ve issues for tracking person with my g350 camera and even the face recognition seems does’nt works. Everything is checked for porpouse but isn’t working Please help
-  - 中文摘要：Aqara：摄像机 G350 追踪人脸识别。Hello Since 固件更新 ’ 追踪人 350 摄像机人脸识别 ’ 适用。 Everything ’ 请帮助
-  - 可能原因：更新后出现回归问题，可能与固件/App 版本不匹配或灰度范围过大有关。
-  - 设计建议：更新前明示变更与影响范围，更新后异常提供一键回退与问题收集入口。
-  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://forum.aqara.com/t/camera-g350-tracking-and-face-recognition-issues/373554
+- **[P1·67] Aqara｜体验痛点** Could Aqara Home preview what will be affected before removing a hub?（2026-12-28，Aqara 论坛）
+  - 英文摘要：When replacing a hub, it would help to see which child devices, scenes, and automations still depend on it before confirming removal. For example, if a Zigbee motion sensor is still paired to the old hub, the preview cou…
+  - 中文摘要：Aqara：Could Aqara Home 之前基站 ?。基站， 帮助设备， 场景， 之前 . 例如， Zigbee 移动传感器旧 基站， …
+  - 可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关。
+  - 设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。
+  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forum.aqara.com/t/could-aqara-home-preview-what-will-be-affected-before-removing-a-hub/374101
+- **[P1·67] Ring｜用户吐槽** Ring doorbell keeps shutting down（2026-12-29，Ring 社区 (en_GB)）
+  - 英文摘要：After recently charging ring doorbell, works fine for several minutes but then takes itself offline and seems to be 'dead'. After I take it off wall and then plug into charger it's like it 'wakes up' again, works for a few minutes but them…
+  - 中文摘要：Ring：Ring 门铃。之后充电 Ring 门铃， 适用分钟离线 '. 之后墙面 ' , 适用分钟 …
+  - 可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关。
+  - 设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。
+  - 为什么重要：用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。 原文：https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-keeps-shutting-down/6b3417c061170459c94f68d0
 - **[P1·66] Wyze｜订阅与价格** Keeps marking false events（2026-12-01，Wyze 论坛）
   - 英文摘要：Without subscription false events are frequent; user considers paying Cam Plus only for person filtering.
   - 中文摘要：Wyze 的订阅与价格条目，主题涉及AI增强、本地存储、订阅、订阅与价格。英文要点见上方摘要，中文术语对照见标签。
   - 可能原因：订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。
   - 设计建议：付费墙前先让用户体验价值再谈价格；提供按台数细分的中间档位，取消路径透明不绕弯。
   - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://forums.wyze.com/t/keeps-marking-false-events/348277
-- **[P1·66] aosu｜基站专题** Aosu · 5.12.40（2026-12-25，App Store US）
-  - 英文摘要：1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, even after restarting the app. 3. Improved zoom controls and transitions between wide-angle and teleph…
-  - 中文摘要：aosu：Aosu · 5.12.40。1. 已添加支持 2× MicroSD 回放设备。 2. 设置录像回放， 之后 . 3. 优化变焦角度 …
-  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://apps.apple.com/us/app/aosu/id1577324124?uo=4
-- **[P1·66] SwitchBot｜订阅与价格** What is AI+ service?（2026-12-28，SwitchBot 帮助中心）
-  - 英文摘要：AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of detected events and a daily report summarizing important events in the app. Set up multiple cameras w…
-  - 中文摘要：SwitchBot：What AI+ 服务 ?。AI+ 服务付费订阅增强 AI 基站云端 AI 型号。 : View 实时文字描述检测到安全日报重要事件 . Set 多台摄像机 …
-  - 设计启示：日报价值在信息密度与噪音控制，生成失败/无事件时要有体面的空状态，而不是空白或报错。
-  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://support.switch-bot.com/hc/en-us/articles/46132036487831-What-is-AI-service
-- **[P1·65] Ring｜用户吐槽** Ring doorbell gen2 and EE smart hub 7 router connectivity（2026-12-27，Ring 社区 (en_GB)）
+- **[P1·66] Ring｜用户吐槽** Ring doorbell gen2 and EE smart hub 7 router connectivity（2026-12-27，Ring 社区 (en_GB)）
   - 英文摘要：I’ve had my ring doorbell gen2 battery powered for about 3 years. No issues. It’s located next to the router pretty much as router is in the doorway. Recently got a new EE smart hub 7 router and everything in my house connects bar the ring…
   - 中文摘要：Ring：Ring 门铃 2 EE 智能基站 7 路由器连接。’ Ring 门铃 2 电池供电 3 . No . ’ 下一步路由器路由器 . Recently 新 EE 智能基站 7 路由器住宅 Ring…
   - 可能原因（通用推断）：连接稳定性不足，可能与信号、基站位置或云端波动有关。
   - 设计建议：离线归因可行动化，而非只报状态。
   - 为什么重要：用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。 原文：https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-gen2-and-ee-smart-hub-7-router-connectivity/6b314fc3b27ae2e789a6202e
-- **[P1·65] Swann｜功能更新** NVR-EliteX™ series（2026-12-28，Swann 帮助中心）
-  - 英文摘要：The Swann EliteX™ is a 24/7 wired security system designed for comprehensive property surveillance. Its key feature is proactive crime prevention, combining 6K/12MP video, smart AI detection, spotlights, and sirens to deter intruders. Choos…
-  - 中文摘要：Swann：NVR 录像机 -EliteX™ 系列。Swann EliteX™ 24/7 有线安防系统设计房产监控。 功能主动犯罪预防， 结合 6K/12MP 视频， 智能 AI 检测， , 震慑入侵者。 …
-  - 设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。
-  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://support.swann.com/hc/en-us/articles/52162802091929-NVR-EliteX-series
-- **[P1·65] Lorex｜功能更新** 4k ultra hd security system with six 4k 8mp active deterrence cameras featuring smart motion detection face recognition and smart home voice control（2026-12-28，Lorex 官网/帮助）
-  - 英文摘要：Equip your property with this six-camera 4K Ultra HD Active Deterrence security system from Lorex. Featuring exceptionally sharp and detailed 4K resolution recording, Color Night Vision, and 105° wide angle lenses, the cameras included here ensure top quality security video aroun
-  - 中文摘要：Lorex：4 Ultra 安防系统 4 8 主动威慑智能移动侦测人脸识别智能家居语音控制。Equip 房产摄像机 4K Ultra HD 主动威慑安防系统 Lorex. Featuring 锐利 4K 分辨率录像， 全彩夜视， 105° 广角 , 确保顶部画质安防视频
-  - 设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。
-  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://www.lorex.com/products/4k-ultra-hd-security-system-with-six-4k-8mp-active-deterrence-cameras-featuring-smart-motion-detection-face-recognition-and-smart-home-voice-control
-- **[P1·65] Lorex｜功能更新** N884 16channel 4k pro series 4k nvr（2026-12-28，Lorex 官网/帮助）
-  - 英文摘要：Speak to a sales agent regarding this product. Mon - Fri: 8:00 am - 8:00 pm EST Sat - Sun: 9:00 am - 6:00 pm EST Record and view impressive 4K Ultra HD security cameras with Lorex’s Professional Series Network Video Recorder. Featuring advanced person and vehicle detection, large
-  - 中文摘要：Lorex 的功能更新条目，主题涉及AI增强、本地存储、功能更新。英文要点见上方摘要，中文术语对照见标签。
-  - 设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。
-  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://www.lorex.com/products/n884-16channel-4k-pro-series-4k-nvr
-- **[P1·65] Lorex｜功能更新** Lorex connect 4k 8 channel wired nvr system with 4k ip bullet security cameras 1tb（2026-12-28，Lorex 官网/帮助）
-  - 英文摘要：Keep your home or business secure with this 8-channel NVR system and 4K weatherproof bullet IP (PoE) cameras. With AI detection, proactive deterrence, and expandable local storage, you’ll have reliable protection without any monthly fees.
-  - 中文摘要：Lorex：Lorex 4 8 通道有线 NVR 录像机系统 4 安防 1。Keep 8- 通道 NVR 录像机系统 4K IP ( PoE 供电 ) . AI 检测， 主动 , 本地存储， ’ 防护每月 .
-  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
-  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://www.lorex.com/en-au/products/lorex-connect-4k-8-channel-wired-nvr-system-with-4k-ip-bullet-security-cameras-1tb
-- **[P1·64] 乐橙 Imou｜基站专题** Aov track plus2 cam kit with hub（2026-12-15，Imou 官网）
-  - 英文摘要：Imou is a consumer IoT brand which provides smart security cameras and video doorbells with features ready for your home or business: 1080p HD, night vision, two-way audio, PIR detection, cloud or local storage and more.
-  - 中文摘要：乐橙 Imou：Aov Plus 2 套装基站。Imou IoT 智能安防视频功能 : 1080 HD, 夜视， 双向语音， PIR 检测， 本地存储 .
-  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://www.imou.com/fr/product/detail/aov-track-plus2-cam-kit-with-hub
-- **[P1·64] 乐橙 Imou｜基站专题** Aov track plus4 cam kit with hub（2026-12-15，Imou 官网）
-  - 英文摘要：Imou is a consumer IoT brand which provides smart security cameras and video doorbells with features ready for your home or business: 1080p HD, night vision, two-way audio, PIR detection, cloud or local storage and more.
-  - 中文摘要：乐橙 Imou：Aov Plus 4 套装基站。Imou IoT 智能安防视频功能 : 1080 HD, 夜视， 双向语音， PIR 检测， 本地存储 .
-  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://www.imou.com/fr/product/detail/aov-track-plus4-cam-kit-with-hub
-- **[P1·64] Aqara｜体验痛点** Camera Hub G2H Pro（2026-12-23，Aqara 论坛）
-  - 英文摘要：Why does my Aqara Camera Hub G2H Pro trigger a motion alert whenever the infrared (IR) night vision activates?
-  - 中文摘要：Aqara：摄像机基站 G2H Pro。Why Aqara 摄像机基站 G2H Pro 移动提醒 (IR) 夜视 ?
-  - 可能原因：夜视效果不达预期，可能与红外补光距离、玻璃反光、安装角度或全彩夜视光源不足有关。
-  - 设计建议：安装引导里加入夜视预览与反光检测，夜视模式切换原因对用户可见。
-  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forum.aqara.com/t/camera-hub-g2h-pro/372665
+- **[P1·65] ANNKE｜体验痛点** Frustrated with Annke support: 1 month delay over a wrong NVR（2026-12-29，ANNKE 社区）
+  - 英文摘要：Is it normal to still be waiting on a resolution a full month after placing an order? I ordered a 16-channel Annke NVR back on November 27th, but they sent me an 8-channel model instead. Now it’s December 27th and the issue still hasn’t bee…
+  - 中文摘要：ANNKE：沮丧 Annke 支持 : 1 月延迟 NVR 录像机。Is 分辨率已满月 之后订单 ? 16- 通道 Annke NVR 录像机 November 27, 8- 通道型号 . Now ’ December 27 问题 ’ …
+  - 可能原因（通用推断）：配网/添加流程受阻，失败归因不清。
+  - 设计建议：区分基站添加与直连添加，失败按步骤定位。
+  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://help.annke.com/hc/en-us/community/posts/65903817047577-Frustrated-with-Annke-support-1-month-delay-over-a-wrong-NVR
 - **[P1·64] SwitchBot｜功能更新** If I Don't Subscribe to the AI+ Service, Will SwitchBot AI Hub Store Events Categorized by Facial Recognition, Vehicles, or Animals?（2026-12-24，SwitchBot 帮助中心（专题搜索））
   - 英文摘要：Related Product: SwitchBot AI Hub Yes, even if you do not purchase the AI+ service, you can still view events classified by humans, vehicles, animals, and more in the AI Hub’s event log (requied firmware V2.8 or newer).
   - 中文摘要：SwitchBot 的功能更新条目，主题涉及AI增强、安全日报、基站、功能更新。英文要点见上方摘要，中文术语对照见标签。
   - 设计启示：基站台数口径（可连接≠可连续录像）与绑定关系要在添加流程中明示，扩容预期提前管理。
   - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://support.switch-bot.com/hc/en-us/articles/46065198445591-If-I-Don-t-Subscribe-to-the-AI-Service-Will-SwitchBot-AI-Hub-Store-Events-Categorized-by-Facial-Recognition-Vehicles-or-Animals
-- **[P1·63] Reolink｜功能更新** Argus 3 ultra new version（2026-12-25，Reolink 产品页）
-  - 英文摘要：The Argus 3 Ultra is a 4K wireless battery/solar-powered camera designed for reliable outdoor monitoring. The detachable solar panel, smart detection, and dual-band Wi-Fi help you protect your home with dependable performance.
-  - 中文摘要：Reolink：Argus 3 Ultra 新版本。Argus 3 Ultra 4K 无线电池 / 太阳能 - 供电摄像机设计户外 . 太阳能板， 智能检测， 双 - Wi-Fi 帮助性能
-  - 设计启示：更新日志按用户任务组织（新增/优化/修复），而不是按工程模块罗列，方便用户判断要不要更新。
-  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://reolink.com/ae/product/argus-3-ultra-new-version/
+- **[P1·62] SwitchBot｜订阅与价格** What is AI+ service?（2026-12-28，SwitchBot 帮助中心）
+  - 英文摘要：AI+ service is a paid subscription that enhances your AI Hub with a cloud-based AI model. It allows you to: View real-time descriptions of detected events and a daily report summarizing important events in the app. Set up multiple cameras w…
+  - 中文摘要：SwitchBot：What AI+ 服务 ?。AI+ 服务付费订阅增强 AI 基站云端 AI 型号。 : View 实时文字描述检测到安全日报重要事件 . Set 多台摄像机 …
+  - 设计启示：日报价值在信息密度与噪音控制，生成失败/无事件时要有体面的空状态，而不是空白或报错。
+  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://support.switch-bot.com/hc/en-us/articles/46132036487831-What-is-AI-service
+- **[P1·62] SwitchBot｜隐私安全** How do I control and schedule devices by voice?（2026-12-29，SwitchBot 帮助中心）
+  - 英文摘要：Applies to: SwitchBot Hub 4 In the SwitchBot app, open Hub 4 → Settings → Voice Settings, agree to the privacy policy and enable AI Voice Dialogue. Turn on the Hub 4 microphone. Wake Hub 4, then say the device name and the action or mode yo…
+  - 中文摘要：SwitchBot：How 定时计划设备 ?。Applies : SwitchBot 基站 4 SwitchBot , 打开基站 4 → 设置 → Voice 设置， 隐私政策启用 AI Voice Dialogue. 打开基站 4 麦克风。 Wake 基站 4, 设备模式 …
+  - 设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。
+  - 为什么重要：隐私与安全事件会瞬间改变品牌信任与合规要求，设计上要预置透明与可控的表达。 原文：https://support.switch-bot.com/hc/en-us/articles/45118738195095-How-do-I-control-and-schedule-devices-by-voice
+- **[P1·62] 乐橙 Imou｜隐私安全** Hacked Dahua DH-IPC-HFW1320S-W - "CRACKED WITH PHANTOM" watermark（2026-12-29，IPCamTalk）
+  - 英文摘要：Hacked Dahua DH-IPC-HFW1320S-W - "CRACKED WITH PHANTOM" watermark
+  - 中文摘要：乐橙 Imou 的隐私安全条目：Hacked Dahua DH-IPC-HFW1320S-W - "CRACKED WITH PHANTOM"。详情待补全，要点见英文原文。
+  - 可能原因：隐私/安全信任受损，可能与账号保护、共享权限不透明或事件通报不及时有关；多摄像机用户缺少大屏管理端，手机逐台查看效率低。
+  - 设计建议：登录与共享权限做成可审计清单，异常登录主动提醒，隐私状态一页看懂。
+  - 为什么重要：隐私与安全事件会瞬间改变品牌信任与合规要求，设计上要预置透明与可控的表达。 原文：https://ipcamtalk.com/threads/hacked-dahua-dh-ipc-hfw1320s-w-cracked-with-phantom-watermark.86600/
+- **[P1·61] Swann｜基站专题** DVR-4685 series（2026-11-16，Swann 帮助中心）
+  - 英文摘要：The Swann DVR-4685 is a wired security system designed for home and business protection. Its key feature is True Detect heat and motion sensing, which reduces false alarms while capturing video to the included microSD card. Choose Your Devi…
+  - 中文摘要：Swann：DVR 录像机 -4685 系列。Swann DVR 录像机 -4685 有线安防系统设计防护。 功能 True Detect 移动 , 视频内存卡。 选择 Your Devi…
+  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
+  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://support.swann.com/hc/en-us/articles/5870094661401-DVR-4685-series
+- **[P1·61] aosu｜体验痛点** Need app for PC and Laptop（2026-12-27，aosu 论坛）
+  - 英文摘要：Using just on the phone does not cut it. I have 30 cameras installed in and around the apartment building. It is a pain to even try to look at them on the phone. Most times when you click on to open a camera to see the f…
+  - 中文摘要：aosu：需要 PC Laptop。使用手机 . 30 安装公寓楼。 麻烦查看手机。 Most 点击打开摄像机 …
+  - 可能原因：多摄像机用户缺少大屏管理端，手机逐台查看效率低。
+  - 设计建议：提供 Web/桌面端多画面墙与批量操作，至少保证回放与导出在大屏可用。
+  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://community.aosulife.com/t/need-app-for-pc-and-laptop/7314
+- **[P1·61] Swann｜功能更新** NVR-EliteX™ series（2026-12-28，Swann 帮助中心）
+  - 英文摘要：The Swann EliteX™ is a 24/7 wired security system designed for comprehensive property surveillance. Its key feature is proactive crime prevention, combining 6K/12MP video, smart AI detection, spotlights, and sirens to deter intruders. Choos…
+  - 中文摘要：Swann：NVR 录像机 -EliteX™ 系列。Swann EliteX™ 24/7 有线安防系统设计房产监控。 功能主动犯罪预防， 结合 6K/12MP 视频， 智能 AI 检测， , 震慑入侵者。 …
+  - 设计启示：AI 功能要给出判断依据与纠错入口，误报率比功能清单更决定价值感。
+  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://support.swann.com/hc/en-us/articles/52162802091929-NVR-EliteX-series
 
 ## 按类别分组
 
-- **产品发布**：9 条（P0/P1 1 条）
-  - [P1] Ring Ring announces smart lock expands 4k camera lineup and introduces new pan tilt 2k indoor camera（2026-10-10）https://ring.com/blog/products-innovation/ring-announces-smart-lock-expands-4k-camera-lineup-and-introduces-new-pan-tilt-2k-indoor-camera
-  - [P2] Ring Introducing the ring dome cam 4k affordable professional security built for businesses of all sizes（2026-09-02）https://ring.com/blog/products-innovation/introducing-the-ring-dome-cam-4k-affordable-professional-security-built-for-businesses-of-all-sizes
-  - [P2] Arlo Arlo debuts essential solar security camera designed for year round low maintenance protection（2026-09-29）https://us.arlo.com/blogs/news/arlo-debuts-essential-solar-security-camera-designed-for-year-round-low-maintenance-protection
-- **产品更新**：1931 条（P0/P1 0 条）
-  - [P2] 萤石（EZVIZ） 萤石云视频 · 7.9.11（2026-12-22）https://apps.apple.com/cn/app/%E8%90%A4%E7%9F%B3%E4%BA%91%E8%A7%86%E9%A2%91/id571195405?uo=4
-  - [P2] Tapo TP-Link Tapo · 3.23.502（2026-12-23）https://apps.apple.com/us/app/tp-link-tapo/id1472718009?uo=4
-  - [P2] Arlo Ms1001 100nas（2026-12-27）https://us.arlo.com/products/ms1001-100nas
-- **功能更新**：167 条（P0/P1 30 条）
-  - [P1] Swann NVR-EliteX™ series（2026-12-28）https://support.swann.com/hc/en-us/articles/52162802091929-NVR-EliteX-series
-  - [P1] Lorex 4k ultra hd security system with six 4k 8mp active deterrence cameras featuring smart motion detection face recognition and smart home voice control（2026-12-28）https://www.lorex.com/products/4k-ultra-hd-security-system-with-six-4k-8mp-active-deterrence-cameras-featuring-smart-motion-detection-face-recognition-and-smart-home-voice-control
-  - [P1] Lorex 4k ultra hd security system with six 4k 8mp active deterrence cameras featuring smart motion detection face recognition and smart home voice control 1（2026-12-28）https://www.lorex.com/products/4k-ultra-hd-security-system-with-six-4k-8mp-active-deterrence-cameras-featuring-smart-motion-detection-face-recognition-and-smart-home-voice-control-1
-- **官方博客**：150 条（P0/P1 0 条）
-  - [P2] Reolink Apple tv als steuerzentrale（2026-12-23）https://reolink.com/blog/apple-tv-als-steuerzentrale
-  - [P2] Tapo Tapo sd card playback issues fix video playback problems on your camera（2026-12-23）https://www.tapo.com/us/faqs/tapo-sd-card-playback-issues-fix-video-playback-problems-on-your-camera
-  - [P2] Arlo Arlo adopts new stock repurchase program（2026-10-28）https://us.arlo.com/blogs/news/arlo-adopts-new-stock-repurchase-program
-- **发布会/展会**：3 条（P0/P1 1 条）
+- **产品发布**：9 条（P0/P1 0 条）
+  - [P2] Wyze Introducing Wyze Battery Cam（2026-10-20）https://support.wyze.com/hc/en-us/articles/57172852976155-Introducing-Wyze-Battery-Cam
+  - [P2] Wyze Introducing Wyze Solar Cam（2026-10-20）https://support.wyze.com/hc/en-us/articles/57172884186523-Introducing-Wyze-Solar-Cam
+  - [P2] Ring Ring announces smart lock expands 4k camera lineup and introduces new pan tilt 2k indoor camera（2026-10-10）https://ring.com/blog/products-innovation/ring-announces-smart-lock-expands-4k-camera-lineup-and-introduces-new-pan-tilt-2k-indoor-camera
+- **产品更新**：1960 条（P0/P1 1 条）
+  - [P1] Ring Ring · 5.122.2（2026-12-28）https://apps.apple.com/us/app/id926252661#version-5.122.2
+  - [P2] Swann How to Connect Cameras to an NVR (First-Time Setup Guide)（2026-12-10）https://support.swann.com/hc/en-us/articles/4747330541081-How-to-Connect-Cameras-to-an-NVR-First-Time-Setup-Guide
+  - [P2] Swann Express Setup — How to Pair Your Recorder Using the Swann Security app（2026-12-22）https://support.swann.com/hc/en-us/articles/29231409855513-Express-Setup-How-to-Pair-Your-Recorder-Using-the-Swann-Security-app
+- **功能更新**：156 条（P0/P1 7 条）
+  - [P0] eufy eufy · 6.1.60（2026-12-26）https://apps.apple.com/us/app/id1424956516#version-6.1.60
+  - [P0] aosu aosu · 5.12.40（2026-12-25）https://apps.apple.com/us/app/id1577324124#version-5.12.40
+  - [P1] SwitchBot If I Don't Subscribe to the AI+ Service, Will SwitchBot AI Hub Store Events Categorized by Facial Recognition, Vehicles, or Animals?（2026-12-24）https://support.switch-bot.com/hc/en-us/articles/46065198445591-If-I-Don-t-Subscribe-to-the-AI-Service-Will-SwitchBot-AI-Hub-Store-Events-Categorized-by-Facial-Recognition-Vehicles-or-Animals
+- **官方博客**：152 条（P0/P1 0 条）
+  - [P3] Reolink Ai security cameras guide（2026-07-16）https://reolink.com/blog/ai-security-cameras-guide
+  - [P3] Arlo Arlo adopts new stock repurchase program（2026-10-28）https://us.arlo.com/blogs/news/arlo-adopts-new-stock-repurchase-program
+  - [P3] Arlo Arlo delivers personalization to front doors everywhere with new video doorbells available in four colorways（2026-11-11）https://us.arlo.com/blogs/news/arlo-delivers-personalization-to-front-doors-everywhere-with-new-video-doorbells-available-in-four-colorways
+- **发布会/展会**：2 条（P0/P1 1 条）
   - [P1] Aqara How to correctly use the gesture recognition function of Aqara cameras（2026-12-19）https://forum.aqara.com/t/how-to-correctly-use-the-gesture-recognition-function-of-aqara-cameras/371324
-  - [P2] Aqara Welcome to the Gold Mine — Aqara, AI, Smart Home Engineering and Looking Ahead to CES 2027（2026-12-12）https://forum.aqara.com/t/welcome-to-the-gold-mine-aqara-ai-smart-home-engineering-and-looking-ahead-to-ces-2027/369100
-  - [P2] Tapo From wi fi 7 to ai 5 must see innovations from tp link at ces 2025（2026-12-09）https://www.tapo.com/us/blog/from-wi-fi-7-to-ai-5-must-see-innovations-from-tp-link-at-ces-2025
-- **体验痛点**：150 条（P0/P1 20 条）
-  - [P1] eufy My dog but idk（2026-12-17）https://community.eufy.com/t/my-dog-but-idk/5834741
-  - [P1] Aqara Camera Hub G2H Pro（2026-12-23）https://forum.aqara.com/t/camera-hub-g2h-pro/372665
-  - [P1] Aqara Could camera events show why a clip wasn’t saved?（2026-12-27）https://forum.aqara.com/t/could-camera-events-show-why-a-clip-wasn-t-saved/373750
-- **用户吐槽**：395 条（P0/P1 17 条）
-  - [P1] eufy My Eufy C35 Cam keeps asking to format SD card ?（2026-12-22）https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353
-  - [P1] Aqara Camera G350 tracking and face recognition issues（2026-12-26）https://forum.aqara.com/t/camera-g350-tracking-and-face-recognition-issues/373554
+  - [P3] Tapo From wi fi 7 to ai 5 must see innovations from tp link at ces 2025（2026-12-09）https://www.tapo.com/us/blog/from-wi-fi-7-to-ai-5-must-see-innovations-from-tp-link-at-ces-2025
+- **体验痛点**：153 条（P0/P1 24 条）
+  - [P1] Wyze Firmware Update - Released 12/29/2026（2026-12-29）https://forums.wyze.com/t/firmware-update-released-12-29-2026/348881
+  - [P1] eufy I have my camer（2026-12-29）https://community.eufy.com/t/i-have-my-camer/5836044
+  - [P1] Aqara G410 lingerer detection not working（2026-12-29）https://forum.aqara.com/t/g410-lingerer-detection-not-working/374557
+- **用户吐槽**：399 条（P0/P1 29 条）
+  - [P1] Ring Ring doorbell keeps shutting down（2026-12-29）https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-keeps-shutting-down/6b3417c061170459c94f68d0
   - [P2] Wyze NEW OG cam - Records events for a while and then stops（2026-08-02）https://forums.wyze.com/t/new-og-cam-records-events-for-a-while-and-then-stops/344138
-- **基站专题**：163 条（P0/P1 31 条）
-  - [P1] eufy Need help on ho（2026-12-21）https://community.eufy.com/t/need-help-on-ho/5835163
-  - [P0] eufy Anker eufy · 6.1.60（2026-12-26）https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4
-  - [P1] 乐橙 Imou Aov pt 5mp（2026-12-22）https://www.imou.com/fr/product/detail/aov-pt-5mp
-- **隐私安全**：14 条（P0/P1 2 条）
+  - [P1] eufy Eufy C35 Cam keeps telling me to format the SD CARD（2026-12-21）https://community.eufy.com/t/eufy-c35-cam-keeps-telling-me-to-format-the-sd-card/5835194
+- **基站专题**：159 条（P0/P1 8 条）
+  - [P1] eufy Need help on how to add cameras to my app only shows my NVR and I have no cameras showing （2026-12-21）https://community.eufy.com/t/need-help-on-ho/5835163
+  - [P1] Wyze Release Notes & Firmware（2026-12-29）https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware
+  - [P2] eufy You don't strictly need an SD card in the eufyCam C37 if you connect it to a compatible eu（2026-09-21）https://community.eufy.com/t/small-bird-whic/5822682
+- **隐私安全**：16 条（P0/P1 3 条）
+  - [P1] SwitchBot How do I control and schedule devices by voice?（2026-12-29）https://support.switch-bot.com/hc/en-us/articles/45118738195095-How-do-I-control-and-schedule-devices-by-voice
+  - [P1] 乐橙 Imou Hacked Dahua DH-IPC-HFW1320S-W - "CRACKED WITH PHANTOM" watermark（2026-12-29）https://ipcamtalk.com/threads/hacked-dahua-dh-ipc-hfw1320s-w-cracked-with-phantom-watermark.86600/
   - [P1] eufy S4 doorbell camera 2 issues（2026-12-22）https://community.eufy.com/t/s4-doorbell-camera-2-issues/5835339
-  - [P1] Reolink Home hub mini（2026-12-25）https://reolink.com/ae/product/home-hub-mini/
-  - [P2] Aqara Aqara camera setup tutorial/explanation (for beginners). Part 3 : "Function Settings" (Cloud Storage, Local Storage, NAS Storage)（2026-09-16）https://forum.aqara.com/t/aqara-camera-setup-tutorial-explanation-for-beginners-part-3-function-settings-cloud-storage-local-storage-nas-storage/335834
-- **订阅与价格**：79 条（P0/P1 5 条）
-  - [P1] Wyze Constant nickel-and-diming（2026-12-20）https://forums.wyze.com/t/constant-nickel-and-diming/348735
+- **订阅与价格**：71 条（P0/P1 3 条）
   - [P1] Wyze Keeps marking false events（2026-12-01）https://forums.wyze.com/t/keeps-marking-false-events/348277
+  - [P1] Wyze Constant nickel-and-diming（2026-12-20）https://forums.wyze.com/t/constant-nickel-and-diming/348735
   - [P1] SwitchBot What is AI+ service?（2026-12-28）https://support.switch-bot.com/hc/en-us/articles/46132036487831-What-is-AI-service
-- **行业动态**：66 条（P0/P1 0 条）
+- **行业动态**：59 条（P0/P1 0 条）
   - [P2] SwitchBot SwitchBot Hub 2 Matter Setup (iOS)（2026-12-28）https://support.switch-bot.com/hc/en-us/articles/35214812208023-SwitchBot-Hub-2-Matter-Setup-iOS
   - [P2] SwitchBot What should I do when the SwitchBot Bluetooth devices disconnects from SwitchBot Hubs?（2026-12-28）https://support.switch-bot.com/hc/en-us/articles/7131887006231-What-should-I-do-when-the-SwitchBot-Bluetooth-devices-disconnects-from-SwitchBot-Hubs
-  - [P2] Lorex N4kpl2 82wb 2 lorex classic 2tb wired nvr system（2026-12-28）https://www.lorex.com/en-au/products/n4kpl2-82wb-2-lorex-classic-2tb-wired-nvr-system
+  - [P2] SwitchBot Where Should I Place My SwitchBot Hub?（2026-12-29）https://support.switch-bot.com/hc/en-us/articles/360037882334-Where-Should-I-Place-My-SwitchBot-Hub
 
 ## 痛点升温（近30天 vs 前30天，按问题类型）
 
-- **检测误报/漏报**：近30天 21 条（前30天 9，变化 +12），主要品牌 {'Aqara': 8, 'Wyze': 7, 'eufy': 5, 'aosu': 1}
-- **配网/添加设备**：近30天 19 条（前30天 7，变化 +12），主要品牌 {'Aqara': 6, 'Wyze': 5, 'eufy': 4, 'aosu': 3, 'Ring': 1}
-- **存储录像**：近30天 17 条（前30天 6，变化 +11），主要品牌 {'eufy': 5, 'Aqara': 5, 'ANNKE': 3, 'aosu': 3, '综合论坛': 1}
-- **通知提醒问题**：近30天 12 条（前30天 1，变化 +11），主要品牌 {'eufy': 4, 'Aqara': 3, 'Wyze': 2, 'aosu': 2, 'Ring': 1}
-- **夜视画质**：近30天 11 条（前30天 2，变化 +9），主要品牌 {'eufy': 8, 'Aqara': 1, 'Wyze': 1, 'aosu': 1}
-- **离线断连**：近30天 11 条（前30天 3，变化 +8），主要品牌 {'Wyze': 4, 'Aqara': 3, 'Ring': 2, 'eufy': 1, '综合论坛': 1}
+- **检测误报/漏报**：近30天 26 条（前30天 8，变化 +18），主要品牌 {'Aqara': 11, 'Wyze': 8, 'eufy': 6, 'aosu': 1}
+- **配网/添加设备**：近30天 19 条（前30天 8，变化 +11），主要品牌 {'Aqara': 7, 'eufy': 4, 'aosu': 3, 'Wyze': 3, 'ANNKE': 1}
+- **通知提醒问题**：近30天 12 条（前30天 1，变化 +11），主要品牌 {'eufy': 3, 'Aqara': 3, 'Wyze': 2, 'aosu': 2, 'Ring': 1}
+- **夜视画质**：近30天 12 条（前30天 2，变化 +10），主要品牌 {'eufy': 9, 'Aqara': 1, 'Wyze': 1, 'aosu': 1}
+- **存储录像**：近30天 14 条（前30天 6，变化 +8），主要品牌 {'Aqara': 5, 'eufy': 4, 'aosu': 3, 'ANNKE': 1, '乐橙 Imou': 1}
+- **固件更新后问题**：近30天 10 条（前30天 2，变化 +8），主要品牌 {'Wyze': 8, 'Aqara': 2}
 - **在线但看不到画面**：近30天 8 条（前30天 0，变化 +8），主要品牌 {'Aqara': 3, 'Wyze': 3, 'eufy': 1, 'Ring': 1}
-- **固件更新后问题**：近30天 10 条（前30天 3，变化 +7），主要品牌 {'Wyze': 8, 'Aqara': 1, '乐橙 Imou': 1}
+- **离线断连**：近30天 10 条（前30天 3，变化 +7），主要品牌 {'Wyze': 4, 'Ring': 3, 'Aqara': 3}
 
 ## 基站专题动态
 
-专题共 461 条，近30天 255 条；分布 {'从基站添加摄像机': 12, '本地存储': 240, 'AI增强': 217, '安全日报': 14, '绑定基站': 15, '跨镜追踪': 3}。
+专题共 440 条，近30天 233 条；分布 {'AI增强': 203, '本地存储': 236, '安全日报': 19, '从基站添加摄像机': 12, '绑定基站': 15, '跨镜追踪': 2}。
 
-- [P1] eufy 从基站添加摄像机 Need help on ho https://community.eufy.com/t/need-help-on-ho/5835163
-- [P0] eufy 本地存储 Anker eufy · 6.1.60 https://apps.apple.com/us/app/anker-eufy/id1424956516?uo=4
-- [P1] eufy 本地存储 My Eufy C35 Cam keeps asking to format SD card ? https://community.eufy.com/t/my-eufy-c35-cam-keeps-asking-to-format-sd-card/5835353
-- [P1] Wyze 本地存储 Constant nickel-and-diming https://forums.wyze.com/t/constant-nickel-and-diming/348735
-- [P1] 乐橙 Imou 本地存储 Aov pt 5mp https://www.imou.com/fr/product/detail/aov-pt-5mp
+- [P0] eufy AI增强/本地存储/安全日报 eufy · 6.1.60 https://apps.apple.com/us/app/id1424956516#version-6.1.60
+- [P1] eufy 从基站添加摄像机 Need help on how to add cameras to my app only shows my NVR and I have no cameras showing  https://community.eufy.com/t/need-help-on-ho/5835163
+- [P0] aosu 本地存储/安全日报 aosu · 5.12.40 https://apps.apple.com/us/app/id1577324124#version-5.12.40
+- [P1] Wyze AI增强/绑定基站/本地存储/安全日报 Release Notes & Firmware https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware
+- [P1] eufy AI增强 Ai alerted me t https://community.eufy.com/t/ai-alerted-me-t/5835977
 
 ## 即将到来的发布会/展会
 
