@@ -5,7 +5,13 @@ const en=language==="en";
 const L=(zh,english)=>en?english:zh;
 document.documentElement.lang=en?"en":"zh-CN";
 const say=s=>s.split("~")[en?1:0]||s.split("~")[0];
+const s1Guide="https://service.eufy.com/article-description/Set-up-the-Cross-Camera-Tracking-Function-under-HomeBase-Professional-S1-s-system";
 const media={
+  "eu-s1-guard":s1Guide,
+  "eu-s1-cross":s1Guide,
+  "eu-s1-rules":s1Guide,
+  "eu-s1-home":s1Guide,
+  "eu-s1-report":s1Guide,
   "ipc-tp-1": "https://www.tp-link.com/us/support/faq/2622/",
   "ipc-tp-2": "https://www.tp-link.com/us/support/faq/2622/",
   "ipc-tp-3": "https://www.tp-link.com/us/support/faq/2622/",

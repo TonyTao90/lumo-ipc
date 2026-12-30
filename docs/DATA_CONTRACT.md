@@ -273,3 +273,9 @@ sitemap/list 来源只提供 URL、slug 标题与 lastmod；第二遍富集
   发布页（date_type 标 published/updated/lastmod，帮助更新日期不作
   发布日期）。Codex 前端筛选须新增「跨镜追踪」「基站」「安全报告」
   三个 tab；picks 带 tags 数组可跨类检索。
+
+## 怎么做专题 topics.json（2026-12-29）
+- `data/topics.json`：5 专题（添加摄像机/事件列表与搜索/离线与恢复/存储管理/共享与权限）× 5 品牌（eufy/aosu/Reolink/Tapo/Arlo，Arlo 为特色品牌：SmartHub 双路添加、Feed 筛选与自然语言搜索、共享权限独立开关）。同一任务同结构横向对比。
+- 添加摄像机分 `path=direct`（直接添加）与 `path=via_hub`（添加到基站）两条。
+- 每条：steps_zh（官方步骤中文改写）/original_text（原文摘录）/screenshots[]（只取来源页官方界面截图，每图带 source_url；无则空数组且 screenshot_note=未找到）/source_urls/applicable_models/date+date_type/verification_status。查不到 found=false、steps_zh=["未找到"]，禁止推测。
+- 每专题 comparison_notes_zh 只基于已收集步骤。校验 collector/topics_validate.py，流水线不过不发布。

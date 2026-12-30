@@ -14,21 +14,24 @@ function appIcon(b,defer=false){
   return `<img class="appIcon" ${src} decoding="async" alt="">`;
 }
 // Most originals are already close to the 2x step size. Cap the larger ones.
-const largeFrames=new Set(["ipc-tp-zone","reo-hub0","tp-home","tp-ethernet-find","tp-lan0","tp-lan1"]);
+const largeFrames=new Set(["ipc-tp-zone","reo-hub0","tp-home","tp-ethernet-find","tp-lan0","tp-lan1",
+  "eu-s1-guard","eu-s1-cross","eu-s1-rules","eu-s1-home","eu-s1-report"]);
 function flowImage(key,label,cover=false){
+  if(imageURL(key))return `<img loading="lazy" decoding="async" src="${esc(imageURL(key))}" alt="${esc(label)}">`;
   const small=asset((cover?"204-":"408-")+key);
   const large=asset((cover?"408-":largeFrames.has(key)?"816-":"")+key);
   return `<img loading="lazy" decoding="async" srcset="${large} 2x" src="${small}" data-original="${asset(key)}" alt="${esc(label)}">`;
 }
-const pages={home:L("新变化","Changes"),compare:L("怎么做","Compare"),voice:L("用户吐槽","Feedback")};
+const pages={home:L("新变化","Changes"),compare:L("竞品做法","Compare"),voice:L("用户吐槽","Feedback")};
+const compareHeading=L("同一功能，各家怎么做","How each brand does it");
 const meta=r=>[r.brand,r.version,r.date?.replaceAll("-",".")].filter(nonempty).join(" · ");
 let section,brand,study,watch=[],timer;
 try{
   const saved=JSON.parse(localStorage.getItem("parallax.saved"));
-  if(Array.isArray(saved))watch=saved.filter(id=>typeof id==="string"&&/^[\w-]+$/.test(id));
+  if(Array.isArray(saved))watch=unique(saved.filter(id=>typeof id==="string"&&/^[\w-]+$/.test(id)).map(studyId));
 }catch{}
 // Bookmarks identify a record, never a second copy of its content.
-const findItem=id=>studies.find(s=>s.id===id)||boards.get("picks")?.items.find(r=>r.id===id);
+const findItem=id=>allStudies().find(s=>s.id===id)||boards.get("picks")?.items.find(r=>r.id===id);
 function toast(message){
   clearTimeout(timer);
   (dialog.open?dialog:document.body).append(notice);
@@ -61,13 +64,16 @@ const hasSaved=()=>watch.length>0;
 const copyImage=key=>tool("Copy",L("复制图片","Copy image"),"image:"+key,"picCopy");
 const copyText=(id,part="")=>tool("Copy",L("复制结论","Copy finding"),"text:"+id+":"+part,"textCopy");
 const matches=b=>!brand||brand===canonical(b);
-const sourceText=refs=>unique(refs.map(r=>`${meta(r)}\n${(r.urls||[r.url]).join("\n")}`)).join("\n");
+const sourceText=refs=>unique(refs.map(r=>`${[meta(r),r.scene].filter(nonempty).join(" · ")}\n${(r.urls||[r.url]).join("\n")}`)).join("\n");
+const lesson=(s,part)=>s.cover?s[part]:say(s[part]);
 function citation(id,part){
   const item=findItem(id);
   if("change_zh" in item)return [item.change_zh,item.check_zh,meta(item),item.source_url].filter(nonempty).join("\n");
   const r=scopedStudy(item,brand);
+  if(r.topic_zh)return [r.title,r.summary,...r.rows.map(row=>
+    [row.brand,row.path_zh,...row.source_urls].filter(nonempty).join("\n"))].join("\n");
   const refs=part==="take"?r.rows.filter(x=>x.brand===r.example):r.rows;
-  return [r.title,part==="take"?say(r.take):part==="avoid"?say(r.caution):r.summary,sourceText(refs)].join("\n");
+  return [r.title,part==="take"?lesson(r,"take"):part==="avoid"?lesson(r,"caution"):r.summary,sourceText(refs)].join("\n");
 }
 async function png(key){
   const photo=new Image();
@@ -118,11 +124,29 @@ document.addEventListener("error",e=>{
     return;
   }
   if(img.classList.contains("appIcon")){img.remove();return}
+  const strip=img.closest(".officialShots");
+  if(strip){
+    img.closest("button").remove();
+    if(!strip.children.length)strip.outerHTML=`<p class="missing">${L("截图加载失败，请查看官方来源","Screenshots unavailable. See source.")}</p>`;
+    return;
+  }
+  if(img.closest(".enlarged .photo")){
+    img.hidden=true;
+    $(".credit span").textContent=L("截图加载失败","Image unavailable");
+    return;
+  }
   const picture=img.closest(".preview,.guideArt,.pickPhoto");
   if(picture){picture.remove();return}
   if(img.closest(".stepFrame")){
-    img.closest("li").querySelector(".picCopy")?.remove();
-    img.closest(".stepFrame").remove();
+    const item=img.closest("li"),row=item.closest(".pathRow");
+    item.querySelector(".picCopy")?.remove();
+    item.querySelector(".stepFrame").remove();
+    item.classList.remove("wide");
+    if(!row.querySelector(".stepFrame")){
+      row.classList.add("textPath");
+      row.querySelector(".pageDots")?.remove();
+    }
+    measureRails.forEach(measure=>measure());
   }
 },true);
 
@@ -172,7 +196,8 @@ function boardHeading(data,visible,isPicks){
     <h1>${isPicks?L("最近值得看","Worth a look"):L("大家在反馈什么","Community feedback")}</h1>${updated}
     </div><p>${esc(note)}</p></div>`;
 }
-const features={"":"All","直播":"Live","回放":"Playback","检测":"Detection","通知":"Alerts","隐私":"Privacy","配网":"Setup"};
+const features={"":"All","直播":"Live","回放":"Playback","检测":"Detection","通知":"Alerts","隐私":"Privacy","配网":"Setup",
+  "基站":"Hub","跨镜追踪":"Cross-camera tracking","安全报告":"Security reports"};
 const batchSize=12;
 let feature="",limit=batchSize;
 function home(container,data){
@@ -181,13 +206,11 @@ function home(container,data){
   const filters=`<div class="featureBar" role="group" aria-label="${L("功能","Feature")}">${Object.entries(features).map(([key,en])=>
     `<button data-feature="${key}" aria-pressed="${feature===key}">${L(key||"全部",en)}</button>`).join("")}</div>`;
   const empty=feature?`<p class="emptyList">${L("当前筛选下暂无变化","No changes match these filters")}</p>`:emptyBrand();
-  const offset=container.querySelector(".featureBar")?.scrollLeft||0;
   container.innerHTML=boardHeading(data,list.length,true)+filters+
     (top.length?`<section class="spotlight ${top.length===3?"featured":"papers"}">${top.map((r,i)=>changeCard(r,top.length===3&&i===0)).join("")}</section>`:empty)+
     (rest.length?`<section class="papers morePicks">${rest.map(r=>changeCard(r)).join("")}</section>`:"")+
     (list.length>limit?`<button class="showMore link">${L("查看更多","Show more")}${icon("ChevronDown",16)}</button>`:"");
   const bar=container.querySelector(".featureBar");
-  bar.scrollLeft=offset;
   bar.onclick=e=>{
     const button=e.target.closest("[data-feature]");
     if(!button||feature===button.dataset.feature)return;
@@ -223,21 +246,32 @@ function issueBrands(group,selected){
   }
   return counts;
 }
-function issueStats(group,selected){
+function issueSource(group,selected){
   const brands=issueBrands(group,selected);
-  const now=selected?brands.get(selected):group.count_30d,prev=selected?null:group.count_prev_30d;
+  const n=selected?brands.get(selected):group.count_30d;
+  const posts=count(n)?L(`${n} 帖`,`${n} ${n===1?"post":"posts"}`):"";
+  const names=[...brands.keys()].filter(b=>b!=="综合论坛");
+  const shortNames={Aqara:"绿米","乐橙 Imou":"乐橙"};
+  const shown=names.slice(0,3).map(b=>L(shortNames[b]||b,brandName(b)));
+  const source=[posts,shown.join(L("、",", "))].filter(Boolean).join(" · ");
+  const more=names.length>3?L(` 等 ${names.length} 个品牌`,` (${names.length} brands)`):"";
+  return source?`<p class="issueSource"><span>${esc(source)}</span>${more}</p>`:"";
+}
+function issueStats(group){
+  const brands=issueBrands(group);
+  const now=group.count_30d,prev=group.count_prev_30d;
   return `${count(now)||count(prev)?`<div class="issueStats">
     ${count(now)?`<span>${L("近 30 天","Last 30 days")} <b>${now}</b> ${L("帖","posts")}</span>`:""}
     ${count(prev)?`<span>${L("前 30 天","Prior 30 days")} ${prev} ${L("帖","posts")}</span>`:""}
     </div>`:""}${brands.size?`<div class="issueBrands">${[...brands].map(([b,n])=>
-      `<span>${esc(brandName(b))}${selected?"":` ${n}`}</span>`).join("")}</div>`:""}`;
+      `<span>${esc(brandName(b))} ${n}</span>`).join("")}</div>`:""}`;
 }
 function feedback(data){
   const groups=data.items.filter(g=>nonempty(g.issue_zh)&&(!brand||issueBrands(g,brand).size));
   return `${boardHeading(data,groups.length,false)}
     ${groups.length?`<section class="papers issues">${groups.map(g=>`<article class="paper issue">
-      <h2><button class="stretch" data-act="issue:${esc(g.issue)}">${esc(g.issue_zh)}${icon("ChevronRight")}</button></h2>
-      ${issueStats(g,brand)}${checkText(g.check_zh)}
+      <h2><button class="stretch" data-act="issue:${esc(g.issue)}"><span>${esc(g.issue_zh)}</span></button></h2>
+      ${issueSource(g,brand)}${checkText(g.check_zh)}
     </article>`).join("")}</section>`:emptyBrand()}`;
 }
 function issueDetail(id){
@@ -257,48 +291,117 @@ const studyUrl=(s,b="")=>`#compare/${s.id}${b?"?brand="+brandIds[canonical(b)]:"
 function scopedStudy(s,b){
   if(!b)return s;
   const rows=s.rows.filter(r=>canonical(r.brand)===b);
-  const summary=rows.map(r=>r.frames.map(f=>f.label).join(" → ")).join(" · ");
+  if(s.topic_zh)return {...s,rows,summary:rows.map(r=>[r.path_zh,...r.steps_zh].filter(nonempty).join(" → ")).join(" · ")};
+  const summary=rows.map(r=>[r.scene,...r.frames.map(f=>f.label)].filter(nonempty).join(" → ")).join(" · ");
   return {...s,rows,summary,take:"",caution:""};
 }
-const covers={live:"ipc-tp-2",playback:"tp-playback",settings:"ipc-tp-zone",notifications:"ipc-tp-9",privacy:"ipc-xm-1",setup:"eu-led"};
+const covers={live:"ipc-tp-2",playback:"tp-playback",settings:"ipc-tp-zone",notifications:"ipc-tp-9",privacy:"ipc-xm-1",
+  tracking:"eu-s1-cross",report:"eu-s1-report",setup:"eu-led"};
+const topicShots=r=>r.found&&r.screenshot_note!=="未找到"?r.screenshots:[];
+function studyCover(s){
+  if(s.topic_zh){
+    const shots=s.rows.flatMap(topicShots);
+    const shot=shots.find(s=>nonempty(s.alt)&&!/\.(png|jpg)$/i.test(s.alt))||shots[0];
+    return shot?`<img loading="lazy" decoding="async" src="${esc(imageURL(shot.url))}" alt="${esc(shot.alt||s.title)}">`:"";
+  }
+  const frames=s.rows.flatMap(r=>r.frames).filter(f=>f.image);
+  const cover=frames.find(f=>f.image===(s.cover||covers[s.id]))||frames[0];
+  return cover?flowImage(cover.image,cover.label,true):"";
+}
 function directory(){
-  const tasks=studies.map(s=>scopedStudy(s,brand)).filter(s=>s.rows.length);
-  const heading=`<h1 class="deskHeading">${L("操作流程","Task flows")}</h1>`;
+  const tasks=allStudies().map(s=>scopedStudy(s,brand)).filter(s=>s.rows.length);
+  const n=tasks.length;
+  const note=L(`${n} 个功能 · 对比入口、步骤和值得借鉴的地方`,
+    `${n} ${n===1?"feature":"features"} · Compare entry points, steps and ideas worth borrowing`);
+  const heading=`<div class="deskHeading"><h1>${compareHeading}</h1><p>${esc(note)}</p></div>`;
   if(!tasks.length)return heading+emptyBrand();
   return heading+`<section class="papers directory">${tasks.map(s=>{
-    const frames=s.rows.flatMap(r=>r.frames).filter(f=>f.image);
-    const cover=frames.find(f=>f.image===covers[s.id])||frames[0];
+    const cover=studyCover(s);
     return `<article class="paper topicCard ${s.id}">
-      ${cover?`<div class="guideArt">${flowImage(cover.image,cover.label,true)}</div>`:""}
+      ${cover?`<div class="guideArt">${cover}</div>`:""}
       ${saveControl(s.id)}
-      <h2><a class="stretch" href="${studyUrl(s,brand)}">${esc(s.title)}${icon("ArrowRight",20)}</a></h2>
-      <div class="checkLine"><p>${esc(s.summary)}</p>${copyText(s.id)}</div>
+      <h2><a class="stretch" href="${studyUrl(s,brand)}">${esc(s.title)}</a></h2>
+      <div class="checkLine"><p class="${s.topic_zh||s.cover?"brief":""}">${esc(s.summary)}</p>${copyText(s.id)}</div>
     </article>`;
   }).join("")}</section>`;
 }
 function flowRow(r){
   const shots=r.frames.some(f=>f.image);
-  return `<article class="pathRow ${shots?r.frames.length>2?"long":"short":"textPath"}">
+  const wide=r.frames.some(f=>f.image&&f.wide);
+  return `<article class="pathRow ${shots?wide||r.frames.length>2?"long":"short":"textPath"}">
     <div class="pathBrand flex wrap">${appIcon(r.brand)}<strong>${esc(brandName(r.brand))}</strong>
+      ${r.scene?`<small class="scene">${esc(r.scene)}</small>`:""}
       <small>${r.frames.length+L(" 步"," steps")}</small>
       <div class="refLinks">${r.urls.map((url,i)=>external(url,i?L("补充说明","More"):L("原始来源","Source"))).join("")}</div>
     </div>
-    <ol class="steps" aria-label="${esc(brandName(r.brand))}">${r.frames.map(({label,image},i)=>`<li>
-      ${image?`<div class="stepFrame"><button data-act="zoom:${image}" aria-label="${esc(L("放大","Enlarge")+" "+label)}">
-        ${flowImage(image,label)}</button></div>`:""}
-      <span class="caption"><b>${i+1}</b>${esc(label)}${image?copyImage(image):""}</span>
+    <ol class="steps" aria-label="${esc(brandName(r.brand))}">${r.frames.map(({label,image,wide,note},i)=>`<li${image&&wide?' class="wide"':""}>
+      ${image?`<div class="stepFrame"><button data-act="zoom:${esc(image)}" aria-label="${esc(L("放大","Enlarge")+" "+label)}">
+        ${flowImage(image,label)}</button>${note?`<small>${esc(note)}</small>`:""}</div>`:""}
+      <span class="caption"><b>${i+1}</b>${esc(label)}${image&&!imageURL(image)?copyImage(image):""}</span>
     </li>`).join("")}</ol>
   </article>`;
 }
+function modelList(r){
+  const label=L("适用型号","Models");
+  const models=topicModels(r).join(" · ");
+  if(!models||models==="未找到")return `<p class="models">${label} · ${L("未找到","Not found")}</p>`;
+  return `<details class="models"><summary>${label}${icon("ChevronDown",14)}</summary><p>${esc(models)}</p></details>`;
+}
+function topicSources(r){
+  const urls=r.source_urls;
+  if(!urls.length)return "";
+  const label=L("官方来源","Sources");
+  const context=[r.brand,r.path_zh||study.title].join(" · ");
+  const links=urls.map((url,i)=>{
+    const title=`${context} · ${label}${urls.length>1?" "+(i+1):""}`;
+    return `<a class="link" href="${esc(imageURL(url))}" target="_blank" rel="noopener noreferrer"
+      aria-label="${esc(title)}" title="${esc(title)}">${urls.length===1?label:i+1}${icon("ArrowUpRight",14)}</a>`;
+  });
+  return `<div class="refLinks">${urls.length>1?`<span>${label}</span>`:""}${links.join("")}</div>`;
+}
+function officialGallery(r){
+  const shots=topicShots(r);
+  if(!shots.length)return `<p class="missing">${L("官方截图 · 未找到","Official screenshots · Not found")}</p>`;
+  return `<div class="officialShots" aria-label="${L("官方截图","Official screenshots")}">${shots.map((s,i)=>{
+    const label=`${r.brand} ${r.path_zh||study.title} ${i+1}`;
+    return `<button data-act="zoom" data-source="${esc(imageURL(s.source_url))}" aria-label="${esc(L("放大","Enlarge")+" "+label)}">
+      <img loading="lazy" decoding="async" src="${esc(imageURL(s.url))}" alt="${esc(s.alt||label)}"></button>`;
+  }).join("")}</div>`;
+}
+function topicPath(r){
+  const path=r.path?L(r.path_zh,r.path==="direct"?"Direct":"Via hub"):"";
+  const sources=topicSources(r);
+  return `<section class="taskPath" data-path="${esc(r.path)}">
+    <div class="flex pathBrand">${appIcon(r.brand)}<h2>${esc(r.brand)}</h2>${path?`<strong>${esc(path)}</strong>`:""}</div>
+    ${r.found?`<ol>${r.steps_zh.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${officialGallery(r)}`:
+      `<p class="missing">${L("未找到","Not found")}</p>`}
+    ${r.found||sources?`<div class="taskMeta">${r.found?modelList(r):""}${sources}</div>`:""}
+  </section>`;
+}
+function topicComparison(){
+  const rows=study.rows.filter(r=>matches(r.brand));
+  const brands=unique(rows.map(r=>r.brand));
+  const paired=study.id==="add-camera";
+  const summary=!brand&&study.summary?`<div class="flex conclusion"><p>${esc(study.summary)}</p>${copyText(study.id)}</div>`:"";
+  return `${summary}<section class="compareRail ${paired?"paired":""} ${brand?"focused":""}" aria-label="${esc(study.title)}">
+    ${brands.map(b=>{
+      const entries=rows.filter(r=>r.brand===b);
+      const paths=paired?["direct","via_hub"].map(p=>entries.find(r=>r.path===p)):entries;
+      return `<article class="brandColumn" data-brand="${esc(b)}">${paths.map(topicPath).join("")}</article>`;
+    }).join("")}
+  </section>`;
+}
 function comparison(){
+  const heading=`<a class="link backLink" href="#compare${brand?"?brand="+brandIds[brand]:""}">${icon("ChevronLeft",17)}${pages.compare}</a>
+    <div class="flex"><h1>${esc(study.title)}</h1>${saveControl(study.id)}</div>`;
+  if(study.topic_zh)return heading+topicComparison();
   const tips=(part,title,text)=>`<section class="advice ${part}"><h2>${icon(part==="take"?"CircleCheck":"CircleAlert",19)}${title}</h2>
     <div class="checkLine"><p>${esc(text)}</p>${copyText(study.id,part)}</div></section>`;
-  return `<a class="link backLink" href="#compare${brand?"?brand="+brandIds[brand]:""}">${icon("ChevronLeft",17)}${pages.compare}</a>
-    <div class="flex"><h1>${study.title}</h1>${saveControl(study.id)}</div>
-    <div class="flex conclusion"><p>${scopedStudy(study,brand).summary}</p>${copyText(study.id)}</div>
+  return `${heading}
+    <div class="flex conclusion"><p>${esc(scopedStudy(study,brand).summary)}</p>${copyText(study.id)}</div>
     <section class="routes">${study.rows.filter(r=>matches(r.brand)).map(flowRow).join("")}</section>
-    ${brand?"":`<div class="lessons">${tips("take",L("值得借鉴","Worth borrowing"),say(study.take))}
-      ${tips("avoid",L("需要避免","What to avoid"),say(study.caution))}</div>`}`;
+    ${brand?"":`<div class="lessons">${tips("take",L("值得借鉴","Worth borrowing"),lesson(study,"take"))}
+      ${tips("avoid",L("需要避免","What to avoid"),lesson(study,"caution"))}</div>`}`;
 }
 
 function modal(title,html,id="",mode=""){
@@ -309,7 +412,7 @@ function modal(title,html,id="",mode=""){
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
 }
-const searchLabel=L("搜索精选与流程","Search highlights and flows");
+const searchLabel=L("搜索变化、竞品做法和吐槽","Search changes, comparisons and feedback");
 function hit(r,saved,selected=""){
   const title=r.title||r.change_zh||r.issue_zh;
   const subtitle=r.rows||r.issue?[selected&&brandName(selected),r.rows?pages.compare:pages.voice].filter(Boolean).join(" · "):meta(r);
@@ -323,7 +426,7 @@ const unavailable=L("部分内容暂时不可用","Some data unavailable");
 const skeleton=(n=6)=>`<div class="papers skeleton" aria-busy="true">${'<div class="paper" aria-hidden="true"><i></i><i></i><i></i></div>'.repeat(n)}</div>`;
 async function picker(saved=false){
   const input=`<label class="flex qwrap">${icon("Search")}<input type="search" class="qinput" autocomplete="off"
-    aria-label="${searchLabel}" placeholder="${L("搜索品牌、功能或问题","Brand, feature or issue")}"></label>`;
+    aria-label="${searchLabel}" placeholder="${searchLabel}"></label>`;
   modal(saved?L("我的收藏","Saved"):searchLabel,`${saved?"":input}<div class="results ${saved?"savedList":""}" aria-live="polite"></div>`,"","picker");
   const results=$(".results");
   if(saved){
@@ -333,14 +436,17 @@ async function picker(saved=false){
       results.innerHTML=(status?`<p class="resultCount">${status}</p>`:"")+savedRows.map(r=>hit(r,true)).join("")||
         `<p class="emptyList">${L("还没有收藏","No saved items")}</p>`;
     };
-    if(watch.some(id=>!studies.some(s=>s.id===id))){
-      const previous=cachedBoard("picks");
-      if(previous)showSaved();
+    const needed=watch.length?["topics"]:[];
+    if(watch.some(id=>!studies.some(s=>s.id===id)))needed.push("picks");
+    if(needed.length){
+      const previous=needed.map(cachedBoard);
+      if(previous.some(Boolean)||watch.some(findItem))showSaved();
       else results.innerHTML=skeleton(1);
-      try{
-        const {data,stale}=await boardForPicker("picks");
-        if(results.isConnected&&(data!==previous||stale))showSaved(stale?lastCopy:"");
-      }catch{if(results.isConnected)showSaved(unavailable)}
+      const loaded=await Promise.allSettled(needed.map(boardForPicker));
+      if(!results.isConnected)return;
+      if(loaded.some(r=>r.status==="rejected"))showSaved(unavailable);
+      else if(loaded.some(r=>r.value.stale))showSaved(lastCopy);
+      else if(loaded.some((r,i)=>r.value.data!==previous[i]))showSaved();
     }else showSaved();
     return;
   }
@@ -349,7 +455,7 @@ async function picker(saved=false){
   field.oninput=async()=>{
     const query=field.value.trim();
     if(!query){results.replaceChildren();return}
-    const requests=await Promise.allSettled(["picks","pains"].map(boardForPicker));
+    const requests=await Promise.allSettled(["picks","pains","topics"].map(boardForPicker));
     if(!field.isConnected||field.value.trim()!==query)return;
     const partial=requests.some(r=>r.status==="rejected");
     const rows=searchResults(query);
@@ -362,30 +468,40 @@ async function picker(saved=false){
 }
 
 function zoom(button){
-  const row=button.closest(".pathRow");
-  const frames=[...row.querySelectorAll(".stepFrame button")];
+  const row=button.closest(".pathRow,.taskPath");
+  const official=row.classList.contains("taskPath");
+  const frames=[...row.querySelectorAll(".stepFrame button,.officialShots button")];
   let i=frames.indexOf(button);
-  modal(row.querySelector("strong").textContent,`<div class="photo"><img alt=""></div>
+  const title=official?[row.querySelector("h2").textContent,row.querySelector("strong")?.textContent||study.title].join(" · "):
+    row.querySelector("strong").textContent;
+  modal(title,`<div class="photo"><img alt=""></div>
     <div class="line credit">
-      ${frames.length>1?tool("ChevronLeft",L("上一步","Previous"),"prev"):""}
+      ${frames.length>1?tool("ChevronLeft",L(official?"上一张":"上一步","Previous"),"prev"):""}
       <span aria-live="polite"></span><div class="imageCopy"></div>
-      ${frames.length>1?tool("ChevronRight",L("下一步","Next"),"next"):""}
+      ${frames.length>1?tool("ChevronRight",L(official?"下一张":"下一步","Next"),"next"):""}
     </div>`,"","enlarged");
   function show(step){
     i=(step+frames.length)%frames.length;
     const frame=frames[i],img=frame.querySelector("img");
-    $(".photo img").src=asset(frame.dataset.act.slice(5));
-    $(".photo img").alt=img.alt;
-    $(".credit span").textContent=`${i+1} / ${frames.length}  ${img.alt}`;
-    $(".imageCopy").innerHTML=copyImage(frame.dataset.act.slice(5));
+    const key=frame.dataset.act.slice(5),remote=official||!!imageURL(key);
+    const photo=$(".photo"),full=photo.querySelector("img");
+    photo.classList.remove("actualSize");
+    photo.classList.toggle("wide",!!frame.closest(".wide"));
+    full.hidden=false;
+    full.src=remote?img.src:asset(key);
+    full.alt=img.alt;
+    photo.scrollTo(0,0);
+    $(".credit span").textContent=`${i+1} / ${frames.length}`+(official?"":`  ${img.alt}`);
+    $(".imageCopy").innerHTML=official?external(frame.dataset.source,L("官方来源","Source")):remote?"":copyImage(key);
   }
+  const photo=$(".photo");
+  photo.onclick=()=>photo.classList.toggle("actualSize");
   show(i);
   if(frames.length<2)return;
   $('[data-act="prev"]').onclick=()=>show(i-1);
   $('[data-act="next"]').onclick=()=>show(i+1);
   let start;
-  const photo=$(".photo");
-  photo.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+  photo.ontouchstart=e=>{start=e.touches.length===1&&!photo.classList.contains("actualSize")?e.touches[0]:null};
   photo.ontouchend=e=>{
     if(!start)return;
     const end=e.changedTouches[0],dx=start.clientX-end.clientX;
@@ -422,10 +538,14 @@ function bindRail(rail){
     if(end<2||items.length<2)return;
     const first=items[0].getBoundingClientRect().left;
     const rects=items.map(item=>item.getBoundingClientRect());
-    const per=Math.max(1,rects.filter(rect=>rect.right-first<=rail.clientWidth+1).length);
-    for(let i=0;i<items.length;i+=per){
+    // A wide walkthrough can share a rail with individual phone screenshots.
+    for(let i=0;i<items.length;){
       items[i].setAttribute("data-stop","");
-      stops.push(Math.min(end,rects[i].left-first));
+      const left=Math.min(end,rects[i].left-first);
+      stops.push(left);
+      if(left===end)break;
+      i++;
+      while(i<rects.length&&rects[i].right-first<=left+rail.clientWidth+1)i++;
     }
     stops.forEach((_,i)=>{
       const b=document.createElement("button");
@@ -477,21 +597,39 @@ function fitBrands(){
   loadBrandIcons(strip);
   if(menu.parentElement.open)loadBrandIcons(menu);
 }
+const retry=`<button class="link" data-act="retry">${L("重新加载","Retry")}${icon("RefreshCw",15)}</button>`;
 let measureRails=[],navigation=0,rendered;
-function navigate(){
+async function navigate(refresh=false){
   const seq=++navigation;
   if(dialog.open)dialog.close();
   const [path,query]=location.hash.slice(1).split("?");
-  const [view,id]=path.split("/");
+  const [view,rawId]=path.split("/");
+  const id=studyId(rawId);
   section=Object.hasOwn(pages,view)?view:"home";
   if(section!=="home")feature="";
-  limit=batchSize;
-  rendered=null;
-  study=section==="compare"?studies.find(s=>s.id===id):null;
+  const needsTopics=section==="compare";
+  if(!refresh){
+    limit=batchSize;
+    rendered=needsTopics?cachedBoard("topics"):null;
+    renderPage(seq,id,query,needsTopics);
+  }
+  if(!needsTopics)return;
+  const result=await loadBoard("topics").catch(()=>null);
+  if(seq!==navigation)return;
+  if(!result||result.data!==rendered||(id&&!study)){
+    rendered=result?.data;
+    renderPage(seq,id,query);
+  }
+  $(".content .stale")?.remove();
+  if(!result||result.stale)$(".content").insertAdjacentHTML("afterbegin",
+    `<p class="stale" role="${result?"status":"alert"}">${result?lastCopy:unavailable} ${retry}</p>`);
+}
+function renderPage(seq,id,query,waiting=false){
+  study=section==="compare"?allStudies().find(s=>s.id===id):null;
   const available=study?unique(study.rows.map(r=>canonical(r.brand))):brandList;
   const selected=new URLSearchParams(query).get("brand");
   brand=available.find(b=>brandIds[b]===({"ezviz-us":"ezviz",nest:"google"}[selected]||selected))||"";
-  document.title=(study?.title||pages[section])+" · Lumo";
+  document.title=(study?.title||(section==="compare"?compareHeading:pages[section]))+" · Lumo";
   $("nav").innerHTML=Object.entries(pages).map(([key,text])=>`<a class="tab ${section===key?"on":""}" ${section===key?'aria-current="page"':""} href="#${key}${brand?"?brand="+brandIds[brand]:""}">${text}</a>`).join("");
   $("#actions").innerHTML=tool("Search",searchLabel,"search")+tool(hasSaved()?"BookmarkCheck":"Bookmark",L("我的收藏","Saved"),"saved")+
     `<button class="language" data-act="language">${icon("Globe2",16)}${L("EN","中文")}</button>`;
@@ -505,8 +643,8 @@ function navigate(){
   if(active)active.parentElement.scrollLeft=active.offsetLeft-(active.parentElement.clientWidth-active.clientWidth)/2;
   const content=$(".content");
   if(section==="compare"){
-    content.innerHTML=study?comparison():directory();
-    measureRails=[...content.querySelectorAll(".pathRow:not(.textPath) .steps")].map(bindRail);
+    content.innerHTML=study?comparison():waiting&&id?skeleton():directory();
+    measureRails=[...content.querySelectorAll(".compareRail,.pathRow:not(.textPath) .steps")].map(bindRail);
     return;
   }
   content.innerHTML=`<div class="boardBody"></div>`;
@@ -524,7 +662,6 @@ async function renderBoard(content,seq){
   const previous=cachedBoard(name);
   if(previous)show(previous);
   else body.innerHTML=skeleton();
-  const retry=`<button class="link" data-act="retry">${L("重新加载","Retry")}${icon("RefreshCw",15)}</button>`;
   let result;
   try{result=await loadBoard(name)}catch{
     if(seq===navigation)body.innerHTML=`<div class="emptyList" role="alert">${L("内容暂时无法加载。","Content unavailable. ")}${retry}</div>`;
@@ -541,7 +678,8 @@ let hiddenAt,refreshAfterClose=false;
 function refreshBoards(){
   if(dialog.open){refreshAfterClose=true;return}
   for(const name of boards.keys())recheck.add(name);
-  if(section!=="compare")renderBoard($(".content"),++navigation);
+  if(section==="compare")navigate(true);
+  else renderBoard($(".content"),++navigation);
 }
 window.addEventListener("pageshow",e=>{if(e.persisted)refreshBoards()});
 window.addEventListener("online",()=>{
@@ -567,7 +705,7 @@ document.addEventListener("click",e=>{
     case "saved":picker(true);break;
     case "save":toggleSave(id);break;
     case "text":case "image":copy(button,action,id,part);break;
-    case "retry":renderBoard($(".content"),++navigation);break;
+    case "retry":refreshBoards();break;
     case "language":{
       const url=new URL(location.href);
       const next=L("en","zh");

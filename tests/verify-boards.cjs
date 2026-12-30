@@ -26,6 +26,7 @@ async function check(browser){
     const file=git("show",`${commit}:${path}`);
     const data=JSON.parse(file);
     await page.locator(selector).first().waitFor();
+    await page.waitForFunction(key=>boards.has(key)&&!inflight.size,name);
     assert.equal(requests.length,report.requests.length+1);
     assert.equal(responses.length,requests.length);
     const res=responses.at(-1),url=new URL(res.url());
@@ -38,6 +39,17 @@ async function check(browser){
     const bytes=await res.body();
     assert.equal(sha(bytes),sha(file),path);
     const heading=page.locator(".deskHeading");
+    report.requests.push({method:res.request().method(),url:res.url(),status:res.status(),type:res.request().resourceType(),
+      etag:res.headers().etag,bytes:bytes.length,responseSHA256:sha(bytes),gitSHA256:sha(file),
+      generated_at:data.generated_at,reference_date:data.reference_date,heading:await heading.innerText(),
+      brands:await page.locator('.brandBar a[href*="?brand="]').count()});
+    if(name==="topics"){
+      for(const topic of data.items||data.topics){
+        const id=topic.id==="add_camera"?"add-camera":topic.id;
+        assert.equal(await page.locator(`.directory [href="#compare/${id}"]`).innerText(),topic.title_zh||topic.topic_zh);
+      }
+      return;
+    }
     assert.equal(await heading.locator("time").getAttribute("datetime"),data.generated_at);
     const note=await heading.locator("p").innerText();
     assert.ok(note.startsWith(`${data.count} ${name==="picks"?"条变化":"组问题"}`));
@@ -52,9 +64,6 @@ async function check(browser){
     }
     assert.equal(await page.locator(selector).count(),data.items.length);
     assert.equal(await page.locator(".stale").count(),0);
-    report.requests.push({method:res.request().method(),url:res.url(),status:res.status(),type:res.request().resourceType(),
-      etag:res.headers().etag,bytes:bytes.length,responseSHA256:sha(bytes),gitSHA256:sha(file),
-      generated_at:data.generated_at,reference_date:data.reference_date,heading:await heading.innerText()});
     return data.items;
   }
   async function original(scope,r){
@@ -97,14 +106,18 @@ async function check(browser){
   for(const [i,g] of pains.entries()){
     const card=page.locator(".issue").nth(i);
     await open(card,"issue:"+g.issue,g.issue_zh,g.check_zh);
-    for(const scope of [card,dialog]){
-      const stats=[];
-      if(Number.isInteger(g.count_30d))stats.push(`近 30 天 ${g.count_30d} 帖`);
-      if(Number.isInteger(g.count_prev_30d))stats.push(`前 30 天 ${g.count_prev_30d} 帖`);
-      assert.deepEqual(await scope.locator(".issueStats span").allInnerTexts(),stats);
-      assert.deepEqual(await scope.locator(".issueBrands span").allInnerTexts(),
-        Object.entries(g.brands).map(([b,n])=>`${label(b)} ${n}`));
-    }
+    assert.equal(await card.locator(".issueStats,.issueBrands,h2 svg").count(),0);
+    const brands=Object.keys(g.brands).filter(b=>g.brands[b]&&b!=="综合论坛");
+    const names=brands.slice(0,3).map(b=>({Aqara:"绿米",EZVIZ:"萤石","乐橙 Imou":"乐橙"}[b]||b));
+    const suffix=brands.length>3?` 等 ${brands.length} 个品牌`:"";
+    const posts=Number.isInteger(g.count_30d)?`${g.count_30d} 帖`:"";
+    assert.equal(await card.locator(".issueSource").textContent(),[posts,names.join("、")].filter(Boolean).join(" · ")+suffix);
+    const stats=[];
+    if(Number.isInteger(g.count_30d))stats.push(`近 30 天 ${g.count_30d} 帖`);
+    if(Number.isInteger(g.count_prev_30d))stats.push(`前 30 天 ${g.count_prev_30d} 帖`);
+    assert.deepEqual(await dialog.locator(".issueStats span").allInnerTexts(),stats);
+    assert.deepEqual(await dialog.locator(".issueBrands span").allInnerTexts(),
+      Object.entries(g.brands).map(([b,n])=>`${label(b)} ${n}`));
     const examples=dialog.locator(".examples li");
     assert.equal(await examples.count(),g.items.length);
     for(const [j,p] of g.items.entries()){
@@ -117,7 +130,7 @@ async function check(browser){
     await close();
   }
   await page.locator('nav [href="#compare"]').click();
-  await page.locator(".directory").waitFor();
+  await board("topics",".directory");
   assert.deepEqual(requests,report.requests.map(r=>r.url));
   assert.deepEqual(errors,[]);
   report.finished=new Date().toISOString();
