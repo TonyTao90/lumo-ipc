@@ -2580,6 +2580,11 @@
      "notes": "Fixed issue where cloud clips were not displaying for certain devices"
     },
     {
+     "version": "5.13.1",
+     "date": "2026-07-29",
+     "notes": "Fixed issue where cloud clips were not displaying for certain devices"
+    },
+    {
      "version": "5.13.0",
      "date": "2026-07-23",
      "notes": "This update includes general improvements, bug fixes, and performance enhancements for a more reliable app experience."
@@ -2591,6 +2596,11 @@
     },
     {
      "version": "iOS App Version 5.12.2",
+     "date": "2026-06-11",
+     "notes": "Fixed an issue where some active App Store subscriptions may not have displayed correctly, plus general stability and reliability improvements."
+    },
+    {
+     "version": "iOS App 5.12.2",
      "date": "2026-06-11",
      "notes": "Fixed an issue where some active App Store subscriptions may not have displayed correctly, plus general stability and reliability improvements."
     },

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T12:50:00+08:00",
+ "generated_at": "2026-12-30T01:39:54Z",
  "count": 120,
  "window": "近6个月",
  "manual": true,
@@ -1861,5 +1861,6 @@
    "manual": false,
    "seed": "version_history_6m"
   }
- ]
+ ],
+ "last_checked_at": "2026-12-30T01:39:54Z"
 }

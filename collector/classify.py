@@ -191,7 +191,8 @@ def build_manifest(counted, archive, themes, digest, now, ref, quality=None):
     never added into total/by_priority/by_category."""
     return {
         "schema_version": "1.5.0", "source_package_version": "daily-pipeline",
-        "generated_at": now, "reference_date": ref.isoformat(),
+        "generated_at": now, "last_checked_at": now,
+        "reference_date": ref.isoformat(),
         "total": len(counted), "archive_count": len(archive),
         "grand_total_including_archive": len(counted) + len(archive),
         "counts": {"official": sum(i["type"] == "official" for i in counted),

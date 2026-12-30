@@ -5,7 +5,7 @@ Run from repo root:  python3 collector/pipeline.py
 Validation failures exit non-zero and leave data/ untouched, so bad data is never committed.
 Only public sources; no login/captcha/paywall bypass (see collector.py).
 """
-import json, subprocess, sys
+import json, os, subprocess, sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,11 +41,21 @@ def coverage(sub):
 
 def main():
     WORK.mkdir(exist_ok=True); DATA.mkdir(exist_ok=True)
-    run("collector.py")
-    run("themes_collector.py")
-    run("round3_merge.py")
-    run("enrich_details.py", "--work", "--max-fetch", "400")
-    run("enrich_images.py")
+    # Topics are manual/curated: pipeline never clears or rewrites
+    # data/topics.json. Snapshot it so a failed check_topics run can
+    # restore the previous version while other data commits normally.
+    topics_path = DATA / "topics.json"
+    topics_snapshot = topics_path.read_bytes() if topics_path.exists() else None
+    if os.environ.get("LUMO_SKIP_COLLECT") == "1":
+        # Resume mode: reuse collector/.work/dataset.json from a previous
+        # interrupted run (local recovery; CI always collects fresh).
+        print("LUMO_SKIP_COLLECT=1: reusing .work/dataset.json", flush=True)
+    else:
+        run("collector.py")
+        run("themes_collector.py")
+        run("round3_merge.py")
+        run("enrich_details.py", "--work", "--max-fetch", "400")
+    run("enrich_images.py", "--max-fetch", "800")
 
     items = json.loads((WORK / "dataset.json").read_text(encoding="utf-8"))["items"]
     ref = datetime.now(ZoneInfo("Asia/Shanghai")).date()
@@ -83,7 +93,13 @@ def main():
     if counted_ids & {i["id"] for i in archive}: errors.append("counted/archive overlap")
     for i in items:
         if not i.get("url"): errors.append(f"missing url {i.get('id')}"); break
-        if not i.get("image_url"): errors.append(f"missing image_url {i.get('id')}"); break
+        # No-image records are valid text cards (user rule: 没有配图就
+        # 展示卡片). Brands without an app icon (e.g. 综合论坛) have
+        # no fallback icon; that must not fail the whole daily run
+        # (2026-12-29 manual run died on exactly one such record).
+        if not i.get("image_url") and i.get("image_status") != "none_text_card":
+            i["image_status"] = "none_text_card"
+            i.setdefault("image_note", "无")
         if not i.get("category") or i.get("priority") not in ("P0", "P1", "P2", "P3"):
             errors.append(f"missing category/priority {i.get('id')}"); break
         if "is_counted" not in i or not i.get("freshness_status") or not i.get("date_type"):
@@ -167,11 +183,24 @@ def main():
     if curated_errors:
         print("CURATED VALIDATION FAILED:", "; ".join(curated_errors), file=sys.stderr)
         sys.exit(1)
+    # Before finishing, run collector/check_topics.py. On failure restore
+    # only data/topics.json to the previous version; other data still
+    # commits normally (user rule 2026-12-29).
+    topics_check = subprocess.run(
+        [sys.executable, str(HERE / "check_topics.py")],
+        cwd=ROOT, capture_output=True, text=True)
+    print(topics_check.stdout.strip())
+    if topics_check.returncode != 0:
+        print("check_topics FAILED, restoring previous topics.json:",
+              topics_check.stdout.strip(), topics_check.stderr.strip(),
+              file=sys.stderr)
+        if topics_snapshot is not None:
+            topics_path.write_bytes(topics_snapshot)
     topics_report, topics_errors = validate_topics()
     print("topics:", json.dumps(topics_report, ensure_ascii=False))
     if topics_errors:
-        print("TOPICS VALIDATION FAILED:", "; ".join(topics_errors), file=sys.stderr)
-        sys.exit(1)
+        print("TOPICS VALIDATION FAILED (previous version kept):",
+              "; ".join(topics_errors), file=sys.stderr)
     def dump(name, subset):
         dump_dataset(DATA, name, subset, now)
     dump("official.json", official); dump("voice.json", voice); dump("themes.json", themes)
@@ -193,6 +222,14 @@ def main():
         "brand_translation_guard": "brand names placeholder-protected; Ring never 响铃",
     })
     (DATA / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Daily heartbeat: proves the scheduled check ran even when curated
+    # content is unchanged. Front end may display last_checked_at as
+    # 数据更新/检查日期. Workflow commits this file every run.
+    (DATA / "daily-status.json").write_text(json.dumps({
+        "last_checked_at": now, "reference_date": ref.isoformat(),
+        "status": "ok", "total": len(counted),
+        "archive_count": len(archive), "curated": curated_report,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"total": len(counted), "archive_count": len(archive), "counts": manifest["counts"],
                       "by_theme": manifest["by_theme"]}, ensure_ascii=False))
 

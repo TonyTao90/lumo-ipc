@@ -1,0 +1,44 @@
+{
+  "last_checked_at": "2026-12-30T01:39:54Z",
+  "reference_date": "2026-12-30",
+  "status": "ok",
+  "total": 3136,
+  "archive_count": 2025,
+  "curated": {
+    "picks": 120,
+    "pains_issues": 11,
+    "picks_manual": 23,
+    "image_cleared": [
+      "word-lorex-1-3-5-playback",
+      "word-aosu-5-12-40-mute",
+      "word-eufy-6-1-60-data",
+      "word-aosu-5-12-40-2x",
+      "word-aosu-5-12-40-dual-lens",
+      "word-wyze-3-27-dark",
+      "word-wyze-3-27-tablet",
+      "word-lorex-1-3-5-ai-search",
+      "word-ezviz-7-6-12-share",
+      "word-reolink-4-65-ff"
+    ],
+    "picks_by_feature": {
+      "直播": 19,
+      "其他": 30,
+      "通知": 7,
+      "回放": 13,
+      "基站": 7,
+      "安全报告": 13,
+      "配网": 13,
+      "跨镜追踪": 5,
+      "检测": 6,
+      "隐私": 7
+    },
+    "theme_latest": {
+      "基站": "2026-12-24",
+      "跨镜追踪": "2026-12-17",
+      "安全报告": "2026-12-24"
+    },
+    "seed_source": "word_part6",
+    "picks.json": "unchanged items, heartbeat timestamp updated",
+    "pains.json": "unchanged items, heartbeat timestamp updated"
+  }
+}
