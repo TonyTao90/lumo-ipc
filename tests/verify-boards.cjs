@@ -41,7 +41,7 @@ async function check(browser){
     const heading=page.locator(".deskHeading");
     report.requests.push({method:res.request().method(),url:res.url(),status:res.status(),type:res.request().resourceType(),
       etag:res.headers().etag,bytes:bytes.length,responseSHA256:sha(bytes),gitSHA256:sha(file),
-      generated_at:data.generated_at,reference_date:data.reference_date,heading:await heading.innerText(),
+      generated_at:data.generated_at,last_checked_at:data.last_checked_at,reference_date:data.reference_date,heading:await heading.innerText(),
       brands:await page.locator('.brandBar a[href*="?brand="]').count()});
     if(name==="topics"){
       for(const topic of data.items||data.topics){
@@ -50,7 +50,7 @@ async function check(browser){
       }
       return;
     }
-    assert.equal(await heading.locator("time").getAttribute("datetime"),data.generated_at);
+    assert.equal(await heading.locator("time").getAttribute("datetime"),data.last_checked_at||data.generated_at);
     const note=await heading.locator("p").innerText();
     assert.ok(note.startsWith(`${data.count} ${name==="picks"?"条变化":"组问题"}`));
     if(name==="picks"){

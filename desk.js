@@ -184,8 +184,9 @@ function changeCard(r,hero=false){
 }
 const updateClock=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
 function boardHeading(data,visible,isPicks){
-  const stamp=data.generated_at?updateClock.format(new Date(data.generated_at)):"";
-  const updated=stamp?`<time datetime="${esc(data.generated_at)}">${L("数据更新","Updated")} ${esc(stamp)}</time>`:"";
+  const timestamp=data.last_checked_at||data.generated_at;
+  const stamp=timestamp?updateClock.format(new Date(timestamp)):"";
+  const updated=stamp?`<time datetime="${esc(timestamp)}">${L("数据更新","Updated")} ${esc(stamp)}</time>`:"";
   const n=visible===data.count?visible:`${visible} / ${data.count}`;
   const until=data.reference_date&&!stamp.startsWith(data.reference_date)?
     L(`截至 ${data.reference_date}，`,`As of ${data.reference_date}. `):"";

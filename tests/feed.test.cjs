@@ -46,14 +46,22 @@ test("only requests a selected board; concurrent requests share a single fetch",
 test("compare keeps the last complete snapshot if a path, brand or source is invalid",async()=>{
   const {run,storage}=browser();
   const good=await run(`loadBoard("topics")`);
-  for(const mutate of [
+  const current=Array.isArray(good.data.items);
+  const mutations=current?[
+    t=>t.rows=[],
+    t=>t.rows[1]=t.rows[0],
+    t=>t.rows[0].steps=[],
+    t=>t.rows[0].urls=["bad URL"],
+    t=>t.rows[0].steps[0].image="javascript:void(0)"
+  ]:[
     t=>t.brands.pop(),
     t=>t.brands[1]=t.brands[0],
     t=>t.brands[0].steps_zh=[],
     t=>t.brands[0].screenshots[0].source_url="https://other.example/",
     t=>t.brands[0].screenshots[0].url="javascript:void(0)"
-  ]){
-    const page=browser((_,d)=>mutate(d.topics.find(t=>t.id==="add_camera")),storage);
+  ];
+  for(const mutate of mutations){
+    const page=browser((_,d)=>mutate(current?d.items.find(t=>t.id==="add-camera"):d.topics.find(t=>t.id==="add_camera")),storage);
     const result=await page.run(`loadBoard("topics")`);
     assert.equal(result.stale,true);
     assert.deepEqual(structuredClone(result.data),good.data);
@@ -64,10 +72,12 @@ test("search matches current topic titles, models and both camera paths by brand
   const {run}=browser();
   await run(`loadBoard("topics")`);
   const ids=q=>Array.from(run(`searchResults(${JSON.stringify(q)})`),r=>r.id);
-  for(const q of ["IPC配网","Tapo 首页直连","Arlo 从基站添加摄像机","eufy SoloCam E20"])
+  const topics=data("data/topics.json");
+  const queries=topics.items?["Reolink 从首页添加","Tapo 从基站添加","Wyze 直连"]:["Tapo 首页直连","Arlo 从基站添加摄像机","eufy SoloCam E20"];
+  for(const q of ["IPC配网",...queries])
     assert.ok(ids(q).includes("add-camera"),q);
-  assert.deepEqual(ids("Wyze 添加摄像机"),[]);
-  for(const t of data("data/topics.json").topics)assert.ok(ids(t.topic_zh).includes(t.id.replace("_","-")));
+  assert.deepEqual(ids(topics.items?"Arlo 添加摄像机":"Wyze 添加摄像机"),[]);
+  for(const t of topics.items||topics.topics)assert.ok(ids(t.title_zh||t.topic_zh).includes(t.id.replace("_","-")));
 });
 
 test("unbounded picks restore synchronously and reuse an unchanged snapshot",async()=>{
@@ -101,7 +111,7 @@ test("a bad deployment preserves both last good snapshots independently across r
   await run(`Promise.all([loadBoard("picks"),loadBoard("pains")])`);
   for(const corrupt of [
     ()=>{throw Error("offline")},(_,d)=>d.items.pop(),(_,d)=>d.items[1]=d.items[0],
-    (_,d)=>d.generated_at="not a date",
+    (_,d)=>d.generated_at="not a date",(_,d)=>d.last_checked_at="not a date",
     (f,d)=>f.endsWith("picks.json")?d.items[0].check_zh={}:d.items[0].count_30d=-1,
     (f,d)=>f.endsWith("picks.json")?d.items[0].image_note="unknown":d.items[0].items="invalid",
   ]){
@@ -198,6 +208,14 @@ test("both 30-day windows and brand counts reconcile with cleaned community post
   for(const group of pains.items){
     let current=0,previous=0;
     const brands={};
+    for(const p of group.items)assert.ok(p.original_text&&p.title_zh&&/^https:\/\//.test(p.source_url));
+    if(group.manual){
+      assert.equal(group.count_30d,group.items.length,group.issue);
+      assert.equal(new Set(group.items.map(p=>p.source_url)).size,group.count_30d,group.issue);
+      for(const p of group.items)brands[p.brand]=(brands[p.brand]||0)+1;
+      assert.deepEqual(group.brands,brands,group.issue);
+      continue;
+    }
     for(const r of voice){
       if(group.issue==="multi_device"?
         !/\b(?:[89]|\d{2,}) cameras\b|multiview|pc and laptop|app for pc/i.test(`${r.title} ${r.excerpt}`):
@@ -210,7 +228,6 @@ test("both 30-day windows and brand counts reconcile with cleaned community post
     }
     assert.deepEqual([group.count_30d,group.brands],[current,brands],group.issue);
     if(group.count_prev_30d!=null&&group.count_prev_30d!=="")assert.equal(group.count_prev_30d,previous,group.issue);
-    for(const p of group.items)assert.ok(p.original_text&&p.title_zh&&/^https:\/\//.test(p.source_url));
   }
 });
 

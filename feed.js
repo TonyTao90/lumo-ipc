@@ -74,7 +74,8 @@ function validateBoard(name,data){
   if(name==="topics")return validateTopics(data);
   const keys=new Set(),picks=name==="picks";
   verify((picks||name==="pains")&&Array.isArray(data?.items)&&data.count===data.items.length&&
-    optionalText(data,["generated_at","reference_date"])&&
+    optionalText(data,["generated_at","last_checked_at","reference_date"])&&
+    (!data.last_checked_at||Number.isFinite(Date.parse(data.last_checked_at)))&&
     (!data.generated_at||Number.isFinite(Date.parse(data.generated_at)))&&
     (!data.reference_date||Number.isFinite(Date.parse(data.reference_date))),name);
   for(const r of data.items){
