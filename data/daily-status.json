@@ -1,9 +1,9 @@
 {
-  "last_checked_at": "2026-12-31T02:01:13Z",
+  "last_checked_at": "2026-12-31T02:38:32Z",
   "reference_date": "2026-12-31",
   "status": "ok",
-  "total": 3137,
-  "archive_count": 2056,
+  "total": 3104,
+  "archive_count": 1918,
   "curated": {
     "picks": 120,
     "pains_issues": 11,
