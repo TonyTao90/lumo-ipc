@@ -2,10 +2,13 @@ name: Daily data collection
 
 on:
   schedule:
-    # 07:07 Asia/Shanghai. Off-the-hour minute: GitHub delays/drops
-    # scheduled runs at minute 0 under load (2026-12-30 07:00 run
-    # never fired). Do not move back to "0 23".
+    # 07:07/07:37/08:07 Asia/Shanghai triple schedule: GitHub dropped
+    # both 2026-12-30 07:00 and 2026-12-31 07:07 single-cron runs
+    # (only manual runs exist). Heartbeat guard below makes repeats
+    # no-op once today's data is committed.
     - cron: "7 23 * * *"
+    - cron: "37 23 * * *"
+    - cron: "7 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -22,14 +25,25 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Skip if today already collected (heartbeat guard)
+        id: guard
+        run: |
+          TODAY=$(TZ=Asia/Shanghai date +%F)
+          REF=$(python3 -c "import json;print(json.load(open('data/daily-status.json')).get('reference_date',''))" 2>/dev/null || echo "")
+          if [ "$REF" = "$TODAY" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Already collected today ($TODAY), skipping repeat schedule."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Collect, freshness-split (counted <=180d vs archive), classify, digest, validate, publish
+        if: steps.guard.outputs.skip != 'true'
         run: |
           set -o pipefail
           python3 collector/pipeline.py 2>&1 | tee /tmp/pipeline.log
       - name: Commit data if changed
+        if: steps.guard.outputs.skip != 'true'
         run: |
           # data/daily-status.json + manifest/picks/pains last_checked_at
           # change every run (heartbeat), so a successful check always

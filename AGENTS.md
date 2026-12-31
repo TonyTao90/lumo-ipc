@@ -271,3 +271,11 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
   在 Actions 页确认 schedule 已启用并手动 dispatch 一次回报 run URL。
 - 前端数据更新日期读 picks.json 的 last_checked_at（或 daily-status.json），
   不要只读 generated_at 的旧值。
+
+## 定时未触发兜底（2026-12-31 事故）
+- 2026-12-31 07:07 定时仍未触发（Actions 只有 2 次手动运行），单 cron 不可靠。
+- 工作流副本改为三重定时 07:07/07:37/08:07（Asia/Shanghai）+ 心跳守卫：
+  当天 daily-status.json 已是今日则后续定时自动跳过。Codex 同步副本到
+  .github/workflows/daily-data.yml 后，须在 Actions 页确认 workflow 未被
+  Disable（⋯ 菜单 Enable workflow），并手动 dispatch 一次回报 run URL。
+- Muse 每日 09:00 检查兜底：定时未跑则当天补跑采集开 PR，不等用户发现。
