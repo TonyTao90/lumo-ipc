@@ -2,10 +2,16 @@ name: Daily data collection
 
 on:
   schedule:
-    # 07:07 Asia/Shanghai. Off-the-hour minute: GitHub delays/drops
-    # scheduled runs at minute 0 under load (2026-12-30 07:00 run
-    # never fired). Do not move back to "0 23".
+    # 07:07 Asia/Shanghai, plus an 08:37 backup slot. Off-the-hour
+    # minutes: GitHub delays/drops scheduled runs under load
+    # (2026-12-30 07:00 and 2026-12-31 07:07 runs never fired; the
+    # workflow only ever ran when dispatched manually). The backup
+    # slot is harmless if the first run already succeeded: the
+    # concurrency group serializes runs and the second run only
+    # refreshes the heartbeat / picks up anything newer.
+    # Do not move back to "0 23".
     - cron: "7 23 * * *"
+    - cron: "37 0 * * *"
   workflow_dispatch:
 
 permissions:
