@@ -22,7 +22,7 @@ function flowImage(key,label,cover=false){
   const large=asset((cover?"408-":largeFrames.has(key)?"816-":"")+key);
   return `<img loading="lazy" decoding="async" srcset="${large} 2x" src="${small}" data-original="${asset(key)}" alt="${esc(label)}">`;
 }
-const pages={home:L("新变化","Changes"),compare:L("竞品做法","Compare"),voice:L("用户吐槽","Feedback")};
+const pages={news:L("行业雷达","News"),home:L("产品更新","Updates"),compare:L("竞品做法","Compare"),voice:L("用户吐槽","Feedback")};
 const compareHeading=L("同一功能，各家怎么做","How each brand does it");
 const meta=r=>[r.brand,r.version,r.date?.replaceAll("-",".")].filter(nonempty).join(" · ");
 let section,brand,study,watch=[],timer;
@@ -135,7 +135,7 @@ document.addEventListener("error",e=>{
     $(".credit span").textContent=L("截图加载失败","Image unavailable");
     return;
   }
-  const picture=img.closest(".preview,.guideArt,.pickPhoto");
+  const picture=img.closest(".preview,.guideArt,.pickPhoto,.newsPhoto");
   if(picture){picture.remove();return}
   if(img.closest(".stepFrame")){
     const item=img.closest("li"),row=item.closest(".pathRow");
@@ -183,19 +183,26 @@ function changeCard(r,hero=false){
     </div>${image}</article>`;
 }
 const updateClock=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+function boardTimes(data){
+  const time=(label,value)=>value?`<time datetime="${esc(value)}">${label} ${updateClock.format(new Date(value))}</time>`:"";
+  const checked=time(L("最近检查","Last checked"),data.last_checked_at);
+  const updated=time(L("内容更新","Content updated"),data.content_updated_at);
+  const generated=!checked&&!updated?time(L("生成时间","Generated"),data.generated_at):"";
+  return checked||updated||generated?`<div class="boardTimes">${checked}${updated}${generated}</div>`:"";
+}
 function boardHeading(data,visible,isPicks){
-  const timestamp=data.last_checked_at||data.generated_at;
-  const stamp=timestamp?updateClock.format(new Date(timestamp)):"";
-  const updated=stamp?`<time datetime="${esc(timestamp)}">${L("数据更新","Updated")} ${esc(stamp)}</time>`:"";
+  const day=value=>value?updateClock.format(new Date(value)).slice(0,10):"";
+  const checked=day(data.last_checked_at),updated=day(data.content_updated_at);
+  const unchanged=isPicks&&checked===day(new Date())&&updated&&updated<checked;
   const n=visible===data.count?visible:`${visible} / ${data.count}`;
-  const until=data.reference_date&&!stamp.startsWith(data.reference_date)?
+  const until=data.reference_date&&checked!==data.reference_date?
     L(`截至 ${data.reference_date}，`,`As of ${data.reference_date}. `):"";
   const note=isPicks?
     L(`${n} 条变化 · 同一版本的不同改动分开计数`,`${n} changes · Each change in a release counts separately`):
     L(`${n} 组问题 · ${until}按社区发帖数统计`,`${n} issues · ${until}Counts reflect community posts`);
-  return `<div class="deskHeading"><div class="line wrap">
-    <h1>${isPicks?L("最近值得看","Worth a look"):L("大家在反馈什么","Community feedback")}</h1>${updated}
-    </div><p>${esc(note)}</p></div>`;
+  return `<div class="deskHeading boardHeading line wrap"><div>
+    <h1>${isPicks?L("产品更新","Product updates"):L("大家在反馈什么","Community feedback")}</h1>
+    <p>${esc(note)}${unchanged?L(" · 今日无新增精选"," · No new picks today"):""}</p></div>${boardTimes(data)}</div>`;
 }
 const features={"":"All","直播":"Live","回放":"Playback","检测":"Detection","通知":"Alerts","隐私":"Privacy","配网":"Setup",
   "基站":"Hub","跨镜追踪":"Cross-camera tracking","安全报告":"Security reports"};
@@ -286,6 +293,48 @@ function issueDetail(id){
     return `<li>${title}<div class="line wrap">${byline(p)}${link}</div>${original}</li>`;
   }).join("");
   modal(g.issue_zh,`${issueStats(g)}${checkText(g.check_zh)}${examples?`<ul class="examples">${examples}</ul>`:""}`,"","issueDetail");
+}
+
+const newsLink=r=>`href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer"`;
+function newsCard(r){
+  const top=r.priority==="P0";
+  const photo=r.image_url?`<figure class="newsPhoto"><img loading="lazy" decoding="async" referrerpolicy="strict-origin"
+    src="${esc(r.image_url)}" alt="${esc(r.image_note)}"></figure>`:"";
+  return `<article class="paper newsCard${top?" priority":""}">
+    <div class="newsMeta">${top?'<b>P0</b>':""}<span>${L(r.category,newsCategories[r.category])}</span>
+      ${r.brands.length?`<span class="newsBrands">${esc(r.brands.join(L("、",", ")))}</span>`:""}</div>
+    <h2><a class="stretch" ${newsLink(r)}>${esc(r.title_zh)}</a></h2>${photo}
+    <p class="newsSummary">${esc(r.summary_zh)}</p>
+    <p class="check"><strong>${L("对设计意味着什么","Design implications")}</strong>${esc(r.why_it_matters_zh)}</p>
+    <footer class="line"><span>${esc(r.source)}</span><time datetime="${r.date}">${r.date.replaceAll("-",".")}</time></footer>
+  </article>`;
+}
+function news(container,data){
+  const active=container.querySelector('[data-category][aria-pressed="true"]')?.dataset.category||"";
+  const sorted=data.items.slice().sort((a,b)=>Number(b.priority==="P0")-Number(a.priority==="P0")||b.date.localeCompare(a.date));
+  const filters=["",...Object.keys(newsCategories)].map(key=>{
+    const n=key?sorted.filter(r=>r.category===key).length:sorted.length;
+    return `<button data-category="${key}" aria-pressed="${key===active}">${key?L(key,newsCategories[key]):L("全部","All")} <span>${n}</span></button>`;
+  }).join("");
+  container.innerHTML=`<div class="deskHeading boardHeading newsHeading line wrap">
+    <div><h1>${L("行业雷达","Industry radar")}</h1><p>${L("IPC 摄像机行业动态与新闻","IP camera industry news and updates")}</p></div>
+    ${boardTimes(data)}</div>
+    <div class="featureBar newsFilters" role="group" aria-label="${L("新闻分类","News category")}">${filters}</div>
+    <section class="newsList"></section>`;
+  const bar=container.querySelector(".newsFilters"),list=container.querySelector(".newsList");
+  function display(key){
+    const items=key?sorted.filter(r=>r.category===key):sorted;
+    list.innerHTML=items.length?`<div class="papers">${items.map(newsCard).join("")}</div>`:
+      `<p class="emptyList" role="status">${L("这个分类暂无新闻","No news in this category yet")}</p>`;
+  }
+  bar.onclick=e=>{
+    const button=e.target.closest("[data-category]");
+    if(!button||button.getAttribute("aria-pressed")==="true")return;
+    bar.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed","false");
+    button.setAttribute("aria-pressed","true");
+    display(button.dataset.category);
+  };
+  display(active);
 }
 
 const studyUrl=(s,b="")=>`#compare/${s.id}${b?"?brand="+brandIds[canonical(b)]:""}`;
@@ -413,8 +462,10 @@ function modal(title,html,id="",mode=""){
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
 }
-const searchLabel=L("搜索变化、竞品做法和吐槽","Search changes, comparisons and feedback");
+const searchLabel=L("搜索新闻、产品更新、竞品做法和吐槽","Search news, updates, comparisons and feedback");
 function hit(r,saved,selected=""){
+  if(r.title_zh&&r.category)return `<a class="hit" ${newsLink(r)}><span>${esc(r.title_zh)}
+    <small>${pages.news} · ${esc(r.source)} · ${r.date}</small></span></a>`;
   const title=r.title||r.change_zh||r.issue_zh;
   const subtitle=r.rows||r.issue?[selected&&brandName(selected),r.rows?pages.compare:pages.voice].filter(Boolean).join(" · "):meta(r);
   const target=r.rows?`href="${studyUrl(r,selected)}"`:`data-act="${r.issue?"issue:"+esc(r.issue):"open:"+esc(r.id)}"`;
@@ -456,7 +507,7 @@ async function picker(saved=false){
   field.oninput=async()=>{
     const query=field.value.trim();
     if(!query){results.replaceChildren();return}
-    const requests=await Promise.allSettled(["picks","pains","topics"].map(boardForPicker));
+    const requests=await Promise.allSettled(Object.keys(boardPaths).map(boardForPicker));
     if(!field.isConnected||field.value.trim()!==query)return;
     const partial=requests.some(r=>r.status==="rejected");
     const rows=searchResults(query);
@@ -587,6 +638,7 @@ function loadBrandIcons(container){
 }
 function fitBrands(){
   const strip=$(".brandStrip"),menu=$(".moreBrands>div");
+  if(!strip)return;
   if(!menu)return loadBrandIcons(strip);
   for(const link of menu.querySelectorAll("[data-overflow]"))strip.append(link);
   while(strip.scrollWidth>strip.clientWidth&&strip.children.length>2){
@@ -606,7 +658,7 @@ async function navigate(refresh=false){
   const [path,query]=location.hash.slice(1).split("?");
   const [view,rawId]=path.split("/");
   const id=studyId(rawId);
-  section=Object.hasOwn(pages,view)?view:"home";
+  section=Object.hasOwn(pages,view)?view:"news";
   if(section!=="home")feature="";
   const needsTopics=section==="compare";
   if(!refresh){
@@ -627,15 +679,15 @@ async function navigate(refresh=false){
 }
 function renderPage(seq,id,query,waiting=false){
   study=section==="compare"?allStudies().find(s=>s.id===id):null;
-  const available=study?unique(study.rows.map(r=>canonical(r.brand))):brandList;
+  const available=section==="news"?[]:study?unique(study.rows.map(r=>canonical(r.brand))):brandList;
   const selected=new URLSearchParams(query).get("brand");
   brand=available.find(b=>brandIds[b]===({"ezviz-us":"ezviz",nest:"google"}[selected]||selected))||"";
   document.title=(study?.title||(section==="compare"?compareHeading:pages[section]))+" · Lumo";
-  $("nav").innerHTML=Object.entries(pages).map(([key,text])=>`<a class="tab ${section===key?"on":""}" ${section===key?'aria-current="page"':""} href="#${key}${brand?"?brand="+brandIds[brand]:""}">${text}</a>`).join("");
+  $("nav").innerHTML=Object.entries(pages).map(([key,text])=>`<a class="tab ${section===key?"on":""}" ${section===key?'aria-current="page"':""} href="#${key}${brand&&key!=="news"?"?brand="+brandIds[brand]:""}">${text}</a>`).join("");
   $("#actions").innerHTML=tool("Search",searchLabel,"search")+tool(hasSaved()?"BookmarkCheck":"Bookmark",L("我的收藏","Saved"),"saved")+
     `<button class="language" data-act="language">${icon("Globe2",16)}${L("EN","中文")}</button>`;
   measureRails=[];
-  main.innerHTML=brandBar(available,study?studyUrl(study):"#"+section)+`<div class="content"></div>`;
+  main.innerHTML=(available.length?brandBar(available,study?studyUrl(study):"#"+section):"")+`<div class="content"></div>`;
   $(".moreBrands")?.addEventListener("toggle",e=>{
     if(e.target.open)loadBrandIcons(e.target);
   });
@@ -652,11 +704,12 @@ function renderPage(seq,id,query,waiting=false){
   renderBoard(content,seq);
 }
 async function renderBoard(content,seq){
-  const name=section==="home"?"picks":"pains";
+  const name={home:"picks",voice:"pains",news:"news"}[section];
   const body=content.querySelector(".boardBody");
   function show(data){
     if(data===rendered)return;
     if(name==="picks")home(body,data);
+    else if(name==="news")news(body,data);
     else body.innerHTML=feedback(data);
     rendered=data;
   }

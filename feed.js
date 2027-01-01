@@ -2,7 +2,9 @@ const fold=s=>String(s).toLowerCase().replace(/[\s.·-]/g,"");
 const brandIndex=new Map();
 const canonical=b=>brandIndex.get(fold(b||""))||b;
 const imageURL=value=>/^https?:\/\/[^\s/]+/i.test(value)?value.replace(/^http:/i,"https:"):"";
-const boardPaths={picks:"data/picks.json",pains:"data/pains.json",topics:"data/topics.json"};
+const boardPaths={picks:"data/picks.json",pains:"data/pains.json",topics:"data/topics.json",news:"data/news.json"};
+const newsCategories={"产品发布":"Launches","公司动态":"Companies","行业展会":"Events","政策法规":"Regulation",
+  "市场数据":"Market data","技术趋势":"Technology","合作并购":"Deals"};
 function verify(condition,part){
   if(!condition)throw Error(`Incomplete Lumo snapshot: ${part}`);
 }
@@ -12,6 +14,24 @@ const count=n=>Number.isSafeInteger(n)&&n>=0;
 const optionalCount=n=>n==null||n===""||count(n);
 const validSource=s=>!s||/^https:\/\/[^\s/]+/i.test(s);
 const strings=a=>Array.isArray(a)&&a.every(nonempty);
+function validateNews(data){
+  const ids=new Set(),urls=new Set();
+  const https=s=>nonempty(s)&&/^https:\/\/[^\s/]+\S*$/i.test(s)&&new URL(s).protocol==="https:";
+  verify(nonempty(data?.schema_version)&&Array.isArray(data.items)&&data.count===data.items.length&&
+    ["generated_at","last_checked_at","content_updated_at"].every(k=>nonempty(data[k])&&Number.isFinite(Date.parse(data[k]))),"news");
+  for(const r of data.items){
+    const date=Date.parse(r.date);
+    verify(nonempty(r.id)&&!ids.has(r.id)&&https(r.source_url)&&!urls.has(r.source_url)&&
+      Object.hasOwn(newsCategories,r.category)&&/^P[0-3]$/.test(r.priority)&&
+      Number.isFinite(date)&&new Date(date).toISOString().slice(0,10)===r.date&&
+      [r.title_zh,r.source,r.summary_zh,r.why_it_matters_zh].every(nonempty)&&strings(r.brands)&&strings(r.tags)&&
+      typeof r.manual==="boolean"&&["无","真实截图","原文配图"].includes(r.image_note)&&
+      (r.image_note==="无"?r.image_url==="":https(r.image_url)),r.id);
+    ids.add(r.id);
+    urls.add(r.source_url);
+  }
+  return data;
+}
 function validateStudyItems(data){
   const ids=new Set();
   const https=s=>nonempty(s)&&/^https:\/\/[^\s/]+\S*$/.test(s);
@@ -71,10 +91,12 @@ function validateTopics(data){
   return data;
 }
 function validateBoard(name,data){
+  if(name==="news")return validateNews(data);
   if(name==="topics")return validateTopics(data);
   const keys=new Set(),picks=name==="picks";
   verify((picks||name==="pains")&&Array.isArray(data?.items)&&data.count===data.items.length&&
-    optionalText(data,["generated_at","last_checked_at","reference_date"])&&
+    optionalText(data,["generated_at","last_checked_at","content_updated_at","reference_date"])&&
+    (!data.content_updated_at||Number.isFinite(Date.parse(data.content_updated_at)))&&
     (!data.last_checked_at||Number.isFinite(Date.parse(data.last_checked_at)))&&
     (!data.generated_at||Number.isFinite(Date.parse(data.generated_at)))&&
     (!data.reference_date||Number.isFinite(Date.parse(data.reference_date))),name);
