@@ -279,3 +279,18 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
   .github/workflows/daily-data.yml 后，须在 Actions 页确认 workflow 未被
   Disable（⋯ 菜单 Enable workflow），并手动 dispatch 一次回报 run URL。
 - Muse 每日 09:00 检查兜底：定时未跑则当天补跑采集开 PR，不等用户发现。
+
+## 内容链与时间字段（2027-01-01）
+- 每日链路：自动采集→新增识别→筛选晋升→中文摘要/设计建议→
+  更新 picks.json/pains.json→自动发布。picks 晋升来源为新 App 版本
+  （完整 What's New）与近 7 天官方博客/发布 P0/P1；只晋升能确定
+  分类的条目，规则模板中文标 analysis_source=rule_template，
+  不确定的列入 uncurated_new_versions，不编造。pains 向既有组追加
+  近 30 天匹配原帖（manual 条目不动），count_30d=len(items)。
+- last_checked_at=最近检查时间（每日心跳）；content_updated_at=
+  实际内容更新时间（精选/吐槽条目变化才更新）。前端须分开显示，
+  无新增如实标注“今日无新增精选”，不得只刷日期冒充更新。
+- 漏跑检测：daily-status.json 记录 missed_days_detected/backfilled；
+  三重定时 07:07/07:37/08:07 守卫按 Asia/Shanghai 日期判断，
+  已采集日跳过（2026-12-31 08:07 定时 17 秒即正确跳过），
+  漏跑日由后续时段/Muse 09:00 检查自动补跑，失败开 Issue 告警。

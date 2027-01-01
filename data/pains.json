@@ -1,28 +1,55 @@
 {
- "generated_at": "2027-01-01T03:54:25Z",
- "reference_date": "2027-01-01",
+ "generated_at": "2027-01-01T00:01:04Z",
+ "last_checked_at": "2027-01-01T00:01:04Z",
+ "content_updated_at": "2027-01-01T00:01:04Z",
  "count": 11,
  "manual": true,
+ "seed_source": "word_part6",
+ "reference_date": "2027-01-01",
  "items": [
   {
    "issue": "offline",
    "issue_zh": "设备离线，却不知道原因",
    "check_zh": "能否说清是断电、断网，还是没有响应",
    "manual": true,
-   "count_30d": 6,
+   "count_30d": 9,
    "count_prev_30d": null,
    "brands": {
-    "Aqara": 3,
-    "eufy": 1,
-    "Wyze": 2
+    "Aqara": 4,
+    "Ring": 2,
+    "Wyze": 2,
+    "eufy": 1
    },
    "items": [
     {
-     "title_zh": "想知道离线是网线断了，还是设备没有响应",
+     "title_zh": "No 离线通知门",
      "brand": "Aqara",
-     "date": "2026-12-15",
-     "original_text": "When a PoE camera shows as offline, it would help to know whether the Ethernet link dropped or the camera stayed on the network but stopped responding in Aqara Home. Could the G5 Pro show the last Ethernet link-down and reconnect times next to the app’s offline and online times?",
-     "source_url": "https://forum.aqara.com/t/could-the-g5-pro-show-when-its-ethernet-link-dropped/370133"
+     "date": "2026-12-31",
+     "original_text": "When my Aqara smoke detectors and door/window sensors go offline, I do not receive any push notifications on my iPhone, even though all notification settings are enabled. Offline events are recorded in the Security Log,…",
+     "source_url": "https://forum.aqara.com/t/no-offline-push-notifications-for-smoke-detectors-and-door-sensors/375033",
+     "manual": false,
+     "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。",
+     "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。"
+    },
+    {
+     "title_zh": "Ring 门铃",
+     "brand": "Ring",
+     "date": "2026-12-29",
+     "original_text": "After recently charging ring doorbell, works fine for several minutes but then takes itself offline and seems to be 'dead'. After I take it off wall and then plug into charger it's like it 'wakes up' again, works for a few minutes but them…",
+     "source_url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-keeps-shutting-down/6b3417c061170459c94f68d0",
+     "manual": false,
+     "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关。",
+     "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。"
+    },
+    {
+     "title_zh": "Ring 聚光灯 Plus 更新",
+     "brand": "Ring",
+     "date": "2026-12-19",
+     "original_text": "Our Ring outdoor camera stopped working on live mode, it seemed to have gotten stuck whilst trying to do an update. We have totally disconnected it from any power source and tried to do a reset/reboot even removed it from the app, but it wo…",
+     "source_url": "https://community.ring.com/en_GB/conversations/ring-updates/ring-spotlight-cam-plus-failure-to-connect-as-trying-to-do-update/6b26b05659d4a7d93c9357aa",
+     "manual": false,
+     "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。",
+     "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。"
     },
     {
      "title_zh": "所有摄像机突然离线，录像却还能看",
@@ -37,6 +64,13 @@
      "date": "2026-12-16",
      "original_text": "One of my four v4 disconnects occasionally from the WiFi and does not reconnect until power cycled. The Eero hub it connects to is only 15 feet away, while connected the signal strength is strong. When it is disconnected the blue light flashes slowly. All software is up to date.",
      "source_url": "https://forums.wyze.com/t/camera-disconnects-and-needs-to-be-power-cycled/348628"
+    },
+    {
+     "title_zh": "想知道离线是网线断了，还是设备没有响应",
+     "brand": "Aqara",
+     "date": "2026-12-15",
+     "original_text": "When a PoE camera shows as offline, it would help to know whether the Ethernet link dropped or the camera stayed on the network but stopped responding in Aqara Home. Could the G5 Pro show the last Ethernet link-down and reconnect times next to the app’s offline and online times?",
+     "source_url": "https://forum.aqara.com/t/could-the-g5-pro-show-when-its-ethernet-link-dropped/370133"
     },
     {
      "title_zh": "换了手机后，摄像机不断显示离线",
@@ -158,12 +192,19 @@
    "issue_zh": "平板上的摄像机画面太小",
    "check_zh": "平板上能否选择大图，横屏时画面能否铺满",
    "manual": true,
-   "count_30d": 4,
+   "count_30d": 5,
    "count_prev_30d": null,
    "brands": {
-    "Wyze": 4
+    "Wyze": 5
    },
    "items": [
+    {
+     "title_zh": "希望恢复一行一台的大画面",
+     "brand": "Wyze",
+     "date": "2026-12-19",
+     "original_text": "Please add a **Large Stacked View** option to the Wyze app’s **Home** tab on iPad. This option should display one large camera preview per row and let users scroll vertically through their cameras.",
+     "source_url": "https://forums.wyze.com/t/wyze-forum-restore-large-stacked-camera-previews/348681"
+    },
     {
      "title_zh": "更新后收藏页变成小图，还不能放大",
      "brand": "Wyze",
@@ -179,11 +220,14 @@
      "source_url": "https://forums.wyze.com/t/wyze-app-camera-card-style/348645"
     },
     {
-     "title_zh": "希望恢复一行一台的大画面",
+     "title_zh": "Wyze｜**Accessibility : 恢复大， 摄像机 ** 请 **L",
      "brand": "Wyze",
-     "date": "2026-12-19",
-     "original_text": "Please add a **Large Stacked View** option to the Wyze app’s **Home** tab on iPad. This option should display one large camera preview per row and let users scroll vertically through their cameras.",
-     "source_url": "https://forums.wyze.com/t/wyze-forum-restore-large-stacked-camera-previews/348681"
+     "date": "2026-12-17",
+     "original_text": "**Accessibility request: Restore large, stacked camera previews on iPad** Please add a **Large Stacked View** option to the Wyze app’s **Home** tab on iPad. This option should display one large camera preview per row and let users scroll vertically through their cameras.",
+     "source_url": "https://forums.wyze.com/t/accessibility-request-restore-large-stacked-camera-previews-on-ipad/348652",
+     "manual": false,
+     "cause_zh": "可能原因（通用推断）：用户体验与预期存在落差，具体场景见英文原文。",
+     "suggestion_zh": "设计建议：同类反馈聚集时优先复现并公开处理进度。"
     },
     {
      "title_zh": "横屏看多画面，填不满整个屏幕",
@@ -440,6 +484,5 @@
     }
    ]
   }
- ],
- "last_checked_at": "2027-01-01T03:54:25Z"
+ ]
 }

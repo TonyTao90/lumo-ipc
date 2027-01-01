@@ -225,8 +225,26 @@ def main():
     # Daily heartbeat: proves the scheduled check ran even when curated
     # content is unchanged. Front end may display last_checked_at as
     # 数据更新/检查日期. Workflow commits this file every run.
+    prev_status = {}
+    if (DATA / "daily-status.json").exists():
+        try: prev_status = json.loads((DATA / "daily-status.json").read_text(encoding="utf-8"))
+        except Exception: prev_status = {}
+    missed_days = []
+    try:
+        from datetime import date as _date, timedelta as _td
+        prev_ref = _date.fromisoformat(prev_status.get("reference_date") or "")
+        d = prev_ref + _td(days=1)
+        while d < ref:
+            missed_days.append(d.isoformat()); d += _td(days=1)
+    except Exception:
+        pass
     (DATA / "daily-status.json").write_text(json.dumps({
         "last_checked_at": now, "reference_date": ref.isoformat(),
+        "content_updated_at": now if not curated_report.get("no_new_curated_content")
+            else prev_status.get("content_updated_at", prev_status.get("last_checked_at")),
+        "missed_days_detected": missed_days,
+        "backfilled": bool(missed_days),
+        "schedule_slots_asia_shanghai": ["07:07", "07:37", "08:07"],
         "status": "ok", "total": len(counted),
         "archive_count": len(archive), "curated": curated_report,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
