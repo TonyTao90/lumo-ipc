@@ -2309,6 +2309,11 @@
    "source_url": "https://apps.apple.com/us/app/id1577324124",
    "versions": [
     {
+     "version": "5.12.50",
+     "date": "2026-12-31",
+     "notes": "Improvements in version 5.12.50 include:\nFor select devices:\n• Easier device setup and pairing.\n• Smoother live viewing on unstable networks.\n• Fixed occasional missing recordings in the SD card list.\n• Smoother scrolling through recordings.\n• More reliable SD card formatting.\nAlso included:\n• Improved landscape viewing and zone editing.\n• More reliable device sharing.\n• More reliable uploads when submitting feedback."
+    },
+    {
      "version": "5.12.40",
      "date": "2026-12-25",
      "notes": "1. Added support for 2× MicroSD playback on more devices.\n2. The app now remembers your mute setting across recording lists and playback, even after restarting the app.\n3. Improved zoom controls and transitions between wide-angle and telephoto views on dual-lens cameras.\n4. Fixed an issue where some MicroSD recordings appeared under the wrong date."

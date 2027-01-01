@@ -1,32 +1,32 @@
 # Lumo 每日阅读摘要 · 2027-01-01
 
-计入数据 3108 条 = 官方 2573 + 吐槽 535（另有过期/无日期归档 1923 条在 data/archive.json，不计入总数）；基站专题子集 425 条（计入数据的子集，不相加）。
-优先级分布：{'P0': 2, 'P1': 62, 'P2': 886, 'P3': 2158}。Codex 阅读顺序：manifest → 本摘要 → data/*.json 原始条目。
+计入数据 3108 条 = 官方 2573 + 吐槽 535（另有过期/无日期归档 1912 条在 data/archive.json，不计入总数）；基站专题子集 414 条（计入数据的子集，不相加）。
+优先级分布：{'P0': 2, 'P1': 63, 'P2': 873, 'P3': 2170}。Codex 阅读顺序：manifest → 本摘要 → data/*.json 原始条目。
 
 ## 今日必读（P0/P1，品牌限流 Top 20）
 
+- **[P0·80] aosu｜功能更新** aosu · 5.12.50（2026-12-31，App Store US 版本历史）
+  - 英文摘要：Improvements in version 5.12.50 include: For select devices: • Easier device setup and pairing. • Smoother live viewing on unstable networks. • Fixed occasional missing recordings in the SD card list. • Smoother scrolling through recordings…
+  - 中文摘要：aosu：aosu · 5.12.50。Improvements 版本 5.12.50 : 部分设备 :；Easier 设备设置/安装配网；Smoother .；已修复录像 SD 卡列表；Smoother 录像
+  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
+  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://apps.apple.com/us/app/id1577324124#version-5.12.50
 - **[P0·76] eufy｜功能更新** eufy · 6.1.60（2026-12-26，App Store US 版本历史）
   - 英文摘要：· Refreshed AI assistant welcome page on select devices · Data usage reminder before video on mobile networks · Custom welcome light duration on some devices · Alerts when a doorbell SD card is added or removed · Better no-go zone and carpe…
   - 中文摘要：eufy：eufy · 6.1.60。刷新优化 AI 助手欢迎页部分设备；流量用量提醒之前视频移动网络；自定义迎宾灯时长部分设备；提醒门铃 SD 卡已添加被移除；优化禁区
   - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
   - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://apps.apple.com/us/app/id1424956516#version-6.1.60
-- **[P1·76] Wyze｜体验痛点** Fast forward on sd card and slow motion on pc（2026-12-31，Wyze 论坛）
-  - 英文摘要：On the PC, when I watch the motion that I had to pay for (which I don’t think you should have to), it’s too fast. It needs to be able to be slowed down. On the app on my phone, you need to be able to speed it up like a YouTube video. You choose regular speed, 1.5, 2, etc.
-  - 中文摘要：Wyze：快 SD 卡慢 移动。PC, 移动 ( ’ ), ’ 快。 需要 . 手机， 需要 YouTube 视频。 You 选择 , 1.5, 2, .
-  - 可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；多摄像机用户缺少大屏管理端，手机逐台查看效率低。
-  - 设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://forums.wyze.com/t/fast-forward-on-sd-card-and-slow-motion-on-pc/348917
 - **[P1·75] eufy｜基站专题** Need help on how to add cameras to my app only shows my NVR and I have no cameras showing （2026-12-21，eufy 论坛（专题搜索））
   - 英文摘要：Need help on how to add cameras to my app only shows my NVR and I have no cameras showing up
   - 中文摘要：eufy：需要帮助如何 NVR 录像机。需要帮助如何 NVR 录像机
   - 可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关。
   - 设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。
   - 为什么重要：从基站加机的入口与台数口径，决定扩容体验是否顺畅、预期是否被管理好。 原文：https://community.eufy.com/t/need-help-on-ho/5835163
-- **[P0·72] aosu｜功能更新** aosu · 5.12.40（2026-12-25，App Store US 版本历史）
-  - 英文摘要：1. Added support for 2× MicroSD playback on more devices. 2. The app now remembers your mute setting across recording lists and playback, even after restarting the app. 3. Improved zoom controls and transitions between wide-angle and teleph…
-  - 中文摘要：aosu：aosu · 5.12.40。1. 已添加支持 2× MicroSD 回放设备。 2. 设置录像回放， 之后 . 3. 优化变焦角度 …
-  - 设计启示：本地存储要把回放限制（同网络/天数/满盘策略）写在购买与设置环节，免订阅承诺才不落差。
-  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://apps.apple.com/us/app/id1577324124#version-5.12.40
+- **[P1·75] Wyze｜体验痛点** Fast forward on sd card and slow motion on pc（2026-12-31，Wyze 论坛）
+  - 英文摘要：On the PC, when I watch the motion that I had to pay for (which I don’t think you should have to), it’s too fast. It needs to be able to be slowed down. On the app on my phone, you need to be able to speed it up like a YouTube video. You choose regular speed, 1.5, 2, etc.
+  - 中文摘要：Wyze：快 SD 卡慢 移动。PC, 移动 ( ’ ), ’ 快。 需要 . 手机， 需要 YouTube 视频。 You 选择 , 1.5, 2, .
+  - 可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；多摄像机用户缺少大屏管理端，手机逐台查看效率低。
+  - 设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。
+  - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://forums.wyze.com/t/fast-forward-on-sd-card-and-slow-motion-on-pc/348917
 - **[P1·72] Aqara｜体验痛点** FP2 set as a fall monitor（2026-12-31，Aqara 论坛）
   - 英文摘要：The FP2 is setup and working as a fall monitor. A fall is detected in the history but it doesn’t send an alert to the app on iPhone app, please help? Note, the job is the door camera hub.
   - 中文摘要：Aqara：FP2。FP2 设置/安装 . 检测到历史记录 ’ 提醒 , 请帮助 ? 注意， 门摄像机基站
@@ -39,12 +39,6 @@
   - 可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。
   - 设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。
   - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forum.aqara.com/t/no-offline-push-notifications-for-smoke-detectors-and-door-sensors/375033
-- **[P1·69] Wyze｜体验痛点** Train whistle detection（2026-12-31，Wyze 论坛）
-  - 英文摘要：“It would be nice if the doorbell camera detected a train whistle. That way, I would know not to travel down the road that is blocked by the train.”
-  - 中文摘要：Wyze：Train 检测。“ 门铃摄像机检测到 . , .”
-  - 可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。
-  - 设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。
-  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forums.wyze.com/t/train-whistle-detection/348916
 - **[P1·69] Aqara｜体验痛点** G100 missing code（2026-12-31，Aqara 论坛）
   - 英文摘要：Hi all, I’ve removed my Camera G100 from Aqara Home and Apple Home, and I can’t add it back because I don’t have the setup code. Is there any way to add it without the code, or can Aqara look it up for me? I’ve emailed…
   - 中文摘要：Aqara：G100 验证码。Hi , ’ 被移除摄像机 G100 Aqara Home Apple Home, ’ ’ 设置/安装验证码。 Is 验证码， Aqara ? ’ …
@@ -63,6 +57,12 @@
   - 可能原因（通用推断）：本地存储/回放限制与免订阅预期落差。
   - 设计建议：剩余天数与满盘策略明示。
   - 为什么重要：用户原声：看情绪强度与具体场景，判断是偶发故障还是体验设计缺陷。 原文：https://community.ring.com/en_GB/conversations/feature-request-board/cant-connect-ring-doorbell-to-new-sky-broadband-wifi/6b35555b7b5df4bcc1f29740
+- **[P1·68] Wyze｜体验痛点** Train whistle detection（2026-12-31，Wyze 论坛）
+  - 英文摘要：“It would be nice if the doorbell camera detected a train whistle. That way, I would know not to travel down the road that is blocked by the train.”
+  - 中文摘要：Wyze：Train 检测。“ 门铃摄像机检测到 . , .”
+  - 可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。
+  - 设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。
+  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forums.wyze.com/t/train-whistle-detection/348916
 - **[P1·67] Wyze｜基站专题** Release Notes & Firmware（2026-12-29，Wyze 帮助中心）
   - 英文摘要：Looking for the Wyze Cam v2 and Wyze Cam Pan webcam firmware? Download it here . Wyze App To update the Wyze app, go to the Google Play Store or the Apple App Store to download the update. Click here to learn more about updating the Wyze ap…
   - 中文摘要：Wyze 的基站专题条目，主题涉及AI增强、绑定基站、本地存储、安全日报、基站专题。英文要点见上方摘要，中文术语对照见标签。
@@ -126,13 +126,13 @@
   - [P2] Wyze Introducing Wyze Battery Cam（2026-10-20）https://support.wyze.com/hc/en-us/articles/57172852976155-Introducing-Wyze-Battery-Cam
   - [P2] Wyze Introducing Wyze Solar Cam（2026-10-20）https://support.wyze.com/hc/en-us/articles/57172884186523-Introducing-Wyze-Solar-Cam
   - [P2] Ring Ring announces smart lock expands 4k camera lineup and introduces new pan tilt 2k indoor camera（2026-10-10）https://ring.com/blog/products-innovation/ring-announces-smart-lock-expands-4k-camera-lineup-and-introduces-new-pan-tilt-2k-indoor-camera
-- **产品更新**：1949 条（P0/P1 1 条）
+- **产品更新**：1965 条（P0/P1 1 条）
   - [P1] 乐橙 Imou 乐橙 Imou · 10.11.0（2026-12-31）https://apps.apple.com/us/app/id1071165451#version-10.11.0
   - [P2] ANNKE ANNKE VISION - General Guide of Watching Cameras on mobile phones by ANNKE VISION App (For New Users)（2026-12-24）https://help.annke.com/hc/en-us/articles/4404600368281-ANNKE-VISION-General-Guide-of-Watching-Cameras-on-mobile-phones-by-ANNKE-VISION-App-For-New-Users
   - [P2] Swann Express Setup — How to Pair Your Recorder Using the Swann Security app（2026-12-22）https://support.swann.com/hc/en-us/articles/29231409855513-Express-Setup-How-to-Pair-Your-Recorder-Using-the-Swann-Security-app
-- **功能更新**：168 条（P0/P1 6 条）
+- **功能更新**：158 条（P0/P1 6 条）
+  - [P0] aosu aosu · 5.12.50（2026-12-31）https://apps.apple.com/us/app/id1577324124#version-5.12.50
   - [P0] eufy eufy · 6.1.60（2026-12-26）https://apps.apple.com/us/app/id1424956516#version-6.1.60
-  - [P0] aosu aosu · 5.12.40（2026-12-25）https://apps.apple.com/us/app/id1577324124#version-5.12.40
   - [P1] SwitchBot Can SwitchBot Al Hub Connect to a 5GHz Network?（2026-12-31）https://support.switch-bot.com/hc/en-us/articles/37794758669079-Can-SwitchBot-Al-Hub-Connect-to-a-5GHz-Network
 - **官方博客**：155 条（P0/P1 0 条）
   - [P3] Reolink Ai security cameras guide（2026-07-16）https://reolink.com/blog/ai-security-cameras-guide
@@ -149,7 +149,7 @@
   - [P1] Ring Can't connect Ring Doorbell to new Sky Broadband WiFi（2026-12-30）https://community.ring.com/en_GB/conversations/feature-request-board/cant-connect-ring-doorbell-to-new-sky-broadband-wifi/6b35555b7b5df4bcc1f29740
   - [P1] Wyze Ad covered entire home screen in a security incident（2026-12-31）https://forums.wyze.com/t/ad-covered-entire-home-screen-in-a-security-incident/348915
   - [P1] 乐橙 Imou Dahua NVR4108HS-EI fan stuck on after firmware update Eng_PN_V5.001.....（2026-12-31）https://ipcamtalk.com/threads/dahua-nvr4108hs-ei-fan-stuck-on-after-firmware-update-eng_pn_v5-001.87174/
-- **基站专题**：159 条（P0/P1 3 条）
+- **基站专题**：158 条（P0/P1 4 条）
   - [P1] eufy Need help on how to add cameras to my app only shows my NVR and I have no cameras showing （2026-12-21）https://community.eufy.com/t/need-help-on-ho/5835163
   - [P1] Wyze Release Notes & Firmware（2026-12-29）https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware
   - [P2] eufy You don't strictly need an SD card in the eufyCam C37 if you connect it to a compatible eu（2026-09-21）https://community.eufy.com/t/small-bird-whic/5822682
@@ -157,11 +157,11 @@
   - [P1] SwitchBot How do I control and schedule devices by voice?（2026-12-29）https://support.switch-bot.com/hc/en-us/articles/45118738195095-How-do-I-control-and-schedule-devices-by-voice
   - [P2] ANNKE Annke Vision-How to find the verification code/encryption password for standalone camera without recorder.（2026-12-21）https://help.annke.com/hc/en-us/articles/48278247682969-Annke-Vision-How-to-find-the-verification-code-encryption-password-for-standalone-camera-without-recorder
   - [P2] Swann How can I tell if some other person is logged into my cameras（2026-12-29）https://support.swann.com/hc/en-us/articles/52947035083673-How-can-I-tell-if-some-other-person-is-logged-into-my-cameras
-- **订阅与价格**：71 条（P0/P1 3 条）
+- **订阅与价格**：69 条（P0/P1 3 条）
   - [P1] SwitchBot Does the AI Art Frame require a subscription for AI features?（2026-12-31）https://support.switch-bot.com/hc/en-us/articles/36306692112279-Does-the-AI-Art-Frame-require-a-subscription-for-AI-features
   - [P1] Wyze Keeps marking false events（2026-12-01）https://forums.wyze.com/t/keeps-marking-false-events/348277
   - [P1] SwitchBot What is AI+ service?（2026-12-28）https://support.switch-bot.com/hc/en-us/articles/46132036487831-What-is-AI-service
-- **行业动态**：59 条（P0/P1 0 条）
+- **行业动态**：56 条（P0/P1 0 条）
   - [P2] SwitchBot SwitchBot Hub 2 Matter Setup (iOS)（2026-12-28）https://support.switch-bot.com/hc/en-us/articles/35214812208023-SwitchBot-Hub-2-Matter-Setup-iOS
   - [P2] SwitchBot What should I do when the SwitchBot Bluetooth devices disconnects from SwitchBot Hubs?（2026-12-28）https://support.switch-bot.com/hc/en-us/articles/7131887006231-What-should-I-do-when-the-SwitchBot-Bluetooth-devices-disconnects-from-SwitchBot-Hubs
   - [P2] SwitchBot SwitchBot Hub 3 / Hub 4 Matter Setup (iOS)（2026-12-30）https://support.switch-bot.com/hc/en-us/articles/28615495530519-SwitchBot-Hub-3-Hub-4-Matter-Setup-iOS
@@ -179,12 +179,12 @@
 
 ## 基站专题动态
 
-专题共 425 条，近30天 242 条；分布 {'AI增强': 209, '本地存储': 216, '安全日报': 17, '从基站添加摄像机': 12, '绑定基站': 15, '跨镜追踪': 1}。
+专题共 414 条，近30天 230 条；分布 {'本地存储': 215, '安全日报': 17, 'AI增强': 199, '从基站添加摄像机': 12, '绑定基站': 15, '跨镜追踪': 1}。
 
+- [P0] aosu 本地存储/安全日报 aosu · 5.12.50 https://apps.apple.com/us/app/id1577324124#version-5.12.50
 - [P0] eufy AI增强/本地存储/安全日报 eufy · 6.1.60 https://apps.apple.com/us/app/id1424956516#version-6.1.60
-- [P1] Wyze 本地存储 Fast forward on sd card and slow motion on pc https://forums.wyze.com/t/fast-forward-on-sd-card-and-slow-motion-on-pc/348917
 - [P1] eufy 从基站添加摄像机 Need help on how to add cameras to my app only shows my NVR and I have no cameras showing  https://community.eufy.com/t/need-help-on-ho/5835163
-- [P0] aosu 本地存储/安全日报 aosu · 5.12.40 https://apps.apple.com/us/app/id1577324124#version-5.12.40
+- [P1] Wyze 本地存储 Fast forward on sd card and slow motion on pc https://forums.wyze.com/t/fast-forward-on-sd-card-and-slow-motion-on-pc/348917
 - [P1] Wyze AI增强/绑定基站/本地存储/安全日报 Release Notes & Firmware https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware
 
 ## 即将到来的发布会/展会

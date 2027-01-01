@@ -1,7 +1,7 @@
 {
-  "last_checked_at": "2027-01-01T00:01:04Z",
+  "last_checked_at": "2027-01-01T10:06:19Z",
   "reference_date": "2027-01-01",
-  "content_updated_at": "2027-01-01T00:01:04Z",
+  "content_updated_at": "2027-01-01T10:06:19Z",
   "missed_days_detected": [],
   "backfilled": false,
   "schedule_slots_asia_shanghai": [
@@ -10,8 +10,8 @@
     "08:07"
   ],
   "status": "ok",
-  "total": 3141,
-  "archive_count": 2050,
+  "total": 3108,
+  "archive_count": 1912,
   "curated": {
     "picks": 120,
     "pains_issues": 11,
@@ -52,10 +52,11 @@
     "uncurated_new_versions": [
       "米家 11.11.202 2026-12-24",
       "Ring 5.122.2 2026-12-28",
+      "aosu 5.12.50 2026-12-31",
       "SwitchBot 10.13.1 2026-12-29"
     ],
     "no_new_curated_content": false,
     "picks.json": "unchanged items, heartbeat timestamp updated",
-    "pains.json": "updated"
+    "pains.json": "unchanged items, heartbeat timestamp updated"
   }
 }
