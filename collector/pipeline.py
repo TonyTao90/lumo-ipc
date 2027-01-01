@@ -196,6 +196,24 @@ def main():
               file=sys.stderr)
         if topics_snapshot is not None:
             topics_path.write_bytes(topics_snapshot)
+    # 行业雷达配图：只取每条新闻原文页自身图片（collector/news_images.py），
+    # 已有有效图与 manual 不覆盖；失败只退回上一版 news.json，其他数据照常。
+    news_path = DATA / "news.json"
+    if news_path.exists():
+        news_snapshot = news_path.read_bytes()
+        news_run = subprocess.run(
+            [sys.executable, str(HERE / "news_images.py")],
+            cwd=ROOT, capture_output=True, text=True)
+        print(news_run.stdout.strip()[-2000:])
+        news_check = subprocess.run(
+            [sys.executable, str(HERE / "check_news.py"), str(news_path)],
+            cwd=ROOT, capture_output=True, text=True)
+        print(news_check.stdout.strip())
+        if news_run.returncode != 0 or news_check.returncode != 0:
+            print("news images/check FAILED, restoring previous news.json:",
+                  news_run.stderr.strip()[-500:], news_check.stdout.strip(),
+                  file=sys.stderr)
+            news_path.write_bytes(news_snapshot)
     topics_report, topics_errors = validate_topics()
     print("topics:", json.dumps(topics_report, ensure_ascii=False))
     if topics_errors:
