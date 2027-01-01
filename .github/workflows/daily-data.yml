@@ -30,9 +30,12 @@ jobs:
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F)
           REF=$(python3 -c "import json;print(json.load(open('data/daily-status.json')).get('reference_date',''))" 2>/dev/null || echo "")
+          echo "guard: today_asia_shanghai=$TODAY last_reference_date=$REF event=${{ github.event_name }}"
           if [ "$REF" = "$TODAY" ] && [ "${{ github.event_name }}" = "schedule" ]; then
             echo "Already collected today ($TODAY), skipping repeat schedule."
             echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$REF" ] && [ "$REF" \< "$TODAY" ]; then
+            echo "::warning::Missed-run backfill: last collected $REF, running now for $TODAY"
           fi
       - uses: actions/setup-python@v5
         with:
