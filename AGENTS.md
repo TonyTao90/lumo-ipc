@@ -294,3 +294,8 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
   三重定时 07:07/07:37/08:07 守卫按 Asia/Shanghai 日期判断，
   已采集日跳过（2026-12-31 08:07 定时 17 秒即正确跳过），
   漏跑日由后续时段/Muse 09:00 检查自动补跑，失败开 Issue 告警。
+
+## 行业雷达 news.json（2027-01-01）
+- 首页栏目「行业雷达」（副标题 IPC 摄像机行业动态与新闻，#news），数据 `data/news.json` 由 Muse 维护，Codex 只渲染。
+- 配图只取每条新闻自身原文页：正文产品/渲染/App/展会图 > og:image；禁 Logo/徽章/无关素材/他文图；验证 HTTPS、宽≥600、防盗链（线上 Referer+浏览器 UA）。`image_note`=真实截图/原文配图/无；无图文字卡；已有有效图与 manual 不覆盖。规则见 docs/news-radar.md。
+- 每日流水线自动跑 collector/news_images.py + check_news.py，失败只退回上一版 news.json。
