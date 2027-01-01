@@ -8,9 +8,13 @@
   images are cleared even on manual items, and reported.
 - picks: no 10-item cap, last 6 months, camera-App feature/interaction/
   UI changes only, bug-fix-only excluded. Curated entries live in
-  collector/picks_curated.json (manual Word seed + Muse-curated from
-  complete version history); daily pipeline never invents Chinese
-  rewrites for new versions — it reports uncurated new versions.
+  collector/picks_curated.json (manual Word seed + Muse-curated).
+  Daily promotion (2027-01-01): new app versions / official-blog
+  items not yet in picks are screened deterministically; only lines
+  matching a known feature keyword (or already-Chinese notes) are
+  promoted with a labelled rule-template Chinese summary, unknown
+  lines are reported uncurated, never guessed. No new content is
+  labelled as such; heartbeat never masquerades as content.
 - pains: count_30d == len(items) exactly (items are the distinct
   original posts of the last 30 days; same author repeating the same
   issue counts once). count_prev_30d is the verified distinct-post
@@ -311,26 +315,202 @@ def _hash(obj):
                         .encode()).hexdigest()[:16]
 
 
+# --- daily promotion: new library/app-history -> picks/pains ---
+FEATURE_KEYWORDS = [
+    ("安全报告", r"daily summary|security report|home brief|ai summary|每日摘要|安全报告|摘要"),
+    ("跨镜追踪", r"cross[- ]camera|跨镜|multi[- ]camera track"),
+    ("基站", r"homebase|home hub|ai hub|base station|基站"),
+    ("回放", r"playback|回放|录像.*倍速|2×|2x"),
+    ("直播", r"live view|live video|直播|双摄|dual[- ]lens|zoom"),
+    ("检测", r"detection|detect|检测|识别|no-go zone"),
+    ("通知", r"notification|alert|提醒|通知"),
+    ("隐私", r"privacy|隐私|共享|share|permission"),
+    ("配网", r"pairing|setup|add device|配网|添加设备|蓝牙设备"),
+]
+CHANGE_TEMPLATES = [
+    (r"daily summary|每日摘要", "每日摘要汇总当天关键事件"),
+    (r"security report|安全报告", "安全报告汇总重点事件"),
+    (r"cross[- ]camera|跨镜", "多台摄像机串联同一人经过"),
+    (r"playback.*2|2×|2x|倍速", "更多设备支持存储卡倍速回放"),
+    (r"mute|静音", "回放静音设置会被记住"),
+    (r"dark mode|暗黑|深色", "更多页面支持深色模式"),
+    (r"bluetooth|蓝牙", "支持自动检索蓝牙设备"),
+    (r"timestamp|时间戳", "首页封面时间戳显示优化"),
+]
+CHECK_BY_FEATURE = {
+    "安全报告": "没报告时，用户知道原因吗", "跨镜追踪": "一眼能看清人从哪来吗",
+    "基站": "接不上时，用户知道原因吗", "回放": "找关键画面要翻多久",
+    "直播": "打开画面要等多久", "检测": "认错时，用户能纠正吗",
+    "通知": "提醒说清是谁触发的吗", "隐私": "分享范围用户看得懂吗",
+    "配网": "下一步该做什么，清楚吗", "其他": "变化用户感知得到吗",
+}
+BUGFIX_ONLY = re.compile(r"bug fix|fixed some bugs|performance improvement|stability improvement|修复.*问题|优化性能", re.I)
+
+def _promote_line(brand, version, date_s, line, source_url):
+    line = line.strip(" ·-•\t")
+    if len(line) < 8 or BUGFIX_ONLY.search(line) and len(line) < 60:
+        return None
+    if EXCLUDED_TOPICS.search(line):
+        return None
+    feature = next((f for f, pat in FEATURE_KEYWORDS if re.search(pat, line, re.I)), None)
+    change = next((c for pat, c in CHANGE_TEMPLATES if re.search(pat, line, re.I)), None)
+    if change is None and re.search(r"[\u4e00-\u9fff]", line):
+        change = re.sub(r"^\d+[.、]\s*", "", line)[:20]
+        feature = feature or "其他"
+    if not feature or not change:
+        return None
+    return {"id": "auto-" + hashlib.sha1(f"{brand}|{version}|{line}".encode()).hexdigest()[:12],
+            "brand": brand, "version": version, "date": date_s,
+            "feature": feature, "change_zh": change[:20],
+            "check_zh": CHECK_BY_FEATURE[feature],
+            "image_url": "", "image_note": "无",
+            "source_url": source_url, "original_text": line,
+            "manual": False, "seed": "daily_promotion",
+            "analysis_source": "rule_template",
+            "suggestion_zh": "设计建议（推断）：入口与状态说明跟随本次变化同步更新。"}
+
+def promote_picks(existing, counted, ref):
+    """Screen new app versions + recent official items into picks."""
+    seen = {(p.get("brand"), p.get("version")) for p in existing}
+    seen_src = {(p.get("source_url") or "").split("#")[0] for p in existing}
+    added, uncurated = [], []
+    hist_path = HERE / "app_version_history.json"
+    if hist_path.exists():
+        hist = json.loads(hist_path.read_text(encoding="utf-8"))
+        apps = list(hist.get("apps", {}).values())
+        if hist.get("wyze"):
+            apps.append({"brand": "Wyze", "source_url": hist["wyze"].get("source_url"),
+                         "versions": hist["wyze"].get("versions", [])})
+        for app in apps:
+            for v in app.get("versions", []):
+                if (app.get("brand"), v.get("version")) in seen:
+                    continue
+                try:
+                    d = date.fromisoformat((v.get("date") or "")[:10])
+                except ValueError:
+                    continue
+                if (ref - d).days > 10 or (ref - d).days < 0:
+                    continue
+                lines = [l for l in re.split(r"\n", v.get("notes") or "") if l.strip()]
+                promoted = [x for x in (_promote_line(app["brand"], v["version"],
+                            v["date"], l, app.get("source_url")) for l in lines) if x]
+                if promoted:
+                    for x in promoted:
+                        x["original_text"] = v.get("notes") or x["original_text"]
+                    added += promoted
+                elif lines and not all(BUGFIX_ONLY.search(l) for l in lines):
+                    uncurated.append(f"{app['brand']} {v['version']} {v['date']}")
+    for i in counted:
+        if i.get("type") != "official" or i.get("priority") not in ("P0", "P1"):
+            continue
+        if i.get("category") not in ("官方博客", "产品发布", "功能更新"):
+            continue
+        try:
+            d = date.fromisoformat((i.get("date") or "")[:10])
+        except ValueError:
+            continue
+        if not (0 <= (ref - d).days <= 7):
+            continue
+        if (i.get("url") or "").split("#")[0] in seen_src:
+            continue
+        x = _promote_line(i.get("brand_canonical"), i.get("date"), i.get("date"),
+                          i.get("title") or "", i.get("url"))
+        if x and len(i.get("excerpt") or "") >= 80:
+            x["original_text"] = i.get("excerpt")
+            added.append(x)
+    # dedupe vs existing change text
+    exist_keys = {(p.get("brand"), p.get("version"), p.get("change_zh")) for p in existing}
+    dedup, seen_k = [], set()
+    for a in added:
+        k = (a["brand"], a["version"], a["change_zh"])
+        if k in exist_keys or k in seen_k:
+            continue
+        seen_k.add(k); dedup.append(a)
+    return dedup, uncurated
+
+PAIN_MATCH = [
+    ("离线", r"offline|离线|disconnect|won't connect|not connecting"),
+    ("认成人", r"false (person|detection)|detects? (animal|pet).*person|误报|认错"),
+    ("不该提醒", r"too many (alerts|notifications)|notification overload|提醒太多"),
+    ("平板", r"tablet|ipad|平板"),
+    ("录像太短", r"clip (too short|length)|recording too short|录像太短"),
+    ("找不到录像", r"no (clip|recording)|missing recording|找不到录像|没有录像"),
+    ("谁触发", r"which device|what triggered|谁触发|触发来源"),
+    ("广告", r"ads? (in|on) (the )?app|advertisement|广告"),
+    ("电脑或电视", r"pc app|desktop|tv app|电脑|电视"),
+    ("电池", r"battery (drain|dies|life)|电池.*没电|耗电"),
+    ("格式化", r"format.*(sd|card)|(sd|card).*format|格式化"),
+]
+
+def promote_pains(pains, counted, ref):
+    """Append new matching voice posts to existing groups (manual items
+    untouched); counts stay == len(items). Returns added count."""
+    voice = _clean_voice(counted)
+    added = 0
+    for g in pains:
+        pat = next((p for k, p in PAIN_MATCH if k in (g.get("issue_zh") or "")), None)
+        if not pat:
+            continue
+        rx = re.compile(pat, re.I)
+        urls = {(it.get("source_url") or "").rstrip("/").lower() for it in g["items"]}
+        cands = []
+        for i in voice:
+            try:
+                d = date.fromisoformat((i.get("date") or "")[:10])
+            except ValueError:
+                continue
+            if not (0 <= (ref - d).days <= 30):
+                continue
+            if (i.get("url") or "").rstrip("/").lower() in urls:
+                continue
+            if rx.search((i.get("title") or "") + " " + (i.get("excerpt") or "")):
+                cands.append(i)
+        cands.sort(key=lambda x: x.get("date") or "", reverse=True)
+        for i in cands[:3]:
+            g["items"].append({
+                "title_zh": i.get("title_zh") or i.get("title"),
+                "brand": i.get("brand_canonical"), "date": i.get("date"),
+                "original_text": i.get("original_text") or i.get("excerpt"),
+                "source_url": i.get("url"), "manual": False,
+                "cause_zh": i.get("cause_zh"), "suggestion_zh": i.get("suggestion_zh")})
+            added += 1
+        if cands:
+            g["items"].sort(key=lambda x: x.get("date") or "", reverse=True)
+            g["count_30d"] = len(g["items"])
+            g["brands"] = dict(Counter(it.get("brand") for it in g["items"]).most_common())
+    return added
+
+
 def write_curated(counted, ref, now):
     curated = load_curated()
     picks, cleared = build_picks(curated, ref)
+    new_picks, uncurated = promote_picks(picks, counted, ref)
+    picks = sorted(picks + new_picks, key=lambda p: (p.get("date") or "", p.get("brand") or ""), reverse=True)
     pains = build_pains(counted, ref, curated.get("pains_seed"), curated.get("pains_user"))
+    pains_added = promote_pains(pains, counted, ref)
     errors = validate_picks(picks, ref) + validate_pains(pains)
     report = {"picks": len(picks), "pains_issues": len(pains),
               "picks_manual": sum(1 for p in picks if p.get("manual")),
               "image_cleared": cleared,
               "picks_by_feature": dict(Counter(p.get("feature") for p in picks)),
               "theme_latest": {t: max((p.get("date") or "" for p in picks if p.get("feature")==t), default=None) for t in THEME_FEATURES},
-              "seed_source": curated.get("seed_source")}
+              "seed_source": curated.get("seed_source"),
+              "new_picks_promoted": len(new_picks),
+              "new_picks": [f"{p['brand']} {p['version']} {p['change_zh']}" for p in new_picks],
+              "pains_posts_added": pains_added,
+              "uncurated_new_versions": uncurated,
+              "no_new_curated_content": not new_picks and not pains_added}
     if errors:
         return report, errors
     for name, payload in (
             ("picks.json", {"generated_at": now, "last_checked_at": now,
+                            "content_updated_at": now,
                             "count": len(picks),
                             "window": "近6个月", "manual": True,
                             "seed_source": curated.get("seed_source"),
                             "items": picks}),
             ("pains.json", {"generated_at": now, "last_checked_at": now,
+                            "content_updated_at": now,
                             "count": len(pains),
                             "manual": True,
                             "seed_source": curated.get("seed_source"),
@@ -348,7 +528,10 @@ def write_curated(counted, ref, now):
                 # run. Refresh timestamps so the site date proves the
                 # check happened (2026-12-30 stale-date incident).
                 old["last_checked_at"] = now
-                old["generated_at"] = now
+                # content_updated_at stays at last real content change;
+                # generated_at mirrors it, never the heartbeat.
+                old.setdefault("content_updated_at", old.get("generated_at"))
+                old["generated_at"] = old["content_updated_at"]
                 if name == "pains.json":
                     old["reference_date"] = ref.isoformat()
                 path.write_text(json.dumps(old, ensure_ascii=False, indent=1),
