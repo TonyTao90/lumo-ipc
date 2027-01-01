@@ -1,0 +1,147 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T10:28:24Z",
+  "last_checked_at": "2027-01-01T10:28:24Z",
+  "content_updated_at": "2027-01-01T10:28:24Z",
+  "columns": {
+    "picks": {
+      "status": "ok",
+      "added": 0,
+      "updated": 0,
+      "deduped": 3,
+      "total": 120,
+      "last_success_at": "2027-01-01T10:28:24Z",
+      "new_items": []
+    },
+    "pains": {
+      "status": "ok",
+      "added": 4,
+      "updated": 0,
+      "deduped": 0,
+      "total": 11,
+      "last_success_at": "2027-01-01T10:28:24Z",
+      "new_items": []
+    },
+    "topics": {
+      "status": "ok",
+      "added": 0,
+      "updated": 0,
+      "deduped": 0,
+      "last_success_at": "2027-01-01T10:28:24Z",
+      "new_items": []
+    },
+    "news": {
+      "status": "ok",
+      "added": 0,
+      "updated": 0,
+      "deduped": 3,
+      "total": 21,
+      "last_success_at": "2027-01-01T10:28:24Z",
+      "new_items": [],
+      "sources": [
+        {
+          "name": "eufy 官方博客",
+          "url": "https://us.eufy.com/blogs/security-camera.atom",
+          "ok": true,
+          "fetched": 30,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "Wyze 官方博客",
+          "url": "https://www.wyze.com/blogs/smart-home.atom",
+          "ok": true,
+          "fetched": 30,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "Lorex 官方博客",
+          "url": "https://www.lorex.com/blogs/news.atom",
+          "ok": true,
+          "fetched": 30,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "Ring 官方博客",
+          "url": "https://ring.com/blog/feed",
+          "ok": true,
+          "fetched": 10,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "Aqara 官方博客",
+          "url": "https://www.aqara.com/en/blog/feed/",
+          "ok": true,
+          "fetched": 0,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/rss/index.xml",
+          "ok": true,
+          "fetched": 10,
+          "kept": 0,
+          "error": null
+        },
+        {
+          "name": "Engadget",
+          "url": "https://www.engadget.com/rss.xml",
+          "ok": true,
+          "fetched": 20,
+          "kept": 0,
+          "error": null
+        }
+      ],
+      "source_success_rate": 1.0
+    }
+  },
+  "total_new": 4,
+  "no_new_streak_days": 0,
+  "alert_no_new_3d": false,
+  "missed_days_detected": [],
+  "restricted_sources": [
+    {
+      "name": "Reddit public JSON",
+      "reason": "403 Blocked without OAuth app credentials; use official Reddit API with user-owned app credentials as a future option"
+    },
+    {
+      "name": "App Store customer reviews RSS",
+      "reason": "Feed returns 200 but zero entries (US/CN/GB tested 2026-12-28); app metadata/release notes via iTunes Lookup still work"
+    },
+    {
+      "name": "Xiaohongshu/Douyin/WeChat",
+      "reason": "Login/anti-scraping restrictions; intentionally not scraped"
+    },
+    {
+      "name": "Arlo Community (community.arlo.com)",
+      "reason": "Board/API pages return 403 or connection dropped (2026-12-28); sitemap_nodes.xml is public but post pages are blocked, so no Arlo community posts collected"
+    },
+    {
+      "name": "Reolink Community (community.reolink.com)",
+      "reason": "Site shows 'System Maintenance' page (2026-12-28); no posts collected"
+    },
+    {
+      "name": "Reolink help center API (support.reolink.com)",
+      "reason": "Zendesk API 403 / connection dropped; round 2 uses reolink.com support-article sitemaps instead (titles/dates only)"
+    },
+    {
+      "name": "Ring Community en locale",
+      "reason": "community.ring.com/en/* topic pages 404; en_GB locale works and is used instead"
+    },
+    {
+      "name": "YouTube channel RSS",
+      "reason": "youtube.com/feeds/videos.xml returned 503 (2026-12-28); retry later or use YouTube Data API with own key"
+    },
+    {
+      "name": "TP-Link/Reolink/Ring/Arlo firmware download areas",
+      "reason": "Reolink robots.txt disallows /firmware/; others are per-model download pages without a public index feed — covered indirectly via support/FAQ sitemaps"
+    }
+  ],
+  "commit_status": "pending_workflow_commit",
+  "deploy_status": "pending_github_pages_after_commit",
+  "note": "提交/部署状态由工作流在 commit 后回写日志；手动运行不算自动更新验收。"
+}

@@ -481,6 +481,48 @@ def promote_pains(pains, counted, ref):
     return added
 
 
+NEW_PAIN_PATTERNS = [
+    ("订阅涨价，用户想退订", "涨价后，用户还觉得值吗", r"subscription.*(price|increase|expensive)|price increase|订阅.*涨价"),
+    ("固件升级后设备异常", "升级前，用户知道风险吗", r"after (the )?(firmware )?update.*(broke|not work|offline|issue)|升级后.*(异常|不能用)"),
+    ("夜视画面看不清", "夜里关键细节看得清吗", r"night vision.*(blurry|dark|poor|unclear)|夜视.*(模糊|看不清)"),
+    ("双向通话延迟明显", "对话延迟，用户能忍多久", r"two[- ]way (audio|talk).*(delay|lag)|通话.*延迟"),
+    ("太阳能充电跟不上", "电量见底前，用户知道吗", r"solar.*(not charging|won't charge)|太阳能.*(充不上|不充电)"),
+    ("隐私担忧，不敢分享", "分享范围，用户看得懂吗", r"privacy concern|who can see|隐私.*担忧"),
+]
+def discover_pain_groups(pains, counted, ref):
+    """新痛点类别：近30天>=2条不同原帖才成组，count==items，manual组不动。"""
+    voice = _clean_voice(counted)
+    used = {(it.get("source_url") or "").rstrip("/").lower()
+            for g in pains for it in g["items"]}
+    existing = {g.get("issue_zh") for g in pains}
+    new_groups = []
+    for issue_zh, check_zh, pat in NEW_PAIN_PATTERNS:
+        if issue_zh in existing:
+            continue
+        rx = re.compile(pat, re.I); cands = []
+        for i in voice:
+            try: d = date.fromisoformat((i.get("date") or "")[:10])
+            except ValueError: continue
+            if not (0 <= (ref - d).days <= 30): continue
+            if (i.get("url") or "").rstrip("/").lower() in used: continue
+            if rx.search((i.get("title") or "") + " " + (i.get("excerpt") or "")):
+                cands.append(i)
+        cands = [c[0] for c in _distinct_posts(cands, {})][:10]
+        if len(cands) < 2:
+            continue
+        items = [{"title_zh": i.get("title_zh") or i.get("title"),
+                  "brand": i.get("brand_canonical"), "date": i.get("date"),
+                  "original_text": i.get("original_text") or i.get("excerpt"),
+                  "source_url": i.get("url"), "manual": False,
+                  "cause_zh": i.get("cause_zh"),
+                  "suggestion_zh": i.get("suggestion_zh")} for i in cands]
+        new_groups.append({"issue": "auto_" + hashlib.sha1(issue_zh.encode()).hexdigest()[:8],
+            "issue_zh": issue_zh[:16], "check_zh": check_zh[:20], "manual": False,
+            "count_30d": len(items), "count_prev_30d": None,
+            "brands": dict(Counter(it["brand"] for it in items).most_common()),
+            "items": items})
+    return pains + new_groups, new_groups
+
 def write_curated(counted, ref, now):
     curated = load_curated()
     picks, cleared = build_picks(curated, ref)
@@ -488,6 +530,8 @@ def write_curated(counted, ref, now):
     picks = sorted(picks + new_picks, key=lambda p: (p.get("date") or "", p.get("brand") or ""), reverse=True)
     pains = build_pains(counted, ref, curated.get("pains_seed"), curated.get("pains_user"))
     pains_added = promote_pains(pains, counted, ref)
+    pains, new_groups = discover_pain_groups(pains, counted, ref)
+    pains_added += sum(g["count_30d"] for g in new_groups)
     errors = validate_picks(picks, ref) + validate_pains(pains)
     report = {"picks": len(picks), "pains_issues": len(pains),
               "picks_manual": sum(1 for p in picks if p.get("manual")),
@@ -497,7 +541,7 @@ def write_curated(counted, ref, now):
               "seed_source": curated.get("seed_source"),
               "new_picks_promoted": len(new_picks),
               "new_picks": [f"{p['brand']} {p['version']} {p['change_zh']}" for p in new_picks],
-              "pains_posts_added": pains_added,
+              "pains_posts_added": pains_added, "new_pain_groups": [g["issue_zh"] for g in new_groups],
               "uncurated_new_versions": uncurated,
               "no_new_curated_content": not new_picks and not pains_added}
     if errors:

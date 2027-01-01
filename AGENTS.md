@@ -299,3 +299,12 @@ Muse 只负责数据，不改 UI 代码。读者是 IPC 摄像机 App 设计师�
 - 首页栏目「行业雷达」（副标题 IPC 摄像机行业动态与新闻，#news），数据 `data/news.json` 由 Muse 维护，Codex 只渲染。
 - 配图只取每条新闻自身原文页：正文产品/渲染/App/展会图 > og:image；禁 Logo/徽章/无关素材/他文图；验证 HTTPS、宽≥600、防盗链（线上 Referer+浏览器 UA）。`image_note`=真实截图/原文配图/无；无图文字卡；已有有效图与 manual 不覆盖。规则见 docs/news-radar.md。
 - 每日流水线自动跑 collector/news_images.py + check_news.py，失败只退回上一版 news.json。
+
+## 四栏目自动更新（2027-01-01 完整修复）
+- 行业雷达每日采集 collector/news_collector.py：品牌官网博客/新闻中心 RSS·Atom + 科技媒体 feed（sources.json news_feeds），相关性过滤、去重、分类、中文摘要/设计启示（rule_template 如实标注）、P0 置顶 7 天过期降级、保留近 6 个月；配图仍只取原文页。指南/促销/门锁类不收。
+- 产品更新 picks 每日晋升、用户吐槽 pains 追加原帖并可发现新痛点类别（近30天≥2条不同原帖成组，count==items）；Reddit/应用商店评论等受限源见 sources.json known_blocked 与每日报告 restricted_sources，不绕过。
+- 竞品做法 topics 每周检查一次（周一或距上次≥7天），其余日记录 skipped_weekly。
+- 四栏目独立运行与心跳（daily-status.json columns）：单栏目失败只退回该栏目上一版；守卫按栏目判断，部分失败只补跑失败栏目（LUMO_ONLY_COLUMNS）；三重定时 06:37/07:07/07:37 Asia/Shanghai，8 点前完成。
+- 每日报告 data/daily-report.json + docs/daily-report.md：各栏目新增/更新/去重、源成功率与失败原因、新增条目链接、提交/部署状态；连续 3 天无新增自动开 Issue 预警并附数据源排查。
+- last_checked_at 与 content_updated_at 分开；无新增如实标注，不只刷日期；manual 不覆盖。
+- 验收：连续观察 3 天定时自行触发+机器人提交+线上更新，手动运行不算通过。Codex 同步 docs/daily-data-workflow.yml 到 .github/workflows/。
