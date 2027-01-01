@@ -140,6 +140,11 @@
    "source_url": "https://apps.apple.com/us/app/id1071165451",
    "versions": [
     {
+     "version": "10.11.0",
+     "date": "2026-12-31",
+     "notes": "1、Bug fixes and performance improvements"
+    },
+    {
      "version": "10.10.2",
      "date": "2026-12-21",
      "notes": "1、Bug fixes and performance improvements"

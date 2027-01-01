@@ -1,21 +1,21 @@
 {
   "schema_version": "1.5.0",
   "source_package_version": "daily-pipeline",
-  "generated_at": "2026-12-31T02:38:32Z",
-  "last_checked_at": "2026-12-31T02:38:32Z",
-  "reference_date": "2026-12-31",
-  "total": 3104,
-  "archive_count": 1918,
-  "grand_total_including_archive": 5022,
+  "generated_at": "2027-01-01T03:54:25Z",
+  "last_checked_at": "2027-01-01T03:54:25Z",
+  "reference_date": "2027-01-01",
+  "total": 3108,
+  "archive_count": 1923,
+  "grand_total_including_archive": 5031,
   "counts": {
-    "official": 2571,
-    "voice": 533,
-    "themes": 420
+    "official": 2573,
+    "voice": 535,
+    "themes": 425
   },
   "archive_counts": {
-    "official": 1095,
-    "voice": 823,
-    "themes": 511
+    "official": 1094,
+    "voice": 829,
+    "themes": 520
   },
   "freshness_policy": {
     "counted_max_age_days": 180,
@@ -24,61 +24,59 @@
     "bulk_update_rule": "help-center updated_at / sitemap lastmod only count as a fresh update when content_hash changed vs previous snapshot or item is new"
   },
   "by_freshness": {
-    "fresh": 1677,
-    "recent": 920,
-    "aging": 507,
-    "stale": 1421,
+    "fresh": 1668,
+    "recent": 893,
+    "aging": 547,
+    "stale": 1426,
     "undated": 497
   },
   "by_freshness_counted": {
-    "fresh": 1677,
-    "recent": 920,
-    "aging": 507
+    "fresh": 1668,
+    "recent": 893,
+    "aging": 547
   },
   "by_archive_reason": {
-    "stale_over_180_days": 1421,
+    "stale_over_180_days": 1426,
     "undated_unverified": 497
   },
   "by_brand_canonical": {
     "Reolink": 452,
-    "Wyze": 425,
-    "ANNKE": 423,
+    "Wyze": 428,
+    "ANNKE": 424,
     "Swann": 404,
     "SwitchBot": 256,
     "eufy": 186,
     "Amcrest": 179,
     "Lorex": 157,
-    "aosu": 137,
-    "Tapo": 132,
+    "aosu": 136,
+    "Tapo": 133,
     "Arlo": 128,
     "乐橙 Imou": 89,
     "Aqara": 76,
     "Ring": 47,
-    "综合论坛": 5,
+    "综合论坛": 6,
     "萤石（EZVIZ）": 2,
     "Google Home": 2,
-    "海康": 1,
     "米家": 1,
     "Blink": 1,
     "Foscam": 1
   },
   "by_brand": {
     "Reolink": 452,
-    "Wyze": 425,
-    "ANNKE": 423,
+    "Wyze": 428,
+    "ANNKE": 424,
     "Swann": 404,
     "SwitchBot": 256,
     "eufy": 186,
     "Amcrest": 179,
     "Lorex": 157,
-    "aosu": 137,
-    "Tapo": 132,
+    "aosu": 136,
+    "Tapo": 133,
     "Arlo": 128,
     "乐橙 Imou": 89,
     "Aqara": 76,
     "Ring": 47,
-    "综合论坛": 5,
-    "海康": 1,
+    "综合论坛": 6,
     "米家": 1,
     "萤石": 1,
     "Google Home": 1,
@@ -89,69 +87,69 @@
   },
   "by_theme": {
     "cross_camera_tracking": 1,
-    "ai_enhancement": 205,
+    "ai_enhancement": 209,
     "security_daily_report": 17,
-    "local_storage": 215,
+    "local_storage": 216,
     "hub_binding": 15,
     "add_camera_via_hub": 12
   },
   "by_priority": {
     "P2": 886,
-    "P1": 90,
-    "P3": 2126,
+    "P1": 62,
+    "P3": 2158,
     "P0": 2
   },
   "by_category": {
-    "产品更新": 1950,
-    "用户吐槽": 379,
-    "功能更新": 166,
+    "产品更新": 1949,
+    "用户吐槽": 376,
+    "功能更新": 168,
     "基站专题": 159,
-    "官方博客": 154,
-    "体验痛点": 143,
-    "订阅与价格": 70,
-    "行业动态": 60,
+    "官方博客": 155,
+    "体验痛点": 148,
+    "订阅与价格": 71,
+    "行业动态": 59,
     "隐私安全": 12,
     "产品发布": 9,
     "发布会/展会": 2
   },
   "by_category_key": {
-    "product_update": 1950,
-    "user_complaint": 379,
-    "feature_update": 166,
+    "product_update": 1949,
+    "user_complaint": 376,
+    "feature_update": 168,
     "hub_theme": 159,
-    "official_blog": 154,
-    "experience_pain": 143,
-    "subscription_pricing": 70,
-    "industry": 60,
+    "official_blog": 155,
+    "experience_pain": 148,
+    "subscription_pricing": 71,
+    "industry": 59,
     "privacy_security": 12,
     "product_launch": 9,
     "event_expo": 2
   },
   "by_source": {
     "Swann 帮助中心": 400,
-    "ANNKE 帮助中心": 386,
+    "ANNKE 帮助中心": 387,
     "Wyze 帮助中心": 339,
-    "SwitchBot 帮助中心": 217,
+    "SwitchBot 帮助中心": 215,
     "eufy 论坛": 182,
     "Amcrest 帮助中心": 179,
     "Reolink 支持文章 sitemap 2": 160,
     "Lorex 官网/帮助": 150,
     "Reolink 支持文章 sitemap": 141,
-    "aosu 论坛": 134,
-    "Tapo 官网 US FAQ/博客/产品": 100,
+    "aosu 论坛": 133,
+    "Tapo 官网 US FAQ/博客/产品": 101,
     "Reolink 产品页": 90,
     "Imou 官网": 87,
-    "Wyze 论坛": 76,
+    "Wyze 论坛": 79,
     "Aqara 论坛": 70,
     "Arlo 产品页": 61,
     "Arlo 支持/产品页": 54,
     "Reolink 博客": 52,
-    "SwitchBot 帮助中心（专题搜索）": 38,
+    "SwitchBot 帮助中心（专题搜索）": 40,
     "ANNKE 社区": 35,
     "Tapo 官网 US FAQ/博客/产品（专题）": 30,
     "Ring 博客": 30,
-    "Ring 社区 (en_GB)": 16,
     "App Store US 版本历史": 16,
+    "Ring 社区 (en_GB)": 16,
     "Reolink YouTube RSS": 8,
     "IPCamTalk": 7,
     "Arlo 官方新闻/文章": 7,
@@ -169,90 +167,90 @@
     "TP-Link 支持": 1
   },
   "enrichment": {
-    "thin_counted": 354,
-    "thin_rate_counted": 0.114,
+    "thin_counted": 335,
+    "thin_rate_counted": 0.1078,
     "thin_themes": 22,
     "by_status": {
-      "not_needed": 1878,
-      "ok": 896,
-      "failed": 27,
-      "robots_disallowed": 48,
-      "skipped_budget": 254,
+      "not_needed": 1873,
+      "ok": 927,
+      "failed": 7,
+      "robots_disallowed": 214,
+      "skipped_budget": 86,
       "ok_verified_cache": 1
     },
-    "with_gallery_images": 1665,
+    "with_gallery_images": 1691,
     "note": "thin = sitemap/list-only record without a real body excerpt; detail enrichment fetches the original page (robots honoured, cached in collector/enrichment_cache.json). Fallback images remain labelled and are never item screenshots."
   },
   "analysis_zh": {
     "all_counted": {
-      "total": 3104,
-      "summary_zh": 3104,
+      "total": 3108,
+      "summary_zh": 3108,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 3104,
-      "cause_zh_voice": 533,
-      "voice_total": 533,
+      "suggestion_zh": 3108,
+      "cause_zh_voice": 535,
+      "voice_total": 535,
       "cause_zh_voice_pct": 100.0
     },
     "p0_p1": {
-      "total": 92,
-      "summary_zh": 92,
+      "total": 64,
+      "summary_zh": 64,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 92,
-      "cause_zh_voice": 75,
-      "voice_total": 75,
+      "suggestion_zh": 64,
+      "cause_zh_voice": 52,
+      "voice_total": 52,
       "cause_zh_voice_pct": 100.0
     },
     "themes": {
-      "total": 420,
-      "summary_zh": 420,
+      "total": 425,
+      "summary_zh": 425,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 420,
-      "cause_zh_voice": 37,
-      "voice_total": 37,
+      "suggestion_zh": 425,
+      "cause_zh_voice": 40,
+      "voice_total": 40,
       "cause_zh_voice_pct": 100.0
     },
     "voice": {
-      "total": 533,
-      "summary_zh": 533,
+      "total": 535,
+      "summary_zh": 535,
       "summary_zh_pct": 100.0,
-      "suggestion_zh": 533,
-      "cause_zh_voice": 533,
-      "voice_total": 533,
+      "suggestion_zh": 535,
+      "cause_zh_voice": 535,
+      "voice_total": 535,
       "cause_zh_voice_pct": 100.0
     },
     "by_analysis_source": {
-      "glossary_rule": 1283,
-      "template": 1820,
+      "glossary_rule": 1300,
+      "template": 1807,
       "curated": 1
     },
     "by_analysis_confidence": {
-      "medium": 837,
-      "low": 1820,
-      "high": 447
+      "medium": 847,
+      "low": 1807,
+      "high": 454
     },
-    "title_zh": 3104,
+    "title_zh": 3108,
     "title_zh_pct": 100.0,
     "by_image_status": {
-      "real": 1410,
-      "none_text_card": 1633,
+      "real": 1415,
+      "none_text_card": 1632,
       "product": 61
     },
-    "text_card_count": 1633,
-    "gallery_coverage": 1665,
+    "text_card_count": 1632,
+    "gallery_coverage": 1691,
     "note": "summary_zh/cause_zh/suggestion_zh are Muse's data-layer analysis; curated = hand-written (collector/analysis_curated.json), glossary_rule = domain glossary + rules, template = thin-record topic summary. Rule output is not human translation. cause_zh is inference labelled 可能原因； official items have empty cause_zh."
   },
   "data_quality": {
     "dedupe": {
-      "removed": 1345,
+      "removed": 1346,
       "removed_counted": 0,
-      "removed_archive": 1345,
+      "removed_archive": 1346,
       "by_brand": {
         "Amcrest": 252,
-        "Tapo": 208,
+        "Tapo": 207,
         "Wyze": 162,
         "萤石（EZVIZ）": 157,
-        "SwitchBot": 106,
-        "乐橙 Imou": 87,
+        "SwitchBot": 107,
+        "乐橙 Imou": 88,
         "Google Home": 48,
         "Blink": 41,
         "Lorex": 33,
@@ -268,14 +266,14 @@
         "Foscam": 24
       },
       "by_rule_hits": {
-        "url_slug": 1221,
+        "url_slug": 1222,
         "title_excerpt": 681,
         "title_excerpt_prefix": 453
       },
       "rules": "same brand + (URL slug ignoring article id/version/pack/locale | exact title+excerpt | App Store app id+version); keeper = richest record, variants kept in duplicate_urls"
     },
     "provenance": {
-      "counted_total": 3104,
+      "counted_total": 3108,
       "missing_by_field": {
         "url": 0,
         "source": 0,
@@ -285,11 +283,11 @@
         "collected_at": 0,
         "content_hash": 0
       },
-      "url_public_http": 3104,
+      "url_public_http": 3108,
       "by_date_type": {
-        "updated": 1576,
-        "published": 1001,
-        "lastmod": 527
+        "updated": 1577,
+        "published": 1002,
+        "lastmod": 529
       },
       "policy": "public sources only; every counted record traceable to a public original URL + source name + date/date_type; no login/CAPTCHA/paywall bypass; usernames minimized; inference labelled （可能原因/设计建议/规则生成/低置信）"
     },
@@ -300,8 +298,8 @@
         "topic_subset_of_search": true
       },
       "AI增强": {
-        "topic": 205,
-        "search": 205,
+        "topic": 209,
+        "search": 209,
         "topic_subset_of_search": true
       },
       "安全日报": {
@@ -310,13 +308,13 @@
         "topic_subset_of_search": true
       },
       "本地存储": {
-        "topic": 215,
+        "topic": 216,
         "search": 608,
         "topic_subset_of_search": true
       },
       "绑定基站": {
         "topic": 15,
-        "search": 16,
+        "search": 15,
         "topic_subset_of_search": true
       },
       "从基站添加摄像机": {
@@ -332,14 +330,14 @@
     },
     "image_provenance": {
       "before": {
-        "same_page_verified": 1466,
-        "brand_fallback": 1633,
-        "same_listing_app_store": 5
+        "same_page_verified": 1467,
+        "brand_fallback": 1632,
+        "same_listing_app_store": 9
       },
       "after": {
-        "same_page_verified": 1466,
-        "brand_fallback": 1633,
-        "same_listing_app_store": 5
+        "same_page_verified": 1467,
+        "brand_fallback": 1632,
+        "same_listing_app_store": 9
       },
       "external_removed": 0,
       "gallery_removed": 0,
@@ -348,8 +346,8 @@
     "brand_translation_guard": "brand names placeholder-protected; Ring never 响铃"
   },
   "digest": {
-    "date": "2026-12-31",
-    "must_read_p0_p1": 92,
+    "date": "2027-01-01",
+    "must_read_p0_p1": 64,
     "files": [
       "data/daily-digest.json",
       "docs/daily-digest.md"
@@ -357,43 +355,43 @@
   },
   "image_coverage": {
     "all": {
-      "total": 3104,
-      "real": 1471,
-      "fallback": 1633,
+      "total": 3108,
+      "real": 1476,
+      "fallback": 1632,
       "none": 0,
-      "real_pct": 47.4
+      "real_pct": 47.5
     },
     "archive": {
-      "total": 1918,
-      "real": 225,
-      "fallback": 1693,
+      "total": 1923,
+      "real": 226,
+      "fallback": 1697,
       "none": 0,
-      "real_pct": 11.7
+      "real_pct": 11.8
     },
     "official": {
-      "total": 2571,
-      "real": 1403,
-      "fallback": 1168,
+      "total": 2573,
+      "real": 1408,
+      "fallback": 1165,
       "none": 0,
-      "real_pct": 54.6
+      "real_pct": 54.7
     },
     "voice": {
-      "total": 533,
+      "total": 535,
       "real": 68,
-      "fallback": 465,
+      "fallback": 467,
       "none": 0,
-      "real_pct": 12.8
+      "real_pct": 12.7
     },
     "themes": {
-      "total": 420,
-      "real": 209,
-      "fallback": 211,
+      "total": 425,
+      "real": 213,
+      "fallback": 212,
       "none": 0,
-      "real_pct": 49.8
+      "real_pct": 50.1
     },
     "by_image_type": {
-      "brand-fallback": 1633,
-      "article": 1360,
+      "brand-fallback": 1632,
+      "article": 1365,
       "product": 61,
       "community": 42,
       "video-thumbnail": 8
