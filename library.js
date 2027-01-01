@@ -120,5 +120,8 @@ function searchResults(query){
       match([row.brand],...common,row.path_zh,...row.steps_zh,...topicModels(row)):
       match([row.brand],...common,row.scene,...row.frames.map(f=>f.label))))hits.push(s);
   }
+  for(const r of boards.get("news")?.items||[]){
+    if(match(r.brands,r.title_zh,r.category,newsCategories[r.category],r.date,r.source,...r.brands,...r.tags))hits.push(r);
+  }
   return hits;
 }

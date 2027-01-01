@@ -18,7 +18,7 @@ function browser(mutate=()=>{},storage=new Map()){
       requests.push(file);
       assert.equal(options.cache,"no-store");
       assert.ok(u.searchParams.get("v"));
-      assert.match(file,/^data\/(picks|pains|topics)\.json$/);
+      assert.match(file,/^data\/(picks|pains|topics|news)\.json$/);
       const result=data(file);
       mutate(file,result);
       return {ok:true,json:()=>result};
@@ -31,7 +31,7 @@ function browser(mutate=()=>{},storage=new Map()){
 
 test("only requests a selected board; concurrent requests share a single fetch",async()=>{
   const {run,requests}=browser();
-  for(const name of ["picks","pains","topics"]){
+  for(const name of ["picks","pains","topics","news"]){
     const [a,b]=await Promise.all([run(`loadBoard("${name}")`),run(`loadBoard("${name}")`)]);
     assert.equal(a,b);
     assert.equal(a.stale,false);
@@ -40,7 +40,28 @@ test("only requests a selected board; concurrent requests share a single fetch",
   for(const name of ["archive","manifest","official","voice","themes","../other"]){
     await assert.rejects(run(`loadBoard("${name}")`),/Incomplete/);
   }
-  assert.deepEqual(requests,["data/picks.json","data/pains.json","data/topics.json"]);
+  assert.deepEqual(requests,["data/picks.json","data/pains.json","data/topics.json","data/news.json"]);
+});
+
+test("news keeps the last valid board and indexes the news source, not design advice",async()=>{
+  const {run,storage}=browser();
+  const {data:good}=await run(`loadBoard("news")`);
+  for(const corrupt of [
+    ()=>{throw Error("offline")},d=>d.count++,d=>d.content_updated_at="bad date",
+    d=>d.items[1].source_url=d.items[0].source_url,d=>d.items[0].source_url="javascript:void(0)",
+    d=>d.items[0].category="other",d=>d.items[0].date="2026-02-31",
+    d=>Object.assign(d.items[0],{image_url:"",image_note:"原文配图"}),
+    d=>Object.assign(d.items[0],{image_url:"https://example.org/a",image_note:"无"})
+  ]){
+    const page=browser((_,d)=>corrupt(d),storage);
+    const result=await page.run(`loadBoard("news")`);
+    assert.equal(result.stale,true);
+    assert.deepEqual(structuredClone(result.data),good);
+  }
+  run('boards.get("news").items[0].why_it_matters_zh="adviceonly"');
+  assert.equal(run('searchResults("adviceonly").length'),0);
+  assert.ok(run('searchResults("行业展会").length')>0);
+  assert.ok(run('searchResults("Tapo").some(r=>r.brands.includes("Tapo"))'));
 });
 
 test("compare keeps the last complete snapshot if a path, brand or source is invalid",async()=>{

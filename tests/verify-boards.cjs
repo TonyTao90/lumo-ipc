@@ -50,7 +50,8 @@ async function check(browser){
       }
       return;
     }
-    assert.equal(await heading.locator("time").getAttribute("datetime"),data.last_checked_at||data.generated_at);
+    assert.deepEqual(await heading.locator("time").evaluateAll(times=>times.map(t=>t.dateTime)),
+      [data.last_checked_at,data.content_updated_at].filter(Boolean));
     const note=await heading.locator("p").innerText();
     assert.ok(note.startsWith(`${data.count} ${name==="picks"?"条变化":"组问题"}`));
     if(name==="picks"){
@@ -87,7 +88,7 @@ async function check(browser){
     await dialog.locator('[data-act="close"]').click();
     await dialog.waitFor({state:"hidden"});
   }
-  const html=await page.goto(site,{waitUntil:"domcontentloaded"});
+  const html=await page.goto(new URL("#home",site).href,{waitUntil:"domcontentloaded"});
   assert.equal(html.status(),200);
   report.document={status:html.status(),url:html.url(),scripts:await page.locator("script[src]").evaluateAll(a=>a.map(s=>s.src))};
   const picks=await board("picks",".change");

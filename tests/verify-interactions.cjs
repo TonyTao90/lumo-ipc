@@ -5,8 +5,8 @@ const assert=require("node:assert/strict");
 const path=require("node:path");
 const site=process.argv[2];
 const topics=structuredClone(require("../data/topics.json"));
-const camera=topics.topics.find(t=>t.id==="add_camera");
-Object.assign(camera.brands[0],{found:false,steps_zh:["未找到"],screenshots:[],screenshot_note:"未找到",source_urls:[]});
+const camera=topics.topics?.find(t=>t.id==="add_camera");
+if(camera)Object.assign(camera.brands[0],{found:false,steps_zh:["未找到"],screenshots:[],screenshot_note:"未找到",source_urls:[]});
 const labels=["全部","直播","回放","检测","通知","隐私","配网","基站","跨镜追踪","安全报告"];
 const photo="https://is1-ssl.mzstatic.com/image/thumb/example/392x696bb.jpg";
 const picks={count:25,items:Array.from({length:25},(_,i)=>({
@@ -48,7 +48,7 @@ async function verify(browser,width,scale){
   });
 
   let release=hold();
-  await page.goto(site);
+  await page.goto(new URL("#home",site).href);
   assert.ok(await count(".skeleton .paper"));
   assert.doesNotMatch(await loc("body").innerText(),/正在加载|Loading/);
   assert.equal(await count(".moreBrands img[src],.moreBrands img[srcset]"),0);
@@ -143,10 +143,19 @@ async function verify(browser,width,scale){
     !r.request().url().startsWith(site)?r.abort():r.fallback());
   await click('nav [href="#compare"]');
   await click('.directory [href="#compare/add-camera"]');
-  const empty=loc(`.brandColumn[data-brand="${camera.brands[0].brand}"] [data-path="${camera.brands[0].path}"]`);
-  assert.equal(await empty.locator(".missing").innerText(),"未找到");
-  assert.equal(await empty.locator("ol,.officialShots,.models,.refLinks").count(),0);
-  await loc(".taskPath").filter({hasText:"截图加载失败"}).first().waitFor();
+  if(camera){
+    const empty=loc(`.brandColumn[data-brand="${camera.brands[0].brand}"] [data-path="${camera.brands[0].path}"]`);
+    assert.equal(await empty.locator(".missing").innerText(),"未找到");
+    assert.equal(await empty.locator("ol,.officialShots,.models,.refLinks").count(),0);
+    await loc(".taskPath").filter({hasText:"截图加载失败"}).first().waitFor();
+  }else{
+    const rows=topics.items.find(t=>t.id==="add-camera").rows;
+    await loc(".pathRow").first().waitFor();
+    assert.equal(await count(".pathRow"),rows.length);
+    for(const step of await loc(".pathRow li").all())await step.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>!document.querySelector(".pathRow .stepFrame"));
+    assert.equal(await count(".pathRow.textPath .caption"),rows.reduce((n,r)=>n+r.steps.length,0));
+  }
   await click(".backLink");
   const cover=loc(".topicCard.setup .guideArt img");
   await cover.scrollIntoViewIfNeeded();
