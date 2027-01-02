@@ -2,13 +2,11 @@ name: Daily data collection
 
 on:
   schedule:
-    # 07:07/07:37/08:07 Asia/Shanghai triple schedule: GitHub dropped
-    # both 2026-12-30 07:00 and 2026-12-31 07:07 single-cron runs
-    # (only manual runs exist). Heartbeat guard below makes repeats
-    # no-op once today's data is committed.
+    # 06:37/07:07/07:37 Asia/Shanghai: 8 点前完成；GitHub 曾丢弃单 cron。
+    # 守卫按栏目判断：全部栏目今日成功才跳过，部分失败只补跑失败栏目。
+    - cron: "37 22 * * *"
     - cron: "7 23 * * *"
     - cron: "37 23 * * *"
-    - cron: "7 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,19 +27,34 @@ jobs:
         id: guard
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F)
-          REF=$(python3 -c "import json;print(json.load(open('data/daily-status.json')).get('reference_date',''))" 2>/dev/null || echo "")
-          echo "guard: today_asia_shanghai=$TODAY last_reference_date=$REF event=${{ github.event_name }}"
-          if [ "$REF" = "$TODAY" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "Already collected today ($TODAY), skipping repeat schedule."
+          MISSING=$(TODAY=$TODAY python3 - <<'PYEOF'
+          import json, os
+          try: d = json.load(open('data/daily-status.json'))
+          except Exception: d = {}
+          if d.get('reference_date') != os.environ['TODAY']:
+              print('ALL')
+          else:
+              cols = d.get('columns', {})
+              bad = [c for c in ('news','picks','pains','topics')
+                     if cols.get(c, {}).get('status') not in ('ok','skipped_weekly')]
+              print(','.join(bad) if bad else 'NONE')
+          PYEOF
+          )
+          echo "guard: today=$TODAY missing_columns=$MISSING event=${{ github.event_name }}"
+          if [ "$MISSING" = "NONE" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "All columns collected today, skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
-          elif [ -n "$REF" ] && [ "$REF" \< "$TODAY" ]; then
-            echo "::warning::Missed-run backfill: last collected $REF, running now for $TODAY"
+          elif [ "$MISSING" != "ALL" ] && [ "$MISSING" != "NONE" ]; then
+            echo "::warning::Partial backfill columns: $MISSING"
+            echo "only_columns=$MISSING" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Collect, freshness-split (counted <=180d vs archive), classify, digest, validate, publish
         if: steps.guard.outputs.skip != 'true'
+        env:
+          LUMO_ONLY_COLUMNS: ${{ steps.guard.outputs.only_columns }}
         run: |
           set -o pipefail
           python3 collector/pipeline.py 2>&1 | tee /tmp/pipeline.log
@@ -51,16 +64,26 @@ jobs:
           # data/daily-status.json + manifest/picks/pains last_checked_at
           # change every run (heartbeat), so a successful check always
           # commits and the site date proves the run happened.
-          if git diff --quiet -- data/ docs/daily-digest.md collector/enrichment_cache.json collector/app_version_history.json; then
+          if git diff --quiet -- data/ docs/daily-digest.md docs/daily-report.md collector/enrichment_cache.json collector/app_version_history.json; then
             echo "No data changes."
             exit 0
           fi
           SUMMARY=$(python3 -c "import json;m=json.load(open('data/manifest.json'));print(f\"total={m['total']} official={m['counts']['official']} voice={m['counts']['voice']} themes={m['counts']['themes']} archive_excluded={m.get('archive_count',0)}\")")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/daily-digest.md collector/enrichment_cache.json collector/app_version_history.json
+          git add data/ docs/daily-digest.md docs/daily-report.md collector/enrichment_cache.json collector/app_version_history.json
           git commit -m "data: daily collection $SUMMARY"
           git push
+      - name: Alert on 3-day no-new streak
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ALERT=$(python3 -c "import json;print(json.load(open('data/daily-report.json')).get('alert_no_new_3d'))" 2>/dev/null || echo False)
+          if [ "$ALERT" = "True" ]; then
+            gh issue create --title "data: 连续3天无新增内容，数据源排查预警" --label muse-data \
+              --body "见 data/daily-report.json 的 source_audit 与各栏目源成功率。Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
+          fi
       - name: Alert on failure (open issue, never silent)
         if: failure()
         env:
