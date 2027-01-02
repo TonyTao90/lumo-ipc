@@ -32,6 +32,21 @@ function validateNews(data){
   }
   return data;
 }
+// The report starts before the news fetch finishes. Match the Shanghai day, not the exact second.
+function newsAdditions(data,report){
+  const column=report?.columns?.news;
+  if(column?.status!=="ok"||column.total!==data.count||!count(column.added)||
+    !Number.isFinite(column.source_success_rate)||column.source_success_rate<=0||column.source_success_rate>1||
+    !Array.isArray(column.new_items)||column.new_items.length!==column.added)return null;
+  const day=value=>nonempty(value)&&Number.isFinite(Date.parse(value))?
+    new Date(value).toLocaleDateString("sv-SE",{timeZone:"Asia/Shanghai"}):"";
+  const checked=day(data.last_checked_at),updated=day(data.content_updated_at);
+  if(!checked||report.date!==checked||day(report.last_checked_at)!==checked||day(column.last_success_at)!==checked||
+    !updated||updated>checked||(column.added&&updated!==checked))return null;
+  const urls=new Set(data.items.map(item=>item.source_url));
+  if(!column.new_items.every(item=>urls.delete(item?.source_url)))return null;
+  return column.added;
+}
 function validateStudyItems(data){
   const ids=new Set();
   const https=s=>nonempty(s)&&/^https:\/\/[^\s/]+\S*$/.test(s);
@@ -133,16 +148,18 @@ function cachedBoard(name){
   }
   return boards.get(name);
 }
+async function fetchSnapshot(path){
+  const res=await fetch(`${path}?v=${Date.now()}`,{cache:"no-store",signal:AbortSignal.timeout(8000)});
+  if(!res.ok)throw Error(`${path}: ${res.status}`);
+  return res.json();
+}
 async function loadBoard(name){
   verify(Object.hasOwn(boardPaths,name),name);
   if(inflight.has(name))return inflight.get(name);
   const previous=cachedBoard(name);
   const request=async()=>{
     try{
-      const path=boardPaths[name];
-      const res=await fetch(`${path}?v=${Date.now()}`,{cache:"no-store",signal:AbortSignal.timeout(8000)});
-      if(!res.ok)throw Error(`${path}: ${res.status}`);
-      const data=validateBoard(name,await res.json());
+      const data=validateBoard(name,await fetchSnapshot(boardPaths[name]));
       recheck.delete(name);
       staleBoards.delete(name);
       // Reuse the same object so an unchanged refresh never resets the reader's view.

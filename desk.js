@@ -309,9 +309,18 @@ function newsCard(r){
     <footer class="line"><span>${esc(r.source)}</span><time datetime="${r.date}">${r.date.replaceAll("-",".")}</time></footer>
   </article>`;
 }
+function setNewsTime(container,data,report){
+  const added=newsAdditions(data,report);
+  const time=container.querySelector(".newsHeading time");
+  time.dateTime=added===0?data.last_checked_at:data.content_updated_at;
+  const date=new Date(time.dateTime).toLocaleDateString(L("zh-CN","en-US"),
+    {timeZone:"Asia/Shanghai",month:L("long","short"),day:"numeric"});
+  if(added===null)time.textContent=L(`最近更新于 ${date}`,`Last updated ${date}`);
+  else if(added===0)time.textContent=L(`${date}已检查 · 暂无新增`,`Checked ${date} · No new items`);
+  else time.textContent=L(`${date}更新 · 新增 ${added} 条`,`Updated ${date} · ${added} new ${added===1?"item":"items"}`);
+}
 function news(container,data){
   const active=container.querySelector('[data-category][aria-pressed="true"]')?.dataset.category||"";
-  const updated=new Date(data.content_updated_at).toLocaleDateString(L("zh-CN","en-US"),{timeZone:"Asia/Shanghai",dateStyle:"long"});
   const sorted=data.items.slice().sort((a,b)=>Number(b.priority==="P0")-Number(a.priority==="P0")||b.date.localeCompare(a.date));
   const filters=["",...Object.keys(newsCategories)].map(key=>{
     const n=key?sorted.filter(r=>r.category===key).length:sorted.length;
@@ -319,9 +328,10 @@ function news(container,data){
   }).join("");
   container.innerHTML=`<div class="deskHeading boardHeading newsHeading line wrap">
     <div><h1>${L("行业雷达","Industry radar")}</h1><p>${L("IPC 摄像机行业动态与新闻","IP camera industry news and updates")}</p></div>
-    <div class="boardTimes"><time datetime="${esc(data.content_updated_at)}">${L("最新更新于","Last updated")} ${updated}</time></div></div>
+    <div class="boardTimes"><time aria-live="polite"></time></div></div>
     <div class="featureBar newsFilters" role="group" aria-label="${L("新闻分类","News category")}">${filters}</div>
     <section class="newsList"></section>`;
+  setNewsTime(container,data);
   const bar=container.querySelector(".newsFilters"),list=container.querySelector(".newsList");
   function display(key){
     const items=key?sorted.filter(r=>r.category===key):sorted;
@@ -717,6 +727,7 @@ async function renderBoard(content,seq){
   const previous=cachedBoard(name);
   if(previous)show(previous);
   else body.innerHTML=skeleton();
+  const report=name==="news"?fetchSnapshot("data/daily-report.json").catch(()=>null):null;
   let result;
   try{result=await loadBoard(name)}catch{
     if(seq===navigation)body.innerHTML=`<div class="emptyList" role="alert">${L("内容暂时无法加载。","Content unavailable. ")}${retry}</div>`;
@@ -727,6 +738,10 @@ async function renderBoard(content,seq){
   const warning=content.querySelector(".stale");
   if(!result.stale)warning?.remove();
   else if(!warning)body.insertAdjacentHTML("beforebegin",`<p role="status" class="stale">${lastCopy}${retry}</p>`);
+  if(name==="news"){
+    const daily=result.stale?null:await report;
+    if(seq===navigation)setNewsTime(body,result.data,daily);
+  }
 }
 // A restored tab can contain yesterday's DOM even if HTTP caching is disabled.
 let hiddenAt,refreshAfterClose=false;
