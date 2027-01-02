@@ -1,7 +1,7 @@
 # Lumo 每日阅读摘要 · 2027-01-02
 
-计入数据 3107 条 = 官方 2575 + 吐槽 532（另有过期/无日期归档 1920 条在 data/archive.json，不计入总数）；基站专题子集 425 条（计入数据的子集，不相加）。
-优先级分布：{'P0': 2, 'P1': 57, 'P2': 875, 'P3': 2173}。Codex 阅读顺序：manifest → 本摘要 → data/*.json 原始条目。
+计入数据 3100 条 = 官方 2567 + 吐槽 533（另有过期/无日期归档 1920 条在 data/archive.json，不计入总数）；基站专题子集 426 条（计入数据的子集，不相加）。
+优先级分布：{'P0': 2, 'P1': 58, 'P2': 872, 'P3': 2168}。Codex 阅读顺序：manifest → 本摘要 → data/*.json 原始条目。
 
 ## 今日必读（P0/P1，品牌限流 Top 20）
 
@@ -32,18 +32,18 @@
   - 可能原因：本地存储体验落差，可能与卡速/容量不足、满盘停止写入、回放受同网络限制或格式化提示反复出现有关；多摄像机用户缺少大屏管理端，手机逐台查看效率低。
   - 设计建议：存储页明示剩余天数与满盘策略，格式化等破坏性操作给出原因与备份引导。
   - 为什么重要：本地存储是免订阅承诺的兑现方式，回放限制与扩容体验最容易引发落差感。 原文：https://forums.wyze.com/t/fast-forward-on-sd-card-and-slow-motion-on-pc/348917
+- **[P1·71] Wyze｜体验痛点** Motion Warning for Pet Detection（2026-12-28，Wyze 论坛）
+  - 英文摘要：Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “you are being recorded” motion trigger for pet detection as well, not only people detection. We have had a coyote detected as a “pet” in our
+  - 中文摘要：Wyze：移动警告宠物检测。Sorry, ’ . ’ ’ . 请启用 “ ” 移动宠物检测 , 人检测。 We 检测到 “ 宠物 ”
+  - 可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。
+  - 设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。
+  - 为什么重要：AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。 原文：https://forums.wyze.com/t/motion-warning-for-pet-detection/348945
 - **[P1·69] Wyze｜体验痛点** No Motion on Camera（2027-01-01，Wyze 论坛）
   - 英文摘要：I know this has been asked in the past, and though it didn’t receive hundreds of votes or even thousands, I want you to consider carefully. This makes a lot of sense and could be a selling feature for you.
   - 中文摘要：Wyze：No 移动摄像机。, ’ , 想要 . 功能 .
   - 可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。
   - 设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。
   - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forums.wyze.com/t/no-motion-on-camera/348938
-- **[P1·69] Wyze｜体验痛点** Wyze Motion Sensor v.2 devices acting funny when batteries are changed（2027-01-01，Wyze 论坛）
-  - 英文摘要：At the beginning of the year, I replace the batteries on any Wyze device that run on them. With the Wyze motion sensors v2. I noticed that upon changing the batteries they do not sense motion correctly and will randomly trigger the automation that I have tied to them. If this hap
-  - 中文摘要：Wyze：Wyze 移动传感器 .2 设备已变化。开始年， Wyze 设备 . Wyze 移动 2. 移动自动化 .
-  - 可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。
-  - 设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。
-  - 为什么重要：真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。 原文：https://forums.wyze.com/t/wyze-motion-sensor-v-2-devices-acting-funny-when-batteries-are-changed/348935
 - **[P1·69] Ring｜订阅与价格** Ring Video Doorbell 4 – Repeatedly Going Offline, Unreliable and No Longer Fit for Purpose（2027-01-01，Ring 社区 (en_GB)）
   - 英文摘要：Hi I'm hoping someone from Ring can assist me with a very frustrating ongoing issue with my Ring Video Doorbell 4, which I purchased from Amazon UK in February 2023 for £179.99. My doorbell is repeatedly going offline despite my having exha…
   - 中文摘要：Ring 的订阅与价格条目，主题涉及离线、订阅与价格。英文要点见上方摘要，中文术语对照见标签。
@@ -126,11 +126,11 @@
   - [P2] Wyze Introducing Wyze Battery Cam（2026-10-20）https://support.wyze.com/hc/en-us/articles/57172852976155-Introducing-Wyze-Battery-Cam
   - [P2] Wyze Introducing Wyze Solar Cam（2026-10-20）https://support.wyze.com/hc/en-us/articles/57172884186523-Introducing-Wyze-Solar-Cam
   - [P2] Ring Ring announces smart lock expands 4k camera lineup and introduces new pan tilt 2k indoor camera（2026-10-10）https://ring.com/blog/products-innovation/ring-announces-smart-lock-expands-4k-camera-lineup-and-introduces-new-pan-tilt-2k-indoor-camera
-- **产品更新**：1951 条（P0/P1 1 条）
+- **产品更新**：1942 条（P0/P1 1 条）
   - [P1] 乐橙 Imou 乐橙 Imou · 10.11.0（2026-12-31）https://apps.apple.com/us/app/id1071165451#version-10.11.0
   - [P2] Ring Ring · 5.122.2（2026-12-28）https://apps.apple.com/us/app/id926252661#version-5.122.2
   - [P2] Swann NVR-AdvancedX™ series（2026-11-11）https://support.swann.com/hc/en-us/articles/40250163777049-NVR-AdvancedX-series
-- **功能更新**：168 条（P0/P1 5 条）
+- **功能更新**：169 条（P0/P1 5 条）
   - [P0] eufy eufy · 6.1.60（2026-12-26）https://apps.apple.com/us/app/id1424956516#version-6.1.60
   - [P0] aosu aosu · 5.12.50（2026-12-31）https://apps.apple.com/us/app/id1577324124#version-5.12.50
   - [P1] SwitchBot If I Don't Subscribe to the AI+ Service, Will SwitchBot AI Hub Store Events Categorized by Facial Recognition, Vehicles, or Animals?（2027-01-01）https://support.switch-bot.com/hc/en-us/articles/38655910492439-If-I-Don-t-Subscribe-to-the-AI-Service-Will-SwitchBot-AI-Hub-Store-Events-Categorized-by-Facial-Recognition-Vehicles-or-Animals
@@ -141,10 +141,10 @@
 - **发布会/展会**：2 条（P0/P1 1 条）
   - [P1] Aqara How to correctly use the gesture recognition function of Aqara cameras（2026-12-19）https://forum.aqara.com/t/how-to-correctly-use-the-gesture-recognition-function-of-aqara-cameras/371324
   - [P3] Tapo From wi fi 7 to ai 5 must see innovations from tp link at ces 2025（2026-12-09）https://www.tapo.com/us/blog/from-wi-fi-7-to-ai-5-must-see-innovations-from-tp-link-at-ces-2025
-- **体验痛点**：148 条（P0/P1 27 条）
+- **体验痛点**：149 条（P0/P1 28 条）
   - [P1] Wyze Fast forward on sd card and slow motion on pc（2026-12-31）https://forums.wyze.com/t/fast-forward-on-sd-card-and-slow-motion-on-pc/348917
+  - [P1] Wyze Motion Warning for Pet Detection（2026-12-28）https://forums.wyze.com/t/motion-warning-for-pet-detection/348945
   - [P1] Wyze No Motion on Camera（2027-01-01）https://forums.wyze.com/t/no-motion-on-camera/348938
-  - [P1] Wyze Wyze Motion Sensor v.2 devices acting funny when batteries are changed（2027-01-01）https://forums.wyze.com/t/wyze-motion-sensor-v-2-devices-acting-funny-when-batteries-are-changed/348935
 - **用户吐槽**：372 条（P0/P1 17 条）
   - [P1] Ring Can't connect Ring Doorbell to new Sky Broadband WiFi（2026-12-30）https://community.ring.com/en_GB/conversations/feature-request-board/cant-connect-ring-doorbell-to-new-sky-broadband-wifi/6b35555b7b5df4bcc1f29740
   - [P1] eufy What's the Best Way to Save and Keep a Copy of Eufy Camera Videos?（2026-12-30）https://community.eufy.com/t/whats-the-best-way-to-save-and-keep-a-copy-of-eufy-camera-videos/5836179
@@ -168,7 +168,7 @@
 
 ## 痛点升温（近30天 vs 前30天，按问题类型）
 
-- **检测误报/漏报**：近30天 31 条（前30天 4，变化 +27），主要品牌 {'Aqara': 14, 'Wyze': 10, 'eufy': 5, 'Ring': 1, 'aosu': 1}
+- **检测误报/漏报**：近30天 32 条（前30天 4，变化 +28），主要品牌 {'Aqara': 14, 'Wyze': 11, 'eufy': 5, 'Ring': 1, 'aosu': 1}
 - **配网/添加设备**：近30天 21 条（前30天 9，变化 +12），主要品牌 {'Aqara': 8, 'eufy': 3, 'aosu': 3, 'Wyze': 3, '综合论坛': 2}
 - **存储录像**：近30天 13 条（前30天 2，变化 +11），主要品牌 {'eufy': 4, 'Aqara': 4, 'aosu': 3, 'Ring': 1, 'ANNKE': 1}
 - **夜视画质**：近30天 11 条（前30天 2，变化 +9），主要品牌 {'eufy': 8, 'Aqara': 1, 'Wyze': 1, 'aosu': 1}
@@ -179,13 +179,13 @@
 
 ## 基站专题动态
 
-专题共 425 条，近30天 240 条；分布 {'AI增强': 209, '本地存储': 216, '安全日报': 16, '从基站添加摄像机': 12, '绑定基站': 15, '跨镜追踪': 1}。
+专题共 426 条，近30天 240 条；分布 {'AI增强': 210, '本地存储': 216, '安全日报': 16, '从基站添加摄像机': 12, '绑定基站': 15, '跨镜追踪': 1}。
 
 - [P0] eufy AI增强/本地存储/安全日报 eufy · 6.1.60 https://apps.apple.com/us/app/id1424956516#version-6.1.60
 - [P0] aosu 本地存储/安全日报 aosu · 5.12.50 https://apps.apple.com/us/app/id1577324124#version-5.12.50
 - [P1] eufy 从基站添加摄像机 Need help on how to add cameras to my app only shows my NVR and I have no cameras showing  https://community.eufy.com/t/need-help-on-ho/5835163
 - [P1] Wyze 本地存储 Fast forward on sd card and slow motion on pc https://forums.wyze.com/t/fast-forward-on-sd-card-and-slow-motion-on-pc/348917
-- [P1] Wyze AI增强/绑定基站/本地存储/安全日报 Release Notes & Firmware https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware
+- [P1] Wyze AI增强 Motion Warning for Pet Detection https://forums.wyze.com/t/motion-warning-for-pet-detection/348945
 
 ## 即将到来的发布会/展会
 

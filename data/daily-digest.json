@@ -2,24 +2,24 @@
   "date": "2027-01-02",
   "generated_for": "Codex 每日阅读：先读 manifest.json，再读本 digest，最后按需读 data/*.json 原始条目",
   "counts": {
-    "total": 3107,
+    "total": 3100,
     "archive_excluded": 1920,
-    "official": 2575,
-    "voice": 532,
-    "themes_subset": 425,
+    "official": 2567,
+    "voice": 533,
+    "themes_subset": 426,
     "by_priority": {
       "P0": 2,
-      "P1": 57,
-      "P2": 875,
-      "P3": 2173
+      "P1": 58,
+      "P2": 872,
+      "P3": 2168
     },
     "by_category": {
-      "产品更新": 1951,
+      "产品更新": 1942,
       "用户吐槽": 372,
-      "功能更新": 168,
+      "功能更新": 169,
       "基站专题": 159,
       "官方博客": 155,
-      "体验痛点": 148,
+      "体验痛点": 149,
       "订阅与价格": 72,
       "行业动态": 59,
       "隐私安全": 12,
@@ -241,6 +241,62 @@
       "is_thin": false
     },
     {
+      "id": "voi-57a482293367",
+      "priority": "P1",
+      "priority_score": 71,
+      "category": "体验痛点",
+      "subcategory": "检测误报/漏报",
+      "brand_canonical": "Wyze",
+      "source": "Wyze 论坛",
+      "title": "Motion Warning for Pet Detection",
+      "date": "2026-12-28",
+      "url": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945",
+      "image_url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+      "image_type": "community",
+      "reading_summary_zh": "【Wyze·Wyze 论坛】Motion Warning for Pet Detection。原文摘录：Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “y",
+      "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+      "designer_tags": [
+        "体验痛点",
+        "AI增强",
+        "检测误报/漏报",
+        "基站"
+      ],
+      "theme_labels": [
+        "AI增强"
+      ],
+      "summary_zh": "Wyze：移动警告宠物检测。Sorry, ’ . ’ ’ . 请启用 “ ” 移动宠物检测 , 人检测。 We 检测到 “ 宠物 ”",
+      "cause_zh": "可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
+      "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
+      "analysis_source": "glossary_rule",
+      "analysis_confidence": "high",
+      "excerpt": "Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “you are being recorded” motion trigger for pet detection as well, not only people detection. We have had a coyote detected as a “pet” in our",
+      "date_type": "published",
+      "freshness_status": "fresh",
+      "is_counted": true,
+      "change_status": "new",
+      "images": [
+        {
+          "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+          "alt": "",
+          "type": "community",
+          "source": "forum topic image",
+          "provenance": "same_page_verified",
+          "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+        },
+        {
+          "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_460x1000.jpeg",
+          "alt": "Screenshot_20261228_074716_Gallery",
+          "type": "article",
+          "source": "article body",
+          "provenance": "same_page_verified",
+          "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+        }
+      ],
+      "detail_outline": [],
+      "enrichment_status": "ok",
+      "is_thin": false
+    },
+    {
       "id": "voi-a6ed66704602",
       "priority": "P1",
       "priority_score": 69,
@@ -269,42 +325,7 @@
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
-      "change_status": "new",
-      "images": [],
-      "detail_outline": [],
-      "enrichment_status": "ok",
-      "is_thin": false
-    },
-    {
-      "id": "voi-ddc659f51da0",
-      "priority": "P1",
-      "priority_score": 69,
-      "category": "体验痛点",
-      "subcategory": "检测误报/漏报",
-      "brand_canonical": "Wyze",
-      "source": "Wyze 论坛",
-      "title": "Wyze Motion Sensor v.2 devices acting funny when batteries are changed",
-      "date": "2027-01-01",
-      "url": "https://forums.wyze.com/t/wyze-motion-sensor-v-2-devices-acting-funny-when-batteries-are-changed/348935",
-      "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-      "image_type": "brand-fallback",
-      "reading_summary_zh": "【Wyze·Wyze 论坛】Wyze Motion Sensor v.2 devices acting funny when batteries are changed。原文摘录：At the beginning of the year, I replace the batteries on any Wyze device that run on them. With the Wyze motion sensors v2. I noticed that u",
-      "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
-      "designer_tags": [
-        "体验痛点",
-        "检测误报/漏报"
-      ],
-      "theme_labels": [],
-      "summary_zh": "Wyze：Wyze 移动传感器 .2 设备已变化。开始年， Wyze 设备 . Wyze 移动 2. 移动自动化 .",
-      "cause_zh": "可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
-      "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
-      "analysis_source": "glossary_rule",
-      "analysis_confidence": "high",
-      "excerpt": "At the beginning of the year, I replace the batteries on any Wyze device that run on them. With the Wyze motion sensors v2. I noticed that upon changing the batteries they do not sense motion correctly and will randomly trigger the automation that I have tied to them. If this hap",
-      "date_type": "published",
-      "freshness_status": "fresh",
-      "is_counted": true,
-      "change_status": "new",
+      "change_status": "unchanged",
       "images": [],
       "detail_outline": [],
       "enrichment_status": "ok",
@@ -340,7 +361,7 @@
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
-      "change_status": "new",
+      "change_status": "unchanged",
       "images": [],
       "detail_outline": [],
       "enrichment_status": "not_needed",
@@ -567,7 +588,7 @@
       "date_type": "updated",
       "freshness_status": "fresh",
       "is_counted": true,
-      "change_status": "new",
+      "change_status": "unchanged",
       "images": [
         {
           "url": "https://support.switch-bot.com/hc/article_attachments/38655910492183",
@@ -611,7 +632,7 @@
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
-      "change_status": "new",
+      "change_status": "unchanged",
       "images": [],
       "detail_outline": [],
       "enrichment_status": "not_needed",
@@ -646,7 +667,7 @@
       "date_type": "published",
       "freshness_status": "fresh",
       "is_counted": true,
-      "change_status": "new",
+      "change_status": "unchanged",
       "images": [
         {
           "url": "https://ipcamtalk.com/ip-cam-talk.png",
@@ -885,6 +906,7 @@
     "voi-a7277930c3c8",
     "off-898dd4e1f7a0",
     "voi-0eb1c2556a8a",
+    "voi-57a482293367",
     "voi-a6ed66704602",
     "voi-ddc659f51da0",
     "voi-d9cf745b8dea",
@@ -1216,7 +1238,7 @@
       ]
     },
     "产品更新": {
-      "count": 1951,
+      "count": 1942,
       "p0_p1": 1,
       "top": [
         {
@@ -1458,7 +1480,7 @@
       ]
     },
     "功能更新": {
-      "count": 168,
+      "count": 169,
       "p0_p1": 5,
       "top": [
         {
@@ -1577,7 +1599,7 @@
           "date_type": "updated",
           "freshness_status": "fresh",
           "is_counted": true,
-          "change_status": "new",
+          "change_status": "unchanged",
           "images": [
             {
               "url": "https://support.switch-bot.com/hc/article_attachments/38655910492183",
@@ -2338,8 +2360,8 @@
       ]
     },
     "体验痛点": {
-      "count": 148,
-      "p0_p1": 27,
+      "count": 149,
+      "p0_p1": 28,
       "top": [
         {
           "id": "voi-0eb1c2556a8a",
@@ -2381,6 +2403,62 @@
           "is_thin": false
         },
         {
+          "id": "voi-57a482293367",
+          "priority": "P1",
+          "priority_score": 71,
+          "category": "体验痛点",
+          "subcategory": "检测误报/漏报",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 论坛",
+          "title": "Motion Warning for Pet Detection",
+          "date": "2026-12-28",
+          "url": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945",
+          "image_url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【Wyze·Wyze 论坛】Motion Warning for Pet Detection。原文摘录：Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “y",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "体验痛点",
+            "AI增强",
+            "检测误报/漏报",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "summary_zh": "Wyze：移动警告宠物检测。Sorry, ’ . ’ ’ . 请启用 “ ” 移动宠物检测 , 人检测。 We 检测到 “ 宠物 ”",
+          "cause_zh": "可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
+          "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “you are being recorded” motion trigger for pet detection as well, not only people detection. We have had a coyote detected as a “pet” in our",
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "new",
+          "images": [
+            {
+              "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+              "alt": "",
+              "type": "community",
+              "source": "forum topic image",
+              "provenance": "same_page_verified",
+              "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+            },
+            {
+              "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_460x1000.jpeg",
+              "alt": "Screenshot_20261228_074716_Gallery",
+              "type": "article",
+              "source": "article body",
+              "provenance": "same_page_verified",
+              "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+            }
+          ],
+          "detail_outline": [],
+          "enrichment_status": "ok",
+          "is_thin": false
+        },
+        {
           "id": "voi-a6ed66704602",
           "priority": "P1",
           "priority_score": 69,
@@ -2409,7 +2487,7 @@
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
-          "change_status": "new",
+          "change_status": "unchanged",
           "images": [],
           "detail_outline": [],
           "enrichment_status": "ok",
@@ -2444,7 +2522,7 @@
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
-          "change_status": "new",
+          "change_status": "unchanged",
           "images": [],
           "detail_outline": [],
           "enrichment_status": "ok",
@@ -2477,43 +2555,6 @@
           "analysis_source": "glossary_rule",
           "analysis_confidence": "medium",
           "excerpt": "Setup the C35 as a winter Bird Bath Cam, now we wait for something to capture :heart_exclamation::grinning_face_with_smiling_eyes:",
-          "date_type": "published",
-          "freshness_status": "fresh",
-          "is_counted": true,
-          "change_status": "unchanged",
-          "images": [],
-          "detail_outline": [],
-          "enrichment_status": "not_needed",
-          "is_thin": false
-        },
-        {
-          "id": "voi-5afcba1607c3",
-          "priority": "P1",
-          "priority_score": 68,
-          "category": "体验痛点",
-          "subcategory": "检测误报/漏报",
-          "brand_canonical": "Aqara",
-          "source": "Aqara 论坛",
-          "title": "FP2 set as a fall monitor",
-          "date": "2026-12-31",
-          "url": "https://forum.aqara.com/t/fp2-set-as-a-fall-monitor/375066",
-          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/77/50/4a7750d9-b577-9907-bdaa-2e899cdd0093/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
-          "image_type": "brand-fallback",
-          "reading_summary_zh": "【Aqara·Aqara 论坛】FP2 set as a fall monitor。原文摘录：The FP2 is setup and working as a fall monitor. A fall is detected in the history but it doesn’t send an alert to the app on iPhone app, ple",
-          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
-          "designer_tags": [
-            "体验痛点",
-            "基站",
-            "配网",
-            "检测误报/漏报"
-          ],
-          "theme_labels": [],
-          "summary_zh": "Aqara：FP2。FP2 设置/安装 . 检测到历史记录 ’ 提醒 , 请帮助 ? 注意， 门摄像机基站",
-          "cause_zh": "可能原因：配网/添加流程受阻，可能与入口层级深、基站与直连路径混淆、二维码/声波配网失败后无兜底有关；通知延迟或丢失，可能与系统省电策略、推送通道、基站到云端链路延迟有关。",
-          "suggestion_zh": "设计建议：添加入口明确区分“经基站添加/直连添加”，失败页按步骤定位卡点并给替代配网方式。",
-          "analysis_source": "glossary_rule",
-          "analysis_confidence": "high",
-          "excerpt": "The FP2 is setup and working as a fall monitor. A fall is detected in the history but it doesn’t send an alert to the app on iPhone app, please help? Note, the job is the door camera hub.",
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
@@ -3188,7 +3229,7 @@
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
-          "change_status": "new",
+          "change_status": "unchanged",
           "images": [],
           "detail_outline": [],
           "enrichment_status": "not_needed",
@@ -3600,12 +3641,12 @@
     {
       "issue": "detection",
       "issue_zh": "检测误报/漏报",
-      "last_30d": 31,
+      "last_30d": 32,
       "prior_30d": 4,
-      "delta": 27,
+      "delta": 28,
       "brands": {
         "Aqara": 14,
-        "Wyze": 10,
+        "Wyze": 11,
         "eufy": 5,
         "Ring": 1,
         "aosu": 1
@@ -3651,6 +3692,62 @@
           "is_thin": false
         },
         {
+          "id": "voi-57a482293367",
+          "priority": "P1",
+          "priority_score": 71,
+          "category": "体验痛点",
+          "subcategory": "检测误报/漏报",
+          "brand_canonical": "Wyze",
+          "source": "Wyze 论坛",
+          "title": "Motion Warning for Pet Detection",
+          "date": "2026-12-28",
+          "url": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945",
+          "image_url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+          "image_type": "community",
+          "reading_summary_zh": "【Wyze·Wyze 论坛】Motion Warning for Pet Detection。原文摘录：Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “y",
+          "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+          "designer_tags": [
+            "体验痛点",
+            "AI增强",
+            "检测误报/漏报",
+            "基站"
+          ],
+          "theme_labels": [
+            "AI增强"
+          ],
+          "summary_zh": "Wyze：移动警告宠物检测。Sorry, ’ . ’ ’ . 请启用 “ ” 移动宠物检测 , 人检测。 We 检测到 “ 宠物 ”",
+          "cause_zh": "可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
+          "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
+          "analysis_source": "glossary_rule",
+          "analysis_confidence": "high",
+          "excerpt": "Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “you are being recorded” motion trigger for pet detection as well, not only people detection. We have had a coyote detected as a “pet” in our",
+          "date_type": "published",
+          "freshness_status": "fresh",
+          "is_counted": true,
+          "change_status": "new",
+          "images": [
+            {
+              "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+              "alt": "",
+              "type": "community",
+              "source": "forum topic image",
+              "provenance": "same_page_verified",
+              "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+            },
+            {
+              "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_460x1000.jpeg",
+              "alt": "Screenshot_20261228_074716_Gallery",
+              "type": "article",
+              "source": "article body",
+              "provenance": "same_page_verified",
+              "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+            }
+          ],
+          "detail_outline": [],
+          "enrichment_status": "ok",
+          "is_thin": false
+        },
+        {
           "id": "voi-a6ed66704602",
           "priority": "P1",
           "priority_score": 69,
@@ -3679,42 +3776,7 @@
           "date_type": "published",
           "freshness_status": "fresh",
           "is_counted": true,
-          "change_status": "new",
-          "images": [],
-          "detail_outline": [],
-          "enrichment_status": "ok",
-          "is_thin": false
-        },
-        {
-          "id": "voi-ddc659f51da0",
-          "priority": "P1",
-          "priority_score": 69,
-          "category": "体验痛点",
-          "subcategory": "检测误报/漏报",
-          "brand_canonical": "Wyze",
-          "source": "Wyze 论坛",
-          "title": "Wyze Motion Sensor v.2 devices acting funny when batteries are changed",
-          "date": "2027-01-01",
-          "url": "https://forums.wyze.com/t/wyze-motion-sensor-v-2-devices-acting-funny-when-batteries-are-changed/348935",
-          "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/cb/e2/65cbe2f1-2dfa-fed2-6a95-932ea4350fe9/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-          "image_type": "brand-fallback",
-          "reading_summary_zh": "【Wyze·Wyze 论坛】Wyze Motion Sensor v.2 devices acting funny when batteries are changed。原文摘录：At the beginning of the year, I replace the batteries on any Wyze device that run on them. With the Wyze motion sensors v2. I noticed that u",
-          "why_it_matters_zh": "真实使用中的摩擦点，是设计机会清单的直接来源；同类问题反复出现说明是系统性问题。",
-          "designer_tags": [
-            "体验痛点",
-            "检测误报/漏报"
-          ],
-          "theme_labels": [],
-          "summary_zh": "Wyze：Wyze 移动传感器 .2 设备已变化。开始年， Wyze 设备 . Wyze 移动 2. 移动自动化 .",
-          "cause_zh": "可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
-          "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
-          "analysis_source": "glossary_rule",
-          "analysis_confidence": "high",
-          "excerpt": "At the beginning of the year, I replace the batteries on any Wyze device that run on them. With the Wyze motion sensors v2. I noticed that upon changing the batteries they do not sense motion correctly and will randomly trigger the automation that I have tied to them. If this hap",
-          "date_type": "published",
-          "freshness_status": "fresh",
-          "is_counted": true,
-          "change_status": "new",
+          "change_status": "unchanged",
           "images": [],
           "detail_outline": [],
           "enrichment_status": "ok",
@@ -4650,10 +4712,10 @@
     }
   ],
   "hub_themes": {
-    "total": 425,
+    "total": 426,
     "last_30d": 240,
     "by_theme": {
-      "AI增强": 209,
+      "AI增强": 210,
       "本地存储": 216,
       "安全日报": 16,
       "从基站添加摄像机": 12,
@@ -4825,6 +4887,62 @@
         "is_thin": false
       },
       {
+        "id": "voi-57a482293367",
+        "priority": "P1",
+        "priority_score": 71,
+        "category": "体验痛点",
+        "subcategory": "检测误报/漏报",
+        "brand_canonical": "Wyze",
+        "source": "Wyze 论坛",
+        "title": "Motion Warning for Pet Detection",
+        "date": "2026-12-28",
+        "url": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945",
+        "image_url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+        "image_type": "community",
+        "reading_summary_zh": "【Wyze·Wyze 论坛】Motion Warning for Pet Detection。原文摘录：Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “y",
+        "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
+        "designer_tags": [
+          "体验痛点",
+          "AI增强",
+          "检测误报/漏报",
+          "基站"
+        ],
+        "theme_labels": [
+          "AI增强"
+        ],
+        "summary_zh": "Wyze：移动警告宠物检测。Sorry, ’ . ’ ’ . 请启用 “ ” 移动宠物检测 , 人检测。 We 检测到 “ 宠物 ”",
+        "cause_zh": "可能原因（通用推断）：检测准确性与预期落差，可能与灵敏度/区域设置或 AI 分类能力有关。",
+        "suggestion_zh": "设计建议：检测设置给出现场测试与误报/漏报反馈闭环，让用户能自己调准。",
+        "analysis_source": "glossary_rule",
+        "analysis_confidence": "high",
+        "excerpt": "Sorry, I’m not sure where to put this. I’ve read through tons of these posts but couldn’t find anything quite on point. Please enable the “you are being recorded” motion trigger for pet detection as well, not only people detection. We have had a coyote detected as a “pet” in our",
+        "date_type": "published",
+        "freshness_status": "fresh",
+        "is_counted": true,
+        "change_status": "new",
+        "images": [
+          {
+            "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_472x1024.jpeg",
+            "alt": "",
+            "type": "community",
+            "source": "forum topic image",
+            "provenance": "same_page_verified",
+            "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+          },
+          {
+            "url": "https://us1.discourse-cdn.com/wyze/optimized/3X/6/1/6130c63ba46bf2fb3cfb109f38622a721fd35041_2_460x1000.jpeg",
+            "alt": "Screenshot_20261228_074716_Gallery",
+            "type": "article",
+            "source": "article body",
+            "provenance": "same_page_verified",
+            "extracted_from": "https://forums.wyze.com/t/motion-warning-for-pet-detection/348945"
+          }
+        ],
+        "detail_outline": [],
+        "enrichment_status": "ok",
+        "is_thin": false
+      },
+      {
         "id": "off-c60da9ac3db7",
         "priority": "P1",
         "priority_score": 67,
@@ -4902,7 +5020,7 @@
         "date_type": "updated",
         "freshness_status": "fresh",
         "is_counted": true,
-        "change_status": "new",
+        "change_status": "unchanged",
         "images": [
           {
             "url": "https://support.switch-bot.com/hc/article_attachments/38655910492183",
@@ -5052,46 +5170,6 @@
           "Thread 'New Reolink Wired POE Doorbell Cam ?'"
         ],
         "enrichment_status": "ok",
-        "is_thin": false
-      },
-      {
-        "id": "off-9d444ad88457",
-        "priority": "P1",
-        "priority_score": 60,
-        "category": "功能更新",
-        "subcategory": "功能上线/增强",
-        "brand_canonical": "SwitchBot",
-        "source": "App Store US 版本历史",
-        "title": "SwitchBot · 10.13",
-        "date": "2026-12-10",
-        "url": "https://apps.apple.com/us/app/id1087374760#version-10.13",
-        "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/33/9e/53/339e53a0-edb5-e31b-be45-c382526bb12d/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
-        "image_type": "brand-fallback",
-        "reading_summary_zh": "【SwitchBot·App Store US 版本历史】SwitchBot · 10.13。原文摘录：1. Added a “Remember password” option to the sign-in screen. 2. On iOS 17 or later, you can add widgets directly from the Home Screen withou",
-        "why_it_matters_zh": "AI 增强的价值感取决于误报率与解释性，设计要让用户看懂 AI 为什么这样判断。",
-        "designer_tags": [
-          "功能更新",
-          "AI增强",
-          "安全日报",
-          "基站"
-        ],
-        "theme_labels": [
-          "AI增强",
-          "安全日报"
-        ],
-        "summary_zh": "SwitchBot 的功能更新条目，主题涉及AI增强、安全日报、功能更新。英文要点见上方摘要，中文术语对照见标签。",
-        "cause_zh": "",
-        "suggestion_zh": "设计启示：关注功能入口层级与付费墙位置，这是用户感知差异的主战场。",
-        "analysis_source": "template",
-        "analysis_confidence": "low",
-        "excerpt": "1. Added a “Remember password” option to the sign-in screen. 2. On iOS 17 or later, you can add widgets directly from the Home Screen without opening the app’s widget settings. 3. You can now add and group new devices directly from the Blin…",
-        "date_type": "published",
-        "freshness_status": "fresh",
-        "is_counted": true,
-        "change_status": "unchanged",
-        "images": [],
-        "detail_outline": [],
-        "enrichment_status": "not_needed",
         "is_thin": false
       }
     ]
