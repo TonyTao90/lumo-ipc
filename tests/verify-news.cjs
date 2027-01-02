@@ -35,9 +35,9 @@ async function check(browser){
   assert.equal(await loc(".newsHeading h1").innerText(),"行业雷达");
   assert.equal(await loc(".newsHeading p").innerText(),"IPC 摄像机行业动态与新闻");
   report.times=await loc(".boardTimes time").allInnerTexts();
-  assert.match(report.times[0],/^最近检查 /);
-  assert.match(report.times[1],/^内容更新 /);
-  assert.deepEqual(await loc(".boardTimes time").evaluateAll(a=>a.map(t=>t.dateTime)),[data.last_checked_at,data.content_updated_at]);
+  const [year,month,day]=new Date(data.content_updated_at).toLocaleDateString("sv-SE",{timeZone:"Asia/Shanghai"}).split("-").map(Number);
+  assert.deepEqual(report.times,[`最新更新于 ${year}年${month}月${day}日`]);
+  assert.equal(await loc(".boardTimes time").getAttribute("datetime"),data.content_updated_at);
   const cards=loc(".newsCard");
   const read=()=>cards.evaluateAll(nodes=>nodes.map(el=>{
     const text=s=>el.querySelector(s)?.textContent||"";
