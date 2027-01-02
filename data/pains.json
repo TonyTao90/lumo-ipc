@@ -1,11 +1,11 @@
 {
- "generated_at": "2027-01-01T00:01:04Z",
- "last_checked_at": "2027-01-01T10:06:19Z",
- "content_updated_at": "2027-01-01T00:01:04Z",
+ "generated_at": "2027-01-02T00:30:30Z",
+ "last_checked_at": "2027-01-02T00:30:30Z",
+ "content_updated_at": "2027-01-02T00:30:30Z",
  "count": 11,
  "manual": true,
  "seed_source": "word_part6",
- "reference_date": "2027-01-01",
+ "reference_date": "2027-01-02",
  "items": [
   {
    "issue": "offline",
@@ -21,6 +21,16 @@
     "eufy": 1
    },
    "items": [
+    {
+     "title_zh": "Ring 可视门铃 4 – Repeatedly Going 离线，",
+     "brand": "Ring",
+     "date": "2027-01-01",
+     "original_text": "Hi I'm hoping someone from Ring can assist me with a very frustrating ongoing issue with my Ring Video Doorbell 4, which I purchased from Amazon UK in February 2023 for £179.99. My doorbell is repeatedly going offline despite my having exha…",
+     "source_url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-video-doorbell-4-repeatedly-going-offline-unreliable-and-no-longer-fit-for-purpose/6b3829a69e09eb308e8db5d1",
+     "manual": false,
+     "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关。",
+     "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。"
+    },
     {
      "title_zh": "No 离线通知门",
      "brand": "Aqara",
@@ -39,16 +49,6 @@
      "source_url": "https://community.ring.com/en_GB/conversations/ring-video-doorbells/ring-doorbell-keeps-shutting-down/6b3417c061170459c94f68d0",
      "manual": false,
      "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关。",
-     "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。"
-    },
-    {
-     "title_zh": "Ring 聚光灯 Plus 更新",
-     "brand": "Ring",
-     "date": "2026-12-19",
-     "original_text": "Our Ring outdoor camera stopped working on live mode, it seemed to have gotten stuck whilst trying to do an update. We have totally disconnected it from any power source and tried to do a reset/reboot even removed it from the app, but it wo…",
-     "source_url": "https://community.ring.com/en_GB/conversations/ring-updates/ring-spotlight-cam-plus-failure-to-connect-as-trying-to-do-update/6b26b05659d4a7d93c9357aa",
-     "manual": false,
-     "cause_zh": "可能原因：设备频繁离线，可能与 Wi-Fi 信号弱、基站距离/遮挡、固件或云端服务波动有关；订阅价值感与预期落差：核心功能被付费墙拦截，或套餐档位与摄像机数量不匹配。",
      "suggestion_zh": "设计建议：离线状态给出可行动的归因（信号弱/基站离线/云端异常）和自愈进度，而不是只显示“离线”。"
     },
     {
