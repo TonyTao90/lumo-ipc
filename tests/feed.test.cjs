@@ -64,6 +64,31 @@ test("news keeps the last valid board and indexes the news source, not design ad
   assert.ok(run('searchResults("Tapo").some(r=>r.brands.includes("Tapo"))'));
 });
 
+test("news additions require a matching successful check on the Shanghai calendar day",()=>{
+  const {run}=browser();
+  const checked="2027-01-01T16:01:00Z",previous="2027-01-01T15:59:00Z";
+  const items=[1,2,3].map(i=>({source_url:`https://example.org/${i}`}));
+  const news={count:3,items,last_checked_at:"2027-01-02T00:01:36+08:00",content_updated_at:previous};
+  const column={status:"ok",last_success_at:checked,total:3,source_success_rate:1,added:0,new_items:[]};
+  const report={date:"2027-01-02",last_checked_at:checked,total_new:12,columns:{news:column}};
+  const additions=(r=report)=>run(`newsAdditions(${JSON.stringify(news)},${JSON.stringify(r)})`);
+  assert.equal(additions(),0);
+  for(const r of [null,{}, {...report,date:"2027-01-01"},{...report,last_checked_at:previous}])
+    assert.equal(additions(r),null);
+  for(const change of [{status:"failed"},{source_success_rate:0},{last_success_at:"bad date"},
+    {total:4},{added:-1},{added:"0"},{added:1},{added:3,new_items:items}])
+    assert.equal(additions({...report,columns:{news:{...column,...change}}}),null);
+  news.content_updated_at=news.last_checked_at;
+  column.updated=2;
+  assert.equal(additions(),0,"expired pins do not count as new articles");
+  Object.assign(column,{added:3,new_items:items});
+  assert.equal(additions(),3);
+  column.new_items=[items[0],items[0],items[1]];
+  assert.equal(additions(),null);
+  column.new_items=[items[0],items[1],{source_url:"https://example.org/unknown"}];
+  assert.equal(additions(),null);
+});
+
 test("compare keeps the last complete snapshot if a path, brand or source is invalid",async()=>{
   const {run,storage}=browser();
   const good=await run(`loadBoard("topics")`);
