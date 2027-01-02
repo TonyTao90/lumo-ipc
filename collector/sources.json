@@ -688,5 +688,42 @@
    "verified_at": "2026-12-29"
   }
  ],
- "official_blog_policy": "官方博客核心来源：全量抓取近6个月全部文章进资料库，picks按摄像头App规则子集；滚动保留6个月，过期归档不计入；每日报告每品牌窗口内篇数与新旧日期，sitemap/RSS计数与已采对比报缺口。"
+ "official_blog_policy": "官方博客核心来源：全量抓取近6个月全部文章进资料库，picks按摄像头App规则子集；滚动保留6个月，过期归档不计入；每日报告每品牌窗口内篇数与新旧日期，sitemap/RSS计数与已采对比报缺口。",
+ "news_feeds": [
+  {
+   "name": "eufy 官方博客",
+   "brand": "eufy",
+   "url": "https://us.eufy.com/blogs/security-camera.atom"
+  },
+  {
+   "name": "Wyze 官方博客",
+   "brand": "Wyze",
+   "url": "https://www.wyze.com/blogs/smart-home.atom"
+  },
+  {
+   "name": "Lorex 官方博客",
+   "brand": "Lorex",
+   "url": "https://www.lorex.com/blogs/news.atom"
+  },
+  {
+   "name": "Ring 官方博客",
+   "brand": "Ring",
+   "url": "https://ring.com/blog/feed"
+  },
+  {
+   "name": "Aqara 官方博客",
+   "brand": "Aqara",
+   "url": "https://www.aqara.com/en/blog/feed/"
+  },
+  {
+   "name": "The Verge",
+   "brand": null,
+   "url": "https://www.theverge.com/rss/index.xml"
+  },
+  {
+   "name": "Engadget",
+   "brand": null,
+   "url": "https://www.engadget.com/rss.xml"
+  }
+ ]
 }

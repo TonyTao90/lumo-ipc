@@ -176,44 +176,109 @@ def main():
         sys.exit(1)
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-    # Curated reading files (picks/pains): front end reads only these;
-    # manual content is never overwritten; validation fails closed.
-    curated_report, curated_errors = write_curated(counted, ref, now)
-    print("curated:", json.dumps(curated_report, ensure_ascii=False))
-    if curated_errors:
-        print("CURATED VALIDATION FAILED:", "; ".join(curated_errors), file=sys.stderr)
-        sys.exit(1)
-    # Before finishing, run collector/check_topics.py. On failure restore
-    # only data/topics.json to the previous version; other data still
-    # commits normally (user rule 2026-12-29).
-    topics_check = subprocess.run(
-        [sys.executable, str(HERE / "check_topics.py")],
-        cwd=ROOT, capture_output=True, text=True)
-    print(topics_check.stdout.strip())
-    if topics_check.returncode != 0:
-        print("check_topics FAILED, restoring previous topics.json:",
-              topics_check.stdout.strip(), topics_check.stderr.strip(),
-              file=sys.stderr)
-        if topics_snapshot is not None:
-            topics_path.write_bytes(topics_snapshot)
-    # 行业雷达配图：只取每条新闻原文页自身图片（collector/news_images.py），
-    # 已有有效图与 manual 不覆盖；失败只退回上一版 news.json，其他数据照常。
-    news_path = DATA / "news.json"
-    if news_path.exists():
-        news_snapshot = news_path.read_bytes()
-        news_run = subprocess.run(
-            [sys.executable, str(HERE / "news_images.py")],
-            cwd=ROOT, capture_output=True, text=True)
-        print(news_run.stdout.strip()[-2000:])
-        news_check = subprocess.run(
-            [sys.executable, str(HERE / "check_news.py"), str(news_path)],
-            cwd=ROOT, capture_output=True, text=True)
-        print(news_check.stdout.strip())
-        if news_run.returncode != 0 or news_check.returncode != 0:
-            print("news images/check FAILED, restoring previous news.json:",
-                  news_run.stderr.strip()[-500:], news_check.stdout.strip(),
-                  file=sys.stderr)
-            news_path.write_bytes(news_snapshot)
+    # --- 四栏目独立运行：单栏目失败只退回该栏目上一版，其他照常发布 ---
+    # LUMO_ONLY_COLUMNS=news,topics 时只补跑指定栏目（漏跑/部分失败补跑）。
+    only = {c for c in os.environ.get("LUMO_ONLY_COLUMNS", "").split(",") if c}
+    columns = {}
+    def snapshot(name):
+        p = DATA / name
+        return p.read_bytes() if p.exists() else None
+    def restore(name, snap):
+        if snap is not None:
+            (DATA / name).write_bytes(snap)
+    curated_report = {"picks": 0, "pains_issues": 0, "no_new_curated_content": True}
+    if not only or only & {"picks", "pains"}:
+        snaps = {n: snapshot(n) for n in ("picks.json", "pains.json")}
+        def _prev_counts():
+            out = {}
+            for n, k in (("picks.json", "picks"), ("pains.json", "pains_posts")):
+                try:
+                    d = json.loads((DATA / n).read_text(encoding="utf-8"))
+                    out[k] = len(d["items"]) if k == "picks" else sum(
+                        len(g["items"]) for g in d["items"])
+                except Exception:
+                    out[k] = 0
+            return out
+        prev_counts = _prev_counts()
+        try:
+            curated_report, curated_errors = write_curated(counted, ref, now)
+            # 新增量以发布文件前后差为准，避免种子重建把同一批原帖重复计新增
+            new_counts = _prev_counts()
+            curated_report["new_picks_promoted"] = max(
+                0, new_counts["picks"] - prev_counts["picks"]) if prev_counts["picks"] else curated_report.get("new_picks_promoted", 0)
+            curated_report["pains_posts_added"] = max(
+                0, new_counts["pains_posts"] - prev_counts["pains_posts"]) if prev_counts["pains_posts"] else curated_report.get("pains_posts_added", 0)
+            print("curated:", json.dumps(curated_report, ensure_ascii=False))
+            if curated_errors:
+                raise RuntimeError("; ".join(curated_errors))
+            columns["picks"] = {"status": "ok", "added": curated_report.get("new_picks_promoted", 0),
+                "updated": 0, "deduped": len(curated_report.get("uncurated_new_versions", [])),
+                "total": curated_report.get("picks"), "last_success_at": now,
+                "new_items": [{"title_zh": t} for t in curated_report.get("new_picks", [])]}
+            columns["pains"] = {"status": "ok", "added": curated_report.get("pains_posts_added", 0),
+                "updated": len(curated_report.get("new_pain_groups", [])), "deduped": 0,
+                "total": curated_report.get("pains_issues"), "last_success_at": now,
+                "new_items": [{"title_zh": g} for g in curated_report.get("new_pain_groups", [])]}
+        except Exception as exc:
+            for n, snap in snaps.items(): restore(n, snap)
+            print("CURATED FAILED (previous version kept):", exc, file=sys.stderr)
+            for c in ("picks", "pains"):
+                columns[c] = {"status": "failed", "error": str(exc)[:300], "added": 0,
+                              "updated": 0, "deduped": 0, "new_items": []}
+    # 竞品做法：每周检查一次来源页（周一或距上次>=7天），其余日记录跳过
+    if not only or "topics" in only:
+        prev_status0 = {}
+        if (DATA / "daily-status.json").exists():
+            try: prev_status0 = json.loads((DATA / "daily-status.json").read_text(encoding="utf-8"))
+            except Exception: prev_status0 = {}
+        last_topics = (prev_status0.get("columns", {}).get("topics", {}) or {}).get("last_success_at", "")
+        due = ref.weekday() == 0 or not last_topics
+        if last_topics:
+            try: due = due or (ref - datetime.fromisoformat(
+                last_topics.replace("Z", "+00:00")).date()).days >= 7
+            except Exception: due = True
+        if due:
+            topics_check = subprocess.run([sys.executable, str(HERE / "check_topics.py")],
+                                          cwd=ROOT, capture_output=True, text=True)
+            print(topics_check.stdout.strip())
+            if topics_check.returncode != 0:
+                if topics_snapshot is not None: topics_path.write_bytes(topics_snapshot)
+                columns["topics"] = {"status": "failed", "error": topics_check.stdout.strip()[:300],
+                                     "added": 0, "updated": 0, "deduped": 0, "new_items": []}
+            else:
+                columns["topics"] = {"status": "ok", "added": 0, "updated": 0, "deduped": 0,
+                                     "last_success_at": now, "new_items": []}
+        else:
+            columns["topics"] = {"status": "skipped_weekly", "added": 0, "updated": 0,
+                                 "deduped": 0, "last_success_at": last_topics, "new_items": []}
+    # 行业雷达：每日新闻采集 -> 原文配图 -> 校验；失败只退回上一版 news.json
+    if not only or "news" in only:
+        news_snap = snapshot("news.json")
+        try:
+            from news_collector import collect as collect_news
+            news_report = collect_news(ref)
+            print("news:", json.dumps({k: news_report[k] for k in
+                  ("added", "updated", "deduped", "total", "source_success_rate")},
+                  ensure_ascii=False))
+            img_run = subprocess.run([sys.executable, str(HERE / "news_images.py")],
+                                     cwd=ROOT, capture_output=True, text=True)
+            print(img_run.stdout.strip()[-1000:])
+            news_check = subprocess.run([sys.executable, str(HERE / "check_news.py"),
+                                         str(DATA / "news.json")],
+                                        cwd=ROOT, capture_output=True, text=True)
+            print(news_check.stdout.strip())
+            if news_check.returncode != 0:
+                raise RuntimeError(news_check.stdout.strip()[:300])
+            columns["news"] = {"status": "ok", "added": news_report["added"],
+                "updated": news_report["updated"], "deduped": news_report["deduped"],
+                "total": news_report["total"], "last_success_at": now,
+                "new_items": news_report["new_items"], "sources": news_report["sources"],
+                "source_success_rate": news_report["source_success_rate"]}
+        except Exception as exc:
+            restore("news.json", news_snap)
+            print("NEWS FAILED (previous version kept):", exc, file=sys.stderr)
+            columns["news"] = {"status": "failed", "error": str(exc)[:300], "added": 0,
+                               "updated": 0, "deduped": 0, "new_items": []}
     topics_report, topics_errors = validate_topics()
     print("topics:", json.dumps(topics_report, ensure_ascii=False))
     if topics_errors:
@@ -256,16 +321,58 @@ def main():
             missed_days.append(d.isoformat()); d += _td(days=1)
     except Exception:
         pass
-    (DATA / "daily-status.json").write_text(json.dumps({
+    total_new = sum(c.get("added", 0) for c in columns.values())
+    streak = 0 if total_new else int(prev_status.get("no_new_streak_days", 0)) + 1 \
+        if prev_status.get("reference_date") != ref.isoformat() else int(prev_status.get("no_new_streak_days", 0))
+    alert = streak >= 3
+    status_doc = {
         "last_checked_at": now, "reference_date": ref.isoformat(),
-        "content_updated_at": now if not curated_report.get("no_new_curated_content")
+        "content_updated_at": now if total_new
             else prev_status.get("content_updated_at", prev_status.get("last_checked_at")),
-        "missed_days_detected": missed_days,
-        "backfilled": bool(missed_days),
-        "schedule_slots_asia_shanghai": ["07:07", "07:37", "08:07"],
-        "status": "ok", "total": len(counted),
-        "archive_count": len(archive), "curated": curated_report,
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
+        "missed_days_detected": missed_days, "backfilled": bool(missed_days),
+        "schedule_slots_asia_shanghai": ["06:37", "07:07", "07:37"],
+        "status": "partial" if any(c.get("status") == "failed" for c in columns.values()) else "ok",
+        "total": len(counted), "archive_count": len(archive),
+        "curated": curated_report, "columns": columns,
+        "no_new_streak_days": streak,
+        "alert_no_new_3d": alert,
+        "source_audit": ([{"column": k, "status": v.get("status"),
+                           "error": v.get("error")} for k, v in columns.items()] if alert else []),
+    }
+    (DATA / "daily-status.json").write_text(
+        json.dumps(status_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 每日采集报告 data/daily-report.json + docs/daily-report.md
+    blocked = []
+    try:
+        blocked = json.loads((HERE / "sources.json").read_text(encoding="utf-8")).get("known_blocked", [])
+    except Exception:
+        pass
+    report = {"date": ref.isoformat(), "generated_at": now,
+              "last_checked_at": now, "content_updated_at": status_doc["content_updated_at"],
+              "columns": columns, "total_new": total_new,
+              "no_new_streak_days": streak, "alert_no_new_3d": alert,
+              "missed_days_detected": missed_days,
+              "restricted_sources": blocked,
+              "commit_status": "pending_workflow_commit",
+              "deploy_status": "pending_github_pages_after_commit",
+              "note": "提交/部署状态由工作流在 commit 后回写日志；手动运行不算自动更新验收。"}
+    (DATA / "daily-report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    lines = [f"# Lumo 每日采集报告 {ref.isoformat()}", "",
+             f"- 最近检查：{now}", f"- 内容更新：{status_doc['content_updated_at']}",
+             f"- 今日新增合计：{total_new}；连续无新增：{streak} 天"
+             + ("；⚠️ 已达 3 天，自动排查数据源并预警" if alert else ""), ""]
+    for name, c in columns.items():
+        lines.append(f"## {name}：{c.get('status')}，新增 {c.get('added',0)}，"
+                     f"更新 {c.get('updated',0)}，去重/未精选 {c.get('deduped',0)}")
+        for it in c.get("new_items", []):
+            lines.append(f"- {it.get('date','')} {it.get('title_zh','')} {it.get('source_url','')}")
+        if c.get("error"):
+            lines.append(f"- 失败原因：{c['error']}")
+        for src in c.get("sources", []):
+            lines.append(f"- 源 {src['name']}：{'成功' if src['ok'] else '失败 '+str(src['error'])}"
+                         f"，抓取 {src['fetched']}，入选 {src['kept']}")
+    (ROOT / "docs" / "daily-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"total": len(counted), "archive_count": len(archive), "counts": manifest["counts"],
                       "by_theme": manifest["by_theme"]}, ensure_ascii=False))
 

@@ -1,31 +1,8 @@
 {
-  "content_updated_at": "2027-01-01T17:38:18+08:00",
-  "count": 18,
-  "generated_at": "2027-01-01T17:30:00+08:00",
+  "content_updated_at": "2027-01-01T18:29:03+08:00",
+  "count": 21,
+  "generated_at": "2027-01-01T10:24:15Z",
   "items": [
-    {
-      "brands": [
-        "Reolink"
-      ],
-      "category": "行业展会",
-      "date": "2026-12-15",
-      "id": "news-20261215-reolink-ces2027",
-      "image_note": "原文配图",
-      "image_url": "https://home-cdn.reolink.us/shop/public/media/1797844965700-SxLk.png",
-      "manual": false,
-      "priority": "P0",
-      "source": "Reolink 官方 CES 页",
-      "source_url": "https://reolink.com/visit-reolink-at-ces/",
-      "summary_zh": "Reolink 12 月 15 日预告 CES 2027 阵容，ReoNeura 自定义 AI 检测可训练识别自家场景如院门未关，免订阅；现场还演示自然语言与安防系统交互。",
-      "tags": [
-        "CES 2027",
-        "基站",
-        "安全报告",
-        "AI检测"
-      ],
-      "title_zh": "Reolink 预告 CES 2027：自定义 AI 检测免订阅",
-      "why_it_matters_zh": "自定义检测把 AI 从通用识别推向用户定义事件，设计重点是训练样本采集、误报纠正与免订阅边界。"
-    },
     {
       "brands": [],
       "category": "行业展会",
@@ -44,226 +21,6 @@
       ],
       "title_zh": "CES 2027 1 月 6–9 日拉斯维加斯举行",
       "why_it_matters_zh": "媒体日是竞品新品集中发布窗口，设计师需提前盯基站、本地 AI 与订阅模式变化。"
-    },
-    {
-      "brands": [
-        "思特威"
-      ],
-      "category": "技术趋势",
-      "date": "2026-12-24",
-      "id": "news-20261224-smartsens-6mp",
-      "image_note": "原文配图",
-      "image_url": "https://smartsens.oss-cn-beijing.aliyuncs.com/web/img/1798165491171805921.png",
-      "manual": false,
-      "priority": "P2",
-      "source": "思特威官网",
-      "source_url": "https://www.smartsenstech.com/en/page?id=438",
-      "summary_zh": "思特威 12 月 24 日发布 SC6338V/SC6336V 两款 6MP 安防传感器，支持全时录像与单帧多增益 HDR，预计 2027 年 Q1 量产。",
-      "tags": [
-        "传感器",
-        "夜视",
-        "IPC"
-      ],
-      "title_zh": "思特威发布 6MP 智能安防 CMOS 传感器",
-      "why_it_matters_zh": "上游传感器升级会传导到夜视、宽动态与全时录像体验，设计需关注低照度画面与功耗取舍。"
-    },
-    {
-      "brands": [
-        "天翼视联"
-      ],
-      "category": "行业展会",
-      "date": "2026-12-05",
-      "id": "news-20261205-tianyi-shilian",
-      "image_note": "原文配图",
-      "image_url": "https://i2023.danews.cc/upload/doc/20261205/6b13c77cb7f9c/media/image1_sm.jpeg",
-      "manual": false,
-      "priority": "P2",
-      "source": "中华网科技",
-      "source_url": "https://tech.china.com/articles/20261205/202612051990968.html",
-      "summary_zh": "12 月 4–6 日中国电信数智科技生态大会上，天翼视联演示自然语言定义看护任务、内生安全摄像头与家庭看护套装。",
-      "tags": [
-        "自然语言",
-        "家庭看护",
-        "运营商"
-      ],
-      "title_zh": "天翼视联亮相数智科技生态大会：一句话定义看护场景",
-      "why_it_matters_zh": "运营商渠道把自然语言配置与国密加密做成卖点，家庭看护场景的入口设计值得对照。"
-    },
-    {
-      "brands": [
-        "萤石",
-        "小米"
-      ],
-      "category": "市场数据",
-      "date": "2026-12-02",
-      "id": "news-20261202-ipc-double11",
-      "image_note": "原文配图",
-      "image_url": "https://www.865171.cn/uploadfile/catimg/general/21.jpg",
-      "manual": false,
-      "priority": "P1",
-      "source": "极客研究社",
-      "source_url": "https://www.865171.cn/qyzx/202612/3053.html",
-      "summary_zh": "2026 双十一安防 IPC 整体走弱、进入存量替换，800 万高清、双目、端侧 AI、4G 太阳能机型增长，低价白牌受合规与利润压力出清。",
-      "tags": [
-        "市场",
-        "端侧AI",
-        "合规"
-      ],
-      "title_zh": "双十一 IPC 分化：低价白牌萎缩，中高端与端侧 AI 放量",
-      "why_it_matters_zh": "行业从拼低价转向拼 AI 识别、隐私合规与场景方案，设计资源应向中高端体验倾斜。"
-    },
-    {
-      "brands": [
-        "Google Home"
-      ],
-      "category": "公司动态",
-      "date": "2026-11-20",
-      "id": "news-20261120-google-nest-retire",
-      "image_note": "原文配图",
-      "image_url": "https://thetechtomorrow.com/uploads/2026/12/a-white-google-home-speaker-a-google-home-hub-smart-display-fiemmfiw.webp",
-      "manual": false,
-      "priority": "P0",
-      "source": "Google 社区公告（媒体转述）",
-      "source_url": "https://thetechtomorrow.com/blog/google-nest-app-retiring-january-25-2027-what-to-do",
-      "summary_zh": "Google 11 月 20 日宣布 Nest App 与 home.nest.com 于 2027 年 1 月 25 日退役，设备与视频历史迁移至 Google Home，旧 Nest 账号需在 3 月 25 日前迁移。",
-      "tags": [
-        "App迁移",
-        "账号",
-        "安全报告"
-      ],
-      "title_zh": "Google 宣布 Nest App 2027 年 1 月 25 日退役",
-      "why_it_matters_zh": "大厂 App 合并的迁移体验是教科书案例：哪些自动迁移、哪些要用户手动保存，直接决定信任损耗。"
-    },
-    {
-      "brands": [
-        "ADT"
-      ],
-      "category": "合作并购",
-      "date": "2026-12-03",
-      "id": "news-20261203-adt-ftc",
-      "image_note": "原文配图",
-      "image_url": "https://finstreetwire.com/media/published/adt-thrive-holdings-buyout-antitrust-clearance-featured.jpg",
-      "manual": false,
-      "priority": "P1",
-      "source": "ADT SEC 披露（媒体转述）",
-      "source_url": "https://finstreetwire.com/deals/adt-thrive-holdings-buyout-antitrust-clearance/",
-      "summary_zh": "Thrive Holdings 以每股 10 美元、约 153 亿美元企业价值收购 ADT，12 月 3 日 FTC 提前终止反垄断等待期，预计 2027 年 Q1 完成。",
-      "tags": [
-        "并购",
-        "专业监控"
-      ],
-      "title_zh": "ADT 私有化获 FTC 放行，股东 1 月 7 日投票",
-      "why_it_matters_zh": "传统安防巨头私有化后 AI 与订阅策略可能加速，专业监控与 DIY 摄像头的边界值得跟踪。"
-    },
-    {
-      "brands": [
-        "Wyze"
-      ],
-      "category": "产品发布",
-      "date": "2026-11-24",
-      "id": "news-20261124-wyze-bird",
-      "image_note": "无",
-      "image_url": "",
-      "manual": false,
-      "priority": "P2",
-      "source": "Wyze via Business Wire",
-      "source_url": "https://www.businesswire.com/news/home/20261124713166/en/Wyze-Launches-Window-Bird-Cam-and-Bird-Watch-Service-Bringing-Close-Up-Birdwatching-to-Your-Living-Room",
-      "summary_zh": "Wyze 11 月 24 日发布 69.98 美元窗式观鸟摄像头，室内机身加室外透明喂食器，Bird Watch 订阅提供物种识别。",
-      "tags": [
-        "新品类",
-        "订阅",
-        "场景"
-      ],
-      "title_zh": "Wyze 发布 Window Bird Cam 与 Bird Watch 订阅",
-      "why_it_matters_zh": "摄像头从安防扩展到兴趣场景，专用订阅与内容化提醒是新的变现与留存思路。"
-    },
-    {
-      "brands": [
-        "Tapo"
-      ],
-      "category": "产品发布",
-      "date": "2026-11-25",
-      "id": "news-20261125-tapo-c825",
-      "image_note": "无",
-      "image_url": "",
-      "manual": false,
-      "priority": "P1",
-      "source": "TP-Link 发布（AP 转述）",
-      "source_url": "https://portal.tds.net/news/read/article/the_associated_press-tplink_announces_tapo_c825_a_2k_video_calling_indo-ap/vendor/The%20Associated%20Press",
-      "summary_zh": "TP-Link 11 月 25 日发布 Tapo C825，2K 室内机带 4 英寸触屏、一键通话、端侧人宠检测免订阅，售价 149.99 美元。",
-      "tags": [
-        "室内机",
-        "视频通话",
-        "老人"
-      ],
-      "title_zh": "Tapo C825 发布：带触屏的一键视频通话室内机",
-      "why_it_matters_zh": "摄像头与智能屏合体，老人儿童无手机通话成为新场景，屏幕端交互设计值得拆解。"
-    },
-    {
-      "brands": [
-        "eufy"
-      ],
-      "category": "产品发布",
-      "date": "2026-11-09",
-      "id": "news-20261109-eufy-tracklight",
-      "image_note": "无",
-      "image_url": "",
-      "manual": false,
-      "priority": "P0",
-      "source": "Anker 新闻稿",
-      "source_url": "https://0e190a550a8c4c8c4b93-fcd009c875a5577fd4fe2f5b7e3bf4eb.ssl.cf2.rackcdn.com/EINPresswire-954829931-anker-launches-tracklight-cam-s1-innovative-outdoor-security-camera-with-auto-tracking-light-1.pdf",
-      "summary_zh": "Anker 11 月 9 日发布 eufy TrackLight Cam S1，自动追踪灯锁定可疑人员，配合 HomeBase S380 跨镜交接，本地存储无月费。",
-      "tags": [
-        "基站",
-        "跨镜追踪",
-        "主动威慑"
-      ],
-      "title_zh": "eufy TrackLight Cam S1 发布：自动追踪灯主动威慑",
-      "why_it_matters_zh": "从被动录像到主动威慑，灯光追踪与跨镜交接把基站价值前置到事件当下。"
-    },
-    {
-      "brands": [
-        "eufy"
-      ],
-      "category": "产品发布",
-      "date": "2026-11-15",
-      "id": "news-20261115-eufy-au-lineup",
-      "image_note": "无",
-      "image_url": "",
-      "manual": false,
-      "priority": "P1",
-      "source": "SmartScene",
-      "source_url": "https://www.getsmartscene.com/eufy-tracklight-cam-s1-security-system-australia/",
-      "summary_zh": "eufy 11 月 15 日在澳新发布 TrackLight S1、门铃 S4、eufyCam E50/E52、Window Camera E10 五件套，全部经 HomeBase 3 连接、本地处理无月费。",
-      "tags": [
-        "基站",
-        "套装",
-        "本地存储"
-      ],
-      "title_zh": "eufy 澳新发布五件套旗舰系统，HomeBase 3 为中枢",
-      "why_it_matters_zh": "竞品以基站为中枢打包系统销售，套装叙事与单品叙事的转化差异值得关注。"
-    },
-    {
-      "brands": [
-        "Ring"
-      ],
-      "category": "技术趋势",
-      "date": "2026-12-16",
-      "id": "news-20261216-ring-single-event",
-      "image_note": "原文配图",
-      "image_url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/36HEx6wsdDUntlbd4NeVqx/a79d221d2bbacfe93a9b75ed25ec43b8/RingHelp_RingApp_Features_LiveView_General_Desktop.png?w=1200&fm=jpg",
-      "manual": false,
-      "priority": "P1",
-      "source": "Ring 官方支持页",
-      "source_url": "https://ring.com/support/articles/97l0i/Ring-Video-Descriptions-Beta",
-      "summary_zh": "Ring 智能功能将同设备或多设备的相似提醒合并为一条，配合视频描述，官方帮助页 12 月 16 日更新说明。",
-      "tags": [
-        "通知",
-        "安全报告",
-        "AI"
-      ],
-      "title_zh": "Ring Single Event Alert 合并同类提醒治通知疲劳",
-      "why_it_matters_zh": "通知合并已成头部共识，合并粒度、延迟与可展开核对是安全报告设计的关键取舍。"
     },
     {
       "brands": [
@@ -292,25 +49,90 @@
     },
     {
       "brands": [
-        "SmartThings"
+        "思特威"
       ],
       "category": "技术趋势",
-      "date": "2026-11-20",
-      "id": "news-20261120-matter-smartthings",
-      "image_note": "无",
-      "image_url": "",
+      "date": "2026-12-24",
+      "id": "news-20261224-smartsens-6mp",
+      "image_note": "原文配图",
+      "image_url": "https://smartsens.oss-cn-beijing.aliyuncs.com/web/img/1798165491171805921.png",
+      "manual": false,
+      "priority": "P2",
+      "source": "思特威官网",
+      "source_url": "https://www.smartsenstech.com/en/page?id=438",
+      "summary_zh": "思特威 12 月 24 日发布 SC6338V/SC6336V 两款 6MP 安防传感器，支持全时录像与单帧多增益 HDR，预计 2027 年 Q1 量产。",
+      "tags": [
+        "传感器",
+        "夜视",
+        "IPC"
+      ],
+      "title_zh": "思特威发布 6MP 智能安防 CMOS 传感器",
+      "why_it_matters_zh": "上游传感器升级会传导到夜视、宽动态与全时录像体验，设计需关注低照度画面与功耗取舍。"
+    },
+    {
+      "brands": [
+        "Ring"
+      ],
+      "category": "技术趋势",
+      "date": "2026-12-16",
+      "id": "news-20261216-ring-single-event",
+      "image_note": "原文配图",
+      "image_url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/36HEx6wsdDUntlbd4NeVqx/a79d221d2bbacfe93a9b75ed25ec43b8/RingHelp_RingApp_Features_LiveView_General_Desktop.png?w=1200&fm=jpg",
       "manual": false,
       "priority": "P1",
-      "source": "Matter Devices 梳理",
-      "source_url": "https://matterdevices.io/wiki/matter-camera-support/",
-      "summary_zh": "Matter 1.5 引入摄像头设备类型后，SmartThings 于 11 月 20 日加入 Matter 摄像头支持，Google/Apple/Amazon 平台支持仍有限。",
+      "source": "Ring 官方支持页",
+      "source_url": "https://ring.com/support/articles/97l0i/Ring-Video-Descriptions-Beta",
+      "summary_zh": "Ring 智能功能将同设备或多设备的相似提醒合并为一条，配合视频描述，官方帮助页 12 月 16 日更新说明。",
       "tags": [
-        "Matter",
-        "互通",
-        "基站"
+        "通知",
+        "安全报告",
+        "AI"
       ],
-      "title_zh": "SmartThings 开始支持 Matter 摄像头",
-      "why_it_matters_zh": "跨品牌互通从灯插座扩展到摄像头，基站多品牌接入的协议路线需提前布局。"
+      "title_zh": "Ring Single Event Alert 合并同类提醒治通知疲劳",
+      "why_it_matters_zh": "通知合并已成头部共识，合并粒度、延迟与可展开核对是安全报告设计的关键取舍。"
+    },
+    {
+      "brands": [
+        "Reolink"
+      ],
+      "category": "行业展会",
+      "date": "2026-12-15",
+      "id": "news-20261215-reolink-ces2027",
+      "image_note": "原文配图",
+      "image_url": "https://home-cdn.reolink.us/shop/public/media/1797844965700-SxLk.png",
+      "manual": false,
+      "priority": "P1",
+      "source": "Reolink 官方 CES 页",
+      "source_url": "https://reolink.com/visit-reolink-at-ces/",
+      "summary_zh": "Reolink 12 月 15 日预告 CES 2027 阵容，ReoNeura 自定义 AI 检测可训练识别自家场景如院门未关，免订阅；现场还演示自然语言与安防系统交互。",
+      "tags": [
+        "CES 2027",
+        "基站",
+        "安全报告",
+        "AI检测"
+      ],
+      "title_zh": "Reolink 预告 CES 2027：自定义 AI 检测免订阅",
+      "why_it_matters_zh": "自定义检测把 AI 从通用识别推向用户定义事件，设计重点是训练样本采集、误报纠正与免订阅边界。",
+      "pin_until": "2026-12-22"
+    },
+    {
+      "brands": [],
+      "category": "市场数据",
+      "date": "2026-12-09",
+      "id": "news-20261209-gmi-market",
+      "image_note": "原文配图",
+      "image_url": "https://cdn.gminsights.com/cdn-cgi/image/fit=scale-down,format=webp,quality=60,width=1200/image/rd/media-and-technology/global-smart-home-security-camera-market-share-by-region-2025-and-2035.webp",
+      "manual": false,
+      "priority": "P2",
+      "source": "Global Market Insights",
+      "source_url": "https://www.gminsights.com/industry-analysis/smart-home-security-camera-market",
+      "summary_zh": "Global Market Insights 预计全球智能家庭安防摄像头市场 2025 年 83.6 亿美元、2026 年 89.6 亿美元，软件订阅增速快于硬件。",
+      "tags": [
+        "市场规模",
+        "订阅"
+      ],
+      "title_zh": "机构预计智能安防摄像头市场 2026 年约 90 亿美元",
+      "why_it_matters_zh": "增长靠订阅留存与存量升级而非首装，设计应重视续费价值感知与老用户升级路径。注：机构口径不一，仅作量级参考。"
     },
     {
       "brands": [
@@ -334,23 +156,246 @@
       "why_it_matters_zh": "多镜头全景加特写成为高端形态，画面组织与追踪交接的界面设计随之变化。"
     },
     {
-      "brands": [],
-      "category": "市场数据",
-      "date": "2026-12-09",
-      "id": "news-20261209-gmi-market",
+      "id": "news-ba748bf5b843",
+      "title_zh": "eufy：eufyCam S3 Pro Discontinued - What It Means and What to Buy Instead",
+      "title": "eufyCam S3 Pro Discontinued - What It Means and What to Buy Instead",
+      "summary_zh": "eufy 官方博客发布：eufyCam S3 Pro Discontinued - What It Means and What to Buy Instead。原文摘要见链接，中文为规则模板概括，非人工翻译。",
+      "why_it_matters_zh": "技术趋势决定下一代交互上限，如本地 AI 与跨设备协议的入口设计。",
+      "category": "技术趋势",
+      "brands": [
+        "eufy"
+      ],
+      "date": "2026-12-07",
+      "source": "eufy 官方博客",
+      "source_url": "https://us.eufy.com/blogs/security-camera/eufycam-s3-pro-discontinued",
+      "image_url": "https://cdn.shopify.com/s/files/1/0521/9411/5753/files/eufycam-s3-pro-outdoor-security-camera-fe1b4725e379.png?v=1796605090",
       "image_note": "原文配图",
-      "image_url": "https://cdn.gminsights.com/cdn-cgi/image/fit=scale-down,format=webp,quality=60,width=1200/image/rd/media-and-technology/global-smart-home-security-camera-market-share-by-region-2025-and-2035.webp",
+      "tags": [
+        "基站"
+      ],
+      "priority": "P1",
+      "pin_until": null,
+      "manual": false,
+      "analysis_source": "rule_template"
+    },
+    {
+      "brands": [
+        "天翼视联"
+      ],
+      "category": "行业展会",
+      "date": "2026-12-05",
+      "id": "news-20261205-tianyi-shilian",
+      "image_note": "原文配图",
+      "image_url": "https://i2023.danews.cc/upload/doc/20261205/6b13c77cb7f9c/media/image1_sm.jpeg",
       "manual": false,
       "priority": "P2",
-      "source": "Global Market Insights",
-      "source_url": "https://www.gminsights.com/industry-analysis/smart-home-security-camera-market",
-      "summary_zh": "Global Market Insights 预计全球智能家庭安防摄像头市场 2025 年 83.6 亿美元、2026 年 89.6 亿美元，软件订阅增速快于硬件。",
+      "source": "中华网科技",
+      "source_url": "https://tech.china.com/articles/20261205/202612051990968.html",
+      "summary_zh": "12 月 4–6 日中国电信数智科技生态大会上，天翼视联演示自然语言定义看护任务、内生安全摄像头与家庭看护套装。",
       "tags": [
-        "市场规模",
-        "订阅"
+        "自然语言",
+        "家庭看护",
+        "运营商"
       ],
-      "title_zh": "机构预计智能安防摄像头市场 2026 年约 90 亿美元",
-      "why_it_matters_zh": "增长靠订阅留存与存量升级而非首装，设计应重视续费价值感知与老用户升级路径。注：机构口径不一，仅作量级参考。"
+      "title_zh": "天翼视联亮相数智科技生态大会：一句话定义看护场景",
+      "why_it_matters_zh": "运营商渠道把自然语言配置与国密加密做成卖点，家庭看护场景的入口设计值得对照。"
+    },
+    {
+      "brands": [
+        "ADT"
+      ],
+      "category": "合作并购",
+      "date": "2026-12-03",
+      "id": "news-20261203-adt-ftc",
+      "image_note": "原文配图",
+      "image_url": "https://finstreetwire.com/media/published/adt-thrive-holdings-buyout-antitrust-clearance-featured.jpg",
+      "manual": false,
+      "priority": "P1",
+      "source": "ADT SEC 披露（媒体转述）",
+      "source_url": "https://finstreetwire.com/deals/adt-thrive-holdings-buyout-antitrust-clearance/",
+      "summary_zh": "Thrive Holdings 以每股 10 美元、约 153 亿美元企业价值收购 ADT，12 月 3 日 FTC 提前终止反垄断等待期，预计 2027 年 Q1 完成。",
+      "tags": [
+        "并购",
+        "专业监控"
+      ],
+      "title_zh": "ADT 私有化获 FTC 放行，股东 1 月 7 日投票",
+      "why_it_matters_zh": "传统安防巨头私有化后 AI 与订阅策略可能加速，专业监控与 DIY 摄像头的边界值得跟踪。"
+    },
+    {
+      "brands": [
+        "萤石",
+        "小米"
+      ],
+      "category": "市场数据",
+      "date": "2026-12-02",
+      "id": "news-20261202-ipc-double11",
+      "image_note": "原文配图",
+      "image_url": "https://www.865171.cn/uploadfile/catimg/general/21.jpg",
+      "manual": false,
+      "priority": "P1",
+      "source": "极客研究社",
+      "source_url": "https://www.865171.cn/qyzx/202612/3053.html",
+      "summary_zh": "2026 双十一安防 IPC 整体走弱、进入存量替换，800 万高清、双目、端侧 AI、4G 太阳能机型增长，低价白牌受合规与利润压力出清。",
+      "tags": [
+        "市场",
+        "端侧AI",
+        "合规"
+      ],
+      "title_zh": "双十一 IPC 分化：低价白牌萎缩，中高端与端侧 AI 放量",
+      "why_it_matters_zh": "行业从拼低价转向拼 AI 识别、隐私合规与场景方案，设计资源应向中高端体验倾斜。"
+    },
+    {
+      "id": "news-d54bd9bcfa8e",
+      "title_zh": "eufy：The Best Solar Outdoor Security Cameras for Sustainable Home Safety",
+      "title": "The Best Solar Outdoor Security Cameras for Sustainable Home Safety",
+      "summary_zh": "eufy 官方博客发布：The Best Solar Outdoor Security Cameras for Sustainable Home Safety。原文摘要见链接，中文为规则模板概括，非人工翻译。",
+      "why_it_matters_zh": "技术趋势决定下一代交互上限，如本地 AI 与跨设备协议的入口设计。",
+      "category": "技术趋势",
+      "brands": [
+        "eufy"
+      ],
+      "date": "2026-12-01",
+      "source": "eufy 官方博客",
+      "source_url": "https://us.eufy.com/blogs/security-camera/storefront-solar-outdoor-security-camera",
+      "image_url": "https://cdn.shopify.com/s/files/1/0504/7094/4954/files/eufy-solocam-e50-solar-panel-on-house-wall.webp?v=1796192190",
+      "image_note": "原文配图",
+      "tags": [],
+      "priority": "P2",
+      "pin_until": null,
+      "manual": false,
+      "analysis_source": "rule_template"
+    },
+    {
+      "id": "news-b312e509ffa7",
+      "title_zh": "Lorex：Elevate Your Security Strategy with the Lorex X Series NVR and X5 IP Camera",
+      "title": "Elevate Your Security Strategy with the Lorex X Series NVR and X5 IP Camera",
+      "summary_zh": "Lorex 官方博客发布：Elevate Your Security Strategy with the Lorex X Series NVR and X5 IP Camera。原文摘要见链接，中文为规则模板概括，非人工翻译。",
+      "why_it_matters_zh": "技术趋势决定下一代交互上限，如本地 AI 与跨设备协议的入口设计。",
+      "category": "技术趋势",
+      "brands": [
+        "Lorex"
+      ],
+      "date": "2026-12-01",
+      "source": "Lorex 官方博客",
+      "source_url": "https://www.lorex.com/blogs/news/elevate-your-security-strategy-with-the-lorex-x-series-nvr-and-x5-ip-camera",
+      "image_url": "https://www.lorex.com/cdn/shop/articles/x5-techedvocate.jpg?v=1796236402",
+      "image_note": "原文配图",
+      "tags": [],
+      "priority": "P2",
+      "pin_until": null,
+      "manual": false,
+      "analysis_source": "rule_template"
+    },
+    {
+      "brands": [
+        "Tapo"
+      ],
+      "category": "产品发布",
+      "date": "2026-11-25",
+      "id": "news-20261125-tapo-c825",
+      "image_note": "无",
+      "image_url": "",
+      "manual": false,
+      "priority": "P1",
+      "source": "TP-Link 发布（AP 转述）",
+      "source_url": "https://portal.tds.net/news/read/article/the_associated_press-tplink_announces_tapo_c825_a_2k_video_calling_indo-ap/vendor/The%20Associated%20Press",
+      "summary_zh": "TP-Link 11 月 25 日发布 Tapo C825，2K 室内机带 4 英寸触屏、一键通话、端侧人宠检测免订阅，售价 149.99 美元。",
+      "tags": [
+        "室内机",
+        "视频通话",
+        "老人"
+      ],
+      "title_zh": "Tapo C825 发布：带触屏的一键视频通话室内机",
+      "why_it_matters_zh": "摄像头与智能屏合体，老人儿童无手机通话成为新场景，屏幕端交互设计值得拆解。"
+    },
+    {
+      "brands": [
+        "Wyze"
+      ],
+      "category": "产品发布",
+      "date": "2026-11-24",
+      "id": "news-20261124-wyze-bird",
+      "image_note": "无",
+      "image_url": "",
+      "manual": false,
+      "priority": "P2",
+      "source": "Wyze via Business Wire",
+      "source_url": "https://www.businesswire.com/news/home/20261124713166/en/Wyze-Launches-Window-Bird-Cam-and-Bird-Watch-Service-Bringing-Close-Up-Birdwatching-to-Your-Living-Room",
+      "summary_zh": "Wyze 11 月 24 日发布 69.98 美元窗式观鸟摄像头，室内机身加室外透明喂食器，Bird Watch 订阅提供物种识别。",
+      "tags": [
+        "新品类",
+        "订阅",
+        "场景"
+      ],
+      "title_zh": "Wyze 发布 Window Bird Cam 与 Bird Watch 订阅",
+      "why_it_matters_zh": "摄像头从安防扩展到兴趣场景，专用订阅与内容化提醒是新的变现与留存思路。"
+    },
+    {
+      "brands": [
+        "Google Home"
+      ],
+      "category": "公司动态",
+      "date": "2026-11-20",
+      "id": "news-20261120-google-nest-retire",
+      "image_note": "原文配图",
+      "image_url": "https://thetechtomorrow.com/uploads/2026/12/a-white-google-home-speaker-a-google-home-hub-smart-display-fiemmfiw.webp",
+      "manual": false,
+      "priority": "P1",
+      "source": "Google 社区公告（媒体转述）",
+      "source_url": "https://thetechtomorrow.com/blog/google-nest-app-retiring-january-25-2027-what-to-do",
+      "summary_zh": "Google 11 月 20 日宣布 Nest App 与 home.nest.com 于 2027 年 1 月 25 日退役，设备与视频历史迁移至 Google Home，旧 Nest 账号需在 3 月 25 日前迁移。",
+      "tags": [
+        "App迁移",
+        "账号",
+        "安全报告"
+      ],
+      "title_zh": "Google 宣布 Nest App 2027 年 1 月 25 日退役",
+      "why_it_matters_zh": "大厂 App 合并的迁移体验是教科书案例：哪些自动迁移、哪些要用户手动保存，直接决定信任损耗。",
+      "pin_until": "2026-11-27"
+    },
+    {
+      "brands": [
+        "SmartThings"
+      ],
+      "category": "技术趋势",
+      "date": "2026-11-20",
+      "id": "news-20261120-matter-smartthings",
+      "image_note": "无",
+      "image_url": "",
+      "manual": false,
+      "priority": "P1",
+      "source": "Matter Devices 梳理",
+      "source_url": "https://matterdevices.io/wiki/matter-camera-support/",
+      "summary_zh": "Matter 1.5 引入摄像头设备类型后，SmartThings 于 11 月 20 日加入 Matter 摄像头支持，Google/Apple/Amazon 平台支持仍有限。",
+      "tags": [
+        "Matter",
+        "互通",
+        "基站"
+      ],
+      "title_zh": "SmartThings 开始支持 Matter 摄像头",
+      "why_it_matters_zh": "跨品牌互通从灯插座扩展到摄像头，基站多品牌接入的协议路线需提前布局。"
+    },
+    {
+      "brands": [
+        "eufy"
+      ],
+      "category": "产品发布",
+      "date": "2026-11-15",
+      "id": "news-20261115-eufy-au-lineup",
+      "image_note": "无",
+      "image_url": "",
+      "manual": false,
+      "priority": "P1",
+      "source": "SmartScene",
+      "source_url": "https://www.getsmartscene.com/eufy-tracklight-cam-s1-security-system-australia/",
+      "summary_zh": "eufy 11 月 15 日在澳新发布 TrackLight S1、门铃 S4、eufyCam E50/E52、Window Camera E10 五件套，全部经 HomeBase 3 连接、本地处理无月费。",
+      "tags": [
+        "基站",
+        "套装",
+        "本地存储"
+      ],
+      "title_zh": "eufy 澳新发布五件套旗舰系统，HomeBase 3 为中枢",
+      "why_it_matters_zh": "竞品以基站为中枢打包系统销售，套装叙事与单品叙事的转化差异值得关注。"
     },
     {
       "brands": [
@@ -376,6 +421,29 @@
     },
     {
       "brands": [
+        "eufy"
+      ],
+      "category": "产品发布",
+      "date": "2026-11-09",
+      "id": "news-20261109-eufy-tracklight",
+      "image_note": "无",
+      "image_url": "",
+      "manual": false,
+      "priority": "P1",
+      "source": "Anker 新闻稿",
+      "source_url": "https://0e190a550a8c4c8c4b93-fcd009c875a5577fd4fe2f5b7e3bf4eb.ssl.cf2.rackcdn.com/EINPresswire-954829931-anker-launches-tracklight-cam-s1-innovative-outdoor-security-camera-with-auto-tracking-light-1.pdf",
+      "summary_zh": "Anker 11 月 9 日发布 eufy TrackLight Cam S1，自动追踪灯锁定可疑人员，配合 HomeBase S380 跨镜交接，本地存储无月费。",
+      "tags": [
+        "基站",
+        "跨镜追踪",
+        "主动威慑"
+      ],
+      "title_zh": "eufy TrackLight Cam S1 发布：自动追踪灯主动威慑",
+      "why_it_matters_zh": "从被动录像到主动威慑，灯光追踪与跨镜交接把基站价值前置到事件当下。",
+      "pin_until": "2026-11-16"
+    },
+    {
+      "brands": [
         "Arlo",
         "Canary"
       ],
@@ -397,6 +465,6 @@
       "why_it_matters_zh": "订阅平台型厂商靠并购补用户与场景，存量用户迁移体验是并购后设计课题。"
     }
   ],
-  "last_checked_at": "2027-01-02T08:30:56+08:00",
+  "last_checked_at": "2027-01-02T08:15:46+08:00",
   "schema_version": "1.0.0"
 }
