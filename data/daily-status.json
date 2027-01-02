@@ -1,17 +1,17 @@
 {
-  "last_checked_at": "2027-01-02T00:15:10Z",
+  "last_checked_at": "2027-01-02T00:30:30Z",
   "reference_date": "2027-01-02",
-  "content_updated_at": "2027-01-01T10:28:24Z",
+  "content_updated_at": "2027-01-02T00:30:30Z",
   "missed_days_detected": [],
   "backfilled": false,
   "schedule_slots_asia_shanghai": [
-    "06:37",
     "07:07",
-    "07:37"
+    "07:37",
+    "08:07"
   ],
   "status": "ok",
-  "total": 3138,
-  "archive_count": 2050,
+  "total": 3107,
+  "archive_count": 1920,
   "curated": {
     "picks": 120,
     "pains_issues": 11,
@@ -48,8 +48,7 @@
     "seed_source": "word_part6",
     "new_picks_promoted": 0,
     "new_picks": [],
-    "pains_posts_added": 0,
-    "new_pain_groups": [],
+    "pains_posts_added": 4,
     "uncurated_new_versions": [
       "米家 11.11.202 2026-12-24",
       "Ring 5.122.2 2026-12-28",
@@ -59,104 +58,5 @@
     "no_new_curated_content": false,
     "picks.json": "unchanged items, heartbeat timestamp updated",
     "pains.json": "updated"
-  },
-  "columns": {
-    "picks": {
-      "status": "ok",
-      "added": 0,
-      "updated": 0,
-      "deduped": 4,
-      "total": 120,
-      "last_success_at": "2027-01-02T00:15:10Z",
-      "new_items": []
-    },
-    "pains": {
-      "status": "ok",
-      "added": 0,
-      "updated": 0,
-      "deduped": 0,
-      "total": 11,
-      "last_success_at": "2027-01-02T00:15:10Z",
-      "new_items": []
-    },
-    "topics": {
-      "status": "skipped_weekly",
-      "added": 0,
-      "updated": 0,
-      "deduped": 0,
-      "last_success_at": "2027-01-01T10:28:24Z",
-      "new_items": []
-    },
-    "news": {
-      "status": "ok",
-      "added": 0,
-      "updated": 0,
-      "deduped": 3,
-      "total": 21,
-      "last_success_at": "2027-01-02T00:15:10Z",
-      "new_items": [],
-      "sources": [
-        {
-          "name": "eufy 官方博客",
-          "url": "https://us.eufy.com/blogs/security-camera.atom",
-          "ok": true,
-          "fetched": 30,
-          "kept": 0,
-          "error": null
-        },
-        {
-          "name": "Wyze 官方博客",
-          "url": "https://www.wyze.com/blogs/smart-home.atom",
-          "ok": true,
-          "fetched": 30,
-          "kept": 0,
-          "error": null
-        },
-        {
-          "name": "Lorex 官方博客",
-          "url": "https://www.lorex.com/blogs/news.atom",
-          "ok": true,
-          "fetched": 30,
-          "kept": 0,
-          "error": null
-        },
-        {
-          "name": "Ring 官方博客",
-          "url": "https://ring.com/blog/feed",
-          "ok": true,
-          "fetched": 10,
-          "kept": 0,
-          "error": null
-        },
-        {
-          "name": "Aqara 官方博客",
-          "url": "https://www.aqara.com/en/blog/feed/",
-          "ok": true,
-          "fetched": 0,
-          "kept": 0,
-          "error": null
-        },
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com/rss/index.xml",
-          "ok": true,
-          "fetched": 10,
-          "kept": 0,
-          "error": null
-        },
-        {
-          "name": "Engadget",
-          "url": "https://www.engadget.com/rss.xml",
-          "ok": true,
-          "fetched": 20,
-          "kept": 0,
-          "error": null
-        }
-      ],
-      "source_success_rate": 1.0
-    }
-  },
-  "no_new_streak_days": 1,
-  "alert_no_new_3d": false,
-  "source_audit": []
+  }
 }
